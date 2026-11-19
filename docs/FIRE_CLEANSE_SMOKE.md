@@ -92,3 +92,26 @@ Original and repeat digest:
 The earlier missing-policy rejection was caused by incomplete submission input
 and an older main-branch documentation view. The test passed without an engine
 change. Only this example, this guide and the README link were added to main.
+
+## Subsequent connected rollout smoke checks
+
+After the focused test, the same connected MCP completed all eight upgrade smoke
+matchups at 200 encounters each (1,600 total), seed 42 and side swapping. There
+were zero unresolved encounters, draws or timeouts in this full-encounter batch.
+
+| Fixture | Caster win rate | 95% interval |
+|---|---:|---:|
+| wake_unenchanted | 55.5% | 41.9%–69.1% |
+| wake_sharpness | 55.5% | 41.9%–69.1% |
+| wake_ice_weapon | 17.0% | 3.4%–30.6% |
+| freeze_shatter | 68.0% | 54.4%–81.6% |
+| cleanse_defense | 55.5% | 41.9%–69.1% |
+| lightning_discharge | 55.5% | 41.9%–69.1% |
+| air_multi_element | 25.5% | 11.9%–39.1% |
+| pyro_fire_control | 81.0% | 67.4%–94.6% |
+
+The intervals are conservative Hoeffding bounds on independent side-paired seed
+clusters. These are conditional effective-sheet diagnostics, not verified
+SP/wealth parity. Actual connected results exactly reproduced the isolated-worker
+smoke digest `b7972660394c04a2d16c0ca348cfc84bd6be3ee1eb9c09e12a0028b315620487`. The running schema-2 interface can now execute these fixtures; the earlier
+restart/live-check blocker is resolved. The engine PR still requires merge approval.
