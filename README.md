@@ -187,3 +187,13 @@ Confirm active polling and readiness in the client's local admin UI or `/readyz`
 6. Stop only the dedicated Combat Lab tunnel client. A new ChatGPT tool call should fail to reach this service. Restart it and check the earlier result by ID. This verifies the separate tunnel path and durable storage.
 
 If discovery fails, rerun `doctor`, verify the workspace association, and confirm the running profile launches the intended Python and script. If the adapter responds but reports the worker offline, verify both launches use the same Windows account and the worker reached its ready message. A job can remain queued if the PC has less than 4 GiB of available RAM.
+
+
+## Live-verified Fire versus Cleanse check
+
+For a complete versioned Schema 2 submission, use
+[examples/schema2/fire-vs-cleanse.json](examples/schema2/fire-vs-cleanse.json) and
+[the submission guide and actual connected-MCP results](docs/FIRE_CLEANSE_SMOKE.md).
+This includes every required elemental policy. It targets the deployed 0.4.0
+runtime from the pending elemental-engine PR; it does not merge that code or
+promote experimental Cleanse interpretations to canon.
