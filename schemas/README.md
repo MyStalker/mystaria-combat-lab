@@ -5,7 +5,8 @@ from combat_lab/mcp.py. It describes transport shape and supported experiment
 names; it is not the complete semantic validator for nested combatants.
 
 The authoritative strict executable schemas are combat_lab/duel_schema.py and
-combat_lab/magic_schema.py, called by combat_lab/mcp.py. They enforce prerequisites,
+combat_lab/magic_schema.py, plus combat_lab/elemental_schema.py for opt-in schema 2,
+called by combat_lab/mcp.py. They enforce prerequisites,
 equipment, resources and mandatory experimental policies. Schema acceptance is
 not certification of canonical or equal-development character builds.
 

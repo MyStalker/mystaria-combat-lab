@@ -119,13 +119,15 @@ class Aggregate:
 
 
 def simulate(spec, checkpoint, *, validator=validate, encounter_function=encounter,
-             aggregate_class=Aggregate, ruleset=RULESET, model="warrior_duel_v1", moment_class=Moments):
+             aggregate_class=Aggregate, ruleset=RULESET, model="warrior_duel_v1", moment_class=Moments,
+             comparison_pairs=None):
     raw, config = validator(deepcopy(spec))
     started, last = time.monotonic(), time.monotonic()
     waiting = 0.0
     completed = 0
     aggregates = [aggregate_class() for _ in config["matchups"]]
-    comparisons = [moment_class() for _ in config["matchups"][1:]]
+    pairs = comparison_pairs if comparison_pairs is not None else [(j, 0) for j in range(1, len(aggregates))]
+    comparisons = [moment_class() for _ in pairs]
     prior = [None] * len(aggregates)
     previous_deltas = [None] * len(comparisons)
     # Check at most 100ms of compute apart, including inside long encounters.
@@ -161,7 +163,8 @@ def simulate(spec, checkpoint, *, validator=validate, encounter_function=encount
                     aggregates[j].ci[i].add(score[i])
             completed += 1
         for j, moment in enumerate(comparisons):
-            delta = scores[j+1] - scores[0]
+            target, control = pairs[j]
+            delta = scores[target] - scores[control]
             paired = config["matchups"][0]["swap_sides"]
             if not paired:
                 moment.add(delta)
@@ -177,7 +180,9 @@ def simulate(spec, checkpoint, *, validator=validate, encounter_function=encount
                   "ruleset": ruleset, "sampler": SAMPLER, "canon_commit": MANIFEST["commit"],
                   "matchups": [a.result(m) for a, m in zip(aggregates, config["matchups"])],
                   "comparisons_to_first_matchup": [
-                      {"matchup": config["matchups"][j+1]["name"], "measure": "combatant_0_all_encounter_win_rate_delta",
+                      {"matchup": config["matchups"][pairs[j][0]]["name"],
+                       **({"control": config["matchups"][pairs[j][1]]["name"]} if comparison_pairs is not None else {}),
+                       "measure": "combatant_0_all_encounter_win_rate_delta",
                        **moment.result(-1, 1)} for j, moment in enumerate(comparisons)]}
     elapsed = time.monotonic() - started
     return {**simulation, "simulation_sha256": sha256(canonical(simulation).encode()).hexdigest(),

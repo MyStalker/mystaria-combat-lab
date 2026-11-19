@@ -1,0 +1,3928 @@
+{
+  "transport": "isolated existing MCP stdio adapter + Windows resource-limited worker",
+  "live_connected_chatgpt_mcp": false,
+  "seed": 42,
+  "trials_per_matchup": 200,
+  "resource_limits": {
+    "target": 4294967296,
+    "ceiling": 6442450944,
+    "threads": 1,
+    "priority": "below normal",
+    "pacing": "wait at least compute time"
+  },
+  "ruleset": "physical-magical-2026-11-19/elemental-2/conditional",
+  "canon_commit": "895b1729da172c7f60065f908a9b955e68c4846c",
+  "simulation_sha256": "b7972660394c04a2d16c0ca348cfc84bd6be3ee1eb9c09e12a0028b315620487",
+  "reproduction_verified": true,
+  "smoke_matchups": [
+    {
+      "name": "wake_unenchanted",
+      "encounters": 200,
+      "outcomes": {
+        "draw": 0,
+        "timeout": 0,
+        "unresolved": 0,
+        "victory": 200
+      },
+      "rounds": {
+        "histogram": {
+          "10": 4,
+          "11": 2,
+          "3": 3,
+          "4": 5,
+          "5": 49,
+          "6": 48,
+          "7": 57,
+          "8": 20,
+          "9": 12
+        },
+        "mean": 6.455,
+        "median": 6.0
+      },
+      "combatants": [
+        {
+          "armor_condition_distribution": {
+            "intact": 200
+          },
+          "armor_corrosion": {
+            "mean_peak_ar_lost": 0.0,
+            "total_ar_reduction_over_turns": 0
+          },
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "decisive_win_rate_wilson95": null,
+          "initiative": {
+            "starts_first": 100,
+            "starts_first_wins": 64,
+            "starts_second": 100,
+            "starts_second_wins": 47,
+            "win_rate_when_first": 0.64,
+            "win_rate_when_second": 0.47
+          },
+          "injury_stage_distribution": {
+            "0": 3,
+            "1": 2,
+            "2": 21,
+            "3": 37,
+            "4": 48,
+            "5": 89
+          },
+          "loss_rate_all_encounters": 0.445,
+          "metric_means": {
+            "activations": 0.0,
+            "ar_peak_reduction": 0.0,
+            "ar_reduction_turn_total": 0.0,
+            "attacks": 0.0,
+            "channel_reserved": 0.0,
+            "channel_used": 6.19,
+            "defense_power_prevented": 0.0,
+            "defense_wounds_prevented": 0.0,
+            "defenses_prepared": 0.0,
+            "defenses_triggered": 0.0,
+            "double_strike": 0.0,
+            "elemental_contacts": 4.115,
+            "elemental_magnitude_delivered": 6743.170000000005,
+            "elemental_wounds": 0.0,
+            "equipment_switches": 0.0,
+            "fire_burning_turns": 0.0,
+            "fire_contacts": 0.0,
+            "fire_engulfed_turns": 0.0,
+            "fire_status_activations": 0.0,
+            "full_dash": 0.0,
+            "half_dash": 0.0,
+            "hits": 0.0,
+            "medium_spent": 6.19,
+            "move_tiles": 0.0,
+            "mp_spent": 6.19,
+            "mr_erosion_turn_total": 0.0,
+            "mr_reduction_turn_total": 0.0,
+            "parry_prepared": 0.0,
+            "parry_prevented": 0.0,
+            "power_attack": 0.0,
+            "pressure_generated": 0.0,
+            "quick_attack": 0.0,
+            "resource_exhausted_turns": 0.0,
+            "seizure_successes": 0.0,
+            "shield_contacts": 0.0,
+            "shield_losses": 0.0,
+            "shocked_turns": 0.0,
+            "spell_power_delivered": 9633.1,
+            "spell_wounds": 4.215,
+            "spells_attempted": 6.19,
+            "spells_hit": 4.115,
+            "stunned_turns": 0.0,
+            "trapped_turns": 0.0,
+            "water_15_turns": 0.0,
+            "water_30_turns": 0.0,
+            "water_active_turns": 0.0,
+            "water_contacts": 4.115,
+            "water_magnitude_delivered": 6743.170000000005,
+            "water_status_activations": 0.0,
+            "wounds": 4.215
+          },
+          "metric_totals": {
+            "activations": 0,
+            "ar_peak_reduction": 0,
+            "ar_reduction_turn_total": 0,
+            "attacks": 0,
+            "channel_reserved": 0,
+            "channel_used": 1238,
+            "defense_power_prevented": 0,
+            "defense_wounds_prevented": 0,
+            "defenses_prepared": 0,
+            "defenses_triggered": 0,
+            "double_strike": 0,
+            "elemental_contacts": 823,
+            "elemental_magnitude_delivered": 1348634.000000001,
+            "elemental_wounds": 0,
+            "equipment_switches": 0,
+            "fire_burning_turns": 0,
+            "fire_contacts": 0,
+            "fire_engulfed_turns": 0,
+            "fire_status_activations": 0,
+            "full_dash": 0,
+            "half_dash": 0,
+            "hits": 0,
+            "medium_spent": 1238,
+            "move_tiles": 0,
+            "mp_spent": 1238.0,
+            "mr_erosion_turn_total": 0,
+            "mr_reduction_turn_total": 0,
+            "parry_prepared": 0,
+            "parry_prevented": 0,
+            "power_attack": 0,
+            "pressure_generated": 0,
+            "quick_attack": 0,
+            "resource_exhausted_turns": 0,
+            "seizure_successes": 0,
+            "shield_contacts": 0,
+            "shield_losses": 0,
+            "shocked_turns": 0,
+            "spell_power_delivered": 1926620.0,
+            "spell_wounds": 843,
+            "spells_attempted": 1238,
+            "spells_hit": 823,
+            "stunned_turns": 0,
+            "trapped_turns": 0,
+            "water_15_turns": 0,
+            "water_30_turns": 0,
+            "water_active_turns": 0,
+            "water_contacts": 823,
+            "water_magnitude_delivered": 1348634.000000001,
+            "water_status_activations": 0,
+            "wounds": 843
+          },
+          "mr_erosion": {
+            "mean_rating_reduction_per_active_water_turn": 0,
+            "turns_at_15_percent": 0,
+            "turns_at_30_percent": 0
+          },
+          "name": "Caster A",
+          "remaining_mp_distribution": {
+            "17.0": 1,
+            "18.0": 4,
+            "19.0": 10,
+            "20.0": 17,
+            "21.0": 51,
+            "22.0": 45,
+            "23.0": 49,
+            "24.0": 20,
+            "25.0": 3
+          },
+          "remaining_stage_distribution": {
+            "0": 89,
+            "1": 48,
+            "2": 37,
+            "3": 21,
+            "4": 2,
+            "5": 3
+          },
+          "resources": {
+            "ar_peak_reduction": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "leywell_mp_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "medium_consumed": {
+              "encounters": 200,
+              "mean": 6.19
+            },
+            "mp_consumed": {
+              "encounters": 200,
+              "mean": 6.19
+            },
+            "personal_mp": {
+              "encounters": 200,
+              "mean": 21.81
+            },
+            "remaining_leywell_mp": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "remaining_medium_units": {
+              "encounters": 200,
+              "mean": 21.81
+            }
+          },
+          "shield_loss_distribution": {
+            "0": 200
+          },
+          "strategy": "aggressive",
+          "uncertainty": {
+            "ci95": [
+              0.4191898484259381,
+              0.690810151574062
+            ],
+            "clusters": 100,
+            "mean": 0.555,
+            "method": "distribution-free 95% Hoeffding interval on independent bounded seed-cluster means",
+            "normal_ci95_diagnostic": [
+              0.46592607244929984,
+              0.6440739275507003
+            ]
+          },
+          "win_rate_all_encounters": 0.555,
+          "win_rate_decisive_only": 0.555,
+          "wins": 111
+        },
+        {
+          "armor_condition_distribution": {
+            "intact": 200
+          },
+          "armor_corrosion": {
+            "mean_peak_ar_lost": 0.0,
+            "total_ar_reduction_over_turns": 0
+          },
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "decisive_win_rate_wilson95": null,
+          "initiative": {
+            "starts_first": 100,
+            "starts_first_wins": 53,
+            "starts_second": 100,
+            "starts_second_wins": 36,
+            "win_rate_when_first": 0.53,
+            "win_rate_when_second": 0.36
+          },
+          "injury_stage_distribution": {
+            "1": 4,
+            "2": 14,
+            "3": 28,
+            "4": 43,
+            "5": 111
+          },
+          "loss_rate_all_encounters": 0.555,
+          "metric_means": {
+            "activations": 0.0,
+            "ar_peak_reduction": 0.0,
+            "ar_reduction_turn_total": 0.0,
+            "attacks": 6.135,
+            "channel_reserved": 0.0,
+            "channel_used": 0.0,
+            "defense_power_prevented": 0.0,
+            "defense_wounds_prevented": 0.0,
+            "defenses_prepared": 0.0,
+            "defenses_triggered": 0.0,
+            "double_strike": 0.0,
+            "elemental_contacts": 0.0,
+            "elemental_wounds": 0.0,
+            "equipment_switches": 0.0,
+            "fire_burning_turns": 0.0,
+            "fire_contacts": 0.0,
+            "fire_engulfed_turns": 0.0,
+            "fire_status_activations": 0.0,
+            "full_dash": 0.0,
+            "half_dash": 0.0,
+            "hits": 3.96,
+            "medium_spent": 0.0,
+            "move_tiles": 4.0,
+            "mp_spent": 0.0,
+            "mr_erosion_turn_total": 0.0,
+            "mr_reduction_turn_total": 0.0,
+            "parry_prepared": 0.0,
+            "parry_prevented": 0.0,
+            "power_attack": 6.135,
+            "pressure_generated": 6.135,
+            "quick_attack": 0.0,
+            "resource_exhausted_turns": 0.0,
+            "seizure_successes": 0.0,
+            "sharpness_power_gain": 0.0,
+            "shield_contacts": 0.0,
+            "shield_losses": 0.0,
+            "shocked_turns": 0.0,
+            "spell_power_delivered": 0.0,
+            "spell_wounds": 0.0,
+            "spells_attempted": 0.0,
+            "spells_hit": 0.0,
+            "status_application_events": 1.235,
+            "status_clear_events": 0.265,
+            "status_refresh_events": 2.88,
+            "status_transition_events": 2.305,
+            "stunned_turns": 0.0,
+            "trapped_turns": 0.0,
+            "water_15_turns": 0.0,
+            "water_30_turns": 0.0,
+            "water_active_turns": 4.525,
+            "water_air_amplification_total": 0.0,
+            "water_applications": 4.115,
+            "water_contacts": 0.0,
+            "water_erosion_15_turns": 3.05,
+            "water_erosion_30_turns": 1.475,
+            "water_magnitude_received": 6743.170000000005,
+            "water_status_activations": 0.0,
+            "water_transition_to_erosion_15": 1.235,
+            "water_transition_to_erosion_30": 0.805,
+            "water_transition_to_none": 0.265,
+            "wounds": 3.96
+          },
+          "metric_totals": {
+            "activations": 0,
+            "ar_peak_reduction": 0,
+            "ar_reduction_turn_total": 0,
+            "attacks": 1227,
+            "channel_reserved": 0,
+            "channel_used": 0,
+            "defense_power_prevented": 0,
+            "defense_wounds_prevented": 0,
+            "defenses_prepared": 0,
+            "defenses_triggered": 0,
+            "double_strike": 0,
+            "elemental_contacts": 0,
+            "elemental_wounds": 0,
+            "equipment_switches": 0,
+            "fire_burning_turns": 0,
+            "fire_contacts": 0,
+            "fire_engulfed_turns": 0,
+            "fire_status_activations": 0,
+            "full_dash": 0,
+            "half_dash": 0,
+            "hits": 792,
+            "medium_spent": 0,
+            "move_tiles": 800,
+            "mp_spent": 0,
+            "mr_erosion_turn_total": 0,
+            "mr_reduction_turn_total": 0,
+            "parry_prepared": 0,
+            "parry_prevented": 0,
+            "power_attack": 1227,
+            "pressure_generated": 1227,
+            "quick_attack": 0,
+            "resource_exhausted_turns": 0,
+            "seizure_successes": 0,
+            "sharpness_power_gain": 0.0,
+            "shield_contacts": 0,
+            "shield_losses": 0,
+            "shocked_turns": 0,
+            "spell_power_delivered": 0,
+            "spell_wounds": 0,
+            "spells_attempted": 0,
+            "spells_hit": 0,
+            "status_application_events": 247,
+            "status_clear_events": 53,
+            "status_refresh_events": 576,
+            "status_transition_events": 461,
+            "stunned_turns": 0,
+            "trapped_turns": 0,
+            "water_15_turns": 0,
+            "water_30_turns": 0,
+            "water_active_turns": 905,
+            "water_air_amplification_total": 0.0,
+            "water_applications": 823,
+            "water_contacts": 0,
+            "water_erosion_15_turns": 610,
+            "water_erosion_30_turns": 295,
+            "water_magnitude_received": 1348634.000000001,
+            "water_status_activations": 0,
+            "water_transition_to_erosion_15": 247,
+            "water_transition_to_erosion_30": 161,
+            "water_transition_to_none": 53,
+            "wounds": 792
+          },
+          "mr_erosion": {
+            "mean_rating_reduction_per_active_water_turn": 0.0,
+            "turns_at_15_percent": 610,
+            "turns_at_30_percent": 295
+          },
+          "name": "Warrior",
+          "remaining_mp_distribution": {
+            "20": 200
+          },
+          "remaining_stage_distribution": {
+            "0": 111,
+            "1": 43,
+            "2": 28,
+            "3": 14,
+            "4": 4
+          },
+          "resources": {
+            "ar_peak_reduction": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "leywell_mp_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "medium_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "mp_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "personal_mp": {
+              "encounters": 200,
+              "mean": 20.0
+            },
+            "remaining_leywell_mp": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "remaining_medium_units": {
+              "encounters": 200,
+              "mean": 0.0
+            }
+          },
+          "shield_loss_distribution": {
+            "0": 200
+          },
+          "strategy": "aggressive",
+          "uncertainty": {
+            "ci95": [
+              0.30918984842593805,
+              0.580810151574062
+            ],
+            "clusters": 100,
+            "mean": 0.445,
+            "method": "distribution-free 95% Hoeffding interval on independent bounded seed-cluster means",
+            "normal_ci95_diagnostic": [
+              0.35592607244929986,
+              0.5340739275507002
+            ]
+          },
+          "win_rate_all_encounters": 0.445,
+          "win_rate_decisive_only": 0.445,
+          "wins": 89
+        }
+      ]
+    },
+    {
+      "name": "wake_sharpness",
+      "encounters": 200,
+      "outcomes": {
+        "draw": 0,
+        "timeout": 0,
+        "unresolved": 0,
+        "victory": 200
+      },
+      "rounds": {
+        "histogram": {
+          "10": 4,
+          "11": 2,
+          "3": 3,
+          "4": 5,
+          "5": 49,
+          "6": 48,
+          "7": 57,
+          "8": 20,
+          "9": 12
+        },
+        "mean": 6.455,
+        "median": 6.0
+      },
+      "combatants": [
+        {
+          "armor_condition_distribution": {
+            "intact": 200
+          },
+          "armor_corrosion": {
+            "mean_peak_ar_lost": 0.0,
+            "total_ar_reduction_over_turns": 0
+          },
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "decisive_win_rate_wilson95": null,
+          "initiative": {
+            "starts_first": 100,
+            "starts_first_wins": 64,
+            "starts_second": 100,
+            "starts_second_wins": 47,
+            "win_rate_when_first": 0.64,
+            "win_rate_when_second": 0.47
+          },
+          "injury_stage_distribution": {
+            "0": 3,
+            "1": 2,
+            "2": 21,
+            "3": 37,
+            "4": 48,
+            "5": 89
+          },
+          "loss_rate_all_encounters": 0.445,
+          "metric_means": {
+            "activations": 0.0,
+            "ar_peak_reduction": 0.0,
+            "ar_reduction_turn_total": 0.0,
+            "attacks": 0.0,
+            "channel_reserved": 0.0,
+            "channel_used": 6.19,
+            "defense_power_prevented": 0.0,
+            "defense_wounds_prevented": 0.0,
+            "defenses_prepared": 0.0,
+            "defenses_triggered": 0.0,
+            "double_strike": 0.0,
+            "elemental_contacts": 4.115,
+            "elemental_magnitude_delivered": 6743.170000000005,
+            "elemental_wounds": 0.0,
+            "equipment_switches": 0.0,
+            "fire_burning_turns": 0.0,
+            "fire_contacts": 0.0,
+            "fire_engulfed_turns": 0.0,
+            "fire_status_activations": 0.0,
+            "full_dash": 0.0,
+            "half_dash": 0.0,
+            "hits": 0.0,
+            "medium_spent": 6.19,
+            "move_tiles": 0.0,
+            "mp_spent": 6.19,
+            "mr_erosion_turn_total": 0.0,
+            "mr_reduction_turn_total": 0.0,
+            "parry_prepared": 0.0,
+            "parry_prevented": 0.0,
+            "power_attack": 0.0,
+            "pressure_generated": 0.0,
+            "quick_attack": 0.0,
+            "resource_exhausted_turns": 0.0,
+            "seizure_successes": 0.0,
+            "shield_contacts": 0.0,
+            "shield_losses": 0.0,
+            "shocked_turns": 0.0,
+            "spell_power_delivered": 9633.1,
+            "spell_wounds": 4.215,
+            "spells_attempted": 6.19,
+            "spells_hit": 4.115,
+            "stunned_turns": 0.0,
+            "trapped_turns": 0.0,
+            "water_15_turns": 0.0,
+            "water_30_turns": 0.0,
+            "water_active_turns": 0.0,
+            "water_contacts": 4.115,
+            "water_magnitude_delivered": 6743.170000000005,
+            "water_status_activations": 0.0,
+            "wounds": 4.215
+          },
+          "metric_totals": {
+            "activations": 0,
+            "ar_peak_reduction": 0,
+            "ar_reduction_turn_total": 0,
+            "attacks": 0,
+            "channel_reserved": 0,
+            "channel_used": 1238,
+            "defense_power_prevented": 0,
+            "defense_wounds_prevented": 0,
+            "defenses_prepared": 0,
+            "defenses_triggered": 0,
+            "double_strike": 0,
+            "elemental_contacts": 823,
+            "elemental_magnitude_delivered": 1348634.000000001,
+            "elemental_wounds": 0,
+            "equipment_switches": 0,
+            "fire_burning_turns": 0,
+            "fire_contacts": 0,
+            "fire_engulfed_turns": 0,
+            "fire_status_activations": 0,
+            "full_dash": 0,
+            "half_dash": 0,
+            "hits": 0,
+            "medium_spent": 1238,
+            "move_tiles": 0,
+            "mp_spent": 1238.0,
+            "mr_erosion_turn_total": 0,
+            "mr_reduction_turn_total": 0,
+            "parry_prepared": 0,
+            "parry_prevented": 0,
+            "power_attack": 0,
+            "pressure_generated": 0,
+            "quick_attack": 0,
+            "resource_exhausted_turns": 0,
+            "seizure_successes": 0,
+            "shield_contacts": 0,
+            "shield_losses": 0,
+            "shocked_turns": 0,
+            "spell_power_delivered": 1926620.0,
+            "spell_wounds": 843,
+            "spells_attempted": 1238,
+            "spells_hit": 823,
+            "stunned_turns": 0,
+            "trapped_turns": 0,
+            "water_15_turns": 0,
+            "water_30_turns": 0,
+            "water_active_turns": 0,
+            "water_contacts": 823,
+            "water_magnitude_delivered": 1348634.000000001,
+            "water_status_activations": 0,
+            "wounds": 843
+          },
+          "mr_erosion": {
+            "mean_rating_reduction_per_active_water_turn": 0,
+            "turns_at_15_percent": 0,
+            "turns_at_30_percent": 0
+          },
+          "name": "Caster A",
+          "remaining_mp_distribution": {
+            "17.0": 1,
+            "18.0": 4,
+            "19.0": 10,
+            "20.0": 17,
+            "21.0": 51,
+            "22.0": 45,
+            "23.0": 49,
+            "24.0": 20,
+            "25.0": 3
+          },
+          "remaining_stage_distribution": {
+            "0": 89,
+            "1": 48,
+            "2": 37,
+            "3": 21,
+            "4": 2,
+            "5": 3
+          },
+          "resources": {
+            "ar_peak_reduction": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "leywell_mp_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "medium_consumed": {
+              "encounters": 200,
+              "mean": 6.19
+            },
+            "mp_consumed": {
+              "encounters": 200,
+              "mean": 6.19
+            },
+            "personal_mp": {
+              "encounters": 200,
+              "mean": 21.81
+            },
+            "remaining_leywell_mp": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "remaining_medium_units": {
+              "encounters": 200,
+              "mean": 21.81
+            }
+          },
+          "shield_loss_distribution": {
+            "0": 200
+          },
+          "strategy": "aggressive",
+          "uncertainty": {
+            "ci95": [
+              0.4191898484259381,
+              0.690810151574062
+            ],
+            "clusters": 100,
+            "mean": 0.555,
+            "method": "distribution-free 95% Hoeffding interval on independent bounded seed-cluster means",
+            "normal_ci95_diagnostic": [
+              0.46592607244929984,
+              0.6440739275507003
+            ]
+          },
+          "win_rate_all_encounters": 0.555,
+          "win_rate_decisive_only": 0.555,
+          "wins": 111
+        },
+        {
+          "armor_condition_distribution": {
+            "intact": 200
+          },
+          "armor_corrosion": {
+            "mean_peak_ar_lost": 0.0,
+            "total_ar_reduction_over_turns": 0
+          },
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "decisive_win_rate_wilson95": null,
+          "initiative": {
+            "starts_first": 100,
+            "starts_first_wins": 53,
+            "starts_second": 100,
+            "starts_second_wins": 36,
+            "win_rate_when_first": 0.53,
+            "win_rate_when_second": 0.36
+          },
+          "injury_stage_distribution": {
+            "1": 4,
+            "2": 14,
+            "3": 28,
+            "4": 43,
+            "5": 111
+          },
+          "loss_rate_all_encounters": 0.555,
+          "metric_means": {
+            "activations": 0.0,
+            "ar_peak_reduction": 0.0,
+            "ar_reduction_turn_total": 0.0,
+            "attacks": 6.135,
+            "channel_reserved": 0.0,
+            "channel_used": 0.0,
+            "defense_power_prevented": 0.0,
+            "defense_wounds_prevented": 0.0,
+            "defenses_prepared": 0.0,
+            "defenses_triggered": 0.0,
+            "double_strike": 0.0,
+            "elemental_contacts": 0.0,
+            "elemental_wounds": 0.0,
+            "equipment_switches": 0.0,
+            "fire_burning_turns": 0.0,
+            "fire_contacts": 0.0,
+            "fire_engulfed_turns": 0.0,
+            "fire_status_activations": 0.0,
+            "full_dash": 0.0,
+            "half_dash": 0.0,
+            "hits": 3.96,
+            "medium_spent": 0.0,
+            "move_tiles": 4.0,
+            "mp_spent": 0.0,
+            "mr_erosion_turn_total": 0.0,
+            "mr_reduction_turn_total": 0.0,
+            "parry_prepared": 0.0,
+            "parry_prevented": 0.0,
+            "power_attack": 6.135,
+            "pressure_generated": 6.135,
+            "quick_attack": 0.0,
+            "resource_exhausted_turns": 0.0,
+            "seizure_successes": 0.0,
+            "sharpness_power_gain": 1472.1380075672998,
+            "shield_contacts": 0.0,
+            "shield_losses": 0.0,
+            "shocked_turns": 0.0,
+            "spell_power_delivered": 0.0,
+            "spell_wounds": 0.0,
+            "spells_attempted": 0.0,
+            "spells_hit": 0.0,
+            "status_application_events": 1.235,
+            "status_clear_events": 0.265,
+            "status_refresh_events": 2.88,
+            "status_transition_events": 2.305,
+            "stunned_turns": 0.0,
+            "trapped_turns": 0.0,
+            "water_15_turns": 0.0,
+            "water_30_turns": 0.0,
+            "water_active_turns": 4.525,
+            "water_air_amplification_total": 0.0,
+            "water_applications": 4.115,
+            "water_contacts": 0.0,
+            "water_erosion_15_turns": 3.05,
+            "water_erosion_30_turns": 1.475,
+            "water_magnitude_received": 6743.170000000005,
+            "water_status_activations": 0.0,
+            "water_transition_to_erosion_15": 1.235,
+            "water_transition_to_erosion_30": 0.805,
+            "water_transition_to_none": 0.265,
+            "wounds": 3.96
+          },
+          "metric_totals": {
+            "activations": 0,
+            "ar_peak_reduction": 0,
+            "ar_reduction_turn_total": 0,
+            "attacks": 1227,
+            "channel_reserved": 0,
+            "channel_used": 0,
+            "defense_power_prevented": 0,
+            "defense_wounds_prevented": 0,
+            "defenses_prepared": 0,
+            "defenses_triggered": 0,
+            "double_strike": 0,
+            "elemental_contacts": 0,
+            "elemental_wounds": 0,
+            "equipment_switches": 0,
+            "fire_burning_turns": 0,
+            "fire_contacts": 0,
+            "fire_engulfed_turns": 0,
+            "fire_status_activations": 0,
+            "full_dash": 0,
+            "half_dash": 0,
+            "hits": 792,
+            "medium_spent": 0,
+            "move_tiles": 800,
+            "mp_spent": 0,
+            "mr_erosion_turn_total": 0,
+            "mr_reduction_turn_total": 0,
+            "parry_prepared": 0,
+            "parry_prevented": 0,
+            "power_attack": 1227,
+            "pressure_generated": 1227,
+            "quick_attack": 0,
+            "resource_exhausted_turns": 0,
+            "seizure_successes": 0,
+            "sharpness_power_gain": 294427.60151346,
+            "shield_contacts": 0,
+            "shield_losses": 0,
+            "shocked_turns": 0,
+            "spell_power_delivered": 0,
+            "spell_wounds": 0,
+            "spells_attempted": 0,
+            "spells_hit": 0,
+            "status_application_events": 247,
+            "status_clear_events": 53,
+            "status_refresh_events": 576,
+            "status_transition_events": 461,
+            "stunned_turns": 0,
+            "trapped_turns": 0,
+            "water_15_turns": 0,
+            "water_30_turns": 0,
+            "water_active_turns": 905,
+            "water_air_amplification_total": 0.0,
+            "water_applications": 823,
+            "water_contacts": 0,
+            "water_erosion_15_turns": 610,
+            "water_erosion_30_turns": 295,
+            "water_magnitude_received": 1348634.000000001,
+            "water_status_activations": 0,
+            "water_transition_to_erosion_15": 247,
+            "water_transition_to_erosion_30": 161,
+            "water_transition_to_none": 53,
+            "wounds": 792
+          },
+          "mr_erosion": {
+            "mean_rating_reduction_per_active_water_turn": 0.0,
+            "turns_at_15_percent": 610,
+            "turns_at_30_percent": 295
+          },
+          "name": "Warrior",
+          "remaining_mp_distribution": {
+            "20": 200
+          },
+          "remaining_stage_distribution": {
+            "0": 111,
+            "1": 43,
+            "2": 28,
+            "3": 14,
+            "4": 4
+          },
+          "resources": {
+            "ar_peak_reduction": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "leywell_mp_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "medium_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "mp_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "personal_mp": {
+              "encounters": 200,
+              "mean": 20.0
+            },
+            "remaining_leywell_mp": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "remaining_medium_units": {
+              "encounters": 200,
+              "mean": 0.0
+            }
+          },
+          "shield_loss_distribution": {
+            "0": 200
+          },
+          "strategy": "aggressive",
+          "uncertainty": {
+            "ci95": [
+              0.30918984842593805,
+              0.580810151574062
+            ],
+            "clusters": 100,
+            "mean": 0.445,
+            "method": "distribution-free 95% Hoeffding interval on independent bounded seed-cluster means",
+            "normal_ci95_diagnostic": [
+              0.35592607244929986,
+              0.5340739275507002
+            ]
+          },
+          "win_rate_all_encounters": 0.445,
+          "win_rate_decisive_only": 0.445,
+          "wins": 89
+        }
+      ]
+    },
+    {
+      "name": "wake_ice_weapon",
+      "encounters": 200,
+      "outcomes": {
+        "draw": 0,
+        "timeout": 0,
+        "unresolved": 0,
+        "victory": 200
+      },
+      "rounds": {
+        "histogram": {
+          "3": 3,
+          "4": 89,
+          "5": 64,
+          "6": 30,
+          "7": 10,
+          "8": 2,
+          "9": 2
+        },
+        "mean": 4.845,
+        "median": 5.0
+      },
+      "combatants": [
+        {
+          "armor_condition_distribution": {
+            "intact": 200
+          },
+          "armor_corrosion": {
+            "mean_peak_ar_lost": 0.0,
+            "total_ar_reduction_over_turns": 0
+          },
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "decisive_win_rate_wilson95": null,
+          "initiative": {
+            "starts_first": 100,
+            "starts_first_wins": 22,
+            "starts_second": 100,
+            "starts_second_wins": 12,
+            "win_rate_when_first": 0.22,
+            "win_rate_when_second": 0.12
+          },
+          "injury_stage_distribution": {
+            "0": 3,
+            "1": 2,
+            "2": 10,
+            "3": 14,
+            "4": 5,
+            "5": 166
+          },
+          "loss_rate_all_encounters": 0.83,
+          "metric_means": {
+            "activations": 0.0,
+            "ar_peak_reduction": 0.0,
+            "ar_reduction_turn_total": 0.0,
+            "attacks": 0.0,
+            "channel_reserved": 0.0,
+            "channel_used": 4.405,
+            "defense_power_prevented": 0.0,
+            "defense_wounds_prevented": 0.0,
+            "defenses_prepared": 0.0,
+            "defenses_triggered": 0.0,
+            "double_strike": 0.0,
+            "elemental_contacts": 2.915,
+            "elemental_magnitude_delivered": 4840.514,
+            "elemental_wounds": 0.0,
+            "equipment_switches": 0.0,
+            "fire_burning_turns": 0.0,
+            "fire_contacts": 0.0,
+            "fire_engulfed_turns": 0.0,
+            "fire_status_activations": 0.0,
+            "full_dash": 0.0,
+            "half_dash": 0.0,
+            "hits": 0.0,
+            "ice_active_turns": 3.305,
+            "ice_air_amplification_total": 0.0,
+            "ice_applications": 3.755,
+            "ice_frozen_turns": 1.04,
+            "ice_magnitude_received": 5069.25,
+            "ice_slowed_turns": 2.265,
+            "ice_transition_to_frozen": 0.915,
+            "ice_transition_to_none": 0.895,
+            "ice_transition_to_slowed": 1.865,
+            "medium_spent": 4.405,
+            "move_tiles": 0.0,
+            "mp_spent": 4.405,
+            "mr_erosion_turn_total": 0.0,
+            "mr_reduction_turn_total": 0.0,
+            "parry_prepared": 0.0,
+            "parry_prevented": 0.0,
+            "power_attack": 0.0,
+            "pressure_generated": 0.0,
+            "quick_attack": 0.0,
+            "resource_exhausted_turns": 0.0,
+            "seizure_successes": 0.0,
+            "shield_contacts": 0.0,
+            "shield_losses": 0.0,
+            "shocked_turns": 0.0,
+            "spell_power_delivered": 6915.02,
+            "spell_wounds": 3.015,
+            "spells_attempted": 4.405,
+            "spells_hit": 2.915,
+            "status_application_events": 1.865,
+            "status_clear_events": 0.895,
+            "status_refresh_events": 1.89,
+            "status_transition_events": 3.675,
+            "stunned_turns": 0.0,
+            "trapped_turns": 0.0,
+            "water_15_turns": 0.0,
+            "water_30_turns": 0.0,
+            "water_active_turns": 0.0,
+            "water_contacts": 2.915,
+            "water_magnitude_delivered": 4840.514,
+            "water_status_activations": 0.0,
+            "wounds": 3.015
+          },
+          "metric_totals": {
+            "activations": 0,
+            "ar_peak_reduction": 0,
+            "ar_reduction_turn_total": 0,
+            "attacks": 0,
+            "channel_reserved": 0,
+            "channel_used": 881,
+            "defense_power_prevented": 0,
+            "defense_wounds_prevented": 0,
+            "defenses_prepared": 0,
+            "defenses_triggered": 0,
+            "double_strike": 0,
+            "elemental_contacts": 583,
+            "elemental_magnitude_delivered": 968102.8,
+            "elemental_wounds": 0,
+            "equipment_switches": 0,
+            "fire_burning_turns": 0,
+            "fire_contacts": 0,
+            "fire_engulfed_turns": 0,
+            "fire_status_activations": 0,
+            "full_dash": 0,
+            "half_dash": 0,
+            "hits": 0,
+            "ice_active_turns": 661,
+            "ice_air_amplification_total": 0,
+            "ice_applications": 751,
+            "ice_frozen_turns": 208,
+            "ice_magnitude_received": 1013850,
+            "ice_slowed_turns": 453,
+            "ice_transition_to_frozen": 183,
+            "ice_transition_to_none": 179,
+            "ice_transition_to_slowed": 373,
+            "medium_spent": 881,
+            "move_tiles": 0,
+            "mp_spent": 881.0,
+            "mr_erosion_turn_total": 0,
+            "mr_reduction_turn_total": 0,
+            "parry_prepared": 0,
+            "parry_prevented": 0,
+            "power_attack": 0,
+            "pressure_generated": 0,
+            "quick_attack": 0,
+            "resource_exhausted_turns": 0,
+            "seizure_successes": 0,
+            "shield_contacts": 0,
+            "shield_losses": 0,
+            "shocked_turns": 0,
+            "spell_power_delivered": 1383004.0,
+            "spell_wounds": 603,
+            "spells_attempted": 881,
+            "spells_hit": 583,
+            "status_application_events": 373,
+            "status_clear_events": 179,
+            "status_refresh_events": 378,
+            "status_transition_events": 735,
+            "stunned_turns": 0,
+            "trapped_turns": 0,
+            "water_15_turns": 0,
+            "water_30_turns": 0,
+            "water_active_turns": 0,
+            "water_contacts": 583,
+            "water_magnitude_delivered": 968102.8,
+            "water_status_activations": 0,
+            "wounds": 603
+          },
+          "mr_erosion": {
+            "mean_rating_reduction_per_active_water_turn": 0,
+            "turns_at_15_percent": 0,
+            "turns_at_30_percent": 0
+          },
+          "name": "Caster A",
+          "remaining_mp_distribution": {
+            "19.0": 2,
+            "20.0": 1,
+            "21.0": 8,
+            "22.0": 17,
+            "23.0": 54,
+            "24.0": 73,
+            "25.0": 45
+          },
+          "remaining_stage_distribution": {
+            "0": 166,
+            "1": 5,
+            "2": 14,
+            "3": 10,
+            "4": 2,
+            "5": 3
+          },
+          "resources": {
+            "ar_peak_reduction": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "leywell_mp_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "medium_consumed": {
+              "encounters": 200,
+              "mean": 4.405
+            },
+            "mp_consumed": {
+              "encounters": 200,
+              "mean": 4.405
+            },
+            "personal_mp": {
+              "encounters": 200,
+              "mean": 23.595
+            },
+            "remaining_leywell_mp": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "remaining_medium_units": {
+              "encounters": 200,
+              "mean": 23.595
+            }
+          },
+          "shield_loss_distribution": {
+            "0": 200
+          },
+          "strategy": "aggressive",
+          "uncertainty": {
+            "ci95": [
+              0.03418984842593806,
+              0.305810151574062
+            ],
+            "clusters": 100,
+            "mean": 0.17,
+            "method": "distribution-free 95% Hoeffding interval on independent bounded seed-cluster means",
+            "normal_ci95_diagnostic": [
+              0.10288082594305302,
+              0.237119174056947
+            ]
+          },
+          "win_rate_all_encounters": 0.17,
+          "win_rate_decisive_only": 0.17,
+          "wins": 34
+        },
+        {
+          "armor_condition_distribution": {
+            "intact": 200
+          },
+          "armor_corrosion": {
+            "mean_peak_ar_lost": 0.0,
+            "total_ar_reduction_over_turns": 0
+          },
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "decisive_win_rate_wilson95": null,
+          "initiative": {
+            "starts_first": 100,
+            "starts_first_wins": 88,
+            "starts_second": 100,
+            "starts_second_wins": 78,
+            "win_rate_when_first": 0.88,
+            "win_rate_when_second": 0.78
+          },
+          "injury_stage_distribution": {
+            "1": 20,
+            "2": 52,
+            "3": 67,
+            "4": 27,
+            "5": 34
+          },
+          "loss_rate_all_encounters": 0.17,
+          "metric_means": {
+            "activations": 1.21,
+            "ar_peak_reduction": 0.0,
+            "ar_reduction_turn_total": 0.0,
+            "attacks": 4.735,
+            "channel_reserved": 0.0,
+            "channel_used": 0.0,
+            "defense_power_prevented": 0.0,
+            "defense_wounds_prevented": 0.0,
+            "defenses_prepared": 0.0,
+            "defenses_triggered": 0.0,
+            "double_strike": 0.0,
+            "elemental_contacts": 3.755,
+            "elemental_magnitude_delivered": 5069.25,
+            "elemental_wounds": 0.0,
+            "equipment_switches": 0.0,
+            "fire_burning_turns": 0.0,
+            "fire_contacts": 0.0,
+            "fire_engulfed_turns": 0.0,
+            "fire_status_activations": 0.0,
+            "full_dash": 0.0,
+            "half_dash": 0.0,
+            "hits": 3.755,
+            "ice_contacts": 3.755,
+            "ice_magnitude_delivered": 5069.25,
+            "medium_spent": 0.0,
+            "move_tiles": 4.0,
+            "mp_spent": 0.0,
+            "mr_erosion_turn_total": 0.0,
+            "mr_reduction_turn_total": 0.0,
+            "parry_prepared": 0.0,
+            "parry_prevented": 0.0,
+            "power_attack": 4.735,
+            "pressure_generated": 4.735,
+            "quick_attack": 0.0,
+            "resource_exhausted_turns": 0.0,
+            "seizure_successes": 0.0,
+            "sharpness_power_gain": 0.0,
+            "shatter_actual_injury_gain": 0.815,
+            "shatter_power_gain": 1953.0204484230012,
+            "shatter_raw_injury_gain": 0.83,
+            "shatters": 0.83,
+            "shield_contacts": 0.0,
+            "shield_losses": 0.0,
+            "shocked_turns": 0.0,
+            "spell_power_delivered": 0.0,
+            "spell_wounds": 0.0,
+            "spells_attempted": 0.0,
+            "spells_hit": 0.0,
+            "status_application_events": 1.08,
+            "status_clear_events": 0.1,
+            "status_refresh_events": 1.835,
+            "status_transition_events": 1.775,
+            "stunned_turns": 0.0,
+            "trapped_turns": 0.0,
+            "water_15_turns": 0.0,
+            "water_30_turns": 0.0,
+            "water_active_turns": 2.84,
+            "water_air_amplification_total": 0.0,
+            "water_applications": 2.915,
+            "water_contacts": 0.0,
+            "water_erosion_15_turns": 2.37,
+            "water_erosion_30_turns": 0.47,
+            "water_magnitude_received": 4840.514,
+            "water_status_activations": 0.0,
+            "water_transition_to_erosion_15": 1.08,
+            "water_transition_to_erosion_30": 0.595,
+            "water_transition_to_none": 0.1,
+            "weapon_medium_consumed": 3.755,
+            "wounds": 4.57
+          },
+          "metric_totals": {
+            "activations": 242,
+            "ar_peak_reduction": 0,
+            "ar_reduction_turn_total": 0,
+            "attacks": 947,
+            "channel_reserved": 0,
+            "channel_used": 0,
+            "defense_power_prevented": 0,
+            "defense_wounds_prevented": 0,
+            "defenses_prepared": 0,
+            "defenses_triggered": 0,
+            "double_strike": 0,
+            "elemental_contacts": 751,
+            "elemental_magnitude_delivered": 1013850,
+            "elemental_wounds": 0,
+            "equipment_switches": 0,
+            "fire_burning_turns": 0,
+            "fire_contacts": 0,
+            "fire_engulfed_turns": 0,
+            "fire_status_activations": 0,
+            "full_dash": 0,
+            "half_dash": 0,
+            "hits": 751,
+            "ice_contacts": 751,
+            "ice_magnitude_delivered": 1013850,
+            "medium_spent": 0,
+            "move_tiles": 800,
+            "mp_spent": 0,
+            "mr_erosion_turn_total": 0,
+            "mr_reduction_turn_total": 0,
+            "parry_prepared": 0,
+            "parry_prevented": 0,
+            "power_attack": 947,
+            "pressure_generated": 947,
+            "quick_attack": 0,
+            "resource_exhausted_turns": 0,
+            "seizure_successes": 0,
+            "sharpness_power_gain": 0.0,
+            "shatter_actual_injury_gain": 163,
+            "shatter_power_gain": 390604.08968460024,
+            "shatter_raw_injury_gain": 166,
+            "shatters": 166,
+            "shield_contacts": 0,
+            "shield_losses": 0,
+            "shocked_turns": 0,
+            "spell_power_delivered": 0,
+            "spell_wounds": 0,
+            "spells_attempted": 0,
+            "spells_hit": 0,
+            "status_application_events": 216,
+            "status_clear_events": 20,
+            "status_refresh_events": 367,
+            "status_transition_events": 355,
+            "stunned_turns": 0,
+            "trapped_turns": 0,
+            "water_15_turns": 0,
+            "water_30_turns": 0,
+            "water_active_turns": 568,
+            "water_air_amplification_total": 0.0,
+            "water_applications": 583,
+            "water_contacts": 0,
+            "water_erosion_15_turns": 474,
+            "water_erosion_30_turns": 94,
+            "water_magnitude_received": 968102.8,
+            "water_status_activations": 0,
+            "water_transition_to_erosion_15": 216,
+            "water_transition_to_erosion_30": 119,
+            "water_transition_to_none": 20,
+            "weapon_medium_consumed": 751,
+            "wounds": 914
+          },
+          "mr_erosion": {
+            "mean_rating_reduction_per_active_water_turn": 0.0,
+            "turns_at_15_percent": 474,
+            "turns_at_30_percent": 94
+          },
+          "name": "Warrior",
+          "remaining_mp_distribution": {
+            "38": 42,
+            "39": 158
+          },
+          "remaining_stage_distribution": {
+            "0": 34,
+            "1": 27,
+            "2": 67,
+            "3": 52,
+            "4": 20
+          },
+          "resources": {
+            "ar_peak_reduction": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "leywell_mp_consumed": {
+              "encounters": 200,
+              "mean": 1.21
+            },
+            "medium_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "mp_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "personal_mp": {
+              "encounters": 200,
+              "mean": 20.0
+            },
+            "remaining_leywell_mp": {
+              "encounters": 200,
+              "mean": 18.79
+            },
+            "remaining_medium_units": {
+              "encounters": 200,
+              "mean": 0.0
+            }
+          },
+          "shield_loss_distribution": {
+            "0": 200
+          },
+          "strategy": "aggressive",
+          "uncertainty": {
+            "ci95": [
+              0.694189848425938,
+              0.9658101515740619
+            ],
+            "clusters": 100,
+            "mean": 0.83,
+            "method": "distribution-free 95% Hoeffding interval on independent bounded seed-cluster means",
+            "normal_ci95_diagnostic": [
+              0.762880825943053,
+              0.897119174056947
+            ]
+          },
+          "win_rate_all_encounters": 0.83,
+          "win_rate_decisive_only": 0.83,
+          "wins": 166
+        }
+      ]
+    },
+    {
+      "name": "freeze_shatter",
+      "encounters": 200,
+      "outcomes": {
+        "draw": 0,
+        "timeout": 0,
+        "unresolved": 0,
+        "victory": 200
+      },
+      "rounds": {
+        "histogram": {
+          "10": 6,
+          "11": 4,
+          "5": 42,
+          "6": 70,
+          "7": 40,
+          "8": 30,
+          "9": 8
+        },
+        "mean": 6.63,
+        "median": 6.0
+      },
+      "combatants": [
+        {
+          "armor_condition_distribution": {
+            "intact": 200
+          },
+          "armor_corrosion": {
+            "mean_peak_ar_lost": 0.0,
+            "total_ar_reduction_over_turns": 0
+          },
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "decisive_win_rate_wilson95": null,
+          "initiative": {
+            "starts_second": 200,
+            "starts_second_wins": 136,
+            "win_rate_when_first": null,
+            "win_rate_when_second": 0.68
+          },
+          "injury_stage_distribution": {
+            "1": 6,
+            "2": 24,
+            "3": 36,
+            "4": 70,
+            "5": 64
+          },
+          "loss_rate_all_encounters": 0.32,
+          "metric_means": {
+            "activations": 0.0,
+            "ar_peak_reduction": 0.0,
+            "ar_reduction_turn_total": 0.0,
+            "attacks": 3.25,
+            "channel_reserved": 0.0,
+            "channel_used": 3.06,
+            "defense_power_prevented": 0.0,
+            "defense_wounds_prevented": 0.0,
+            "defenses_prepared": 0.0,
+            "defenses_triggered": 0.0,
+            "double_strike": 0.0,
+            "elemental_contacts": 2.03,
+            "elemental_magnitude_delivered": 4886.028000000008,
+            "elemental_wounds": 0.0,
+            "equipment_switches": 0.94,
+            "fire_burning_turns": 0.0,
+            "fire_contacts": 0.0,
+            "fire_engulfed_turns": 0.0,
+            "fire_status_activations": 0.0,
+            "freeze_attacks": 0.94,
+            "full_dash": 0.0,
+            "half_dash": 0.0,
+            "hits": 2.49,
+            "ice_contacts": 0.94,
+            "ice_magnitude_delivered": 3076.639999999991,
+            "medium_spent": 3.06,
+            "move_tiles": 0.0,
+            "mp_spent": 3.06,
+            "mr_erosion_turn_total": 0.0,
+            "mr_reduction_turn_total": 0.0,
+            "parry_prepared": 0.0,
+            "parry_prevented": 0.0,
+            "power_attack": 2.31,
+            "pressure_generated": 2.31,
+            "quick_attack": 0.94,
+            "resource_exhausted_turns": 0.0,
+            "seizure_successes": 0.0,
+            "sharpness_power_gain": 0.0,
+            "shatter_actual_injury_gain": 0.85,
+            "shatter_power_gain": 1735.8870772043979,
+            "shatter_raw_injury_gain": 0.85,
+            "shatters": 0.85,
+            "shield_contacts": 0.0,
+            "shield_losses": 0.0,
+            "shocked_turns": 0.0,
+            "spell_power_delivered": 4782.44,
+            "spell_wounds": 1.09,
+            "spells_attempted": 3.06,
+            "spells_hit": 2.03,
+            "stunned_turns": 0.0,
+            "trapped_turns": 0.0,
+            "water_15_turns": 0.0,
+            "water_30_turns": 0.0,
+            "water_active_turns": 0.0,
+            "water_contacts": 1.09,
+            "water_magnitude_delivered": 1809.3879999999947,
+            "water_status_activations": 0.0,
+            "water_to_freeze_magnitude": 1564.1919999999955,
+            "wounds": 4.43
+          },
+          "metric_totals": {
+            "activations": 0,
+            "ar_peak_reduction": 0,
+            "ar_reduction_turn_total": 0,
+            "attacks": 650,
+            "channel_reserved": 0,
+            "channel_used": 612,
+            "defense_power_prevented": 0,
+            "defense_wounds_prevented": 0,
+            "defenses_prepared": 0,
+            "defenses_triggered": 0,
+            "double_strike": 0,
+            "elemental_contacts": 406,
+            "elemental_magnitude_delivered": 977205.6000000017,
+            "elemental_wounds": 0,
+            "equipment_switches": 188,
+            "fire_burning_turns": 0,
+            "fire_contacts": 0,
+            "fire_engulfed_turns": 0,
+            "fire_status_activations": 0,
+            "freeze_attacks": 188,
+            "full_dash": 0,
+            "half_dash": 0,
+            "hits": 498,
+            "ice_contacts": 188,
+            "ice_magnitude_delivered": 615327.9999999981,
+            "medium_spent": 612,
+            "move_tiles": 0,
+            "mp_spent": 612.0,
+            "mr_erosion_turn_total": 0,
+            "mr_reduction_turn_total": 0,
+            "parry_prepared": 0,
+            "parry_prevented": 0,
+            "power_attack": 462,
+            "pressure_generated": 462,
+            "quick_attack": 188,
+            "resource_exhausted_turns": 0,
+            "seizure_successes": 0,
+            "sharpness_power_gain": 0.0,
+            "shatter_actual_injury_gain": 170,
+            "shatter_power_gain": 347177.4154408796,
+            "shatter_raw_injury_gain": 170,
+            "shatters": 170,
+            "shield_contacts": 0,
+            "shield_losses": 0,
+            "shocked_turns": 0,
+            "spell_power_delivered": 956488.0,
+            "spell_wounds": 218,
+            "spells_attempted": 612,
+            "spells_hit": 406,
+            "stunned_turns": 0,
+            "trapped_turns": 0,
+            "water_15_turns": 0,
+            "water_30_turns": 0,
+            "water_active_turns": 0,
+            "water_contacts": 218,
+            "water_magnitude_delivered": 361877.5999999989,
+            "water_status_activations": 0,
+            "water_to_freeze_magnitude": 312838.3999999991,
+            "wounds": 886
+          },
+          "mr_erosion": {
+            "mean_rating_reduction_per_active_water_turn": 0,
+            "turns_at_15_percent": 0,
+            "turns_at_30_percent": 0
+          },
+          "name": "Caster A",
+          "remaining_mp_distribution": {
+            "21.0": 2,
+            "22.0": 10,
+            "23.0": 20,
+            "24.0": 22,
+            "25.0": 58,
+            "26.0": 88
+          },
+          "remaining_stage_distribution": {
+            "0": 64,
+            "1": 70,
+            "2": 36,
+            "3": 24,
+            "4": 6
+          },
+          "resources": {
+            "ar_peak_reduction": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "leywell_mp_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "medium_consumed": {
+              "encounters": 200,
+              "mean": 3.06
+            },
+            "mp_consumed": {
+              "encounters": 200,
+              "mean": 3.06
+            },
+            "personal_mp": {
+              "encounters": 200,
+              "mean": 24.94
+            },
+            "remaining_leywell_mp": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "remaining_medium_units": {
+              "encounters": 200,
+              "mean": 24.94
+            }
+          },
+          "shield_loss_distribution": {
+            "0": 200
+          },
+          "strategy": "aggressive",
+          "uncertainty": {
+            "ci95": [
+              0.5441898484259381,
+              0.815810151574062
+            ],
+            "clusters": 100,
+            "mean": 0.68,
+            "method": "distribution-free 95% Hoeffding interval on independent bounded seed-cluster means",
+            "normal_ci95_diagnostic": [
+              0.5881117587356414,
+              0.7718882412643587
+            ]
+          },
+          "win_rate_all_encounters": 0.68,
+          "win_rate_decisive_only": 0.68,
+          "wins": 136
+        },
+        {
+          "armor_condition_distribution": {
+            "intact": 200
+          },
+          "armor_corrosion": {
+            "mean_peak_ar_lost": 0.0,
+            "total_ar_reduction_over_turns": 0
+          },
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "decisive_win_rate_wilson95": null,
+          "initiative": {
+            "starts_first": 200,
+            "starts_first_wins": 64,
+            "win_rate_when_first": 0.32,
+            "win_rate_when_second": null
+          },
+          "injury_stage_distribution": {
+            "1": 6,
+            "2": 8,
+            "3": 16,
+            "4": 34,
+            "5": 136
+          },
+          "loss_rate_all_encounters": 0.68,
+          "metric_means": {
+            "activations": 0.0,
+            "ar_peak_reduction": 0.0,
+            "ar_reduction_turn_total": 0.0,
+            "attacks": 5.28,
+            "channel_reserved": 0.0,
+            "channel_used": 0.0,
+            "defense_power_prevented": 0.0,
+            "defense_wounds_prevented": 0.0,
+            "defenses_prepared": 0.0,
+            "defenses_triggered": 0.0,
+            "double_strike": 0.0,
+            "elemental_contacts": 0.0,
+            "elemental_wounds": 0.0,
+            "equipment_switches": 0.0,
+            "fire_burning_turns": 0.0,
+            "fire_contacts": 0.0,
+            "fire_engulfed_turns": 0.0,
+            "fire_status_activations": 0.0,
+            "full_dash": 0.0,
+            "half_dash": 0.0,
+            "hits": 3.81,
+            "ice_active_turns": 1.35,
+            "ice_air_amplification_total": 0.0,
+            "ice_applications": 1.88,
+            "ice_frozen_turns": 1.35,
+            "ice_magnitude_received": 4640.832000000007,
+            "ice_transition_to_frozen": 0.94,
+            "ice_transition_to_none": 0.93,
+            "ice_transition_to_slowed": 0.95,
+            "medium_spent": 0.0,
+            "move_tiles": 4.0,
+            "mp_spent": 0.0,
+            "mr_erosion_turn_total": 0.0,
+            "mr_reduction_turn_total": 0.0,
+            "parry_prepared": 0.0,
+            "parry_prevented": 0.0,
+            "power_attack": 5.27,
+            "pressure_generated": 5.27,
+            "quick_attack": 0.01,
+            "resource_exhausted_turns": 0.0,
+            "seizure_successes": 0.0,
+            "sharpness_power_gain": 0.0,
+            "shield_contacts": 0.0,
+            "shield_losses": 0.0,
+            "shocked_turns": 0.0,
+            "spell_power_delivered": 0.0,
+            "spell_wounds": 0.0,
+            "spells_attempted": 0.0,
+            "spells_hit": 0.0,
+            "status_application_events": 2.03,
+            "status_clear_events": 1.96,
+            "status_refresh_events": 0.94,
+            "status_transition_events": 4.94,
+            "struggle_actions": 1.36,
+            "struggle_events": 1.36,
+            "stunned_turns": 0.0,
+            "trapped_turns": 0.0,
+            "water_15_turns": 0.0,
+            "water_30_turns": 0.0,
+            "water_active_turns": 1.5,
+            "water_air_amplification_total": 0.0,
+            "water_applications": 1.09,
+            "water_contacts": 0.0,
+            "water_erosion_15_turns": 1.5,
+            "water_magnitude_received": 1809.3879999999947,
+            "water_status_activations": 0.0,
+            "water_to_freeze_events": 0.94,
+            "water_transition_to_erosion_15": 1.09,
+            "water_transition_to_none": 1.03,
+            "wounds": 3.81
+          },
+          "metric_totals": {
+            "activations": 0,
+            "ar_peak_reduction": 0,
+            "ar_reduction_turn_total": 0,
+            "attacks": 1056,
+            "channel_reserved": 0,
+            "channel_used": 0,
+            "defense_power_prevented": 0,
+            "defense_wounds_prevented": 0,
+            "defenses_prepared": 0,
+            "defenses_triggered": 0,
+            "double_strike": 0,
+            "elemental_contacts": 0,
+            "elemental_wounds": 0,
+            "equipment_switches": 0,
+            "fire_burning_turns": 0,
+            "fire_contacts": 0,
+            "fire_engulfed_turns": 0,
+            "fire_status_activations": 0,
+            "full_dash": 0,
+            "half_dash": 0,
+            "hits": 762,
+            "ice_active_turns": 270,
+            "ice_air_amplification_total": 0.0,
+            "ice_applications": 376,
+            "ice_frozen_turns": 270,
+            "ice_magnitude_received": 928166.4000000013,
+            "ice_transition_to_frozen": 188,
+            "ice_transition_to_none": 186,
+            "ice_transition_to_slowed": 190,
+            "medium_spent": 0,
+            "move_tiles": 800,
+            "mp_spent": 0,
+            "mr_erosion_turn_total": 0,
+            "mr_reduction_turn_total": 0,
+            "parry_prepared": 0,
+            "parry_prevented": 0,
+            "power_attack": 1054,
+            "pressure_generated": 1054,
+            "quick_attack": 2,
+            "resource_exhausted_turns": 0,
+            "seizure_successes": 0,
+            "sharpness_power_gain": 0.0,
+            "shield_contacts": 0,
+            "shield_losses": 0,
+            "shocked_turns": 0,
+            "spell_power_delivered": 0,
+            "spell_wounds": 0,
+            "spells_attempted": 0,
+            "spells_hit": 0,
+            "status_application_events": 406,
+            "status_clear_events": 392,
+            "status_refresh_events": 188,
+            "status_transition_events": 988,
+            "struggle_actions": 272,
+            "struggle_events": 272,
+            "stunned_turns": 0,
+            "trapped_turns": 0,
+            "water_15_turns": 0,
+            "water_30_turns": 0,
+            "water_active_turns": 300,
+            "water_air_amplification_total": 0.0,
+            "water_applications": 218,
+            "water_contacts": 0,
+            "water_erosion_15_turns": 300,
+            "water_magnitude_received": 361877.5999999989,
+            "water_status_activations": 0,
+            "water_to_freeze_events": 188,
+            "water_transition_to_erosion_15": 218,
+            "water_transition_to_none": 206,
+            "wounds": 762
+          },
+          "mr_erosion": {
+            "mean_rating_reduction_per_active_water_turn": 0.0,
+            "turns_at_15_percent": 300,
+            "turns_at_30_percent": 0
+          },
+          "name": "Warrior",
+          "remaining_mp_distribution": {
+            "20": 200
+          },
+          "remaining_stage_distribution": {
+            "0": 136,
+            "1": 34,
+            "2": 16,
+            "3": 8,
+            "4": 6
+          },
+          "resources": {
+            "ar_peak_reduction": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "leywell_mp_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "medium_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "mp_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "personal_mp": {
+              "encounters": 200,
+              "mean": 20.0
+            },
+            "remaining_leywell_mp": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "remaining_medium_units": {
+              "encounters": 200,
+              "mean": 0.0
+            }
+          },
+          "shield_loss_distribution": {
+            "0": 200
+          },
+          "strategy": "aggressive",
+          "uncertainty": {
+            "ci95": [
+              0.18418984842593805,
+              0.45581015157406196
+            ],
+            "clusters": 100,
+            "mean": 0.32,
+            "method": "distribution-free 95% Hoeffding interval on independent bounded seed-cluster means",
+            "normal_ci95_diagnostic": [
+              0.22811175873564132,
+              0.4118882412643587
+            ]
+          },
+          "win_rate_all_encounters": 0.32,
+          "win_rate_decisive_only": 0.32,
+          "wins": 64
+        }
+      ]
+    },
+    {
+      "name": "cleanse_defense",
+      "encounters": 200,
+      "outcomes": {
+        "draw": 0,
+        "timeout": 0,
+        "unresolved": 0,
+        "victory": 200
+      },
+      "rounds": {
+        "histogram": {
+          "10": 4,
+          "11": 2,
+          "3": 3,
+          "4": 5,
+          "5": 49,
+          "6": 48,
+          "7": 57,
+          "8": 20,
+          "9": 12
+        },
+        "mean": 6.455,
+        "median": 6.0
+      },
+      "combatants": [
+        {
+          "armor_condition_distribution": {
+            "intact": 200
+          },
+          "armor_corrosion": {
+            "mean_peak_ar_lost": 0.0,
+            "total_ar_reduction_over_turns": 0
+          },
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "decisive_win_rate_wilson95": null,
+          "initiative": {
+            "starts_first": 100,
+            "starts_first_wins": 64,
+            "starts_second": 100,
+            "starts_second_wins": 47,
+            "win_rate_when_first": 0.64,
+            "win_rate_when_second": 0.47
+          },
+          "injury_stage_distribution": {
+            "0": 3,
+            "1": 2,
+            "2": 21,
+            "3": 37,
+            "4": 48,
+            "5": 89
+          },
+          "loss_rate_all_encounters": 0.445,
+          "metric_means": {
+            "activations": 0.0,
+            "ar_peak_reduction": 0.0,
+            "ar_reduction_turn_total": 0.0,
+            "attacks": 0.0,
+            "channel_reserved": 0.0,
+            "channel_used": 9.705,
+            "cleanse_events": 3.515,
+            "cleanse_magnitude_removed": 4745.25,
+            "cleanse_reduction_events": 3.515,
+            "cleanse_uses": 3.515,
+            "defense_power_prevented": 0.0,
+            "defense_wounds_prevented": 0.0,
+            "defenses_prepared": 0.0,
+            "defenses_triggered": 0.0,
+            "double_strike": 0.0,
+            "elemental_contacts": 4.115,
+            "elemental_magnitude_delivered": 6743.170000000005,
+            "elemental_wounds": 0.0,
+            "equipment_switches": 0.0,
+            "fire_applications": 3.96,
+            "fire_burning_turns": 0.0,
+            "fire_contacts": 0.0,
+            "fire_engulfed_turns": 0.0,
+            "fire_magnitude_received": 5346.0,
+            "fire_status_activations": 0.0,
+            "fire_transition_to_burning": 3.96,
+            "fire_transition_to_none": 3.515,
+            "full_dash": 0.0,
+            "half_dash": 0.0,
+            "hits": 0.0,
+            "medium_spent": 9.705,
+            "move_tiles": 0.0,
+            "mp_spent": 9.705,
+            "mr_erosion_turn_total": 0.0,
+            "mr_reduction_turn_total": 0.0,
+            "parry_prepared": 0.0,
+            "parry_prevented": 0.0,
+            "power_attack": 0.0,
+            "pressure_generated": 0.0,
+            "quick_attack": 0.0,
+            "resource_exhausted_turns": 0.0,
+            "seizure_successes": 0.0,
+            "shield_contacts": 0.0,
+            "shield_losses": 0.0,
+            "shocked_turns": 0.0,
+            "spell_power_delivered": 9633.1,
+            "spell_wounds": 4.215,
+            "spells_attempted": 6.19,
+            "spells_hit": 4.115,
+            "status_application_events": 3.96,
+            "status_transition_events": 7.475,
+            "stunned_turns": 0.0,
+            "trapped_turns": 0.0,
+            "water_15_turns": 0.0,
+            "water_30_turns": 0.0,
+            "water_active_turns": 0.0,
+            "water_contacts": 4.115,
+            "water_magnitude_delivered": 6743.170000000005,
+            "water_status_activations": 0.0,
+            "wounds": 4.215
+          },
+          "metric_totals": {
+            "activations": 0,
+            "ar_peak_reduction": 0,
+            "ar_reduction_turn_total": 0,
+            "attacks": 0,
+            "channel_reserved": 0,
+            "channel_used": 1941,
+            "cleanse_events": 703,
+            "cleanse_magnitude_removed": 949050,
+            "cleanse_reduction_events": 703,
+            "cleanse_uses": 703,
+            "defense_power_prevented": 0,
+            "defense_wounds_prevented": 0,
+            "defenses_prepared": 0,
+            "defenses_triggered": 0,
+            "double_strike": 0,
+            "elemental_contacts": 823,
+            "elemental_magnitude_delivered": 1348634.000000001,
+            "elemental_wounds": 0,
+            "equipment_switches": 0,
+            "fire_applications": 792,
+            "fire_burning_turns": 0,
+            "fire_contacts": 0,
+            "fire_engulfed_turns": 0,
+            "fire_magnitude_received": 1069200,
+            "fire_status_activations": 0,
+            "fire_transition_to_burning": 792,
+            "fire_transition_to_none": 703,
+            "full_dash": 0,
+            "half_dash": 0,
+            "hits": 0,
+            "medium_spent": 1941,
+            "move_tiles": 0,
+            "mp_spent": 1941.0,
+            "mr_erosion_turn_total": 0,
+            "mr_reduction_turn_total": 0,
+            "parry_prepared": 0,
+            "parry_prevented": 0,
+            "power_attack": 0,
+            "pressure_generated": 0,
+            "quick_attack": 0,
+            "resource_exhausted_turns": 0,
+            "seizure_successes": 0,
+            "shield_contacts": 0,
+            "shield_losses": 0,
+            "shocked_turns": 0,
+            "spell_power_delivered": 1926620.0,
+            "spell_wounds": 843,
+            "spells_attempted": 1238,
+            "spells_hit": 823,
+            "status_application_events": 792,
+            "status_transition_events": 1495,
+            "stunned_turns": 0,
+            "trapped_turns": 0,
+            "water_15_turns": 0,
+            "water_30_turns": 0,
+            "water_active_turns": 0,
+            "water_contacts": 823,
+            "water_magnitude_delivered": 1348634.000000001,
+            "water_status_activations": 0,
+            "wounds": 843
+          },
+          "mr_erosion": {
+            "mean_rating_reduction_per_active_water_turn": 0,
+            "turns_at_15_percent": 0,
+            "turns_at_30_percent": 0
+          },
+          "name": "Caster A",
+          "remaining_mp_distribution": {
+            "13.0": 1,
+            "14.0": 4,
+            "15.0": 8,
+            "16.0": 14,
+            "17.0": 37,
+            "18.0": 50,
+            "19.0": 43,
+            "20.0": 22,
+            "21.0": 12,
+            "22.0": 5,
+            "23.0": 1,
+            "25.0": 3
+          },
+          "remaining_stage_distribution": {
+            "0": 89,
+            "1": 48,
+            "2": 37,
+            "3": 21,
+            "4": 2,
+            "5": 3
+          },
+          "resources": {
+            "ar_peak_reduction": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "leywell_mp_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "medium_consumed": {
+              "encounters": 200,
+              "mean": 9.705
+            },
+            "mp_consumed": {
+              "encounters": 200,
+              "mean": 9.705
+            },
+            "personal_mp": {
+              "encounters": 200,
+              "mean": 18.295
+            },
+            "remaining_leywell_mp": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "remaining_medium_units": {
+              "encounters": 200,
+              "mean": 18.295
+            }
+          },
+          "shield_loss_distribution": {
+            "0": 200
+          },
+          "strategy": "aggressive",
+          "uncertainty": {
+            "ci95": [
+              0.4191898484259381,
+              0.690810151574062
+            ],
+            "clusters": 100,
+            "mean": 0.555,
+            "method": "distribution-free 95% Hoeffding interval on independent bounded seed-cluster means",
+            "normal_ci95_diagnostic": [
+              0.46592607244929984,
+              0.6440739275507003
+            ]
+          },
+          "win_rate_all_encounters": 0.555,
+          "win_rate_decisive_only": 0.555,
+          "wins": 111
+        },
+        {
+          "armor_condition_distribution": {
+            "intact": 200
+          },
+          "armor_corrosion": {
+            "mean_peak_ar_lost": 0.0,
+            "total_ar_reduction_over_turns": 0
+          },
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "decisive_win_rate_wilson95": null,
+          "initiative": {
+            "starts_first": 100,
+            "starts_first_wins": 53,
+            "starts_second": 100,
+            "starts_second_wins": 36,
+            "win_rate_when_first": 0.53,
+            "win_rate_when_second": 0.36
+          },
+          "injury_stage_distribution": {
+            "1": 4,
+            "2": 14,
+            "3": 28,
+            "4": 43,
+            "5": 111
+          },
+          "loss_rate_all_encounters": 0.555,
+          "metric_means": {
+            "activations": 1.66,
+            "ar_peak_reduction": 0.0,
+            "ar_reduction_turn_total": 0.0,
+            "attacks": 6.135,
+            "channel_reserved": 0.0,
+            "channel_used": 0.0,
+            "defense_power_prevented": 0.0,
+            "defense_wounds_prevented": 0.0,
+            "defenses_prepared": 0.0,
+            "defenses_triggered": 0.0,
+            "double_strike": 0.0,
+            "elemental_contacts": 3.96,
+            "elemental_magnitude_delivered": 5346.0,
+            "elemental_wounds": 0.0,
+            "equipment_switches": 0.0,
+            "fire_burning_turns": 0.0,
+            "fire_contacts": 3.96,
+            "fire_engulfed_turns": 0.0,
+            "fire_magnitude_delivered": 5346.0,
+            "fire_status_activations": 0.0,
+            "full_dash": 0.0,
+            "half_dash": 0.0,
+            "hits": 3.96,
+            "medium_spent": 0.0,
+            "move_tiles": 4.0,
+            "mp_spent": 0.0,
+            "mr_erosion_turn_total": 0.0,
+            "mr_reduction_turn_total": 0.0,
+            "parry_prepared": 0.0,
+            "parry_prevented": 0.0,
+            "power_attack": 6.135,
+            "pressure_generated": 6.135,
+            "quick_attack": 0.0,
+            "resource_exhausted_turns": 0.0,
+            "seizure_successes": 0.0,
+            "sharpness_power_gain": 0.0,
+            "shield_contacts": 0.0,
+            "shield_losses": 0.0,
+            "shocked_turns": 0.0,
+            "spell_power_delivered": 0.0,
+            "spell_wounds": 0.0,
+            "spells_attempted": 0.0,
+            "spells_hit": 0.0,
+            "status_application_events": 1.235,
+            "status_clear_events": 0.265,
+            "status_refresh_events": 2.88,
+            "status_transition_events": 2.305,
+            "stunned_turns": 0.0,
+            "trapped_turns": 0.0,
+            "water_15_turns": 0.0,
+            "water_30_turns": 0.0,
+            "water_active_turns": 4.525,
+            "water_air_amplification_total": 0.0,
+            "water_applications": 4.115,
+            "water_contacts": 0.0,
+            "water_erosion_15_turns": 3.05,
+            "water_erosion_30_turns": 1.475,
+            "water_magnitude_received": 6743.170000000005,
+            "water_status_activations": 0.0,
+            "water_transition_to_erosion_15": 1.235,
+            "water_transition_to_erosion_30": 0.805,
+            "water_transition_to_none": 0.265,
+            "weapon_medium_consumed": 3.96,
+            "wounds": 3.96
+          },
+          "metric_totals": {
+            "activations": 332,
+            "ar_peak_reduction": 0,
+            "ar_reduction_turn_total": 0,
+            "attacks": 1227,
+            "channel_reserved": 0,
+            "channel_used": 0,
+            "defense_power_prevented": 0,
+            "defense_wounds_prevented": 0,
+            "defenses_prepared": 0,
+            "defenses_triggered": 0,
+            "double_strike": 0,
+            "elemental_contacts": 792,
+            "elemental_magnitude_delivered": 1069200,
+            "elemental_wounds": 0,
+            "equipment_switches": 0,
+            "fire_burning_turns": 0,
+            "fire_contacts": 792,
+            "fire_engulfed_turns": 0,
+            "fire_magnitude_delivered": 1069200,
+            "fire_status_activations": 0,
+            "full_dash": 0,
+            "half_dash": 0,
+            "hits": 792,
+            "medium_spent": 0,
+            "move_tiles": 800,
+            "mp_spent": 0,
+            "mr_erosion_turn_total": 0,
+            "mr_reduction_turn_total": 0,
+            "parry_prepared": 0,
+            "parry_prevented": 0,
+            "power_attack": 1227,
+            "pressure_generated": 1227,
+            "quick_attack": 0,
+            "resource_exhausted_turns": 0,
+            "seizure_successes": 0,
+            "sharpness_power_gain": 0.0,
+            "shield_contacts": 0,
+            "shield_losses": 0,
+            "shocked_turns": 0,
+            "spell_power_delivered": 0,
+            "spell_wounds": 0,
+            "spells_attempted": 0,
+            "spells_hit": 0,
+            "status_application_events": 247,
+            "status_clear_events": 53,
+            "status_refresh_events": 576,
+            "status_transition_events": 461,
+            "stunned_turns": 0,
+            "trapped_turns": 0,
+            "water_15_turns": 0,
+            "water_30_turns": 0,
+            "water_active_turns": 905,
+            "water_air_amplification_total": 0.0,
+            "water_applications": 823,
+            "water_contacts": 0,
+            "water_erosion_15_turns": 610,
+            "water_erosion_30_turns": 295,
+            "water_magnitude_received": 1348634.000000001,
+            "water_status_activations": 0,
+            "water_transition_to_erosion_15": 247,
+            "water_transition_to_erosion_30": 161,
+            "water_transition_to_none": 53,
+            "weapon_medium_consumed": 792,
+            "wounds": 792
+          },
+          "mr_erosion": {
+            "mean_rating_reduction_per_active_water_turn": 0.0,
+            "turns_at_15_percent": 610,
+            "turns_at_30_percent": 295
+          },
+          "name": "Warrior",
+          "remaining_mp_distribution": {
+            "37": 2,
+            "38": 128,
+            "39": 70
+          },
+          "remaining_stage_distribution": {
+            "0": 111,
+            "1": 43,
+            "2": 28,
+            "3": 14,
+            "4": 4
+          },
+          "resources": {
+            "ar_peak_reduction": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "leywell_mp_consumed": {
+              "encounters": 200,
+              "mean": 1.66
+            },
+            "medium_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "mp_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "personal_mp": {
+              "encounters": 200,
+              "mean": 20.0
+            },
+            "remaining_leywell_mp": {
+              "encounters": 200,
+              "mean": 18.34
+            },
+            "remaining_medium_units": {
+              "encounters": 200,
+              "mean": 0.0
+            }
+          },
+          "shield_loss_distribution": {
+            "0": 200
+          },
+          "strategy": "aggressive",
+          "uncertainty": {
+            "ci95": [
+              0.30918984842593805,
+              0.580810151574062
+            ],
+            "clusters": 100,
+            "mean": 0.445,
+            "method": "distribution-free 95% Hoeffding interval on independent bounded seed-cluster means",
+            "normal_ci95_diagnostic": [
+              0.35592607244929986,
+              0.5340739275507002
+            ]
+          },
+          "win_rate_all_encounters": 0.445,
+          "win_rate_decisive_only": 0.445,
+          "wins": 89
+        }
+      ]
+    },
+    {
+      "name": "lightning_discharge",
+      "encounters": 200,
+      "outcomes": {
+        "draw": 0,
+        "timeout": 0,
+        "unresolved": 0,
+        "victory": 200
+      },
+      "rounds": {
+        "histogram": {
+          "10": 4,
+          "11": 2,
+          "3": 3,
+          "4": 5,
+          "5": 49,
+          "6": 48,
+          "7": 57,
+          "8": 20,
+          "9": 12
+        },
+        "mean": 6.455,
+        "median": 6.0
+      },
+      "combatants": [
+        {
+          "armor_condition_distribution": {
+            "intact": 200
+          },
+          "armor_corrosion": {
+            "mean_peak_ar_lost": 0.0,
+            "total_ar_reduction_over_turns": 0
+          },
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "decisive_win_rate_wilson95": null,
+          "initiative": {
+            "starts_first": 100,
+            "starts_first_wins": 64,
+            "starts_second": 100,
+            "starts_second_wins": 47,
+            "win_rate_when_first": 0.64,
+            "win_rate_when_second": 0.47
+          },
+          "injury_stage_distribution": {
+            "0": 3,
+            "1": 2,
+            "2": 21,
+            "3": 37,
+            "4": 48,
+            "5": 89
+          },
+          "loss_rate_all_encounters": 0.445,
+          "metric_means": {
+            "activations": 0.0,
+            "ar_peak_reduction": 0.0,
+            "ar_reduction_turn_total": 0.0,
+            "attacks": 0.0,
+            "channel_reserved": 0.0,
+            "channel_used": 6.19,
+            "defense_power_prevented": 0.0,
+            "defense_wounds_prevented": 0.0,
+            "defenses_prepared": 0.0,
+            "defenses_triggered": 0.0,
+            "double_strike": 0.0,
+            "elemental_contacts": 4.115,
+            "elemental_magnitude_delivered": 6743.170000000005,
+            "elemental_wounds": 0.0,
+            "equipment_switches": 0.0,
+            "fire_burning_turns": 0.0,
+            "fire_contacts": 0.0,
+            "fire_engulfed_turns": 0.0,
+            "fire_status_activations": 0.0,
+            "full_dash": 0.0,
+            "half_dash": 0.0,
+            "hits": 0.0,
+            "lightning_applications": 3.96,
+            "lightning_discharge_events": 3.96,
+            "lightning_magnitude_received": 5346.0,
+            "lightning_transition_to_none": 3.96,
+            "lightning_transition_to_static": 3.96,
+            "medium_spent": 6.19,
+            "move_tiles": 0.0,
+            "mp_spent": 6.19,
+            "mr_erosion_turn_total": 0.0,
+            "mr_reduction_turn_total": 0.0,
+            "parry_prepared": 0.0,
+            "parry_prevented": 0.0,
+            "power_attack": 0.0,
+            "pressure_generated": 0.0,
+            "quick_attack": 0.0,
+            "resource_exhausted_turns": 0.0,
+            "seizure_successes": 0.0,
+            "shield_contacts": 0.0,
+            "shield_losses": 0.0,
+            "shocked_turns": 4.115,
+            "spell_power_delivered": 9633.1,
+            "spell_wounds": 4.215,
+            "spells_attempted": 6.19,
+            "spells_hit": 4.115,
+            "status_application_events": 3.96,
+            "status_clear_events": 3.96,
+            "status_transition_events": 7.92,
+            "stunned_turns": 0.0,
+            "trapped_turns": 0.0,
+            "water_15_turns": 0.0,
+            "water_30_turns": 0.0,
+            "water_active_turns": 0.0,
+            "water_contacts": 4.115,
+            "water_magnitude_delivered": 6743.170000000005,
+            "water_status_activations": 0.0,
+            "wounds": 4.215
+          },
+          "metric_totals": {
+            "activations": 0,
+            "ar_peak_reduction": 0,
+            "ar_reduction_turn_total": 0,
+            "attacks": 0,
+            "channel_reserved": 0,
+            "channel_used": 1238,
+            "defense_power_prevented": 0,
+            "defense_wounds_prevented": 0,
+            "defenses_prepared": 0,
+            "defenses_triggered": 0,
+            "double_strike": 0,
+            "elemental_contacts": 823,
+            "elemental_magnitude_delivered": 1348634.000000001,
+            "elemental_wounds": 0,
+            "equipment_switches": 0,
+            "fire_burning_turns": 0,
+            "fire_contacts": 0,
+            "fire_engulfed_turns": 0,
+            "fire_status_activations": 0,
+            "full_dash": 0,
+            "half_dash": 0,
+            "hits": 0,
+            "lightning_applications": 792,
+            "lightning_discharge_events": 792,
+            "lightning_magnitude_received": 1069200,
+            "lightning_transition_to_none": 792,
+            "lightning_transition_to_static": 792,
+            "medium_spent": 1238,
+            "move_tiles": 0,
+            "mp_spent": 1238.0,
+            "mr_erosion_turn_total": 0,
+            "mr_reduction_turn_total": 0,
+            "parry_prepared": 0,
+            "parry_prevented": 0,
+            "power_attack": 0,
+            "pressure_generated": 0,
+            "quick_attack": 0,
+            "resource_exhausted_turns": 0,
+            "seizure_successes": 0,
+            "shield_contacts": 0,
+            "shield_losses": 0,
+            "shocked_turns": 823,
+            "spell_power_delivered": 1926620.0,
+            "spell_wounds": 843,
+            "spells_attempted": 1238,
+            "spells_hit": 823,
+            "status_application_events": 792,
+            "status_clear_events": 792,
+            "status_transition_events": 1584,
+            "stunned_turns": 0,
+            "trapped_turns": 0,
+            "water_15_turns": 0,
+            "water_30_turns": 0,
+            "water_active_turns": 0,
+            "water_contacts": 823,
+            "water_magnitude_delivered": 1348634.000000001,
+            "water_status_activations": 0,
+            "wounds": 843
+          },
+          "mr_erosion": {
+            "mean_rating_reduction_per_active_water_turn": 0,
+            "turns_at_15_percent": 0,
+            "turns_at_30_percent": 0
+          },
+          "name": "Caster A",
+          "remaining_mp_distribution": {
+            "17.0": 1,
+            "18.0": 4,
+            "19.0": 10,
+            "20.0": 17,
+            "21.0": 51,
+            "22.0": 45,
+            "23.0": 49,
+            "24.0": 20,
+            "25.0": 3
+          },
+          "remaining_stage_distribution": {
+            "0": 89,
+            "1": 48,
+            "2": 37,
+            "3": 21,
+            "4": 2,
+            "5": 3
+          },
+          "resources": {
+            "ar_peak_reduction": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "leywell_mp_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "medium_consumed": {
+              "encounters": 200,
+              "mean": 6.19
+            },
+            "mp_consumed": {
+              "encounters": 200,
+              "mean": 6.19
+            },
+            "personal_mp": {
+              "encounters": 200,
+              "mean": 21.81
+            },
+            "remaining_leywell_mp": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "remaining_medium_units": {
+              "encounters": 200,
+              "mean": 21.81
+            }
+          },
+          "shield_loss_distribution": {
+            "0": 200
+          },
+          "strategy": "aggressive",
+          "uncertainty": {
+            "ci95": [
+              0.4191898484259381,
+              0.690810151574062
+            ],
+            "clusters": 100,
+            "mean": 0.555,
+            "method": "distribution-free 95% Hoeffding interval on independent bounded seed-cluster means",
+            "normal_ci95_diagnostic": [
+              0.46592607244929984,
+              0.6440739275507003
+            ]
+          },
+          "win_rate_all_encounters": 0.555,
+          "win_rate_decisive_only": 0.555,
+          "wins": 111
+        },
+        {
+          "armor_condition_distribution": {
+            "intact": 200
+          },
+          "armor_corrosion": {
+            "mean_peak_ar_lost": 0.0,
+            "total_ar_reduction_over_turns": 0
+          },
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "decisive_win_rate_wilson95": null,
+          "initiative": {
+            "starts_first": 100,
+            "starts_first_wins": 53,
+            "starts_second": 100,
+            "starts_second_wins": 36,
+            "win_rate_when_first": 0.53,
+            "win_rate_when_second": 0.36
+          },
+          "injury_stage_distribution": {
+            "1": 4,
+            "2": 14,
+            "3": 28,
+            "4": 43,
+            "5": 111
+          },
+          "loss_rate_all_encounters": 0.555,
+          "metric_means": {
+            "activations": 1.66,
+            "ar_peak_reduction": 0.0,
+            "ar_reduction_turn_total": 0.0,
+            "attacks": 6.135,
+            "channel_reserved": 0.0,
+            "channel_used": 0.0,
+            "defense_power_prevented": 0.0,
+            "defense_wounds_prevented": 0.0,
+            "defenses_prepared": 0.0,
+            "defenses_triggered": 0.0,
+            "double_strike": 0.0,
+            "elemental_contacts": 3.96,
+            "elemental_magnitude_delivered": 5346.0,
+            "elemental_wounds": 0.0,
+            "equipment_switches": 0.0,
+            "fire_burning_turns": 0.0,
+            "fire_contacts": 0.0,
+            "fire_engulfed_turns": 0.0,
+            "fire_status_activations": 0.0,
+            "full_dash": 0.0,
+            "half_dash": 0.0,
+            "hits": 3.96,
+            "lightning_contacts": 3.96,
+            "lightning_magnitude_delivered": 5346.0,
+            "lightning_successful_discharges": 3.96,
+            "medium_spent": 0.0,
+            "move_tiles": 4.0,
+            "mp_spent": 0.0,
+            "mr_erosion_turn_total": 0.0,
+            "mr_reduction_turn_total": 0.0,
+            "parry_prepared": 0.0,
+            "parry_prevented": 0.0,
+            "power_attack": 6.135,
+            "pressure_generated": 6.135,
+            "quick_attack": 0.0,
+            "resource_exhausted_turns": 0.0,
+            "seizure_successes": 0.0,
+            "sharpness_power_gain": 0.0,
+            "shield_contacts": 0.0,
+            "shield_losses": 0.0,
+            "shocked_turns": 0.0,
+            "spell_power_delivered": 0.0,
+            "spell_wounds": 0.0,
+            "spells_attempted": 0.0,
+            "spells_hit": 0.0,
+            "status_application_events": 1.235,
+            "status_clear_events": 0.265,
+            "status_refresh_events": 2.88,
+            "status_transition_events": 2.305,
+            "stunned_turns": 0.0,
+            "trapped_turns": 0.0,
+            "water_15_turns": 0.0,
+            "water_30_turns": 0.0,
+            "water_active_turns": 4.525,
+            "water_air_amplification_total": 0.0,
+            "water_applications": 4.115,
+            "water_contacts": 0.0,
+            "water_erosion_15_turns": 3.05,
+            "water_erosion_30_turns": 1.475,
+            "water_magnitude_received": 6743.170000000005,
+            "water_status_activations": 0.0,
+            "water_transition_to_erosion_15": 1.235,
+            "water_transition_to_erosion_30": 0.805,
+            "water_transition_to_none": 0.265,
+            "weapon_medium_consumed": 3.96,
+            "wounds": 3.96
+          },
+          "metric_totals": {
+            "activations": 332,
+            "ar_peak_reduction": 0,
+            "ar_reduction_turn_total": 0,
+            "attacks": 1227,
+            "channel_reserved": 0,
+            "channel_used": 0,
+            "defense_power_prevented": 0,
+            "defense_wounds_prevented": 0,
+            "defenses_prepared": 0,
+            "defenses_triggered": 0,
+            "double_strike": 0,
+            "elemental_contacts": 792,
+            "elemental_magnitude_delivered": 1069200,
+            "elemental_wounds": 0,
+            "equipment_switches": 0,
+            "fire_burning_turns": 0,
+            "fire_contacts": 0,
+            "fire_engulfed_turns": 0,
+            "fire_status_activations": 0,
+            "full_dash": 0,
+            "half_dash": 0,
+            "hits": 792,
+            "lightning_contacts": 792,
+            "lightning_magnitude_delivered": 1069200,
+            "lightning_successful_discharges": 792,
+            "medium_spent": 0,
+            "move_tiles": 800,
+            "mp_spent": 0,
+            "mr_erosion_turn_total": 0,
+            "mr_reduction_turn_total": 0,
+            "parry_prepared": 0,
+            "parry_prevented": 0,
+            "power_attack": 1227,
+            "pressure_generated": 1227,
+            "quick_attack": 0,
+            "resource_exhausted_turns": 0,
+            "seizure_successes": 0,
+            "sharpness_power_gain": 0.0,
+            "shield_contacts": 0,
+            "shield_losses": 0,
+            "shocked_turns": 0,
+            "spell_power_delivered": 0,
+            "spell_wounds": 0,
+            "spells_attempted": 0,
+            "spells_hit": 0,
+            "status_application_events": 247,
+            "status_clear_events": 53,
+            "status_refresh_events": 576,
+            "status_transition_events": 461,
+            "stunned_turns": 0,
+            "trapped_turns": 0,
+            "water_15_turns": 0,
+            "water_30_turns": 0,
+            "water_active_turns": 905,
+            "water_air_amplification_total": 0.0,
+            "water_applications": 823,
+            "water_contacts": 0,
+            "water_erosion_15_turns": 610,
+            "water_erosion_30_turns": 295,
+            "water_magnitude_received": 1348634.000000001,
+            "water_status_activations": 0,
+            "water_transition_to_erosion_15": 247,
+            "water_transition_to_erosion_30": 161,
+            "water_transition_to_none": 53,
+            "weapon_medium_consumed": 792,
+            "wounds": 792
+          },
+          "mr_erosion": {
+            "mean_rating_reduction_per_active_water_turn": 0.0,
+            "turns_at_15_percent": 610,
+            "turns_at_30_percent": 295
+          },
+          "name": "Warrior",
+          "remaining_mp_distribution": {
+            "37": 2,
+            "38": 128,
+            "39": 70
+          },
+          "remaining_stage_distribution": {
+            "0": 111,
+            "1": 43,
+            "2": 28,
+            "3": 14,
+            "4": 4
+          },
+          "resources": {
+            "ar_peak_reduction": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "leywell_mp_consumed": {
+              "encounters": 200,
+              "mean": 1.66
+            },
+            "medium_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "mp_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "personal_mp": {
+              "encounters": 200,
+              "mean": 20.0
+            },
+            "remaining_leywell_mp": {
+              "encounters": 200,
+              "mean": 18.34
+            },
+            "remaining_medium_units": {
+              "encounters": 200,
+              "mean": 0.0
+            }
+          },
+          "shield_loss_distribution": {
+            "0": 200
+          },
+          "strategy": "aggressive",
+          "uncertainty": {
+            "ci95": [
+              0.30918984842593805,
+              0.580810151574062
+            ],
+            "clusters": 100,
+            "mean": 0.445,
+            "method": "distribution-free 95% Hoeffding interval on independent bounded seed-cluster means",
+            "normal_ci95_diagnostic": [
+              0.35592607244929986,
+              0.5340739275507002
+            ]
+          },
+          "win_rate_all_encounters": 0.445,
+          "win_rate_decisive_only": 0.445,
+          "wins": 89
+        }
+      ]
+    },
+    {
+      "name": "air_multi_element",
+      "encounters": 200,
+      "outcomes": {
+        "draw": 0,
+        "timeout": 0,
+        "unresolved": 0,
+        "victory": 200
+      },
+      "rounds": {
+        "histogram": {
+          "3": 106,
+          "4": 63,
+          "5": 25,
+          "6": 5,
+          "7": 1
+        },
+        "mean": 3.66,
+        "median": 3.0
+      },
+      "combatants": [
+        {
+          "armor_condition_distribution": {
+            "intact": 200
+          },
+          "armor_corrosion": {
+            "mean_peak_ar_lost": 0.0,
+            "total_ar_reduction_over_turns": 0
+          },
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "decisive_win_rate_wilson95": null,
+          "initiative": {
+            "starts_first": 100,
+            "starts_first_wins": 38,
+            "starts_second": 100,
+            "starts_second_wins": 13,
+            "win_rate_when_first": 0.38,
+            "win_rate_when_second": 0.13
+          },
+          "injury_stage_distribution": {
+            "0": 41,
+            "1": 1,
+            "3": 2,
+            "4": 7,
+            "5": 149
+          },
+          "loss_rate_all_encounters": 0.745,
+          "metric_means": {
+            "activations": 0.0,
+            "air_active_turns": 2.08,
+            "air_air_amplification_total": 0.0,
+            "air_applications": 2.675,
+            "air_explosion_events": 0.675,
+            "air_explosion_injury_events": 0.675,
+            "air_magnitude_received": 3611.25,
+            "air_substantial_turns": 2.08,
+            "air_transition_to_intense": 0.675,
+            "air_transition_to_none": 0.71,
+            "air_transition_to_substantial": 1.03,
+            "ar_peak_reduction": 0.0,
+            "ar_reduction_turn_total": 0.0,
+            "attacks": 0.0,
+            "channel_reserved": 0.0,
+            "channel_used": 3.26,
+            "defense_power_prevented": 0.0,
+            "defense_wounds_prevented": 0.0,
+            "defenses_prepared": 0.0,
+            "defenses_triggered": 0.0,
+            "double_strike": 0.0,
+            "elemental_contacts": 2.15,
+            "elemental_magnitude_delivered": 3717.0840000000003,
+            "elemental_wounds": 0.0,
+            "equipment_switches": 0.0,
+            "fire_active_turns": 1.995,
+            "fire_air_amplification_total": 7539.75,
+            "fire_applications": 2.065,
+            "fire_burning_turns": 0.84,
+            "fire_contacts": 0.0,
+            "fire_engulfed_turns": 1.155,
+            "fire_magnitude_received": 2787.75,
+            "fire_status_activations": 0.0,
+            "fire_tick_events": 1.995,
+            "fire_transition_to_burning": 0.84,
+            "fire_transition_to_engulfed": 0.995,
+            "fire_transition_to_none": 0.68,
+            "full_dash": 0.0,
+            "half_dash": 0.0,
+            "hits": 0.0,
+            "medium_spent": 3.26,
+            "move_tiles": 0.0,
+            "mp_spent": 3.26,
+            "mr_erosion_turn_total": 0.0,
+            "mr_reduction_turn_total": 0.0,
+            "parry_prepared": 0.0,
+            "parry_prevented": 0.0,
+            "power_attack": 0.0,
+            "pressure_generated": 0.0,
+            "quick_attack": 0.0,
+            "resource_exhausted_turns": 0.0,
+            "seizure_successes": 0.0,
+            "shield_contacts": 0.0,
+            "shield_losses": 0.0,
+            "shocked_turns": 0.0,
+            "spell_power_delivered": 5310.12,
+            "spell_wounds": 3.03,
+            "spells_attempted": 3.26,
+            "spells_hit": 2.15,
+            "status_application_events": 2.025,
+            "status_clear_events": 0.045,
+            "status_refresh_events": 2.715,
+            "status_transition_events": 4.93,
+            "stunned_turns": 0.0,
+            "trapped_turns": 0.0,
+            "water_15_turns": 0.0,
+            "water_30_turns": 0.0,
+            "water_active_turns": 0.0,
+            "water_contacts": 2.15,
+            "water_magnitude_delivered": 3717.0840000000003,
+            "water_status_activations": 0.0,
+            "wounds": 3.03
+          },
+          "metric_totals": {
+            "activations": 0,
+            "air_active_turns": 416,
+            "air_air_amplification_total": 0,
+            "air_applications": 535,
+            "air_explosion_events": 135,
+            "air_explosion_injury_events": 135,
+            "air_magnitude_received": 722250,
+            "air_substantial_turns": 416,
+            "air_transition_to_intense": 135,
+            "air_transition_to_none": 142,
+            "air_transition_to_substantial": 206,
+            "ar_peak_reduction": 0,
+            "ar_reduction_turn_total": 0,
+            "attacks": 0,
+            "channel_reserved": 0,
+            "channel_used": 652,
+            "defense_power_prevented": 0,
+            "defense_wounds_prevented": 0,
+            "defenses_prepared": 0,
+            "defenses_triggered": 0,
+            "double_strike": 0,
+            "elemental_contacts": 430,
+            "elemental_magnitude_delivered": 743416.8,
+            "elemental_wounds": 0,
+            "equipment_switches": 0,
+            "fire_active_turns": 399,
+            "fire_air_amplification_total": 1507950.0,
+            "fire_applications": 413,
+            "fire_burning_turns": 168,
+            "fire_contacts": 0,
+            "fire_engulfed_turns": 231,
+            "fire_magnitude_received": 557550,
+            "fire_status_activations": 0,
+            "fire_tick_events": 399,
+            "fire_transition_to_burning": 168,
+            "fire_transition_to_engulfed": 199,
+            "fire_transition_to_none": 136,
+            "full_dash": 0,
+            "half_dash": 0,
+            "hits": 0,
+            "medium_spent": 652,
+            "move_tiles": 0,
+            "mp_spent": 652.0,
+            "mr_erosion_turn_total": 0,
+            "mr_reduction_turn_total": 0,
+            "parry_prepared": 0,
+            "parry_prevented": 0,
+            "power_attack": 0,
+            "pressure_generated": 0,
+            "quick_attack": 0,
+            "resource_exhausted_turns": 0,
+            "seizure_successes": 0,
+            "shield_contacts": 0,
+            "shield_losses": 0,
+            "shocked_turns": 0,
+            "spell_power_delivered": 1062024.0,
+            "spell_wounds": 606,
+            "spells_attempted": 652,
+            "spells_hit": 430,
+            "status_application_events": 405,
+            "status_clear_events": 9,
+            "status_refresh_events": 543,
+            "status_transition_events": 986,
+            "stunned_turns": 0,
+            "trapped_turns": 0,
+            "water_15_turns": 0,
+            "water_30_turns": 0,
+            "water_active_turns": 0,
+            "water_contacts": 430,
+            "water_magnitude_delivered": 743416.8,
+            "water_status_activations": 0,
+            "wounds": 606
+          },
+          "mr_erosion": {
+            "mean_rating_reduction_per_active_water_turn": 0,
+            "turns_at_15_percent": 0,
+            "turns_at_30_percent": 0
+          },
+          "name": "Caster A",
+          "remaining_mp_distribution": {
+            "21.0": 1,
+            "22.0": 5,
+            "23.0": 18,
+            "24.0": 42,
+            "25.0": 89,
+            "26.0": 45
+          },
+          "remaining_stage_distribution": {
+            "0": 149,
+            "1": 7,
+            "2": 2,
+            "4": 1,
+            "5": 41
+          },
+          "resources": {
+            "ar_peak_reduction": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "leywell_mp_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "medium_consumed": {
+              "encounters": 200,
+              "mean": 3.26
+            },
+            "mp_consumed": {
+              "encounters": 200,
+              "mean": 3.26
+            },
+            "personal_mp": {
+              "encounters": 200,
+              "mean": 24.74
+            },
+            "remaining_leywell_mp": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "remaining_medium_units": {
+              "encounters": 200,
+              "mean": 24.74
+            }
+          },
+          "shield_loss_distribution": {
+            "0": 200
+          },
+          "strategy": "aggressive",
+          "uncertainty": {
+            "ci95": [
+              0.11918984842593805,
+              0.39081015157406196
+            ],
+            "clusters": 100,
+            "mean": 0.255,
+            "method": "distribution-free 95% Hoeffding interval on independent bounded seed-cluster means",
+            "normal_ci95_diagnostic": [
+              0.18466961350651437,
+              0.32533038649348567
+            ]
+          },
+          "win_rate_all_encounters": 0.255,
+          "win_rate_decisive_only": 0.255,
+          "wins": 51
+        },
+        {
+          "armor_condition_distribution": {
+            "intact": 200
+          },
+          "armor_corrosion": {
+            "mean_peak_ar_lost": 0.0,
+            "total_ar_reduction_over_turns": 0
+          },
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "decisive_win_rate_wilson95": null,
+          "initiative": {
+            "starts_first": 100,
+            "starts_first_wins": 87,
+            "starts_second": 100,
+            "starts_second_wins": 62,
+            "win_rate_when_first": 0.87,
+            "win_rate_when_second": 0.62
+          },
+          "injury_stage_distribution": {
+            "0": 6,
+            "1": 40,
+            "2": 15,
+            "3": 71,
+            "4": 17,
+            "5": 51
+          },
+          "loss_rate_all_encounters": 0.255,
+          "metric_means": {
+            "activations": 2.04,
+            "air_contacts": 2.675,
+            "air_explosion_power": 18144.0,
+            "air_explosions": 0.675,
+            "air_magnitude_delivered": 3611.25,
+            "ar_peak_reduction": 0.0,
+            "ar_reduction_turn_total": 0.0,
+            "attacks": 6.2,
+            "channel_reserved": 0.0,
+            "channel_used": 0.0,
+            "defense_power_prevented": 0.0,
+            "defense_wounds_prevented": 0.0,
+            "defenses_prepared": 0.0,
+            "defenses_triggered": 0.0,
+            "double_strike": 3.435,
+            "elemental_contacts": 4.74,
+            "elemental_magnitude_delivered": 6399.0,
+            "elemental_wounds": 3.895,
+            "equipment_switches": 0.0,
+            "fire_burning_turns": 0.0,
+            "fire_contacts": 2.065,
+            "fire_engulfed_turns": 0.0,
+            "fire_magnitude_delivered": 2787.75,
+            "fire_status_activations": 0.0,
+            "full_dash": 0.0,
+            "half_dash": 0.0,
+            "hits": 4.74,
+            "medium_spent": 0.0,
+            "move_tiles": 4.0,
+            "mp_spent": 0.0,
+            "mr_erosion_turn_total": 0.0,
+            "mr_reduction_turn_total": 0.0,
+            "parry_prepared": 0.0,
+            "parry_prevented": 0.0,
+            "power_attack": 0.0,
+            "pressure_generated": 3.435,
+            "quick_attack": 0.0,
+            "resource_exhausted_turns": 0.0,
+            "seizure_successes": 0.0,
+            "sharpness_power_gain": 0.0,
+            "shield_contacts": 0.0,
+            "shield_losses": 0.0,
+            "shocked_turns": 0.0,
+            "spell_power_delivered": 0.0,
+            "spell_wounds": 0.0,
+            "spells_attempted": 0.0,
+            "spells_hit": 0.0,
+            "status_application_events": 1.01,
+            "status_clear_events": 0.05,
+            "status_refresh_events": 1.14,
+            "status_transition_events": 1.4,
+            "stunned_turns": 0.0,
+            "trapped_turns": 0.0,
+            "water_15_turns": 0.0,
+            "water_30_turns": 0.0,
+            "water_active_turns": 1.745,
+            "water_air_amplification_total": 0.0,
+            "water_applications": 2.15,
+            "water_contacts": 0.0,
+            "water_erosion_15_turns": 1.69,
+            "water_erosion_30_turns": 0.055,
+            "water_magnitude_received": 3717.0840000000003,
+            "water_status_activations": 0.0,
+            "water_transition_to_erosion_15": 1.01,
+            "water_transition_to_erosion_30": 0.34,
+            "water_transition_to_none": 0.05,
+            "weapon_medium_consumed": 4.74,
+            "wounds": 3.9
+          },
+          "metric_totals": {
+            "activations": 408,
+            "air_contacts": 535,
+            "air_explosion_power": 3628800,
+            "air_explosions": 135,
+            "air_magnitude_delivered": 722250,
+            "ar_peak_reduction": 0,
+            "ar_reduction_turn_total": 0,
+            "attacks": 1240,
+            "channel_reserved": 0,
+            "channel_used": 0,
+            "defense_power_prevented": 0,
+            "defense_wounds_prevented": 0,
+            "defenses_prepared": 0,
+            "defenses_triggered": 0,
+            "double_strike": 687,
+            "elemental_contacts": 948,
+            "elemental_magnitude_delivered": 1279800,
+            "elemental_wounds": 779,
+            "equipment_switches": 0,
+            "fire_burning_turns": 0,
+            "fire_contacts": 413,
+            "fire_engulfed_turns": 0,
+            "fire_magnitude_delivered": 557550,
+            "fire_status_activations": 0,
+            "full_dash": 0,
+            "half_dash": 0,
+            "hits": 948,
+            "medium_spent": 0,
+            "move_tiles": 800,
+            "mp_spent": 0,
+            "mr_erosion_turn_total": 0,
+            "mr_reduction_turn_total": 0,
+            "parry_prepared": 0,
+            "parry_prevented": 0,
+            "power_attack": 0,
+            "pressure_generated": 687,
+            "quick_attack": 0,
+            "resource_exhausted_turns": 0,
+            "seizure_successes": 0,
+            "sharpness_power_gain": 0.0,
+            "shield_contacts": 0,
+            "shield_losses": 0,
+            "shocked_turns": 0,
+            "spell_power_delivered": 0,
+            "spell_wounds": 0,
+            "spells_attempted": 0,
+            "spells_hit": 0,
+            "status_application_events": 202,
+            "status_clear_events": 10,
+            "status_refresh_events": 228,
+            "status_transition_events": 280,
+            "stunned_turns": 0,
+            "trapped_turns": 0,
+            "water_15_turns": 0,
+            "water_30_turns": 0,
+            "water_active_turns": 349,
+            "water_air_amplification_total": 0.0,
+            "water_applications": 430,
+            "water_contacts": 0,
+            "water_erosion_15_turns": 338,
+            "water_erosion_30_turns": 11,
+            "water_magnitude_received": 743416.8,
+            "water_status_activations": 0,
+            "water_transition_to_erosion_15": 202,
+            "water_transition_to_erosion_30": 68,
+            "water_transition_to_none": 10,
+            "weapon_medium_consumed": 948,
+            "wounds": 780
+          },
+          "mr_erosion": {
+            "mean_rating_reduction_per_active_water_turn": 0.0,
+            "turns_at_15_percent": 338,
+            "turns_at_30_percent": 11
+          },
+          "name": "Warrior",
+          "remaining_mp_distribution": {
+            "56": 4,
+            "58": 196
+          },
+          "remaining_stage_distribution": {
+            "0": 51,
+            "1": 17,
+            "2": 71,
+            "3": 15,
+            "4": 40,
+            "5": 6
+          },
+          "resources": {
+            "ar_peak_reduction": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "leywell_mp_consumed": {
+              "encounters": 200,
+              "mean": 2.04
+            },
+            "medium_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "mp_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "personal_mp": {
+              "encounters": 200,
+              "mean": 20.0
+            },
+            "remaining_leywell_mp": {
+              "encounters": 200,
+              "mean": 37.96
+            },
+            "remaining_medium_units": {
+              "encounters": 200,
+              "mean": 0.0
+            }
+          },
+          "shield_loss_distribution": {
+            "0": 200
+          },
+          "strategy": "dual",
+          "uncertainty": {
+            "ci95": [
+              0.609189848425938,
+              0.880810151574062
+            ],
+            "clusters": 100,
+            "mean": 0.745,
+            "method": "distribution-free 95% Hoeffding interval on independent bounded seed-cluster means",
+            "normal_ci95_diagnostic": [
+              0.6746696135065143,
+              0.8153303864934857
+            ]
+          },
+          "win_rate_all_encounters": 0.745,
+          "win_rate_decisive_only": 0.745,
+          "wins": 149
+        }
+      ]
+    },
+    {
+      "name": "pyro_fire_control",
+      "encounters": 200,
+      "outcomes": {
+        "draw": 0,
+        "timeout": 0,
+        "unresolved": 0,
+        "victory": 200
+      },
+      "rounds": {
+        "histogram": {
+          "2": 44,
+          "3": 107,
+          "4": 37,
+          "5": 8,
+          "6": 4
+        },
+        "mean": 3.105,
+        "median": 3.0
+      },
+      "combatants": [
+        {
+          "armor_condition_distribution": {
+            "intact": 200
+          },
+          "armor_corrosion": {
+            "mean_peak_ar_lost": 0.0,
+            "total_ar_reduction_over_turns": 0
+          },
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "decisive_win_rate_wilson95": null,
+          "initiative": {
+            "starts_first": 100,
+            "starts_first_wins": 89,
+            "starts_second": 100,
+            "starts_second_wins": 73,
+            "win_rate_when_first": 0.89,
+            "win_rate_when_second": 0.73
+          },
+          "injury_stage_distribution": {
+            "0": 4,
+            "1": 29,
+            "2": 58,
+            "3": 13,
+            "4": 58,
+            "5": 38
+          },
+          "loss_rate_all_encounters": 0.19,
+          "metric_means": {
+            "activations": 0.0,
+            "ar_peak_reduction": 0.0,
+            "ar_reduction_turn_total": 0.0,
+            "attacks": 0.0,
+            "channel_reserved": 0.0,
+            "channel_used": 2.835,
+            "defense_power_prevented": 0.0,
+            "defense_wounds_prevented": 0.0,
+            "defenses_prepared": 0.0,
+            "defenses_triggered": 0.0,
+            "double_strike": 0.0,
+            "elemental_contacts": 1.87,
+            "elemental_magnitude_delivered": 3111.807999999996,
+            "elemental_wounds": 0.855,
+            "equipment_switches": 0.0,
+            "fire_active_turns": 1.7,
+            "fire_air_amplification_total": 0.0,
+            "fire_applications": 2.28,
+            "fire_burning_turns": 1.515,
+            "fire_contacts": 1.87,
+            "fire_engulfed_turns": 0.185,
+            "fire_magnitude_delivered": 3111.807999999996,
+            "fire_magnitude_received": 3078.0,
+            "fire_status_activations": 0.0,
+            "fire_tick_events": 1.7,
+            "fire_transition_to_burning": 0.99,
+            "fire_transition_to_engulfed": 0.475,
+            "fire_transition_to_none": 0.01,
+            "full_dash": 0.0,
+            "half_dash": 0.0,
+            "hits": 0.0,
+            "medium_spent": 2.835,
+            "move_tiles": 0.0,
+            "mp_spent": 2.835,
+            "mr_erosion_turn_total": 0.0,
+            "mr_reduction_turn_total": 0.0,
+            "parry_prepared": 0.0,
+            "parry_prevented": 0.0,
+            "power_attack": 0.0,
+            "pressure_generated": 0.0,
+            "quick_attack": 0.0,
+            "resource_exhausted_turns": 0.0,
+            "seizure_successes": 0.0,
+            "shield_contacts": 0.0,
+            "shield_losses": 0.0,
+            "shocked_turns": 0.0,
+            "spell_power_delivered": 4445.44,
+            "spell_wounds": 3.74,
+            "spells_attempted": 2.835,
+            "spells_hit": 1.87,
+            "status_application_events": 0.99,
+            "status_clear_events": 0.01,
+            "status_refresh_events": 1.29,
+            "status_transition_events": 1.475,
+            "stunned_turns": 0.0,
+            "trapped_turns": 0.0,
+            "water_15_turns": 0.0,
+            "water_30_turns": 0.0,
+            "water_active_turns": 0.0,
+            "water_contacts": 0.0,
+            "water_status_activations": 0.0,
+            "wounds": 4.595
+          },
+          "metric_totals": {
+            "activations": 0,
+            "ar_peak_reduction": 0,
+            "ar_reduction_turn_total": 0,
+            "attacks": 0,
+            "channel_reserved": 0,
+            "channel_used": 567,
+            "defense_power_prevented": 0,
+            "defense_wounds_prevented": 0,
+            "defenses_prepared": 0,
+            "defenses_triggered": 0,
+            "double_strike": 0,
+            "elemental_contacts": 374,
+            "elemental_magnitude_delivered": 622361.5999999992,
+            "elemental_wounds": 171,
+            "equipment_switches": 0,
+            "fire_active_turns": 340,
+            "fire_air_amplification_total": 0,
+            "fire_applications": 456,
+            "fire_burning_turns": 303,
+            "fire_contacts": 374,
+            "fire_engulfed_turns": 37,
+            "fire_magnitude_delivered": 622361.5999999992,
+            "fire_magnitude_received": 615600,
+            "fire_status_activations": 0,
+            "fire_tick_events": 340,
+            "fire_transition_to_burning": 198,
+            "fire_transition_to_engulfed": 95,
+            "fire_transition_to_none": 2,
+            "full_dash": 0,
+            "half_dash": 0,
+            "hits": 0,
+            "medium_spent": 567,
+            "move_tiles": 0,
+            "mp_spent": 567.0,
+            "mr_erosion_turn_total": 0,
+            "mr_reduction_turn_total": 0,
+            "parry_prepared": 0,
+            "parry_prevented": 0,
+            "power_attack": 0,
+            "pressure_generated": 0,
+            "quick_attack": 0,
+            "resource_exhausted_turns": 0,
+            "seizure_successes": 0,
+            "shield_contacts": 0,
+            "shield_losses": 0,
+            "shocked_turns": 0,
+            "spell_power_delivered": 889088.0,
+            "spell_wounds": 748,
+            "spells_attempted": 567,
+            "spells_hit": 374,
+            "status_application_events": 198,
+            "status_clear_events": 2,
+            "status_refresh_events": 258,
+            "status_transition_events": 295,
+            "stunned_turns": 0,
+            "trapped_turns": 0,
+            "water_15_turns": 0,
+            "water_30_turns": 0,
+            "water_active_turns": 0,
+            "water_contacts": 0,
+            "water_status_activations": 0,
+            "wounds": 919
+          },
+          "mr_erosion": {
+            "mean_rating_reduction_per_active_water_turn": 0,
+            "turns_at_15_percent": 0,
+            "turns_at_30_percent": 0
+          },
+          "name": "Caster A",
+          "remaining_mp_distribution": {
+            "22.0": 3,
+            "23.0": 8,
+            "24.0": 30,
+            "25.0": 71,
+            "26.0": 88
+          },
+          "remaining_stage_distribution": {
+            "0": 38,
+            "1": 58,
+            "2": 13,
+            "3": 58,
+            "4": 29,
+            "5": 4
+          },
+          "resources": {
+            "ar_peak_reduction": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "leywell_mp_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "medium_consumed": {
+              "encounters": 200,
+              "mean": 2.835
+            },
+            "mp_consumed": {
+              "encounters": 200,
+              "mean": 2.835
+            },
+            "personal_mp": {
+              "encounters": 200,
+              "mean": 25.165
+            },
+            "remaining_leywell_mp": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "remaining_medium_units": {
+              "encounters": 200,
+              "mean": 25.165
+            }
+          },
+          "shield_loss_distribution": {
+            "0": 200
+          },
+          "strategy": "aggressive",
+          "uncertainty": {
+            "ci95": [
+              0.6741898484259381,
+              0.945810151574062
+            ],
+            "clusters": 100,
+            "mean": 0.81,
+            "method": "distribution-free 95% Hoeffding interval on independent bounded seed-cluster means",
+            "normal_ci95_diagnostic": [
+              0.7435197941149716,
+              0.8764802058850285
+            ]
+          },
+          "win_rate_all_encounters": 0.81,
+          "win_rate_decisive_only": 0.81,
+          "wins": 162
+        },
+        {
+          "armor_condition_distribution": {
+            "intact": 200
+          },
+          "armor_corrosion": {
+            "mean_peak_ar_lost": 0.0,
+            "total_ar_reduction_over_turns": 0
+          },
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "decisive_win_rate_wilson95": null,
+          "initiative": {
+            "starts_first": 100,
+            "starts_first_wins": 27,
+            "starts_second": 100,
+            "starts_second_wins": 11,
+            "win_rate_when_first": 0.27,
+            "win_rate_when_second": 0.11
+          },
+          "injury_stage_distribution": {
+            "2": 17,
+            "3": 9,
+            "4": 12,
+            "5": 162
+          },
+          "loss_rate_all_encounters": 0.81,
+          "metric_means": {
+            "activations": 1.015,
+            "ar_peak_reduction": 0.0,
+            "ar_reduction_turn_total": 0.0,
+            "attacks": 2.92,
+            "channel_reserved": 0.0,
+            "channel_used": 0.0,
+            "defense_power_prevented": 0.0,
+            "defense_wounds_prevented": 0.0,
+            "defenses_prepared": 0.0,
+            "defenses_triggered": 0.0,
+            "double_strike": 0.0,
+            "elemental_contacts": 2.28,
+            "elemental_magnitude_delivered": 3078.0,
+            "elemental_wounds": 0.75,
+            "equipment_switches": 0.0,
+            "fire_active_turns": 1.865,
+            "fire_air_amplification_total": 0.0,
+            "fire_applications": 1.87,
+            "fire_burning_turns": 1.55,
+            "fire_contacts": 2.28,
+            "fire_engulfed_turns": 0.315,
+            "fire_magnitude_delivered": 3078.0,
+            "fire_magnitude_received": 3111.807999999996,
+            "fire_status_activations": 0.0,
+            "fire_tick_events": 1.865,
+            "fire_transition_to_burning": 1.03,
+            "fire_transition_to_engulfed": 0.78,
+            "fire_transition_to_none": 0.035,
+            "full_dash": 0.0,
+            "half_dash": 0.0,
+            "hits": 2.28,
+            "medium_spent": 0.0,
+            "move_tiles": 4.0,
+            "mp_spent": 0.0,
+            "mr_erosion_turn_total": 0.0,
+            "mr_reduction_turn_total": 0.0,
+            "parry_prepared": 0.0,
+            "parry_prevented": 0.0,
+            "power_attack": 2.92,
+            "pressure_generated": 2.92,
+            "quick_attack": 0.0,
+            "resource_exhausted_turns": 0.0,
+            "seizure_successes": 0.0,
+            "sharpness_power_gain": 0.0,
+            "shield_contacts": 0.0,
+            "shield_losses": 0.0,
+            "shocked_turns": 0.0,
+            "spell_power_delivered": 0.0,
+            "spell_wounds": 0.0,
+            "spells_attempted": 0.0,
+            "spells_hit": 0.0,
+            "status_application_events": 1.03,
+            "status_clear_events": 0.035,
+            "status_refresh_events": 0.84,
+            "status_transition_events": 1.845,
+            "stunned_turns": 0.0,
+            "trapped_turns": 0.0,
+            "water_15_turns": 0.0,
+            "water_30_turns": 0.0,
+            "water_active_turns": 0.0,
+            "water_contacts": 0.0,
+            "water_status_activations": 0.0,
+            "weapon_medium_consumed": 2.28,
+            "wounds": 3.03
+          },
+          "metric_totals": {
+            "activations": 203,
+            "ar_peak_reduction": 0,
+            "ar_reduction_turn_total": 0,
+            "attacks": 584,
+            "channel_reserved": 0,
+            "channel_used": 0,
+            "defense_power_prevented": 0,
+            "defense_wounds_prevented": 0,
+            "defenses_prepared": 0,
+            "defenses_triggered": 0,
+            "double_strike": 0,
+            "elemental_contacts": 456,
+            "elemental_magnitude_delivered": 615600,
+            "elemental_wounds": 150,
+            "equipment_switches": 0,
+            "fire_active_turns": 373,
+            "fire_air_amplification_total": 0.0,
+            "fire_applications": 374,
+            "fire_burning_turns": 310,
+            "fire_contacts": 456,
+            "fire_engulfed_turns": 63,
+            "fire_magnitude_delivered": 615600,
+            "fire_magnitude_received": 622361.5999999992,
+            "fire_status_activations": 0,
+            "fire_tick_events": 373,
+            "fire_transition_to_burning": 206,
+            "fire_transition_to_engulfed": 156,
+            "fire_transition_to_none": 7,
+            "full_dash": 0,
+            "half_dash": 0,
+            "hits": 456,
+            "medium_spent": 0,
+            "move_tiles": 800,
+            "mp_spent": 0,
+            "mr_erosion_turn_total": 0,
+            "mr_reduction_turn_total": 0,
+            "parry_prepared": 0,
+            "parry_prevented": 0,
+            "power_attack": 584,
+            "pressure_generated": 584,
+            "quick_attack": 0,
+            "resource_exhausted_turns": 0,
+            "seizure_successes": 0,
+            "sharpness_power_gain": 0.0,
+            "shield_contacts": 0,
+            "shield_losses": 0,
+            "shocked_turns": 0,
+            "spell_power_delivered": 0,
+            "spell_wounds": 0,
+            "spells_attempted": 0,
+            "spells_hit": 0,
+            "status_application_events": 206,
+            "status_clear_events": 7,
+            "status_refresh_events": 168,
+            "status_transition_events": 369,
+            "stunned_turns": 0,
+            "trapped_turns": 0,
+            "water_15_turns": 0,
+            "water_30_turns": 0,
+            "water_active_turns": 0,
+            "water_contacts": 0,
+            "water_status_activations": 0,
+            "weapon_medium_consumed": 456,
+            "wounds": 606
+          },
+          "mr_erosion": {
+            "mean_rating_reduction_per_active_water_turn": 0,
+            "turns_at_15_percent": 0,
+            "turns_at_30_percent": 0
+          },
+          "name": "Warrior",
+          "remaining_mp_distribution": {
+            "38": 3,
+            "39": 197
+          },
+          "remaining_stage_distribution": {
+            "0": 162,
+            "1": 12,
+            "2": 9,
+            "3": 17
+          },
+          "resources": {
+            "ar_peak_reduction": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "leywell_mp_consumed": {
+              "encounters": 200,
+              "mean": 1.015
+            },
+            "medium_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "mp_consumed": {
+              "encounters": 200,
+              "mean": 0.0
+            },
+            "personal_mp": {
+              "encounters": 200,
+              "mean": 20.0
+            },
+            "remaining_leywell_mp": {
+              "encounters": 200,
+              "mean": 18.985
+            },
+            "remaining_medium_units": {
+              "encounters": 200,
+              "mean": 0.0
+            }
+          },
+          "shield_loss_distribution": {
+            "0": 200
+          },
+          "strategy": "aggressive",
+          "uncertainty": {
+            "ci95": [
+              0.05418984842593805,
+              0.32581015157406196
+            ],
+            "clusters": 100,
+            "mean": 0.19,
+            "method": "distribution-free 95% Hoeffding interval on independent bounded seed-cluster means",
+            "normal_ci95_diagnostic": [
+              0.12351979411497159,
+              0.2564802058850284
+            ]
+          },
+          "win_rate_all_encounters": 0.19,
+          "win_rate_decisive_only": 0.19,
+          "wins": 38
+        }
+      ]
+    }
+  ],
+  "configuration_smokes": [
+    {
+      "file": "elemental-coefficients.json",
+      "digest": "450515c953900aeda6a189494879c6d489c165f6cb56f370ef7ebc01f2594313",
+      "encounters": 120,
+      "unresolved": 0
+    },
+    {
+      "file": "elemental-defense.json",
+      "digest": "bb0cf3b06b8e433c4c02deb42e5b47752f56bf8b085c9c1255c410b393796eac",
+      "encounters": 260,
+      "unresolved": 0
+    },
+    {
+      "file": "elemental-freeze-only.json",
+      "digest": "1509096afeb64618e62bf788ec17c4e96e3025bc57d86a1bc5793cfbe192737f",
+      "encounters": 200,
+      "unresolved": 0
+    },
+    {
+      "file": "elemental-ice-only.json",
+      "digest": "af0948e142c07e7d114ad7b11e23383a003a3b9de42fe442aa246b7e6ba61eae",
+      "encounters": 200,
+      "unresolved": 0
+    },
+    {
+      "file": "elemental-mixed.json",
+      "digest": "8bd865230c330c1d329e518d8dac24df6d5ee618963d5cbac1a784b990dbfbbb",
+      "encounters": 200,
+      "unresolved": 0
+    },
+    {
+      "file": "elemental-progression.json",
+      "digest": "5d2990527bcdfc977e3bfaff575245f488843a312fa5dbc9ef3d9c2f49b96d0e",
+      "encounters": 320,
+      "unresolved": 0
+    },
+    {
+      "file": "elemental-pyromancer.json",
+      "digest": "3bd8ac8a457012be9f74576015a8af076c626e4a96c00aeae6b4d4ff97eee68e",
+      "encounters": 200,
+      "unresolved": 0
+    },
+    {
+      "file": "elemental-shatter.json",
+      "digest": "499109c90516ac765e394195034fdf7efaa7f62a6f16634a8d028f2975a75347",
+      "encounters": 200,
+      "unresolved": 0
+    },
+    {
+      "file": "elemental-smoke.json",
+      "digest": "4f613e041447d9f87a293dca7a71891dd6c513df70974ec621eb23375b6b0161",
+      "encounters": 160,
+      "unresolved": 0
+    },
+    {
+      "file": "elemental-tactics.json",
+      "digest": "40133a40a533588a224b58a849d077b79f5743cb04a236b833bcb857541286dc",
+      "encounters": 220,
+      "unresolved": 0
+    },
+    {
+      "file": "elemental-water-only.json",
+      "digest": "2ae9cb3f3ca1d2d6fc484c6c00f583d10096c6cef8207d6adbe066da3ecd947d",
+      "encounters": 200,
+      "unresolved": 0
+    },
+    {
+      "file": "elemental-water-to-freeze.json",
+      "digest": "ac9410751c7dac30bde19ce7189a5647d2985015cea39a8f2dce31166e7c0bbe",
+      "encounters": 200,
+      "unresolved": 0
+    }
+  ],
+  "adapter_restart_persistence_verified": true,
+  "cancellation_without_partial_result_verified": true,
+  "worker_performance": {
+    "checkpoint_wait_seconds": 1.3228437999932794,
+    "compute_seconds": 1.2147834000061266,
+    "encounters": 1600,
+    "encounters_per_compute_second": 1317.1072307968075,
+    "encounters_per_wall_second": 630.5102656530378,
+    "wall_seconds": 2.537627199999406,
+    "worker_memory": {
+      "peak_working_set_bytes": 29011968,
+      "private_commit_bytes": 16355328,
+      "process_peak_commit_bytes": 17686528
+    }
+  }
+}

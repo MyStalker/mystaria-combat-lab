@@ -1,5 +1,13 @@
 # ChatGPT-controlled magic experiments — adapter 0.3.0
 
+**0.4.0 extension:** This document describes historical schema 1. Opt-in
+`schema_version: 2` uses the same experiment names/tools with the full
+[elemental engine and mandatory policies](ELEMENTAL_ENGINE.md).
+Use [elemental-smoke.json](../examples/elemental-smoke.json) for its eight initial
+checks. A new worker advertises `elemental-2`, accepts old schema 1, and safely
+rejects schema 2 when the running worker is stale. Existing Stop/Start and plugin
+refresh are required; wait for active jobs to finish. No new connection is needed.
+
 The same four operations control everything: `submit_experiment`,
 `experiment_status`, `experiment_results`, `cancel_experiment`. No GUI, new plugin,
 tunnel, account, credential, network listener, or database replacement is needed.

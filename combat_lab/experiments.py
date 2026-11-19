@@ -4,6 +4,9 @@ from .magic_schema import TYPES as MAGIC_TYPES
 
 
 def simulate(spec, checkpoint):
+    if spec.get("experiment_type") in MAGIC_TYPES and spec.get("schema_version") == 2:
+        from .elemental_batch import simulate as elemental
+        return elemental(spec, checkpoint)
     if spec.get("experiment_type") == "warrior_duel_v1":
         from .duel_batch import simulate as duels
         return duels(spec, checkpoint)

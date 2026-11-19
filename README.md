@@ -1,5 +1,15 @@
 # Mystaria Combat Lab
 
+Elemental upgrade **0.4.0** adds opt-in schema 2 on the existing magic experiment
+types: Ice/Shatter, Wakecraft conversion and Cleanse, Lightning, Air, Hex, Acid,
+Toxic tracking, finite elemental weapons and simulation-only Sharpness. Read
+[the engine/policy reference](docs/ELEMENTAL_ENGINE.md),
+[validated smoke input](examples/elemental-smoke.json) and
+[actual isolated-worker report](docs/ELEMENTAL_VALIDATION.json).
+Schema 1 retains its historical behavior. The live service requires the existing
+launcher Stop/Start and plugin refresh before schema 2 can run; active jobs must
+finish first. This release makes no canon or equal-development balance approval.
+
 Private development repository: https://github.com/MyStalker/mystaria-combat-lab.
 Read [AGENTS.md](AGENTS.md) and the [GitHub workflow](docs/GITHUB_WORKFLOW.md)
 before developing. Completed approved changes must be tested and published;

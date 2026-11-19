@@ -53,7 +53,9 @@ def submit(db, job_id, spec):
             raise ValueError("Combat Lab worker is offline")
         if "experiment_type" in spec:
             capability = db.execute("SELECT version FROM worker_capabilities WHERE id = 1").fetchone()
-            if capability is None or capability["version"] != "magic-1":
+            if spec.get("schema_version") == 2 and (capability is None or capability["version"] != "elemental-2"):
+                raise ValueError("Running worker lacks elemental-2. Let active jobs finish, then Stop and Start the existing Combat Lab launcher; refresh the existing plugin.")
+            if capability is None or capability["version"] not in ("magic-1", "elemental-2"):
                 raise ValueError("Running worker predates Combat Speed initiative / magic-1. Stop and Start the existing Combat Lab launcher first.")
         counts = db.execute(
             "SELECT count(*), sum(state IN ('queued', 'running')) FROM jobs"

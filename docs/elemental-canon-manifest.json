@@ -1,0 +1,16 @@
+{
+  "repository": "MyStalker/mystaria-codex",
+  "commit": "895b1729da172c7f60065f908a9b955e68c4846c",
+  "retrieved": "2026-11-19",
+  "blobs": {
+    "00_Mystaria_Canon_Index.md": "2363f9e1471b123e84fb1e203d96285c1e504da4",
+    "10_Canon_Changelog.md": "41ed7c296b82e6f72a2be3202019884eff124df5",
+    "35_Magical_Media_and_Contests.md": "cc62f4ef682dadf66504545598508a2771e3ad32",
+    "13_Wakecraft_The_Six_Arts_of_the_Living_Tide.md": "a1832f931e388cb4efad7ebe1e70b8f43a454f3f",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "8179e107037273cfdd3f006eba5d627e89c403c6",
+    "09_Equipment_and_Economy.md": "d73fd15fdd914a48d1e074ebcd6f50228c13038a",
+    "36_Weapon_Enchantments.md": "f385b085ff396f2afaeaaf9b5d25c07243afcbb9",
+    "AGENTS.md": "d04aaca5ab331402bb85f9b422fcd9dea56bdf31"
+  },
+  "precedence": "Explicit author elemental-upgrade instructions supplement pinned canon; no canon edits."
+}

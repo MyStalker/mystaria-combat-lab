@@ -109,6 +109,28 @@ class Fighter:
     def before_status_tick(self):
         pass
 
+    def extra_pressure(self):
+        return 0
+
+    def movement_allowance(self):
+        return self.spec["movement_tiles"]
+
+    def controls_movement(self):
+        return True
+
+    def completed_physical_power(self, power, hand):
+        return power
+
+    def incoming_physical_power(self, power, attacker, outcome, form, rng, round_number, log):
+        return power
+
+    def physical_elemental_contact(self, enemy, effects, outcome, round_number, log):
+        return False
+
+    def tick_statuses(self, enemy, round_number, log):
+        self.before_status_tick()
+        return self.receive(self.fire.tick(self.status_resistance("fire")))
+
     def start(self):
         self.turn += 1
         self.self_pressure = 0
@@ -143,7 +165,7 @@ def distance(a, b):
 
 def pressure(target, enemy):
     # Only explicit single-duel sources, no automatic adjacency/offhand/reach PP.
-    return target.self_pressure + enemy.parry_pp + target.fire.pressure(target.status_resistance("fire"))
+    return target.self_pressure + enemy.parry_pp + target.fire.pressure(target.status_resistance("fire")) + target.extra_pressure()
 
 
 def range_penalty(profile, separation):
@@ -156,7 +178,7 @@ def range_penalty(profile, separation):
 
 def control_zone(controller, mover, assumptions):
     p = WEAPONS[controller.spec["weapon"]["id"]]
-    if not controller.alive or not controller.weapon_ready or pressure(controller, mover) > 0:
+    if not controller.alive or not controller.weapon_ready or not controller.controls_movement() or pressure(controller, mover) > 0:
         return 0
     legal_weapon(controller, controller.spec["weapon"], assumptions)
     return 2 if p.reach == "long" else 1
@@ -213,6 +235,8 @@ def attack(actor, enemy, item, hand, maneuver, assumptions, rng, round_number, l
     bonuses = [e.power_bonus(actor.turn, actor.wounds, actor.dash_moved, grave) for e in effects]
     bonus = max(bonuses, default=0)
     power = weapon_power(item, actor.attributes()) * multiplier * (1 + bonus)
+    power = actor.completed_physical_power(power, hand)
+    power = enemy.incoming_physical_power(power, actor, outcome, profile.form, rng, round_number, log)
     power = enemy.mitigate(power, actor, None, rng, round_number, log)
     if power <= 0:
         outcome = "magic_defense"
@@ -239,7 +263,7 @@ def attack(actor, enemy, item, hand, maneuver, assumptions, rng, round_number, l
         defense = enemy.attributes()["end"] ** 2 + ar ** 2
         wounds = enemy.receive_physical(injury_stages(body_power, defense))
         actor.stats["wounds"] += wounds
-        for e in effects:
+        for e in (() if actor.physical_elemental_contact(enemy, effects, outcome, round_number, log) else effects):
             fire = e.fire_power(actor.turn)
             if fire:
                 # Shield-overflow heat transmission is unresolved: do not infer it.
@@ -267,7 +291,7 @@ def take_turn(actor, enemy, m, rng, round_number, log, *, begin=True, finish=Tru
     profile = WEAPONS[actor.spec["weapon"]["id"]]
     desired = 2 if actor.spec["strategy"] == "reach" and profile.reach == "long" else 1
     if movement_available and (range_penalty(profile, distance(actor, enemy)) is None or distance(actor, enemy) > desired or (actor.spec["strategy"] == "reach" and distance(actor, enemy) < desired)):
-        cost, allowance = assumptions["movement_action_cost"], actor.spec["movement_tiles"]
+        cost, allowance = assumptions["movement_action_cost"], actor.movement_allowance()
         gap = distance(actor, enemy) - desired
         if gap > allowance:
             if gap <= dash_tiles(allowance):
@@ -305,7 +329,7 @@ def take_turn(actor, enemy, m, rng, round_number, log, *, begin=True, finish=Tru
         actor.stats["half_dash"] += 1
         target = 2 if profile.reach != "short" else 1
         before = actor.x
-        move(actor, enemy, target, dash_tiles(actor.spec["movement_tiles"]), assumptions, rng, round_number, 3)
+        move(actor, enemy, target, dash_tiles(actor.movement_allowance()), assumptions, rng, round_number, 3)
         actor.dash_moved = actor.x != before
         actions -= 1
     cost = 1 if plan.attack == "quick" else 2
@@ -346,8 +370,7 @@ def take_turn(actor, enemy, m, rng, round_number, log, *, begin=True, finish=Tru
 
 def finish_turn(actor, enemy, round_number, log):
     if actor.alive and enemy.alive:
-        actor.before_status_tick()
-        fire_wounds = actor.receive(actor.fire.tick(actor.status_resistance("fire")))
+        fire_wounds = actor.tick_statuses(enemy, round_number, log)
         enemy.stats["elemental_wounds"] += fire_wounds
         enemy.stats["wounds"] += fire_wounds
     log({"round": round_number, "actor": actor.index, "event": "turn_end",

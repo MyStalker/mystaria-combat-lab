@@ -1,5 +1,15 @@
 # Mystaria Combat Lab development
 
+## Elemental compatibility
+
+Schema 2 is opt-in and requires an `elemental-2` worker. Keep old schema-1 and
+original attack digests frozen. Read docs/ELEMENTAL_ENGINE.md before editing
+status rules. Numerical Hex, Acid, Air, typed SR and unresolved timing policies
+must remain explicit validated experiments, never silently promoted to canon.
+Run scripts/validate_elemental.py alongside the existing Windows checks after
+elemental engine changes. Its temporary worker is developer verification only;
+it is not the connected live ChatGPT smoke test or a deployment restart.
+
 ## Repository and scope
 
 The private development source of truth is `MyStalker/mystaria-combat-lab`, default

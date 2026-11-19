@@ -14,7 +14,7 @@ from .lifecycle import WorkerControl
 
 def heartbeat(db):
     db.execute("INSERT OR REPLACE INTO worker VALUES (1, ?)", (time.time(),))
-    db.execute("INSERT OR REPLACE INTO worker_capabilities VALUES (1, 'magic-1')")
+    db.execute("INSERT OR REPLACE INTO worker_capabilities VALUES (1, 'elemental-2')")
 
 
 def run(db, control):

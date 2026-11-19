@@ -67,7 +67,7 @@ _submit_schema = TOOLS["submit_experiment"]["inputSchema"]
 _submit_schema["properties"] = dict(FIELDS, **{
     "experiment_type": {"type": "string", "enum": ["attack_comparison_v1", "warrior_duel_v1", *MAGIC_TYPES]},
     "configuration": {"type": "object", "properties": {
-        "schema_version": integer(1, 1, "Duel schema version."),
+        "schema_version": integer(1, 2, "Duel schema 1; opt-in elemental schema 2 for magic experiment types."),
         "matchups": {"type": "array", "minItems": 1, "maxItems": 16,
                      "items": {"type": "object", "additionalProperties": True},
                      "description": "Each: name, two combatants, starting_distance, max_rounds, swap_sides, assumptions; magic types also require explicit magic policies, caster resources and magic_defense fixtures. See docs/MAGIC_EXPERIMENTS.md and examples/mage-*.json."},
