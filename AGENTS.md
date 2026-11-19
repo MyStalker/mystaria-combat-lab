@@ -1,0 +1,78 @@
+# Mystaria Combat Lab development
+
+## Repository and scope
+
+The private development source of truth is `MyStalker/mystaria-combat-lab`, default
+branch `main`. Start future development by retrieving its latest main and reading
+this file, README.md, docs/GITHUB_WORKFLOW.md and the relevant engine inventory.
+Do not assume this checkout, ChatGPT project copies and GitHub are synchronized.
+
+The separate `MyStalker/mystaria-codex` repository owns approved Mystaria canon.
+Retrieve its latest main in this order: Canon Index, Canon Changelog, relevant
+subject references, repository AGENTS.md. Cached docs/canon* files are historical
+provenance, not a substitute for current canon. Their nested AGENTS.md files are
+archived reference content, not development instructions for this repository.
+Do not change Codex as a side effect of simulator development. Proposals are not
+canon without explicit author approval. Preserve approved mechanics and label
+unresolved rules and experimental policies; see docs/CANON_BOUNDARY.md.
+
+## Required synchronization after engine changes
+
+For every completed, approved engine change, update and publish all relevant
+source, executable validation/schema definitions, exported schema when affected,
+tests, validated example JSON, and documentation together. Commit and push to
+this repository before reporting the development task complete. Ordinary safe,
+approved work goes directly to main when permitted. Use a branch and review for
+major or potentially destructive changes, conflicts or repository protections.
+Never bypass protection or merge an exceptional PR without authorization.
+
+Never automatically commit/push unfinished or untested work. There is no timer,
+background uploader, launcher auto-push or Git hook that publishes edits. A human
+or development agent must inspect the diff, run the relevant checks and explicitly
+publish the completed change. Do not use blanket `git add .`, `push --all`,
+`push --mirror`, force pushes, history rewrites or destructive resets as a shortcut.
+Preserve unrelated edits, branches, local configuration and experiment history.
+
+Before publication:
+
+1. Inspect branch, remotes, status and diff; fetch main and reconcile safely.
+2. Run `python -m unittest discover -s tests -q` and
+   `python scripts/validate_examples.py --smoke` on Windows. Run the protected
+   worker integration scripts when engine, dispatch or persistence changes.
+3. Run `python scripts/check_repository.py` after staging explicit intended paths.
+   Inspect its findings and `git diff --cached --check` plus the staged file list.
+4. Publish only to MyStalker/mystaria-combat-lab. The GitHub connector may publish
+   Git trees/commits when native Git networking is unavailable; re-read main first,
+   retain the expected parent, reject divergence and verify the resulting ref.
+5. Retrieve changed files afterward and verify their blob hashes/contents and the
+   remote head. A local commit alone is not a successful GitHub synchronization.
+
+If permissions, connectivity or tests block publication, preserve the work, report
+the exact blocker and pending files, and do not claim GitHub was updated. Report
+changed files, commit/ref, whether main is live, validation, remaining decisions
+and any user action. Transport-specific limitations must be explicit.
+
+## Private local state
+
+Never publish secrets, API keys, credentials (including encrypted DPAPI blobs),
+authentication headers, tunnel profiles/IDs/configuration, local databases,
+runtime records, logs, shortcuts or temporary experiment output. Keep .gitignore
+current. Existing runtime data lives outside the checkout under LOCALAPPDATA;
+the existing tunnel profile lives under APPDATA. Preserve both. Do not relocate,
+read out credentials, restart the user's services or change resource limits as
+part of a routine Git synchronization.
+
+Curated sanitized reproducibility reports, source provenance and deliberately
+reviewed example JSON are versioned. Raw experiment history remains local. Do
+not regenerate or publish the one-time archives/pre-github-history.bundle after
+ordinary changes; it preserves the audited original pre-GitHub Git history.
+
+## Experiment interface and safety
+
+ChatGPT through the connected Mystaria Combat Lab MCP remains the experiment
+control interface: submit_experiment, experiment_status, experiment_results and
+cancel_experiment. No separate experiment GUI. Never fabricate results or silently
+replace unsupported mechanics. Developer test harnesses use disposable data and
+do not manage the user's live queue. Preserve the below-normal single worker,
+pacing, memory ceilings, cancellation, seeded reproduction, old records and
+legacy seed-42 regression.
