@@ -24,6 +24,16 @@ class LauncherTests(unittest.TestCase):
         self.env = patch.dict(os.environ, LOCALAPPDATA=self.temp.name)
         self.env.start()
         self.addCleanup(self.env.stop)
+        # Launcher validation must not depend on the developer's real interpreter,
+        # tunnel executable or private profile. Tunnel execution is stubbed by the
+        # tests that exercise start; the worker still uses the real interpreter.
+        config = Path(self.temp.name) / 'fixture-profile.yaml'
+        config.write_text('# Isolated test fixture, never a live tunnel profile\n')
+        for name, value in (('PYTHON', Path(sys.executable)),
+                            ('TUNNEL', Path(sys.executable)), ('CONFIG', config)):
+            fixture = patch.object(launcher, name, value)
+            fixture.start()
+            self.addCleanup(fixture.stop)
 
     def test_dpapi_replace_and_remove(self):
         launcher.save_key('NOT-A-REAL-KEY-test-fixture')
@@ -73,9 +83,11 @@ class LauncherTests(unittest.TestCase):
             self.assertEqual(launcher.tunnels(), ([], [123]))
 
     def test_shortcut_installation_in_writable_folder(self):
+        python_windowless = Path(sys.executable).with_name('pythonw.exe')
         result = subprocess.run(['powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass',
                                  '-File', str(launcher.PROJECT / 'Install-Desktop-Shortcuts.ps1'),
-                                 '-DesktopPath', self.temp.name], capture_output=True, text=True,
+                                 '-DesktopPath', self.temp.name,
+                                 '-PythonWindowless', str(python_windowless)], capture_output=True, text=True,
                                 creationflags=subprocess.CREATE_NO_WINDOW, timeout=15)
         self.assertEqual(result.returncode, 0, result.stderr)
         expected = ['Mystaria Combat Lab', 'Stop Mystaria Combat Lab',
@@ -89,7 +101,7 @@ class LauncherTests(unittest.TestCase):
                         capture_output=True, text=True, env=env, timeout=15,
                         creationflags=subprocess.CREATE_NO_WINDOW, check=True)
         value = json.loads(inspected.stdout)
-        self.assertEqual(value['target'].lower(), r'C:\Python315\pythonw.exe'.lower())
+        self.assertEqual(value['target'].lower(), str(python_windowless).lower())
         self.assertEqual(value['arguments'], '-m combat_lab.launcher start')
         self.assertEqual(Path(value['directory']), launcher.PROJECT)
 

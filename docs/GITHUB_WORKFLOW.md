@@ -55,6 +55,11 @@ The GitHub main source import has its own publication history. It contains the
 tested latest engine plus development safeguards; original Git history is
 recoverable from the bundle rather than silently squashed and lost.
 
+After publication, the existing installation's local main was aligned with GitHub
+main and configured to track origin/main. The original main tip is also retained
+locally as archive/pre-github-main; warrior-duel-engine remains at its original
+tip. This preserves original history while allowing future development on main.
+
 Recovery into a **new** directory (never over an existing checkout):
 
 ```powershell
@@ -63,10 +68,10 @@ git clone --branch warrior-duel-engine archives/pre-github-history.bundle restor
 git -C restored-original-lab branch -a
 ```
 
-Do not pull GitHub's independent import history into the original active branch
-without planning reconciliation. Use a fresh clone for future native development,
-or preserve original branch refs before aligning a local main. Keep the existing
-launcher installation path and runtime state intact. Configure native Git
+Do not pull GitHub's independent import history into warrior-duel-engine without
+planning reconciliation. Use the aligned main or a fresh clone for future native
+development. Keep the existing launcher installation path and runtime state
+intact. Configure native Git
 authentication locally if a fresh clone prompts; never put a token in a URL or chat.
 
 ## Versioned and deliberately excluded material

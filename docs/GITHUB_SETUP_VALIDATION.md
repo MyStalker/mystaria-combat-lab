@@ -28,3 +28,20 @@ canon approval follows from these development checks.
 
 GitHub publication and post-write retrieval are verified separately against the
 actual remote ref; this report does not pre-claim that those writes succeeded.
+
+## Publication verification
+
+The initial source import `b85d046d7b61f39a47578b2978cbf8d59054e5cb` was published
+to private main through the connected GitHub API. All 102 remote file/blob hashes
+matched the staged tree, and AGENTS.md plus both caster example contents were
+retrieved and matched. Native Git networking in the development sandbox remained
+blocked; API publication/readback succeeded. Local main was aligned to the exact
+remote commit while preserving the original main at archive/pre-github-main and
+leaving warrior-duel-engine unchanged.
+
+The first hosted Windows CI run exposed five launcher tests depending on real
+machine installation paths. Tests now use temporary profile fixtures and the
+active interpreter. The shortcut installer accepts an optional PythonWindowless
+parameter for isolated testing; its existing default remains unchanged. Hosted
+CI results must be read from the actual workflow run, not inferred from local
+success. No live tunnel configuration or credential is supplied to CI.

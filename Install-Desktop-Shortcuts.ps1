@@ -1,7 +1,9 @@
-param([string]$DesktopPath = [Environment]::GetFolderPath('Desktop'))
+param(
+    [string]$DesktopPath = [Environment]::GetFolderPath('Desktop'),
+    [string]$PythonWindowless = 'C:\Python315\pythonw.exe'
+)
 $ErrorActionPreference = 'Stop'
 try {
-    $pythonWindowless = 'C:\Python315\pythonw.exe'
     if (-not (Test-Path -LiteralPath $pythonWindowless -PathType Leaf)) {
         throw "Missing $pythonWindowless. Repair the Python installation."
     }
