@@ -1,0 +1,86 @@
+# GitHub-first development and recovery
+
+Repository: https://github.com/MyStalker/mystaria-combat-lab (private, main).
+Mystaria Codex is separate and unchanged by this workflow.
+
+## Deliberate publication
+
+Retrieve main before development. Inspect local status and preserve unrelated work.
+Complete the change, update documentation/schema/examples, run Windows unit tests,
+example smoke validation and appropriate isolated worker integration. Stage explicit
+paths, inspect the staged diff and run scripts/check_repository.py. Commit and push
+ordinary approved safe work directly to main. Major or potentially destructive
+changes use a branch for review. Never publish unfinished or untested work.
+
+```powershell
+git fetch origin
+git status --short --branch
+# Reconcile divergence before editing. Do not reset away local work.
+python -m unittest discover -s tests -q
+python scripts/validate_examples.py --smoke
+# Stage only reviewed paths, then:
+python scripts/check_repository.py
+git diff --cached --check
+git diff --cached --stat
+# Commit a focused change, then:
+git push origin main
+git fetch origin main
+git rev-parse main origin/main
+```
+
+Re-read changed files on GitHub and verify their hashes after publishing. Never
+force push or bypass branch protections. No launch-time or scheduled auto-push is
+installed. GitHub Actions validates pushes/PRs; it does not publish local work.
+
+When the development environment blocks native Git networking, use the connected
+GitHub tools to read main, create reviewed blobs/tree/commit with that parent and
+advance main without force. Stop on divergence and re-read rather than overwrite.
+Verify the ref and retrieve changed files. A successful connector publication does
+not establish that native Git credentials/networking work on the user's PC.
+
+## Original history preservation
+
+The existing installation began with no remote and two branches. The original
+six commits and both branch tips are preserved exactly in the one-time audited
+`archives/pre-github-history.bundle`. The archive excludes untracked/ignored
+files, credentials, databases and experiment history. It is a Git history backup,
+not a runtime backup. Keep the original local branches intact.
+
+| Original branch | Exact original tip |
+|---|---|
+| main | 7e01742116ed362ecb5cbb26f284efae40703cbf |
+| warrior-duel-engine | 7ae4769f8e212495767b975cc32204625176fb91 |
+
+The GitHub main source import has its own publication history. It contains the
+tested latest engine plus development safeguards; original Git history is
+recoverable from the bundle rather than silently squashed and lost.
+
+Recovery into a **new** directory (never over an existing checkout):
+
+```powershell
+git bundle verify archives/pre-github-history.bundle
+git clone --branch warrior-duel-engine archives/pre-github-history.bundle restored-original-lab
+git -C restored-original-lab branch -a
+```
+
+Do not pull GitHub's independent import history into the original active branch
+without planning reconciliation. Use a fresh clone for future native development,
+or preserve original branch refs before aligning a local main. Keep the existing
+launcher installation path and runtime state intact. Configure native Git
+authentication locally if a fresh clone prompts; never put a token in a URL or chat.
+
+## Versioned and deliberately excluded material
+
+Versioned: simulator source, strict Python schemas and exported MCP JSON Schema,
+automated tests, developer validation scripts, validated example JSON, documentation,
+historical canon snapshots and sanitized validation reports.
+
+Excluded: API/authentication keys, encrypted credentials, .env variants, private
+keys, tunnel YAML/JSON/profile directories, local configuration, SQLite/DB files,
+runtime records, logs, desktop shortcuts, caches, raw results/output directories,
+temporary validation output, DesktopShortCutsBackup.cmd and stdout. The last two
+pre-existing untracked files are preserved locally without publication.
+
+Runtime history remains at `%LOCALAPPDATA%\MystariaCombatLab\v1`; tunnel profiles
+remain under `%APPDATA%\tunnel-client`. These are intentionally outside version
+control. Restoring source alone does not restore these machine-specific resources.

@@ -1,0 +1,62 @@
+{
+  "experiment_type": "warrior_duel_v1",
+  "schema_version": 1,
+  "seed": 42,
+  "trials": 100000,
+  "trace_trials": 0,
+  "matchups": [
+    {
+      "name": "symmetric_swords",
+      "combatants": [
+        {
+          "name": "A",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive"
+        },
+        {
+          "name": "B",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive"
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "observed_date": "2026-11-19",
+  "transport": "existing live Mystaria Combat Lab ChatGPT plugin",
+  "historical_experiment_id": "22d2ce17-b62a-4e8b-a97b-57e27647f385",
+  "state": "completed",
+  "worker_online": true,
+  "legacy_simulation_sha256": "be0f843ab4ea04fa116eafecc2d99c2442156e9fb2e1ee9bbfa47b8002442a0c",
+  "hits": {
+    "full_attack": 12948,
+    "power_attack": 12948,
+    "quick_attack": 8979
+  },
+  "observed_submit_experiment_types": [
+    "attack_comparison_v1",
+    "warrior_duel_v1"
+  ],
+  "live_mage_smoke_completed": false,
+  "remaining_step": "Restart existing services through the existing shortcuts, refresh the same plugin discovery, then submit the new caster fixtures. No new tunnel or plugin."
+}

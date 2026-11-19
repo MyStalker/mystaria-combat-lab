@@ -1,0 +1,21 @@
+         2736428 function calls (2736214 primitive calls) in 0.778 seconds
+
+   Ordered by: internal time
+   List reduced from 115 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+   131997    0.133    0.000    0.208    0.000 duel_engine.py:55(attributes)
+    11603    0.070    0.000    0.645    0.000 duel_engine.py:226(take_turn)
+   884779    0.070    0.000    0.070    0.000 {built-in method builtins.max}
+    11603    0.068    0.000    0.433    0.000 duel_engine.py:164(attack)
+    27206    0.035    0.000    0.150    0.000 duel_engine.py:68(speeds)
+     2000    0.026    0.000    0.747    0.000 duel_engine.py:315(encounter)
+    38809    0.025    0.000    0.035    0.000 duel_equipment.py:79(weapon_requirements)
+    38809    0.024    0.000    0.031    0.000 duel_equipment.py:92(shortfall)
+    25176    0.017    0.000    0.027    0.000 {built-in method builtins.sum}
+    27206    0.016    0.000    0.042    0.000 duel_engine.py:59(requirements)
+    82587    0.014    0.000    0.020    0.000 duel_engine.py:51(alive)
+   136018    0.014    0.000    0.014    0.000 {method 'items' of 'dict' objects}
+     4015    0.013    0.000    0.022    0.000 __init__.py:677(update)
+    23206    0.013    0.000    0.023    0.000 duel_equipment.py:72(weapon_power)
+    13603    0.013    0.000    0.027    0.000 duel_random.py:14(d20)

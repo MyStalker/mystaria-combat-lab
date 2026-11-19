@@ -1,0 +1,14 @@
+# Experiment schemas
+
+submit_experiment.schema.json is the exact MCP discovery inputSchema exported
+from combat_lab/mcp.py. It describes transport shape and supported experiment
+names; it is not the complete semantic validator for nested combatants.
+
+The authoritative strict executable schemas are combat_lab/duel_schema.py and
+combat_lab/magic_schema.py, called by combat_lab/mcp.py. They enforce prerequisites,
+equipment, resources and mandatory experimental policies. Schema acceptance is
+not certification of canonical or equal-development character builds.
+
+Run `python scripts/validate_examples.py` to check every published example through
+MCP validation and verify that the exported schema matches discovery. Add --smoke
+on Windows for an isolated protected-worker test of both caster experiment types.

@@ -1,0 +1,927 @@
+{
+  "experiment_type": "elemental_coefficient_study_v1",
+  "schema_version": 1,
+  "seed": 42,
+  "trials": 2000,
+  "trace_trials": 0,
+  "matchups": [
+    {
+      "name": "pyromancy_60%",
+      "combatants": [
+        {
+          "name": "Mage",
+          "level": 10,
+          "attributes": {
+            "str": 20,
+            "dex": 30,
+            "end": 32,
+            "int": 40,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "caster": {
+            "discipline": "pyromancy",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 32,
+            "equipment_soul_strain": 0,
+            "initial_mp": 28,
+            "implements": [
+              {
+                "quality": 2,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "flame",
+                "medium_units": 20,
+                "fixture_medium_capacity": 20,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "mixed",
+                "slots": 1,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.6,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      }
+    },
+    {
+      "name": "pyromancy_70%",
+      "combatants": [
+        {
+          "name": "Mage",
+          "level": 10,
+          "attributes": {
+            "str": 20,
+            "dex": 30,
+            "end": 32,
+            "int": 40,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "caster": {
+            "discipline": "pyromancy",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 32,
+            "equipment_soul_strain": 0,
+            "initial_mp": 28,
+            "implements": [
+              {
+                "quality": 2,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "flame",
+                "medium_units": 20,
+                "fixture_medium_capacity": 20,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "mixed",
+                "slots": 1,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      }
+    },
+    {
+      "name": "pyromancy_80%",
+      "combatants": [
+        {
+          "name": "Mage",
+          "level": 10,
+          "attributes": {
+            "str": 20,
+            "dex": 30,
+            "end": 32,
+            "int": 40,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "caster": {
+            "discipline": "pyromancy",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 32,
+            "equipment_soul_strain": 0,
+            "initial_mp": 28,
+            "implements": [
+              {
+                "quality": 2,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "flame",
+                "medium_units": 20,
+                "fixture_medium_capacity": 20,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "mixed",
+                "slots": 1,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.8,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      }
+    },
+    {
+      "name": "wakecraft_60%",
+      "combatants": [
+        {
+          "name": "Mage",
+          "level": 10,
+          "attributes": {
+            "str": 20,
+            "dex": 30,
+            "end": 32,
+            "int": 40,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "caster": {
+            "discipline": "wakecraft",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 32,
+            "equipment_soul_strain": 0,
+            "initial_mp": 28,
+            "implements": [
+              {
+                "quality": 2,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "liquid_water",
+                "medium_units": 20,
+                "fixture_medium_capacity": 20,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "mixed",
+                "slots": 1,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.6,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      }
+    },
+    {
+      "name": "wakecraft_70%",
+      "combatants": [
+        {
+          "name": "Mage",
+          "level": 10,
+          "attributes": {
+            "str": 20,
+            "dex": 30,
+            "end": 32,
+            "int": 40,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "caster": {
+            "discipline": "wakecraft",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 32,
+            "equipment_soul_strain": 0,
+            "initial_mp": 28,
+            "implements": [
+              {
+                "quality": 2,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "liquid_water",
+                "medium_units": 20,
+                "fixture_medium_capacity": 20,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "mixed",
+                "slots": 1,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      }
+    },
+    {
+      "name": "wakecraft_80%",
+      "combatants": [
+        {
+          "name": "Mage",
+          "level": 10,
+          "attributes": {
+            "str": 20,
+            "dex": 30,
+            "end": 32,
+            "int": 40,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "caster": {
+            "discipline": "wakecraft",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 32,
+            "equipment_soul_strain": 0,
+            "initial_mp": 28,
+            "implements": [
+              {
+                "quality": 2,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "liquid_water",
+                "medium_units": 20,
+                "fixture_medium_capacity": 20,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "mixed",
+                "slots": 1,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.8,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      }
+    }
+  ]
+}

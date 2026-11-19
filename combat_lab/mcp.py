@@ -1,0 +1,214 @@
+"""Newline-delimited MCP stdio adapter. All simulation work runs elsewhere."""
+
+from contextlib import closing
+import json
+import sqlite3
+import sys
+from uuid import UUID
+
+from . import VERSION, store
+from .engine import CATEGORIES, MAX_TRIALS, canonical
+from .experiments import total_trials
+from .magic_schema import TYPES as MAGIC_TYPES
+
+PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
+MAX_LINE = 262144  # bounded space for 16 fully declared magic configurations
+EXPERIMENT_ID = {"type": "string", "format": "uuid", "maxLength": 36,
+                 "description": "Client-created UUID. Reuse for an identical submission retry."}
+
+
+def integer(minimum, maximum, description):
+    return {"type": "integer", "minimum": minimum, "maximum": maximum,
+            "description": description}
+
+
+FIELDS = {
+    "experiment_id": EXPERIMENT_ID,
+    "seed": integer(0, 2**32 - 1, "Unsigned 32-bit seed."),
+    "trials": integer(1, MAX_TRIALS, "Number of paired attack attempts."),
+    "difficulty": {"type": "string", "enum": CATEGORIES,
+                   "description": "Resolved Naked-d20 category before Quick Attack."},
+    "attack_power": integer(1, 10**9, "Lawful final physical Attack Power before the maneuver."),
+    "power_threshold": integer(1, 2 * 10**9, "Experiment-only Power benchmark, not an injury threshold."),
+}
+
+
+def tool(name, description, fields, read_only):
+    return {
+        "name": name, "description": description,
+        "inputSchema": {"type": "object", "properties": fields,
+                        "required": list(fields), "additionalProperties": False},
+        "annotations": {"readOnlyHint": read_only, "idempotentHint": True,
+                        "openWorldHint": False, "destructiveHint": name == "cancel_experiment"},
+    }
+
+
+TOOLS = {
+    entry["name"]: entry for entry in (
+        tool("submit_experiment", "Queue a paired Full, Quick and Power Attack comparison "
+             "against an already eligible single target.", FIELDS, False),
+        tool("experiment_status", "Read the state, progress and worker availability.",
+             {"experiment_id": EXPERIMENT_ID}, True),
+        tool("experiment_results", "Read the completed comparison and versioned provenance.",
+             {"experiment_id": EXPERIMENT_ID}, True),
+        tool("cancel_experiment", "Cancel a queued or running experiment.",
+             {"experiment_id": EXPERIMENT_ID}, False),
+    )
+}
+
+# Keep the four tool names and all legacy arguments. Old clients continue to send
+# exactly their original six fields. New clients select a versioned configuration.
+TOOLS["submit_experiment"]["description"] = (
+    "Queue the original paired attack comparison, warrior_duel_v1 or versioned caster_duel_v1, "
+    "caster_vs_warrior_v1, elemental_coefficient_study_v1 or spellcasting_resource_study_v1 batch. "
+    "For duels provide experiment_type and configuration; omit legacy difficulty/Power fields. "
+    "Duel assumptions are mandatory; results distinguish conditional experiments from canon.")
+_submit_schema = TOOLS["submit_experiment"]["inputSchema"]
+_submit_schema["properties"] = dict(FIELDS, **{
+    "experiment_type": {"type": "string", "enum": ["attack_comparison_v1", "warrior_duel_v1", *MAGIC_TYPES]},
+    "configuration": {"type": "object", "properties": {
+        "schema_version": integer(1, 1, "Duel schema version."),
+        "matchups": {"type": "array", "minItems": 1, "maxItems": 16,
+                     "items": {"type": "object", "additionalProperties": True},
+                     "description": "Each: name, two combatants, starting_distance, max_rounds, swap_sides, assumptions; magic types also require explicit magic policies, caster resources and magic_defense fixtures. See docs/MAGIC_EXPERIMENTS.md and examples/mage-*.json."},
+        "trace_trials": integer(0, 2, "Optional bounded debug traces per matchup.")},
+        "required": ["schema_version", "matchups"], "additionalProperties": False}
+})
+_submit_schema["required"] = ["experiment_id", "seed", "trials"]
+
+
+def validate(name, args):
+    if name == "submit_experiment" and isinstance(args, dict):
+        mode = args.get("experiment_type", "attack_comparison_v1")
+        if mode in ("warrior_duel_v1", *MAGIC_TYPES):
+            from copy import deepcopy
+            from .duel_schema import validate as validate_duel, obj
+            obj(args, ("experiment_id", "seed", "trials", "experiment_type", "configuration"),
+                ("experiment_id", "seed", "trials", "experiment_type", "configuration"))
+            if not isinstance(args["configuration"], dict):
+                raise ValueError("configuration must be an object")
+            obj(args["configuration"], ("schema_version", "matchups", "trace_trials"), ("schema_version", "matchups"))
+            if mode in MAGIC_TYPES:
+                from .magic_schema import validate as validate_duel
+            validate_duel(deepcopy({"experiment_type": mode, "seed": args["seed"], "trials": args["trials"], **args["configuration"]}))
+            if not isinstance(args["experiment_id"], str) or len(args["experiment_id"]) > 36:
+                raise ValueError("experiment_id must be a UUID string")
+            return str(UUID(args["experiment_id"]))
+        if mode != "attack_comparison_v1":
+            raise ValueError("Unknown experiment_type")
+        args = {k: v for k, v in args.items() if k != "experiment_type"}
+    fields = FIELDS if name == "submit_experiment" else TOOLS[name]["inputSchema"]["properties"]
+    if not isinstance(args, dict) or args.keys() != fields.keys():
+        raise ValueError("Arguments must match the tool's required fields")
+    for key, schema in fields.items():
+        value = args[key]
+        if schema["type"] == "integer":
+            if type(value) is not int or not schema["minimum"] <= value <= schema["maximum"]:
+                raise ValueError(f"{key} must be an integer in the documented range")
+        elif not isinstance(value, str) or len(value) > 36:
+            raise ValueError(f"{key} must be a valid string")
+        elif "enum" in schema and value not in schema["enum"]:
+            raise ValueError(f"{key} must be a supported category")
+    return str(UUID(args["experiment_id"]))
+
+
+def call(db, name, args):
+    if not isinstance(name, str) or name not in TOOLS:
+        raise ValueError("Unknown tool")
+    experiment_id = validate(name, args)
+    if name == "submit_experiment":
+        if args.get("experiment_type") in ("warrior_duel_v1", *MAGIC_TYPES):
+            spec = {"experiment_type": args["experiment_type"], "seed": args["seed"], "trials": args["trials"], **args["configuration"]}
+        else:
+            spec = {key: val for key, val in args.items() if key not in ("experiment_id", "experiment_type")}
+        store.submit(db, experiment_id, spec)
+    elif name == "cancel_experiment":
+        with db:
+            db.execute("UPDATE jobs SET state = 'cancelled' WHERE id = ? "
+                       "AND state IN ('queued', 'running')", (experiment_id,))
+    job = db.execute("SELECT * FROM jobs WHERE id = ?", (experiment_id,)).fetchone()
+    if job is None:
+        raise ValueError("Experiment does not exist")
+    output = {
+        "experiment_id": experiment_id, "state": job["state"],
+        "completed_trials": job["progress"], "trials": total_trials(json.loads(job["spec"])),
+        "worker_online": store.online(db),
+    }
+    if job["error"]:
+        output["error"] = job["error"]
+    if name == "experiment_results" and job["result"]:
+        output["result"] = json.loads(job["result"])
+    return output
+
+
+def response(request, db):
+    if not isinstance(request, dict) or request.get("jsonrpc") != "2.0":
+        return rpc_error(None, -32600, "Invalid request")
+    if "id" not in request:
+        return None
+    request_id = request["id"]
+    if type(request_id) not in (str, int):
+        return rpc_error(None, -32600, "Invalid request ID")
+    method = request.get("method")
+    params = request.get("params", {})
+    if not isinstance(params, dict):
+        return rpc_error(request_id, -32602, "Invalid params")
+    if method == "initialize":
+        offered = params.get("protocolVersion")
+        result = {
+            "protocolVersion": offered if offered in PROTOCOLS else PROTOCOLS[0],
+            "capabilities": {"tools": {}},
+            "serverInfo": {"name": "mystaria-combat-lab", "version": VERSION},
+        }
+    elif method == "ping":
+        result = {}
+    elif method == "tools/list":
+        result = {"tools": list(TOOLS.values())}
+    elif method == "tools/call":
+        is_error = False
+        try:
+            payload = call(db, params.get("name"), params.get("arguments", {}))
+        except ValueError as error:
+            payload = {"error": str(error)}
+            is_error = True
+        except sqlite3.Error:
+            payload = {"error": "Experiment storage unavailable"}
+            is_error = True
+        result = {
+            "content": [{"type": "text", "text": canonical(payload)}],
+            "isError": is_error,
+        }
+        if not is_error:
+            result["structuredContent"] = payload
+    else:
+        return rpc_error(request_id, -32601, "Method not found")
+    return {"jsonrpc": "2.0", "id": request_id, "result": result}
+
+
+def rpc_error(request_id, code, message):
+    return {"jsonrpc": "2.0", "id": request_id, "error": {"code": code, "message": message}}
+
+
+def reject_constant(value):
+    raise ValueError(f"Non-JSON constant: {value}")
+
+
+def main():
+    with closing(store.connect(store.data_dir())) as db:
+        while line := sys.stdin.buffer.readline(MAX_LINE + 1):
+            if len(line) > MAX_LINE:
+                # Close this session rather than reading an unbounded oversized message.
+                print(canonical(rpc_error(None, -32600, "Request too large")), flush=True)
+                return
+            try:
+                request = json.loads(line.decode("utf-8"), parse_constant=reject_constant)
+            except (ValueError, RecursionError):
+                reply = rpc_error(None, -32700, "Parse error")
+            else:
+                reply = response(request, db)
+            if reply is not None:
+                print(canonical(reply), flush=True)
+
+
+if __name__ == "__main__":
+    main()

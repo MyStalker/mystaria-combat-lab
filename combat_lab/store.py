@@ -1,0 +1,64 @@
+"""Durable bounded queue shared by independent MCP sessions and one worker."""
+
+import os
+from pathlib import Path
+import sqlite3
+import time
+
+from .engine import canonical
+
+MAX_PENDING = 8
+MAX_RECORDS = 1000
+STALE_SECONDS = 10
+
+
+def data_dir():
+    path = Path(os.environ["LOCALAPPDATA"]) / "MystariaCombatLab" / "v1"
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def connect(root):
+    db = sqlite3.connect(root / "experiments.sqlite3", timeout=5)
+    db.row_factory = sqlite3.Row
+    db.executescript("""
+        CREATE TABLE IF NOT EXISTS jobs (
+            id TEXT PRIMARY KEY, spec TEXT NOT NULL, state TEXT NOT NULL,
+            progress INTEGER NOT NULL DEFAULT 0, result TEXT, error TEXT
+        );
+        CREATE TABLE IF NOT EXISTS worker (
+            id INTEGER PRIMARY KEY CHECK(id = 1), heartbeat REAL NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS worker_capabilities (
+            id INTEGER PRIMARY KEY CHECK(id = 1), version TEXT NOT NULL
+        );
+    """)
+    return db
+
+
+def online(db):
+    worker = db.execute("SELECT heartbeat FROM worker").fetchone()
+    return worker is not None and 0 <= time.time() - worker["heartbeat"] < STALE_SECONDS
+
+
+def submit(db, job_id, spec):
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        job = db.execute("SELECT spec FROM jobs WHERE id = ?", (job_id,)).fetchone()
+        if job is not None:
+            if job["spec"] != canonical(spec):
+                raise ValueError("experiment_id already belongs to a different input")
+            return
+        if not online(db):
+            raise ValueError("Combat Lab worker is offline")
+        if "experiment_type" in spec:
+            capability = db.execute("SELECT version FROM worker_capabilities WHERE id = 1").fetchone()
+            if capability is None or capability["version"] != "magic-1":
+                raise ValueError("Running worker predates Combat Speed initiative / magic-1. Stop and Start the existing Combat Lab launcher first.")
+        counts = db.execute(
+            "SELECT count(*), sum(state IN ('queued', 'running')) FROM jobs"
+        ).fetchone()
+        if counts[0] >= MAX_RECORDS or (counts[1] or 0) >= MAX_PENDING:
+            raise ValueError("Experiment storage or queue is full")
+        db.execute("INSERT INTO jobs (id, spec, state) VALUES (?, ?, 'queued')",
+                   (job_id, canonical(spec)))

@@ -1,0 +1,3333 @@
+{
+  "experiment_type": "spellcasting_resource_study_v1",
+  "schema_version": 1,
+  "seed": 42,
+  "trials": 200,
+  "trace_trials": 0,
+  "matchups": [
+    {
+      "name": "fixture_L1_Q1_pyromancy_MR0_unarmored",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 1,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 1,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "caster": {
+            "discipline": "pyromancy",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 20,
+            "equipment_soul_strain": 0,
+            "initial_mp": 20,
+            "implements": [
+              {
+                "quality": 1,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "flame",
+                "medium_units": 6,
+                "fixture_medium_capacity": 6,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "light",
+            "quality": 1,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 1,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 1,
+            "fixture_slot_capacity": 1,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "mixed",
+                "slots": 1,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      }
+    },
+    {
+      "name": "fixture_L1_Q1_wakecraft_boughsteel",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 1,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 1,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "caster": {
+            "discipline": "wakecraft",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 20,
+            "equipment_soul_strain": 0,
+            "initial_mp": 20,
+            "implements": [
+              {
+                "quality": 1,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "liquid_water",
+                "medium_units": 6,
+                "fixture_medium_capacity": 6,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "light",
+            "quality": 1,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 1,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 1,
+            "fixture_slot_capacity": 1,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "mixed",
+                "slots": 1,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "heavy",
+            "quality": 1,
+            "material": "boughsteel"
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      }
+    },
+    {
+      "name": "fixture_L1_Q1_pyromancy_glassweave",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 1,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 1,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "caster": {
+            "discipline": "pyromancy",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 20,
+            "equipment_soul_strain": 0,
+            "initial_mp": 20,
+            "implements": [
+              {
+                "quality": 1,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "flame",
+                "medium_units": 6,
+                "fixture_medium_capacity": 6,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "light",
+            "quality": 1,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 1,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 1,
+            "fixture_slot_capacity": 1,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "mixed",
+                "slots": 1,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "heavy",
+            "quality": 1,
+            "material": "glassweave"
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      }
+    },
+    {
+      "name": "fixture_L1_Q1_wakecraft_nullporcelain",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 1,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 1,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "caster": {
+            "discipline": "wakecraft",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 20,
+            "equipment_soul_strain": 0,
+            "initial_mp": 20,
+            "implements": [
+              {
+                "quality": 1,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "liquid_water",
+                "medium_units": 6,
+                "fixture_medium_capacity": 6,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "light",
+            "quality": 1,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 1,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 1,
+            "fixture_slot_capacity": 1,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "mixed",
+                "slots": 1,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "heavy",
+            "quality": 1,
+            "material": "nullporcelain"
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      }
+    },
+    {
+      "name": "fixture_L25_Q2_pyromancy_MR0_unarmored",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 25,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "caster": {
+            "discipline": "pyromancy",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 49,
+            "equipment_soul_strain": 0,
+            "initial_mp": 49,
+            "implements": [
+              {
+                "quality": 2,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "flame",
+                "medium_units": 20,
+                "fixture_medium_capacity": 20,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 0,
+              "dex": 0,
+              "end": 24,
+              "int": 24,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 25,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "mixed",
+                "slots": 2,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 24,
+              "dex": 0,
+              "end": 24,
+              "int": 0,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      }
+    },
+    {
+      "name": "fixture_L25_Q2_wakecraft_boughsteel",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 25,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "caster": {
+            "discipline": "wakecraft",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 49,
+            "equipment_soul_strain": 0,
+            "initial_mp": 49,
+            "implements": [
+              {
+                "quality": 2,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "liquid_water",
+                "medium_units": 20,
+                "fixture_medium_capacity": 20,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 0,
+              "dex": 0,
+              "end": 24,
+              "int": 24,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 25,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "mixed",
+                "slots": 2,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 24,
+              "dex": 0,
+              "end": 24,
+              "int": 0,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "heavy",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      }
+    },
+    {
+      "name": "fixture_L25_Q2_pyromancy_glassweave",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 25,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "caster": {
+            "discipline": "pyromancy",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 49,
+            "equipment_soul_strain": 0,
+            "initial_mp": 49,
+            "implements": [
+              {
+                "quality": 2,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "flame",
+                "medium_units": 20,
+                "fixture_medium_capacity": 20,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 0,
+              "dex": 0,
+              "end": 24,
+              "int": 24,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 25,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "mixed",
+                "slots": 2,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 24,
+              "dex": 0,
+              "end": 24,
+              "int": 0,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "heavy",
+            "quality": 2,
+            "material": "glassweave"
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      }
+    },
+    {
+      "name": "fixture_L25_Q2_wakecraft_nullporcelain",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 25,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "caster": {
+            "discipline": "wakecraft",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 49,
+            "equipment_soul_strain": 0,
+            "initial_mp": 49,
+            "implements": [
+              {
+                "quality": 2,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "liquid_water",
+                "medium_units": 20,
+                "fixture_medium_capacity": 20,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 0,
+              "dex": 0,
+              "end": 24,
+              "int": 24,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 25,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "mixed",
+                "slots": 2,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 24,
+              "dex": 0,
+              "end": 24,
+              "int": 0,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "heavy",
+            "quality": 2,
+            "material": "nullporcelain"
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      }
+    },
+    {
+      "name": "fixture_L50_Q4_pyromancy_MR0_unarmored",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 50,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 4,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "caster": {
+            "discipline": "pyromancy",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 79,
+            "equipment_soul_strain": 0,
+            "initial_mp": 79,
+            "implements": [
+              {
+                "quality": 4,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "flame",
+                "medium_units": 100,
+                "fixture_medium_capacity": 180,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 0,
+              "dex": 0,
+              "end": 49,
+              "int": 49,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "light",
+            "quality": 4,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 50,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 4,
+            "fixture_slot_capacity": 4,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "mixed",
+                "slots": 4,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 49,
+              "dex": 0,
+              "end": 49,
+              "int": 0,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      }
+    },
+    {
+      "name": "fixture_L50_Q4_wakecraft_boughsteel",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 50,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 4,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "caster": {
+            "discipline": "wakecraft",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 79,
+            "equipment_soul_strain": 0,
+            "initial_mp": 79,
+            "implements": [
+              {
+                "quality": 4,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "liquid_water",
+                "medium_units": 100,
+                "fixture_medium_capacity": 180,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 0,
+              "dex": 0,
+              "end": 49,
+              "int": 49,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "light",
+            "quality": 4,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 50,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 4,
+            "fixture_slot_capacity": 4,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "mixed",
+                "slots": 4,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 49,
+              "dex": 0,
+              "end": 49,
+              "int": 0,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "heavy",
+            "quality": 4,
+            "material": "boughsteel"
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      }
+    },
+    {
+      "name": "fixture_L50_Q4_pyromancy_glassweave",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 50,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 4,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "caster": {
+            "discipline": "pyromancy",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 79,
+            "equipment_soul_strain": 0,
+            "initial_mp": 79,
+            "implements": [
+              {
+                "quality": 4,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "flame",
+                "medium_units": 100,
+                "fixture_medium_capacity": 180,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 0,
+              "dex": 0,
+              "end": 49,
+              "int": 49,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "light",
+            "quality": 4,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 50,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 4,
+            "fixture_slot_capacity": 4,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "mixed",
+                "slots": 4,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 49,
+              "dex": 0,
+              "end": 49,
+              "int": 0,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "heavy",
+            "quality": 4,
+            "material": "glassweave"
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      }
+    },
+    {
+      "name": "fixture_L50_Q4_wakecraft_nullporcelain",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 50,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 4,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "caster": {
+            "discipline": "wakecraft",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 79,
+            "equipment_soul_strain": 0,
+            "initial_mp": 79,
+            "implements": [
+              {
+                "quality": 4,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "liquid_water",
+                "medium_units": 100,
+                "fixture_medium_capacity": 180,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 0,
+              "dex": 0,
+              "end": 49,
+              "int": 49,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "light",
+            "quality": 4,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 50,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 4,
+            "fixture_slot_capacity": 4,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "mixed",
+                "slots": 4,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 49,
+              "dex": 0,
+              "end": 49,
+              "int": 0,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "heavy",
+            "quality": 4,
+            "material": "nullporcelain"
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      }
+    },
+    {
+      "name": "fixture_L100_Q5_pyromancy_MR0_unarmored",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 100,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 5,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "caster": {
+            "discipline": "pyromancy",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 139,
+            "equipment_soul_strain": 0,
+            "initial_mp": 139,
+            "implements": [
+              {
+                "quality": 5,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "flame",
+                "medium_units": 100,
+                "fixture_medium_capacity": 540,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 0,
+              "dex": 0,
+              "end": 99,
+              "int": 99,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "light",
+            "quality": 5,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 100,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 5,
+            "fixture_slot_capacity": 5,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "mixed",
+                "slots": 5,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 99,
+              "dex": 0,
+              "end": 99,
+              "int": 0,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      }
+    },
+    {
+      "name": "fixture_L100_Q5_wakecraft_boughsteel",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 100,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 5,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "caster": {
+            "discipline": "wakecraft",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 139,
+            "equipment_soul_strain": 0,
+            "initial_mp": 139,
+            "implements": [
+              {
+                "quality": 5,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "liquid_water",
+                "medium_units": 100,
+                "fixture_medium_capacity": 540,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 0,
+              "dex": 0,
+              "end": 99,
+              "int": 99,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "light",
+            "quality": 5,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 100,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 5,
+            "fixture_slot_capacity": 5,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "mixed",
+                "slots": 5,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 99,
+              "dex": 0,
+              "end": 99,
+              "int": 0,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "heavy",
+            "quality": 5,
+            "material": "boughsteel"
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      }
+    },
+    {
+      "name": "fixture_L100_Q5_pyromancy_glassweave",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 100,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 5,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "caster": {
+            "discipline": "pyromancy",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 139,
+            "equipment_soul_strain": 0,
+            "initial_mp": 139,
+            "implements": [
+              {
+                "quality": 5,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "flame",
+                "medium_units": 100,
+                "fixture_medium_capacity": 540,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 0,
+              "dex": 0,
+              "end": 99,
+              "int": 99,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "light",
+            "quality": 5,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 100,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 5,
+            "fixture_slot_capacity": 5,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "mixed",
+                "slots": 5,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 99,
+              "dex": 0,
+              "end": 99,
+              "int": 0,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "heavy",
+            "quality": 5,
+            "material": "glassweave"
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      }
+    },
+    {
+      "name": "fixture_L100_Q5_wakecraft_nullporcelain",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 100,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 5,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "caster": {
+            "discipline": "wakecraft",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 139,
+            "equipment_soul_strain": 0,
+            "initial_mp": 139,
+            "implements": [
+              {
+                "quality": 5,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "liquid_water",
+                "medium_units": 100,
+                "fixture_medium_capacity": 540,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 0,
+              "dex": 0,
+              "end": 99,
+              "int": 99,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "light",
+            "quality": 5,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 100,
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 5,
+            "fixture_slot_capacity": 5,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "mixed",
+                "slots": 5,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Illustrative equal-point sheets; race/SP/wealth parity UNVERIFIED",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "water": 1
+            }
+          },
+          "progression": {
+            "starting_base": {
+              "str": 20,
+              "dex": 20,
+              "end": 20,
+              "int": 20,
+              "spd": 20
+            },
+            "allocated": {
+              "str": 99,
+              "dex": 0,
+              "end": 99,
+              "int": 0,
+              "spd": 0
+            },
+            "racial_multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "spd": 1
+            },
+            "equipment_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "spd": 0
+            }
+          },
+          "armor": {
+            "class": "heavy",
+            "quality": 5,
+            "material": "nullporcelain"
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      }
+    }
+  ]
+}

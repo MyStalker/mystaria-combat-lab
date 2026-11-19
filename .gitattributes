@@ -1,0 +1,3 @@
+# These reference snapshots retain the exact retrieved GitHub bytes and blob hashes.
+docs/canon/** -text -whitespace
+docs/canon-magic/** -text -whitespace

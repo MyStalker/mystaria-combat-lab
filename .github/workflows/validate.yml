@@ -1,0 +1,18 @@
+name: Validate Combat Lab
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  windows-validation:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Unit and regression tests
+        run: python -m unittest discover -s tests -q
+      - name: Validate published JSON and protected-worker caster smoke
+        run: python scripts/validate_examples.py --smoke
+      - name: Check tracked-file publication policy
+        run: python scripts/check_repository.py

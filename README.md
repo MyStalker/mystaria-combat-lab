@@ -1,0 +1,189 @@
+# Mystaria Combat Lab
+
+Private development repository: https://github.com/MyStalker/mystaria-combat-lab.
+Read [AGENTS.md](AGENTS.md) and the [GitHub workflow](docs/GITHUB_WORKFLOW.md)
+before developing. Completed approved changes must be tested and published;
+unfinished work is never automatically pushed. The separate Mystaria Codex owns
+canon; see the [canon/assumption boundary](docs/CANON_BOUNDARY.md).
+
+Ready examples: [caster duel](examples/mage-symmetric.json) and
+[caster vs warrior](examples/mage-pyromancer.json). Both are conditional diagnostic
+fixtures. Validate all examples and run both through an isolated protected worker:
+`python scripts/validate_examples.py --smoke`. The exported MCP submission schema
+is in [schemas/](schemas/README.md).
+
+Spellcasting upgrade **0.3.0** adds conditional Pyromancy/Wakecraft encounters,
+shared elemental conditions and resource/strategy/coefficient studies through the
+same four MCP tools. See [magic experiments](docs/MAGIC_EXPERIMENTS.md) for examples,
+required experimental policies, supported rules, and restart/refresh instructions.
+The canon audit is [here](docs/SPELLCASTING_INVENTORY.md). Combat Speed initiative
+is recorded in a [separate revision](docs/INITIATIVE_REVISION.md). Existing history,
+launcher, credentials, tunnel and frozen attack model are preserved.
+
+A headless Windows service with four ChatGPT tools for submitting, checking, retrieving, and cancelling balance experiments. The worker runs separately from the MCP connection. Results and experiment IDs survive adapter restarts.
+
+## Warrior encounter engine — 0.2.0
+
+`warrior_duel_v1` adds full turn-based encounters, 31 primary melee profiles, supported
+armor/shields, movement and reach control, two-action tactics, wounds/Shimmer Guard,
+Parry, Dash, Double Strike, finite powered effects, and bounded Fire conditions. Batches
+produce victory/draw/timeout/unresolved outcomes, reproducible digests, histograms,
+paired comparisons, initiative splits, confidence intervals, and optional small traces.
+
+**Weapon-form injury adjustment is still unresolved in canon.** Full wound-duel results
+therefore require an explicit `base_impact_test` experimental policy; they are not final
+canonical balance verdicts. Movement, Technique and applicable timing/resource fixtures
+are also declared explicitly. The engine can instead stop at a missing rule and report
+an unresolved encounter. It does not fill gaps with invented numerical canon.
+
+- [Implementation inventory and missing rules](docs/IMPLEMENTATION_INVENTORY.md)
+- [Submission schema, limits, and existing-plugin refresh steps](docs/EXPERIMENTS.md)
+- [Small seven-matchup scenario suite](examples/warrior-scenarios.json)
+- [100,000-encounter symmetric fixture](examples/symmetric-warriors.json)
+- [Validation report](docs/UPGRADE_REPORT.md)
+
+The four MCP tool names, old argument format, old SQLite records and original seed42
+20,000-trial digest remain compatible. The submission schema now also accepts optional
+`experiment_type` and `configuration`. **Stop and Start with the existing shortcuts,
+then refresh the existing ChatGPT plugin's tool discovery** before using duel submissions.
+No second tunnel or plugin is needed. A stale worker rejects new duel jobs safely.
+
+Development checks (all isolated from existing experiments/credentials):
+
+```powershell
+& 'C:\Python315\python.exe' -m unittest discover -s tests -v
+& 'C:\Python315\python.exe' scripts/validate_duels.py --trials 10000
+```
+
+The validation script exercises the same MCP stdio tools and independent resource-limited
+worker in a disposable data directory. It is a development check, not another experiment UI.
+
+## One-click Windows launcher (existing installation)
+
+Your existing tunnel profile and ChatGPT plugin are reused. **Do not create another tunnel or plugin.** The older manual installation instructions below are for a new installation only.
+
+1. Double-click **Install-Desktop-Shortcuts.cmd** in this folder once. It installs four desktop shortcuts without administrator privileges. If Windows asks about the downloaded script, review the local files before allowing it to run.
+2. Double-click **Mystaria Combat Lab** on your desktop. On its first tunnel start, enter your existing runtime API key in the masked window. It must have Tunnels Read + Use. The launcher saves an encrypted copy for this Windows user; do not put it into ChatGPT.
+3. Wait for **Combat Lab is ready**, then open ChatGPT and use the existing **Mystaria Combat Lab** plugin. Ask Quill to run an experiment. You can close the status window; the services keep running.
+
+After a Windows restart, double-click the same shortcut. No automatic sign-in startup is installed. Saved credentials are retrieved automatically. Startup verifies the worker heartbeat, the dedicated tunnel process, and the tunnel client's readiness check with a successful control-plane poll. This indicates that MCP should be available; ChatGPT workspace/plugin access must still be correct.
+
+| Desktop shortcut | What it does |
+| --- | --- |
+| Mystaria Combat Lab | Start missing components; reuse already running ones; show health |
+| Stop Mystaria Combat Lab | Explain experiment consequences, ask before stopping, then stop only this lab |
+| Mystaria Combat Lab Status | Check services, readiness, saved-record count, credentials, and missing files |
+| Mystaria Combat Lab Credentials | Replace the encrypted runtime key using a masked prompt |
+
+Each window also has Start, Stop, Check status, Replace credentials, and Remove saved key buttons. Status is a snapshot; click Check status to refresh it. Closing the window after an operation does not stop services. During an operation, let it finish before closing.
+
+### Credentials
+
+The key is protected with Windows DPAPI **CurrentUser**, verified by decrypting it before replacement, and stored only as ciphertext at `%LOCALAPPDATA%\MystariaCombatLab\v1\runtime-key.dpapi`. The same Windows user/profile is required to unlock it. No key appears in shortcut arguments, source files, Git, or launcher logs. The key is supplied only in the tunnel child's environment; runtime memory is still accessible to programs with sufficient access to your Windows account. No API key is changed or revoked.
+
+To replace it, open the Credentials shortcut and paste the key into the masked prompt. Stop and start Combat Lab to apply the replacement to a running tunnel. Remove saved key deletes only the encrypted local copy, without revoking the key or stopping an existing connection. The next tunnel start prompts again. Cancelling the prompt cancels startup. If Windows cannot encrypt/decrypt the key, startup fails with an explanation instead of saving plaintext.
+
+### Stopping and existing manual processes
+
+Stop first shuts down the dedicated tunnel, then asks the worker to stop at its next checkpoint. Running experiments are marked **failed**; rerun them with a new UUID. Queued experiments wait for the next start. Completed records are preserved. The tunnel gets a graceful Windows Ctrl+Break signal and up to 15 seconds to exit. A Windows Job Object then cleans up only its dedicated supervisor/tunnel/adapter process tree, including when the supervisor crashes. The worker retains its original independent resource controls and lock.
+
+Already-running manual services are reused on Start. **One-time transition:** an older worker has no cooperative stop support, and a manually started tunnel is not owned by the launcher's supervisor. Stop will explain which original PowerShell window needs **Ctrl+C**; it will not force-stop those processes. Once the old Combat Lab worker and its dedicated tunnel have exited, use Start. Subsequent stops are automatic. Leave all Battleboard windows alone.
+
+The worker still uses one below-normal-priority simulation thread, its existing batch pacing, a 4 GiB memory target, a Windows-enforced 6 GiB commit ceiling, and no GPU. The launcher does not increase these settings. It uses an ephemeral loopback health port for its tunnel, avoiding the Battleboards' ports. It does not edit the existing tunnel YAML, register tunnels/plugins, or change experiment schemas or combat rules.
+
+### Troubleshooting
+
+- **Missing file:** the window lists the exact missing executable/configuration. Installed paths are at the top of `combat_lab/launcher.py`. Keep the project in place; rerun the shortcut installer if you move it.
+- **Key rejected / tunnel not ready:** verify internet access, runtime key Tunnels Read + Use permissions, and your existing tunnel/workspace association. Replace credentials, then stop/start. Authentication failures may appear as a readiness timeout because tunnel output is deliberately not captured.
+- **Worker failed to start:** check `%LOCALAPPDATA%\MystariaCombatLab\v1\worker-launch.log`. Its original 6 GiB limit must be applicable. No tunnel output or raw HTTP is captured by the launcher.
+- **Another operation is in progress:** let the other window finish, then check status. A per-user file lock prevents concurrent launches/stops.
+- **Uninspectable or duplicate tunnels:** the launcher refuses to guess or start another tunnel. Close only old Combat Lab tunnel windows, then retry. Never stop all Python or tunnel-client processes.
+- **Ready here but unavailable in ChatGPT:** check the existing plugin is enabled for the correct chat/workspace; reconnect that plugin if needed. Local readiness does not prove ChatGPT authorization.
+- **Worker healthy but jobs wait:** the existing worker pauses when available physical RAM is below 4 GiB. Close memory-heavy programs or wait.
+- **Shortcuts cannot be installed by a sandboxed assistant:** double-click the included `.cmd` installer yourself in Explorer. It also works with a redirected/OneDrive desktop.
+
+Optional terminal diagnostics (desktop shortcuts do not require these):
+
+```powershell
+& 'C:\Python315\python.exe' -m combat_lab.launcher status --console
+& 'C:\Python315\python.exe' -m unittest discover -s tests -v
+```
+
+### Launcher validation on 2026-11-19
+
+Automated checks run with disposable data directories, never against existing Battleboards. They cover DPAPI, identity checks, missing-file/credential failures, concurrent-operation locks, duplicate worker startup, graceful worker shutdown, retained experiment results, unrelated Python survival, and the four-tool MCP schema. A local tunnel stand-in verifies the real supervisor's Ctrl+Break delivery and Job Object cleanup of its adapter child. Tunnel readiness is stubbed in worker-start tests; these are not authenticated tunnel-start tests.
+
+The pre-existing 20,000-trial experiment `22d2ce17-b62a-4e8b-a97b-57e27647f385` was retrieved successfully through the live ChatGPT plugin during launcher development, with the expected digest and worker online. All four plugin tools remained exposed. The development sandbox could not write the actual desktop or inspect/control the normal desktop's running processes; the included installer is required outside that sandbox. Authenticated startup, repeated startup, shutdown of the real tunnel, reboot behavior, and live Battleboard survival through a shutdown remain unverified until the first desktop run. No existing Battleboard was stopped or modified.
+
+## First experiment
+
+The first model compares Full Attack, Quick Attack, and Power Attack against the same eligible single target, using the same seeded d20 sample for all three. Supply the resolved accuracy category and the otherwise lawful final physical Attack Power. Quick Attack spends one action at one harder category. Power Attack spends two actions, retains the base accuracy, multiplies final Power by 1.25 once, and applies one self-Pressure Point through the start of the user's next turn. The model reports that point without simulating the subsequent turn.
+
+The supplied Power threshold is an experimental benchmark. The output counts hits that meet that benchmark. It does not determine armor, Impact, injury, defenses, retaliation, or encounter outcomes. Independent physical Weapon Rating formulas remain experimental and are outside this model. Future models need named assumptions and separate versions.
+
+Each completed result includes the exact inputs, hit counts, analytic hit probabilities, a stable simulation digest, model and sampler versions, Python version, and the canon commit and file hashes. The digest excludes job IDs and runtime metadata so identical inputs can be compared across runs.
+
+Sources: [Mystaria combat rules](https://github.com/MyStalker/mystaria-codex/blob/9c463417fca0c71f23554df568c2e332be762293/22_Combat_Endurance_and_Shimmer_Guard.md), [canon changelog](https://github.com/MyStalker/mystaria-codex/blob/9c463417fca0c71f23554df568c2e332be762293/10_Canon_Changelog.md), [Battleboard bridge architecture](https://github.com/MyStalker/fantasia-battleboard/blob/main/docs/BRIDGE_PROTOCOL.md), [Battleboard stdio adapter](https://github.com/MyStalker/fantasia-battleboard/blob/main/battleboard/remote_mcp.py).
+
+## Windows setup
+
+Use 64-bit CPython 3.10 or newer. The service uses the Python standard library. Keep this folder on a local drive. In PowerShell, open the folder and run:
+
+```powershell
+python -m unittest discover -s tests -v
+python -m combat_lab.worker
+```
+
+Leave the worker running. It should print `Mystaria Combat Lab worker ready.` Starting it is an installation step. Submit and manage experiments in ChatGPT.
+
+The worker uses one below-normal-priority CPU thread for simulation, sleeps at least as long as each compute batch took, and uses no GPU. It stops a run if worker private commit reaches the 4 GiB target at a checkpoint. Windows enforces a 6 GiB worker Job Object commit ceiling, and the worker fails to start if that limit cannot be applied. Work waits when available host physical RAM falls below 4 GiB. The queue accepts up to eight queued or running jobs and each job accepts up to two million trials. There is room for 1,000 retained experiments per data directory.
+
+Keep the worker and tunnel adapter under the same Windows account. Both use the SQLite store under `%LOCALAPPDATA%\MystariaCombatLab\v1`. Queued jobs resume on worker restart. A job interrupted while running is marked failed. Use a fresh UUID to rerun it. A retry with the original UUID and identical inputs retrieves the original job. Cancelled jobs keep their status and progress without publishing partial results.
+
+## Dedicated Secure MCP Tunnel
+
+Create a tunnel for **Mystaria Combat Lab** in [OpenAI Platform tunnel settings](https://platform.openai.com/settings/organization/tunnels). Associate the owning Platform organization and intended ChatGPT workspace. Creation requires Tunnels Read + Manage. The runtime key and the person selecting the tunnel need Tunnels Read + Use. Use the Windows x64 download from the [official tunnel-client releases](https://github.com/openai/tunnel-client/releases/latest).
+
+In a second PowerShell window, open this folder. Substitute the path to your extracted executable and the ID of the new tunnel. The profile stores the command and tunnel ID. The runtime key is entered at a masked prompt and passed through a temporary environment variable. Keep the key out of chat, command arguments, screenshots, source files, and support logs.
+
+```powershell
+$tunnelClient = 'C:\Tools\tunnel-client\tunnel-client.exe'
+$tunnelId = 'tunnel_replace_with_combat_lab_id'
+$profile = 'mystaria-combat-lab'
+$pythonPath = (Get-Command python -CommandType Application | Select-Object -First 1).Source
+$adapterPath = (Resolve-Path .\run_mcp.py).Path
+$mcpCommand = '"{0}" -u "{1}"' -f $pythonPath, $adapterPath
+
+& $tunnelClient help quickstart
+& $tunnelClient init --sample sample_mcp_stdio_local --profile $profile --tunnel-id $tunnelId --mcp-command $mcpCommand
+if ($LASTEXITCODE -ne 0) { throw 'Tunnel profile setup failed.' }
+```
+
+Use the same profile for each launch:
+
+```powershell
+$key = Read-Host 'Combat Lab tunnel runtime key' -AsSecureString
+$previousKey = $env:CONTROL_PLANE_API_KEY
+try {
+    $env:CONTROL_PLANE_API_KEY = [System.Net.NetworkCredential]::new('', $key).Password
+    & $tunnelClient doctor --profile $profile --explain
+    if ($LASTEXITCODE -ne 0) { throw 'Tunnel diagnostics failed.' }
+    & $tunnelClient run --profile $profile
+} finally {
+    $env:CONTROL_PLANE_API_KEY = $previousKey
+    $key.Dispose()
+}
+```
+
+Confirm active polling and readiness in the client's local admin UI or `/readyz` using the local address it reports. In [ChatGPT Plugins](https://chatgpt.com/plugins), add a private custom MCP server named **Mystaria Combat Lab**. Select **Tunnel** and the new tunnel ID. Use **No authentication** for this local stdio adapter where the workspace allows it. The dedicated tunnel uses its configured workspace association for access. Keep both processes up while testing. The Python service opens no network port. See the [OpenAI Secure MCP Tunnel guide](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels).
+
+## Verify from ChatGPT Work
+
+1. Select the **Mystaria Combat Lab** plugin in a new Work chat. Check that it discovers `submit_experiment`, `experiment_status`, `experiment_results`, and `cancel_experiment`.
+2. Ask ChatGPT to submit an experiment with a fresh UUID, seed **42**, **20,000** trials, difficulty **average**, Attack Power **100**, and experimental threshold **120**. Poll status to **completed** and retrieve the result.
+3. Expect **12,948** Full Attack hits, **8,979** Quick Attack hits, and **12,948** Power Attack hits. The Power Attack alone meets the fixture threshold, with final Power **125**. Compare the simulation digest with `be0f843ab4ea04fa116eafecc2d99c2442156e9fb2e1ee9bbfa47b8002442a0c`. Resubmit with a new UUID and the same inputs and check that the digest matches.
+4. Submit a fresh two-million-trial experiment and cancel it immediately. Verify its status is **cancelled** and no result is published. If the run completes before the separate cancellation call, repeat with two large jobs and cancel the queued one promptly.
+5. On the intended PC, play YouTube during a two-million-trial run. Check video playback and the worker's CPU and commit size in Task Manager. Record the result before increasing load.
+6. Stop only the dedicated Combat Lab tunnel client. A new ChatGPT tool call should fail to reach this service. Restart it and check the earlier result by ID. This verifies the separate tunnel path and durable storage.
+
+If discovery fails, rerun `doctor`, verify the workspace association, and confirm the running profile launches the intended Python and script. If the adapter responds but reports the worker offline, verify both launches use the same Windows account and the worker reached its ready message. A job can remain queued if the PC has less than 4 GiB of available RAM.

@@ -1,0 +1,2378 @@
+{
+  "transport": "local newline-delimited MCP stdio + independent Windows-protected worker",
+  "live_chatgpt_tunnel": false,
+  "benchmark_trials": 1000000,
+  "tool_names": [
+    "submit_experiment",
+    "experiment_status",
+    "experiment_results",
+    "cancel_experiment"
+  ],
+  "legacy_digest": "be0f843ab4ea04fa116eafecc2d99c2442156e9fb2e1ee9bbfa47b8002442a0c",
+  "scenario_digest": "8109d81183fbe74cb2bbd342675857f6ff11f81e079bde36e313fcf6f543d64a",
+  "scenario_results": {
+    "canon_commit": "9c463417fca0c71f23554df568c2e332be762293",
+    "comparisons_to_first_matchup": [
+      {
+        "ci95": [
+          0.005775646836529494,
+          0.041224353163470506
+        ],
+        "clusters": 1000,
+        "matchup": "sword_vs_heavy",
+        "mean": 0.0235,
+        "measure": "combatant_0_all_encounter_win_rate_delta",
+        "method": "normal interval on independent seed-cluster means; descriptive for small samples"
+      },
+      {
+        "ci95": [
+          -0.047926976826146515,
+          -0.01907302317385349
+        ],
+        "clusters": 1000,
+        "matchup": "sword_vs_reach",
+        "mean": -0.0335,
+        "measure": "combatant_0_all_encounter_win_rate_delta",
+        "method": "normal interval on independent seed-cluster means; descriptive for small samples"
+      },
+      {
+        "ci95": [
+          -0.0788802873089535,
+          -0.05311971269104651
+        ],
+        "clusters": 1000,
+        "matchup": "dual_vs_shield",
+        "mean": -0.066,
+        "measure": "combatant_0_all_encounter_win_rate_delta",
+        "method": "normal interval on independent seed-cluster means; descriptive for small samples"
+      },
+      {
+        "ci95": [
+          0.3616673044040134,
+          0.4113326955959866
+        ],
+        "clusters": 1000,
+        "matchup": "fire_vs_sword",
+        "mean": 0.3865,
+        "measure": "combatant_0_all_encounter_win_rate_delta",
+        "method": "normal interval on independent seed-cluster means; descriptive for small samples"
+      }
+    ],
+    "input": {
+      "experiment_type": "warrior_duel_v1",
+      "matchups": [
+        {
+          "assumptions": {
+            "activation": "start_turn_when_expired_test",
+            "fire_tick": "end_target_turn_test",
+            "form_injury": "base_impact_test",
+            "initiative_refresh": "fixed_initial",
+            "movement_action_cost": 0,
+            "technique_cutoffs": [
+              0.2,
+              0.8,
+              1.25,
+              2.5,
+              5
+            ]
+          },
+          "combatants": [
+            {
+              "attributes": {
+                "dex": 30,
+                "end": 32,
+                "int": 18,
+                "spd": 30,
+                "str": 40
+              },
+              "hero": true,
+              "level": 10,
+              "movement_tiles": 5,
+              "name": "A",
+              "strategy": "aggressive",
+              "weapon": {
+                "enchantments": [
+                  {
+                    "fixture_mp_cost": 3,
+                    "id": "berserker",
+                    "leywell_mp": 20,
+                    "leywell_tier": 2,
+                    "mode": "full",
+                    "slots": 2
+                  }
+                ],
+                "id": "arming_sword",
+                "material": "boughsteel",
+                "quality": 2
+              }
+            },
+            {
+              "attributes": {
+                "dex": 30,
+                "end": 32,
+                "int": 18,
+                "spd": 30,
+                "str": 40
+              },
+              "hero": true,
+              "level": 10,
+              "movement_tiles": 5,
+              "name": "B",
+              "shield": {
+                "class": "medium",
+                "material": "boughsteel",
+                "quality": 2
+              },
+              "strategy": "balanced",
+              "weapon": {
+                "id": "arming_sword",
+                "material": "boughsteel",
+                "quality": 2
+              }
+            }
+          ],
+          "max_rounds": 100,
+          "name": "symmetric_swords",
+          "starting_distance": 5,
+          "swap_sides": true
+        },
+        {
+          "assumptions": {
+            "activation": "start_turn_when_expired_test",
+            "fire_tick": "end_target_turn_test",
+            "form_injury": "base_impact_test",
+            "initiative_refresh": "fixed_initial",
+            "movement_action_cost": 0,
+            "technique_cutoffs": [
+              0.2,
+              0.8,
+              1.25,
+              2.5,
+              5
+            ]
+          },
+          "combatants": [
+            {
+              "attributes": {
+                "dex": 30,
+                "end": 32,
+                "int": 18,
+                "spd": 30,
+                "str": 40
+              },
+              "hero": true,
+              "level": 10,
+              "movement_tiles": 5,
+              "name": "A",
+              "strategy": "aggressive",
+              "weapon": {
+                "enchantments": [
+                  {
+                    "fixture_mp_cost": 3,
+                    "id": "berserker",
+                    "leywell_mp": 20,
+                    "leywell_tier": 2,
+                    "mode": "full",
+                    "slots": 2
+                  }
+                ],
+                "id": "arming_sword",
+                "material": "boughsteel",
+                "quality": 2
+              }
+            },
+            {
+              "attributes": {
+                "dex": 30,
+                "end": 32,
+                "int": 18,
+                "spd": 30,
+                "str": 40
+              },
+              "hero": true,
+              "level": 10,
+              "movement_tiles": 5,
+              "name": "Heavy",
+              "strategy": "heavy",
+              "weapon": {
+                "id": "maul",
+                "material": "boughsteel",
+                "quality": 2
+              }
+            }
+          ],
+          "max_rounds": 100,
+          "name": "sword_vs_heavy",
+          "starting_distance": 5,
+          "swap_sides": true
+        },
+        {
+          "assumptions": {
+            "activation": "start_turn_when_expired_test",
+            "fire_tick": "end_target_turn_test",
+            "form_injury": "base_impact_test",
+            "initiative_refresh": "fixed_initial",
+            "movement_action_cost": 0,
+            "technique_cutoffs": [
+              0.2,
+              0.8,
+              1.25,
+              2.5,
+              5
+            ]
+          },
+          "combatants": [
+            {
+              "attributes": {
+                "dex": 30,
+                "end": 32,
+                "int": 18,
+                "spd": 30,
+                "str": 40
+              },
+              "hero": true,
+              "level": 10,
+              "movement_tiles": 5,
+              "name": "A",
+              "strategy": "aggressive",
+              "weapon": {
+                "enchantments": [
+                  {
+                    "fixture_mp_cost": 3,
+                    "id": "berserker",
+                    "leywell_mp": 20,
+                    "leywell_tier": 2,
+                    "mode": "full",
+                    "slots": 2
+                  }
+                ],
+                "id": "arming_sword",
+                "material": "boughsteel",
+                "quality": 2
+              }
+            },
+            {
+              "attributes": {
+                "dex": 30,
+                "end": 32,
+                "int": 18,
+                "spd": 30,
+                "str": 40
+              },
+              "hero": true,
+              "level": 10,
+              "movement_tiles": 5,
+              "name": "Reach",
+              "strategy": "reach",
+              "weapon": {
+                "id": "greatsword",
+                "material": "boughsteel",
+                "quality": 2
+              }
+            }
+          ],
+          "max_rounds": 100,
+          "name": "sword_vs_reach",
+          "starting_distance": 5,
+          "swap_sides": true
+        },
+        {
+          "assumptions": {
+            "activation": "start_turn_when_expired_test",
+            "fire_tick": "end_target_turn_test",
+            "form_injury": "base_impact_test",
+            "initiative_refresh": "fixed_initial",
+            "movement_action_cost": 0,
+            "technique_cutoffs": [
+              0.2,
+              0.8,
+              1.25,
+              2.5,
+              5
+            ]
+          },
+          "combatants": [
+            {
+              "attributes": {
+                "dex": 30,
+                "end": 32,
+                "int": 18,
+                "spd": 30,
+                "str": 40
+              },
+              "hero": true,
+              "level": 10,
+              "movement_tiles": 5,
+              "name": "A",
+              "offhand": {
+                "id": "dagger",
+                "material": "boughsteel",
+                "quality": 2
+              },
+              "strategy": "dual",
+              "weapon": {
+                "enchantments": [
+                  {
+                    "fixture_mp_cost": 3,
+                    "id": "mantis_blade",
+                    "leywell_mp": 20,
+                    "leywell_tier": 2,
+                    "mode": "full",
+                    "slots": 2
+                  }
+                ],
+                "id": "arming_sword",
+                "material": "boughsteel",
+                "quality": 2
+              }
+            },
+            {
+              "attributes": {
+                "dex": 30,
+                "end": 32,
+                "int": 18,
+                "spd": 30,
+                "str": 40
+              },
+              "hero": true,
+              "level": 10,
+              "movement_tiles": 5,
+              "name": "B",
+              "shield": {
+                "class": "medium",
+                "material": "boughsteel",
+                "quality": 2
+              },
+              "strategy": "balanced",
+              "weapon": {
+                "id": "arming_sword",
+                "material": "boughsteel",
+                "quality": 2
+              }
+            }
+          ],
+          "max_rounds": 100,
+          "name": "dual_vs_shield",
+          "starting_distance": 5,
+          "swap_sides": true
+        },
+        {
+          "assumptions": {
+            "activation": "start_turn_when_expired_test",
+            "fire_tick": "end_target_turn_test",
+            "form_injury": "base_impact_test",
+            "initiative_refresh": "fixed_initial",
+            "movement_action_cost": 0,
+            "technique_cutoffs": [
+              0.2,
+              0.8,
+              1.25,
+              2.5,
+              5
+            ]
+          },
+          "combatants": [
+            {
+              "attributes": {
+                "dex": 30,
+                "end": 32,
+                "int": 18,
+                "spd": 30,
+                "str": 40
+              },
+              "hero": true,
+              "level": 10,
+              "movement_tiles": 5,
+              "name": "A",
+              "strategy": "aggressive",
+              "weapon": {
+                "enchantments": [
+                  {
+                    "fixture_mp_cost": 3,
+                    "fuel_available": true,
+                    "id": "burning_edge",
+                    "leywell_mp": 20,
+                    "leywell_tier": 2,
+                    "mode": "full",
+                    "slots": 1
+                  }
+                ],
+                "id": "arming_sword",
+                "material": "boughsteel",
+                "quality": 2
+              }
+            },
+            {
+              "attributes": {
+                "dex": 30,
+                "end": 32,
+                "int": 18,
+                "spd": 30,
+                "str": 40
+              },
+              "hero": true,
+              "level": 10,
+              "movement_tiles": 5,
+              "name": "B",
+              "strategy": "balanced",
+              "weapon": {
+                "id": "arming_sword",
+                "material": "boughsteel",
+                "quality": 2
+              }
+            }
+          ],
+          "max_rounds": 100,
+          "name": "fire_vs_sword",
+          "starting_distance": 5,
+          "swap_sides": true
+        }
+      ],
+      "schema_version": 1,
+      "seed": 42,
+      "trace_trials": 0,
+      "trials": 2000
+    },
+    "matchups": [
+      {
+        "combatants": [
+          {
+            "decisive_win_rate_wilson95": null,
+            "initiative": {
+              "starts_first": 1000,
+              "starts_first_wins": 103,
+              "starts_second": 1000,
+              "starts_second_wins": 47
+            },
+            "injury_stage_distribution": {
+              "0": 4,
+              "1": 12,
+              "2": 25,
+              "3": 22,
+              "4": 87,
+              "5": 1850
+            },
+            "metric_means": {
+              "activations": 1.1225,
+              "attacks": 3.93,
+              "double_strike": 0.0,
+              "elemental_contacts": 0.0,
+              "elemental_wounds": 0.0,
+              "full_dash": 0.0,
+              "half_dash": 0.0,
+              "hits": 1.074,
+              "move_tiles": 2.0,
+              "parry_prepared": 0.0,
+              "parry_prevented": 0.0,
+              "power_attack": 3.93,
+              "pressure_generated": 3.93,
+              "quick_attack": 0.0,
+              "shield_contacts": 0.0,
+              "shield_losses": 0.0,
+              "wounds": 2.0285
+            },
+            "metric_totals": {
+              "activations": 2245,
+              "attacks": 7860,
+              "double_strike": 0,
+              "elemental_contacts": 0,
+              "elemental_wounds": 0,
+              "full_dash": 0,
+              "half_dash": 0,
+              "hits": 2148,
+              "move_tiles": 4000,
+              "parry_prepared": 0,
+              "parry_prevented": 0,
+              "power_attack": 7860,
+              "pressure_generated": 7860,
+              "quick_attack": 0,
+              "shield_contacts": 0,
+              "shield_losses": 0,
+              "wounds": 4057
+            },
+            "name": "A",
+            "remaining_mp_distribution": {
+              "11": 3,
+              "14": 239,
+              "17": 1758
+            },
+            "remaining_stage_distribution": {
+              "0": 1850,
+              "1": 87,
+              "2": 22,
+              "3": 25,
+              "4": 12,
+              "5": 4
+            },
+            "shield_loss_distribution": {
+              "0": 2000
+            },
+            "uncertainty": {
+              "ci95": [
+                0.061151370348466065,
+                0.08884862965153392
+              ],
+              "clusters": 1000,
+              "mean": 0.075,
+              "method": "normal interval on independent seed-cluster means; descriptive for small samples"
+            },
+            "win_rate_all_encounters": 0.075,
+            "win_rate_decisive_only": 0.075,
+            "wins": 150
+          },
+          {
+            "decisive_win_rate_wilson95": null,
+            "initiative": {
+              "starts_first": 1000,
+              "starts_first_wins": 953,
+              "starts_second": 1000,
+              "starts_second_wins": 897
+            },
+            "injury_stage_distribution": {
+              "0": 604,
+              "1": 9,
+              "2": 812,
+              "3": 26,
+              "4": 399,
+              "5": 150
+            },
+            "metric_means": {
+              "activations": 0.0,
+              "attacks": 4.355,
+              "double_strike": 0.0,
+              "elemental_contacts": 0.0,
+              "elemental_wounds": 0.0,
+              "full_dash": 0.0,
+              "half_dash": 0.0,
+              "hits": 2.9025,
+              "move_tiles": 2.0,
+              "parry_prepared": 3.6095,
+              "parry_prevented": 0.7455,
+              "power_attack": 0.0,
+              "pressure_generated": 0.7455,
+              "quick_attack": 3.6095,
+              "shield_contacts": 0.786,
+              "shield_losses": 0.786,
+              "wounds": 4.863
+            },
+            "metric_totals": {
+              "activations": 0,
+              "attacks": 8710,
+              "double_strike": 0,
+              "elemental_contacts": 0,
+              "elemental_wounds": 0,
+              "full_dash": 0,
+              "half_dash": 0,
+              "hits": 5805,
+              "move_tiles": 4000,
+              "parry_prepared": 7219,
+              "parry_prevented": 1491,
+              "power_attack": 0,
+              "pressure_generated": 1491,
+              "quick_attack": 7219,
+              "shield_contacts": 1572,
+              "shield_losses": 1572,
+              "wounds": 9726
+            },
+            "name": "B",
+            "remaining_mp_distribution": {
+              "0": 2000
+            },
+            "remaining_stage_distribution": {
+              "0": 150,
+              "1": 399,
+              "2": 26,
+              "3": 812,
+              "4": 9,
+              "5": 604
+            },
+            "shield_loss_distribution": {
+              "0": 895,
+              "1": 721,
+              "2": 301,
+              "3": 83
+            },
+            "uncertainty": {
+              "ci95": [
+                0.9111513703484662,
+                0.9388486296515339
+              ],
+              "clusters": 1000,
+              "mean": 0.925,
+              "method": "normal interval on independent seed-cluster means; descriptive for small samples"
+            },
+            "win_rate_all_encounters": 0.925,
+            "win_rate_decisive_only": 0.925,
+            "wins": 1850
+          }
+        ],
+        "encounters": 2000,
+        "name": "symmetric_swords",
+        "outcome_rates": {
+          "draw": 0.0,
+          "timeout": 0.0,
+          "unresolved": 0.0,
+          "victory": 1.0
+        },
+        "outcomes": {
+          "draw": 0,
+          "timeout": 0,
+          "unresolved": 0,
+          "victory": 2000
+        },
+        "rounds": {
+          "histogram": {
+            "10": 6,
+            "11": 1,
+            "12": 1,
+            "13": 1,
+            "3": 568,
+            "4": 630,
+            "5": 456,
+            "6": 190,
+            "7": 111,
+            "8": 28,
+            "9": 8
+          },
+          "mean": 4.4065,
+          "median": 4.0
+        },
+        "termination_reasons": {
+          "incapacitation": 2000
+        },
+        "traces": []
+      },
+      {
+        "combatants": [
+          {
+            "decisive_win_rate_wilson95": null,
+            "initiative": {
+              "starts_first": 1000,
+              "starts_first_wins": 139,
+              "starts_second": 1000,
+              "starts_second_wins": 58
+            },
+            "injury_stage_distribution": {
+              "0": 8,
+              "3": 189,
+              "5": 1803
+            },
+            "metric_means": {
+              "activations": 1.0,
+              "attacks": 1.903,
+              "double_strike": 0.0,
+              "elemental_contacts": 0.0,
+              "elemental_wounds": 0.0,
+              "full_dash": 0.0,
+              "half_dash": 0.0,
+              "hits": 1.523,
+              "move_tiles": 2.0,
+              "parry_prepared": 0.0,
+              "parry_prevented": 0.0,
+              "power_attack": 1.903,
+              "pressure_generated": 1.903,
+              "quick_attack": 0.0,
+              "shield_contacts": 0.0,
+              "shield_losses": 0.0,
+              "wounds": 2.9475
+            },
+            "metric_totals": {
+              "activations": 2000,
+              "attacks": 3806,
+              "double_strike": 0,
+              "elemental_contacts": 0,
+              "elemental_wounds": 0,
+              "full_dash": 0,
+              "half_dash": 0,
+              "hits": 3046,
+              "move_tiles": 4000,
+              "parry_prepared": 0,
+              "parry_prevented": 0,
+              "power_attack": 3806,
+              "pressure_generated": 3806,
+              "quick_attack": 0,
+              "shield_contacts": 0,
+              "shield_losses": 0,
+              "wounds": 5895
+            },
+            "name": "A",
+            "remaining_mp_distribution": {
+              "17": 2000
+            },
+            "remaining_stage_distribution": {
+              "0": 1803,
+              "2": 189,
+              "5": 8
+            },
+            "shield_loss_distribution": {
+              "0": 2000
+            },
+            "uncertainty": {
+              "ci95": [
+                0.08349553717809703,
+                0.11350446282190298
+              ],
+              "clusters": 1000,
+              "mean": 0.0985,
+              "method": "normal interval on independent seed-cluster means; descriptive for small samples"
+            },
+            "win_rate_all_encounters": 0.0985,
+            "win_rate_decisive_only": 0.0985,
+            "wins": 197
+          },
+          {
+            "decisive_win_rate_wilson95": null,
+            "initiative": {
+              "starts_first": 1000,
+              "starts_first_wins": 942,
+              "starts_second": 1000,
+              "starts_second_wins": 861
+            },
+            "injury_stage_distribution": {
+              "0": 115,
+              "2": 921,
+              "4": 767,
+              "5": 197
+            },
+            "metric_means": {
+              "activations": 0.0,
+              "attacks": 2.3045,
+              "double_strike": 0.0,
+              "elemental_contacts": 0.0,
+              "elemental_wounds": 0.0,
+              "full_dash": 0.0,
+              "half_dash": 0.0,
+              "hits": 1.8975,
+              "move_tiles": 2.0,
+              "parry_prepared": 0.0,
+              "parry_prevented": 0.0,
+              "power_attack": 2.3045,
+              "pressure_generated": 2.3045,
+              "quick_attack": 0.0,
+              "shield_contacts": 0.0,
+              "shield_losses": 0.0,
+              "wounds": 4.791
+            },
+            "metric_totals": {
+              "activations": 0,
+              "attacks": 4609,
+              "double_strike": 0,
+              "elemental_contacts": 0,
+              "elemental_wounds": 0,
+              "full_dash": 0,
+              "half_dash": 0,
+              "hits": 3795,
+              "move_tiles": 4000,
+              "parry_prepared": 0,
+              "parry_prevented": 0,
+              "power_attack": 4609,
+              "pressure_generated": 4609,
+              "quick_attack": 0,
+              "shield_contacts": 0,
+              "shield_losses": 0,
+              "wounds": 9582
+            },
+            "name": "Heavy",
+            "remaining_mp_distribution": {
+              "0": 2000
+            },
+            "remaining_stage_distribution": {
+              "0": 197,
+              "1": 767,
+              "3": 921,
+              "5": 115
+            },
+            "shield_loss_distribution": {
+              "0": 2000
+            },
+            "uncertainty": {
+              "ci95": [
+                0.886495537178097,
+                0.9165044628219029
+              ],
+              "clusters": 1000,
+              "mean": 0.9015,
+              "method": "normal interval on independent seed-cluster means; descriptive for small samples"
+            },
+            "win_rate_all_encounters": 0.9015,
+            "win_rate_decisive_only": 0.9015,
+            "wins": 1803
+          }
+        ],
+        "encounters": 2000,
+        "name": "sword_vs_heavy",
+        "outcome_rates": {
+          "draw": 0.0,
+          "timeout": 0.0,
+          "unresolved": 0.0,
+          "victory": 1.0
+        },
+        "outcomes": {
+          "draw": 0,
+          "timeout": 0,
+          "unresolved": 0,
+          "victory": 2000
+        },
+        "rounds": {
+          "histogram": {
+            "2": 1316,
+            "3": 623,
+            "4": 58,
+            "5": 3
+          },
+          "mean": 2.374,
+          "median": 2.0
+        },
+        "termination_reasons": {
+          "incapacitation": 2000
+        },
+        "traces": []
+      },
+      {
+        "combatants": [
+          {
+            "decisive_win_rate_wilson95": null,
+            "initiative": {
+              "starts_first": 1000,
+              "starts_first_wins": 64,
+              "starts_second": 1000,
+              "starts_second_wins": 19
+            },
+            "injury_stage_distribution": {
+              "0": 7,
+              "3": 76,
+              "5": 1917
+            },
+            "metric_means": {
+              "activations": 1.0,
+              "attacks": 1.9135,
+              "double_strike": 0.0,
+              "elemental_contacts": 0.0,
+              "elemental_wounds": 0.0,
+              "full_dash": 0.0,
+              "half_dash": 0.0,
+              "hits": 1.093,
+              "move_tiles": 2.755,
+              "parry_prepared": 0.0,
+              "parry_prevented": 0.0,
+              "power_attack": 1.9135,
+              "pressure_generated": 1.9135,
+              "quick_attack": 0.0,
+              "shield_contacts": 0.0,
+              "shield_losses": 0.0,
+              "wounds": 2.1445
+            },
+            "metric_totals": {
+              "activations": 2000,
+              "attacks": 3827,
+              "double_strike": 0,
+              "elemental_contacts": 0,
+              "elemental_wounds": 0,
+              "full_dash": 0,
+              "half_dash": 0,
+              "hits": 2186,
+              "move_tiles": 5510,
+              "parry_prepared": 0,
+              "parry_prevented": 0,
+              "power_attack": 3827,
+              "pressure_generated": 3827,
+              "quick_attack": 0,
+              "shield_contacts": 0,
+              "shield_losses": 0,
+              "wounds": 4289
+            },
+            "name": "A",
+            "remaining_mp_distribution": {
+              "17": 2000
+            },
+            "remaining_stage_distribution": {
+              "0": 1917,
+              "2": 76,
+              "5": 7
+            },
+            "shield_loss_distribution": {
+              "0": 2000
+            },
+            "uncertainty": {
+              "ci95": [
+                0.03130539757716981,
+                0.051694602422830194
+              ],
+              "clusters": 1000,
+              "mean": 0.0415,
+              "method": "normal interval on independent seed-cluster means; descriptive for small samples"
+            },
+            "win_rate_all_encounters": 0.0415,
+            "win_rate_decisive_only": 0.0415,
+            "wins": 83
+          },
+          {
+            "decisive_win_rate_wilson95": null,
+            "initiative": {
+              "starts_first": 1000,
+              "starts_first_wins": 981,
+              "starts_second": 1000,
+              "starts_second_wins": 936
+            },
+            "injury_stage_distribution": {
+              "0": 457,
+              "2": 983,
+              "4": 477,
+              "5": 83
+            },
+            "metric_means": {
+              "activations": 0.0,
+              "attacks": 2.372,
+              "double_strike": 0.0,
+              "elemental_contacts": 0.0,
+              "elemental_wounds": 0.0,
+              "full_dash": 0.0,
+              "half_dash": 0.0,
+              "hits": 1.955,
+              "move_tiles": 2.7265,
+              "parry_prepared": 0.0,
+              "parry_prevented": 0.0,
+              "power_attack": 0.0,
+              "pressure_generated": 0.0,
+              "quick_attack": 0.0,
+              "shield_contacts": 0.0,
+              "shield_losses": 0.0,
+              "wounds": 4.9065
+            },
+            "metric_totals": {
+              "activations": 0,
+              "attacks": 4744,
+              "double_strike": 0,
+              "elemental_contacts": 0,
+              "elemental_wounds": 0,
+              "full_dash": 0,
+              "half_dash": 0,
+              "hits": 3910,
+              "move_tiles": 5453,
+              "parry_prepared": 0,
+              "parry_prevented": 0,
+              "power_attack": 0,
+              "pressure_generated": 0,
+              "quick_attack": 0,
+              "shield_contacts": 0,
+              "shield_losses": 0,
+              "wounds": 9813
+            },
+            "name": "Reach",
+            "remaining_mp_distribution": {
+              "0": 2000
+            },
+            "remaining_stage_distribution": {
+              "0": 83,
+              "1": 477,
+              "3": 983,
+              "5": 457
+            },
+            "shield_loss_distribution": {
+              "0": 2000
+            },
+            "uncertainty": {
+              "ci95": [
+                0.9483053975771698,
+                0.9686946024228302
+              ],
+              "clusters": 1000,
+              "mean": 0.9585,
+              "method": "normal interval on independent seed-cluster means; descriptive for small samples"
+            },
+            "win_rate_all_encounters": 0.9585,
+            "win_rate_decisive_only": 0.9585,
+            "wins": 1917
+          }
+        ],
+        "encounters": 2000,
+        "name": "sword_vs_reach",
+        "outcome_rates": {
+          "draw": 0.0,
+          "timeout": 0.0,
+          "unresolved": 0.0,
+          "victory": 1.0
+        },
+        "outcomes": {
+          "draw": 0,
+          "timeout": 0,
+          "unresolved": 0,
+          "victory": 2000
+        },
+        "rounds": {
+          "histogram": {
+            "2": 1316,
+            "3": 568,
+            "4": 108,
+            "5": 8
+          },
+          "mean": 2.404,
+          "median": 2.0
+        },
+        "termination_reasons": {
+          "incapacitation": 2000
+        },
+        "traces": []
+      },
+      {
+        "combatants": [
+          {
+            "decisive_win_rate_wilson95": null,
+            "initiative": {
+              "starts_first": 1000,
+              "starts_first_wins": 13,
+              "starts_second": 1000,
+              "starts_second_wins": 5
+            },
+            "injury_stage_distribution": {
+              "0": 1,
+              "2": 2,
+              "4": 15,
+              "5": 1982
+            },
+            "metric_means": {
+              "activations": 1.1445,
+              "attacks": 7.988,
+              "double_strike": 3.9985,
+              "elemental_contacts": 0.0,
+              "elemental_wounds": 0.0,
+              "full_dash": 0.0,
+              "half_dash": 0.0,
+              "hits": 2.796,
+              "move_tiles": 2.0,
+              "parry_prepared": 0.0,
+              "parry_prevented": 0.0,
+              "power_attack": 0.0,
+              "pressure_generated": 3.9985,
+              "quick_attack": 0.0,
+              "shield_contacts": 0.0,
+              "shield_losses": 0.0,
+              "wounds": 1.098
+            },
+            "metric_totals": {
+              "activations": 2289,
+              "attacks": 15976,
+              "double_strike": 7997,
+              "elemental_contacts": 0,
+              "elemental_wounds": 0,
+              "full_dash": 0,
+              "half_dash": 0,
+              "hits": 5592,
+              "move_tiles": 4000,
+              "parry_prepared": 0,
+              "parry_prevented": 0,
+              "power_attack": 0,
+              "pressure_generated": 7997,
+              "quick_attack": 0,
+              "shield_contacts": 0,
+              "shield_losses": 0,
+              "wounds": 2196
+            },
+            "name": "A",
+            "remaining_mp_distribution": {
+              "11": 6,
+              "14": 277,
+              "17": 1717
+            },
+            "remaining_stage_distribution": {
+              "0": 1982,
+              "1": 15,
+              "3": 2,
+              "5": 1
+            },
+            "shield_loss_distribution": {
+              "0": 2000
+            },
+            "uncertainty": {
+              "ci95": [
+                0.0044351667004814,
+                0.0135648332995186
+              ],
+              "clusters": 1000,
+              "mean": 0.009,
+              "method": "normal interval on independent seed-cluster means; descriptive for small samples"
+            },
+            "win_rate_all_encounters": 0.009,
+            "win_rate_decisive_only": 0.009,
+            "wins": 18
+          },
+          {
+            "decisive_win_rate_wilson95": null,
+            "initiative": {
+              "starts_first": 1000,
+              "starts_first_wins": 995,
+              "starts_second": 1000,
+              "starts_second_wins": 987
+            },
+            "injury_stage_distribution": {
+              "0": 620,
+              "1": 840,
+              "2": 351,
+              "3": 120,
+              "4": 51,
+              "5": 18
+            },
+            "metric_means": {
+              "activations": 0.0,
+              "attacks": 4.4895,
+              "double_strike": 0.0,
+              "elemental_contacts": 0.0,
+              "elemental_wounds": 0.0,
+              "full_dash": 0.0,
+              "half_dash": 0.0,
+              "hits": 2.989,
+              "move_tiles": 2.0,
+              "parry_prepared": 3.732,
+              "parry_prevented": 0.7575,
+              "power_attack": 0.0,
+              "pressure_generated": 0.7575,
+              "quick_attack": 3.732,
+              "shield_contacts": 1.576,
+              "shield_losses": 0.037,
+              "wounds": 4.987
+            },
+            "metric_totals": {
+              "activations": 0,
+              "attacks": 8979,
+              "double_strike": 0,
+              "elemental_contacts": 0,
+              "elemental_wounds": 0,
+              "full_dash": 0,
+              "half_dash": 0,
+              "hits": 5978,
+              "move_tiles": 4000,
+              "parry_prepared": 7464,
+              "parry_prevented": 1515,
+              "power_attack": 0,
+              "pressure_generated": 1515,
+              "quick_attack": 7464,
+              "shield_contacts": 3152,
+              "shield_losses": 74,
+              "wounds": 9974
+            },
+            "name": "B",
+            "remaining_mp_distribution": {
+              "0": 2000
+            },
+            "remaining_stage_distribution": {
+              "0": 18,
+              "1": 51,
+              "2": 120,
+              "3": 351,
+              "4": 840,
+              "5": 620
+            },
+            "shield_loss_distribution": {
+              "0": 1928,
+              "1": 70,
+              "2": 2
+            },
+            "uncertainty": {
+              "ci95": [
+                0.9864351667004814,
+                0.9955648332995186
+              ],
+              "clusters": 1000,
+              "mean": 0.991,
+              "method": "normal interval on independent seed-cluster means; descriptive for small samples"
+            },
+            "win_rate_all_encounters": 0.991,
+            "win_rate_decisive_only": 0.991,
+            "wins": 1982
+          }
+        ],
+        "encounters": 2000,
+        "name": "dual_vs_shield",
+        "outcome_rates": {
+          "draw": 0.0,
+          "timeout": 0.0,
+          "unresolved": 0.0,
+          "victory": 1.0
+        },
+        "outcomes": {
+          "draw": 0,
+          "timeout": 0,
+          "unresolved": 0,
+          "victory": 2000
+        },
+        "rounds": {
+          "histogram": {
+            "10": 12,
+            "11": 4,
+            "12": 1,
+            "13": 3,
+            "3": 564,
+            "4": 605,
+            "5": 432,
+            "6": 209,
+            "7": 122,
+            "8": 35,
+            "9": 13
+          },
+          "mean": 4.496,
+          "median": 4.0
+        },
+        "termination_reasons": {
+          "incapacitation": 2000
+        },
+        "traces": []
+      },
+      {
+        "combatants": [
+          {
+            "decisive_win_rate_wilson95": null,
+            "initiative": {
+              "starts_first": 1000,
+              "starts_first_wins": 576,
+              "starts_second": 1000,
+              "starts_second_wins": 347
+            },
+            "injury_stage_distribution": {
+              "0": 54,
+              "1": 126,
+              "2": 156,
+              "3": 48,
+              "4": 539,
+              "5": 1077
+            },
+            "metric_means": {
+              "activations": 1.0265,
+              "attacks": 3.3785,
+              "double_strike": 0.0,
+              "elemental_contacts": 1.994,
+              "elemental_wounds": 0.1075,
+              "full_dash": 0.0,
+              "half_dash": 0.0,
+              "hits": 1.994,
+              "move_tiles": 2.0,
+              "parry_prepared": 0.0,
+              "parry_prevented": 0.0,
+              "power_attack": 3.3785,
+              "pressure_generated": 3.3785,
+              "quick_attack": 0.0,
+              "shield_contacts": 0.0,
+              "shield_losses": 0.0,
+              "wounds": 3.7415
+            },
+            "metric_totals": {
+              "activations": 2053,
+              "attacks": 6757,
+              "double_strike": 0,
+              "elemental_contacts": 3988,
+              "elemental_wounds": 215,
+              "full_dash": 0,
+              "half_dash": 0,
+              "hits": 3988,
+              "move_tiles": 4000,
+              "parry_prepared": 0,
+              "parry_prevented": 0,
+              "power_attack": 6757,
+              "pressure_generated": 6757,
+              "quick_attack": 0,
+              "shield_contacts": 0,
+              "shield_losses": 0,
+              "wounds": 7483
+            },
+            "name": "A",
+            "remaining_mp_distribution": {
+              "14": 53,
+              "17": 1947
+            },
+            "remaining_stage_distribution": {
+              "0": 1077,
+              "1": 539,
+              "2": 48,
+              "3": 156,
+              "4": 126,
+              "5": 54
+            },
+            "shield_loss_distribution": {
+              "0": 2000
+            },
+            "uncertainty": {
+              "ci95": [
+                0.4352447335088365,
+                0.4877552664911635
+              ],
+              "clusters": 1000,
+              "mean": 0.4615,
+              "method": "normal interval on independent seed-cluster means; descriptive for small samples"
+            },
+            "win_rate_all_encounters": 0.4615,
+            "win_rate_decisive_only": 0.4615,
+            "wins": 923
+          },
+          {
+            "decisive_win_rate_wilson95": null,
+            "initiative": {
+              "starts_first": 1000,
+              "starts_first_wins": 653,
+              "starts_second": 1000,
+              "starts_second_wins": 424
+            },
+            "injury_stage_distribution": {
+              "0": 173,
+              "2": 374,
+              "4": 530,
+              "5": 923
+            },
+            "metric_means": {
+              "activations": 0.0,
+              "attacks": 3.5245,
+              "double_strike": 0.0,
+              "elemental_contacts": 0.0,
+              "elemental_wounds": 0.0,
+              "full_dash": 0.0,
+              "half_dash": 0.0,
+              "hits": 2.3435,
+              "move_tiles": 2.0,
+              "parry_prepared": 2.985,
+              "parry_prevented": 0.5395,
+              "power_attack": 0.0,
+              "pressure_generated": 0.5395,
+              "quick_attack": 2.985,
+              "shield_contacts": 0.0,
+              "shield_losses": 0.0,
+              "wounds": 4.0615
+            },
+            "metric_totals": {
+              "activations": 0,
+              "attacks": 7049,
+              "double_strike": 0,
+              "elemental_contacts": 0,
+              "elemental_wounds": 0,
+              "full_dash": 0,
+              "half_dash": 0,
+              "hits": 4687,
+              "move_tiles": 4000,
+              "parry_prepared": 5970,
+              "parry_prevented": 1079,
+              "power_attack": 0,
+              "pressure_generated": 1079,
+              "quick_attack": 5970,
+              "shield_contacts": 0,
+              "shield_losses": 0,
+              "wounds": 8123
+            },
+            "name": "B",
+            "remaining_mp_distribution": {
+              "0": 2000
+            },
+            "remaining_stage_distribution": {
+              "0": 923,
+              "1": 530,
+              "3": 374,
+              "5": 173
+            },
+            "shield_loss_distribution": {
+              "0": 2000
+            },
+            "uncertainty": {
+              "ci95": [
+                0.5122447335088365,
+                0.5647552664911635
+              ],
+              "clusters": 1000,
+              "mean": 0.5385,
+              "method": "normal interval on independent seed-cluster means; descriptive for small samples"
+            },
+            "win_rate_all_encounters": 0.5385,
+            "win_rate_decisive_only": 0.5385,
+            "wins": 1077
+          }
+        ],
+        "encounters": 2000,
+        "name": "fire_vs_sword",
+        "outcome_rates": {
+          "draw": 0.0,
+          "timeout": 0.0,
+          "unresolved": 0.0,
+          "victory": 1.0
+        },
+        "outcomes": {
+          "draw": 0,
+          "timeout": 0,
+          "unresolved": 0,
+          "victory": 2000
+        },
+        "rounds": {
+          "histogram": {
+            "3": 993,
+            "4": 656,
+            "5": 259,
+            "6": 64,
+            "7": 24,
+            "8": 4
+          },
+          "mean": 3.741,
+          "median": 4.0
+        },
+        "termination_reasons": {
+          "incapacitation": 2000
+        },
+        "traces": []
+      }
+    ],
+    "performance": {
+      "checkpoint_wait_seconds": 2.770260400007828,
+      "compute_seconds": 2.0138658999931067,
+      "encounters": 10000,
+      "encounters_per_compute_second": 4965.573924278786,
+      "encounters_per_wall_second": 2090.245819805812,
+      "wall_seconds": 4.784126300000935,
+      "worker_memory": {
+        "peak_working_set_bytes": 24686592,
+        "private_commit_bytes": 14835712,
+        "process_peak_commit_bytes": 14835712
+      }
+    },
+    "provenance": {
+      "canon": {
+        "blobs": {
+          "00_Mystaria_Canon_Index.md": "0fd26d3694bac6eb5c1b103c76bf10c271046d30",
+          "01_World_and_Shimmer.md": "1c3692d474767cfee4731b18538b054c5e1d1cb0",
+          "09_Equipment_and_Economy.md": "d73fd15fdd914a48d1e074ebcd6f50228c13038a",
+          "10_Canon_Changelog.md": "062df0c7de9d6307c37c1b2dbaf7dd595540ca50",
+          "22_Combat_Endurance_and_Shimmer_Guard.md": "4ecca27d953dba6a989e138239d6f097c8904f9e",
+          "25_Melee_Weapon_Catalogue_DRAFT.md": "51406f99cfb9fb9e6ec0f5acce9ac134687b5f98",
+          "29_Physical_Shield_Profiles.md": "2f320974e83a0f65dc5457a9fb3dcda16474a554",
+          "35_Magical_Media_and_Contests.md": "338df23682591bb171914e3829c1314a59a9cb08",
+          "36_Weapon_Enchantments.md": "f385b085ff396f2afaeaaf9b5d25c07243afcbb9",
+          "AGENTS.md": "d04aaca5ab331402bb85f9b422fcd9dea56bdf31"
+        },
+        "commit": "9c463417fca0c71f23554df568c2e332be762293",
+        "ref_observed": "main",
+        "repository": "MyStalker/mystaria-codex",
+        "retrieved": "2026-11-19"
+      },
+      "experimental_configuration": [
+        {
+          "assumptions": {
+            "activation": "start_turn_when_expired_test",
+            "fire_tick": "end_target_turn_test",
+            "form_injury": "base_impact_test",
+            "initiative_refresh": "fixed_initial",
+            "movement_action_cost": 0,
+            "technique_cutoffs": [
+              0.2,
+              0.8,
+              1.25,
+              2.5,
+              5
+            ],
+            "weapon_handling": "halt_on_shortfall"
+          },
+          "fixture_fields": "movement_tiles; supplied effective sheet attributes/bonuses; armor mobility/support; enchantment cost/activation and slot eligibility",
+          "name": "symmetric_swords"
+        },
+        {
+          "assumptions": {
+            "activation": "start_turn_when_expired_test",
+            "fire_tick": "end_target_turn_test",
+            "form_injury": "base_impact_test",
+            "initiative_refresh": "fixed_initial",
+            "movement_action_cost": 0,
+            "technique_cutoffs": [
+              0.2,
+              0.8,
+              1.25,
+              2.5,
+              5
+            ],
+            "weapon_handling": "halt_on_shortfall"
+          },
+          "fixture_fields": "movement_tiles; supplied effective sheet attributes/bonuses; armor mobility/support; enchantment cost/activation and slot eligibility",
+          "name": "sword_vs_heavy"
+        },
+        {
+          "assumptions": {
+            "activation": "start_turn_when_expired_test",
+            "fire_tick": "end_target_turn_test",
+            "form_injury": "base_impact_test",
+            "initiative_refresh": "fixed_initial",
+            "movement_action_cost": 0,
+            "technique_cutoffs": [
+              0.2,
+              0.8,
+              1.25,
+              2.5,
+              5
+            ],
+            "weapon_handling": "halt_on_shortfall"
+          },
+          "fixture_fields": "movement_tiles; supplied effective sheet attributes/bonuses; armor mobility/support; enchantment cost/activation and slot eligibility",
+          "name": "sword_vs_reach"
+        },
+        {
+          "assumptions": {
+            "activation": "start_turn_when_expired_test",
+            "fire_tick": "end_target_turn_test",
+            "form_injury": "base_impact_test",
+            "initiative_refresh": "fixed_initial",
+            "movement_action_cost": 0,
+            "technique_cutoffs": [
+              0.2,
+              0.8,
+              1.25,
+              2.5,
+              5
+            ],
+            "weapon_handling": "halt_on_shortfall"
+          },
+          "fixture_fields": "movement_tiles; supplied effective sheet attributes/bonuses; armor mobility/support; enchantment cost/activation and slot eligibility",
+          "name": "dual_vs_shield"
+        },
+        {
+          "assumptions": {
+            "activation": "start_turn_when_expired_test",
+            "fire_tick": "end_target_turn_test",
+            "form_injury": "base_impact_test",
+            "initiative_refresh": "fixed_initial",
+            "movement_action_cost": 0,
+            "technique_cutoffs": [
+              0.2,
+              0.8,
+              1.25,
+              2.5,
+              5
+            ],
+            "weapon_handling": "halt_on_shortfall"
+          },
+          "fixture_fields": "movement_tiles; supplied effective sheet attributes/bonuses; armor mobility/support; enchantment cost/activation and slot eligibility",
+          "name": "fire_vs_sword"
+        }
+      ],
+      "interpretations": [
+        "collinear open grid; no terrain or rear weak points",
+        "first incoming melee attempt consumes the chosen prepared Parry trigger regardless of outcome",
+        "Parry PP expires at end of next own turn; refresh uses maximum",
+        "no automatic ordinary offhand or reach Pressure; only named supported sources",
+        "remaining initiative ties use a fixed seeded DM coin; side-pairs reverse that tie decision",
+        "no auto-draw or forced winner on round limit; missing required procedure yields unresolved",
+        "body contacts only for elemental delivery; shield heat transmission unsupported",
+        "per-weapon effect duration is five own turns under explicit activation timing policy"
+      ],
+      "model": "warrior_duel_v1",
+      "output_schema": 1,
+      "python": "3.15.2",
+      "rules_status": "CONDITIONAL EXPERIMENT; final weapon-form injuries and listed policies are not approved canon"
+    },
+    "resolved_configuration": {
+      "experiment_type": "warrior_duel_v1",
+      "matchups": [
+        {
+          "assumptions": {
+            "activation": "start_turn_when_expired_test",
+            "fire_tick": "end_target_turn_test",
+            "form_injury": "base_impact_test",
+            "initiative_refresh": "fixed_initial",
+            "movement_action_cost": 0,
+            "technique_cutoffs": [
+              0.2,
+              0.8,
+              1.25,
+              2.5,
+              5
+            ],
+            "weapon_handling": "halt_on_shortfall"
+          },
+          "combatants": [
+            {
+              "armor": null,
+              "attributes": {
+                "dex": 30,
+                "end": 32,
+                "int": 18,
+                "spd": 30,
+                "str": 40
+              },
+              "hero": true,
+              "level": 10,
+              "movement_tiles": 5,
+              "name": "A",
+              "offhand": null,
+              "player_character": false,
+              "shield": null,
+              "strategy": "aggressive",
+              "weapon": {
+                "enchantments": [
+                  {
+                    "fixture_mp_cost": 3,
+                    "id": "berserker",
+                    "leywell_mp": 20,
+                    "leywell_tier": 2,
+                    "mode": "full",
+                    "slots": 2
+                  }
+                ],
+                "id": "arming_sword",
+                "material": "boughsteel",
+                "quality": 2
+              }
+            },
+            {
+              "armor": null,
+              "attributes": {
+                "dex": 30,
+                "end": 32,
+                "int": 18,
+                "spd": 30,
+                "str": 40
+              },
+              "hero": true,
+              "level": 10,
+              "movement_tiles": 5,
+              "name": "B",
+              "offhand": null,
+              "player_character": false,
+              "shield": {
+                "class": "medium",
+                "material": "boughsteel",
+                "quality": 2
+              },
+              "strategy": "balanced",
+              "weapon": {
+                "enchantments": [],
+                "id": "arming_sword",
+                "material": "boughsteel",
+                "quality": 2
+              }
+            }
+          ],
+          "max_rounds": 100,
+          "name": "symmetric_swords",
+          "starting_distance": 5,
+          "swap_sides": true
+        },
+        {
+          "assumptions": {
+            "activation": "start_turn_when_expired_test",
+            "fire_tick": "end_target_turn_test",
+            "form_injury": "base_impact_test",
+            "initiative_refresh": "fixed_initial",
+            "movement_action_cost": 0,
+            "technique_cutoffs": [
+              0.2,
+              0.8,
+              1.25,
+              2.5,
+              5
+            ],
+            "weapon_handling": "halt_on_shortfall"
+          },
+          "combatants": [
+            {
+              "armor": null,
+              "attributes": {
+                "dex": 30,
+                "end": 32,
+                "int": 18,
+                "spd": 30,
+                "str": 40
+              },
+              "hero": true,
+              "level": 10,
+              "movement_tiles": 5,
+              "name": "A",
+              "offhand": null,
+              "player_character": false,
+              "shield": null,
+              "strategy": "aggressive",
+              "weapon": {
+                "enchantments": [
+                  {
+                    "fixture_mp_cost": 3,
+                    "id": "berserker",
+                    "leywell_mp": 20,
+                    "leywell_tier": 2,
+                    "mode": "full",
+                    "slots": 2
+                  }
+                ],
+                "id": "arming_sword",
+                "material": "boughsteel",
+                "quality": 2
+              }
+            },
+            {
+              "armor": null,
+              "attributes": {
+                "dex": 30,
+                "end": 32,
+                "int": 18,
+                "spd": 30,
+                "str": 40
+              },
+              "hero": true,
+              "level": 10,
+              "movement_tiles": 5,
+              "name": "Heavy",
+              "offhand": null,
+              "player_character": false,
+              "shield": null,
+              "strategy": "heavy",
+              "weapon": {
+                "enchantments": [],
+                "id": "maul",
+                "material": "boughsteel",
+                "quality": 2
+              }
+            }
+          ],
+          "max_rounds": 100,
+          "name": "sword_vs_heavy",
+          "starting_distance": 5,
+          "swap_sides": true
+        },
+        {
+          "assumptions": {
+            "activation": "start_turn_when_expired_test",
+            "fire_tick": "end_target_turn_test",
+            "form_injury": "base_impact_test",
+            "initiative_refresh": "fixed_initial",
+            "movement_action_cost": 0,
+            "technique_cutoffs": [
+              0.2,
+              0.8,
+              1.25,
+              2.5,
+              5
+            ],
+            "weapon_handling": "halt_on_shortfall"
+          },
+          "combatants": [
+            {
+              "armor": null,
+              "attributes": {
+                "dex": 30,
+                "end": 32,
+                "int": 18,
+                "spd": 30,
+                "str": 40
+              },
+              "hero": true,
+              "level": 10,
+              "movement_tiles": 5,
+              "name": "A",
+              "offhand": null,
+              "player_character": false,
+              "shield": null,
+              "strategy": "aggressive",
+              "weapon": {
+                "enchantments": [
+                  {
+                    "fixture_mp_cost": 3,
+                    "id": "berserker",
+                    "leywell_mp": 20,
+                    "leywell_tier": 2,
+                    "mode": "full",
+                    "slots": 2
+                  }
+                ],
+                "id": "arming_sword",
+                "material": "boughsteel",
+                "quality": 2
+              }
+            },
+            {
+              "armor": null,
+              "attributes": {
+                "dex": 30,
+                "end": 32,
+                "int": 18,
+                "spd": 30,
+                "str": 40
+              },
+              "hero": true,
+              "level": 10,
+              "movement_tiles": 5,
+              "name": "Reach",
+              "offhand": null,
+              "player_character": false,
+              "shield": null,
+              "strategy": "reach",
+              "weapon": {
+                "enchantments": [],
+                "id": "greatsword",
+                "material": "boughsteel",
+                "quality": 2
+              }
+            }
+          ],
+          "max_rounds": 100,
+          "name": "sword_vs_reach",
+          "starting_distance": 5,
+          "swap_sides": true
+        },
+        {
+          "assumptions": {
+            "activation": "start_turn_when_expired_test",
+            "fire_tick": "end_target_turn_test",
+            "form_injury": "base_impact_test",
+            "initiative_refresh": "fixed_initial",
+            "movement_action_cost": 0,
+            "technique_cutoffs": [
+              0.2,
+              0.8,
+              1.25,
+              2.5,
+              5
+            ],
+            "weapon_handling": "halt_on_shortfall"
+          },
+          "combatants": [
+            {
+              "armor": null,
+              "attributes": {
+                "dex": 30,
+                "end": 32,
+                "int": 18,
+                "spd": 30,
+                "str": 40
+              },
+              "hero": true,
+              "level": 10,
+              "movement_tiles": 5,
+              "name": "A",
+              "offhand": {
+                "enchantments": [],
+                "id": "dagger",
+                "material": "boughsteel",
+                "quality": 2
+              },
+              "player_character": false,
+              "shield": null,
+              "strategy": "dual",
+              "weapon": {
+                "enchantments": [
+                  {
+                    "fixture_mp_cost": 3,
+                    "id": "mantis_blade",
+                    "leywell_mp": 20,
+                    "leywell_tier": 2,
+                    "mode": "full",
+                    "slots": 2
+                  }
+                ],
+                "id": "arming_sword",
+                "material": "boughsteel",
+                "quality": 2
+              }
+            },
+            {
+              "armor": null,
+              "attributes": {
+                "dex": 30,
+                "end": 32,
+                "int": 18,
+                "spd": 30,
+                "str": 40
+              },
+              "hero": true,
+              "level": 10,
+              "movement_tiles": 5,
+              "name": "B",
+              "offhand": null,
+              "player_character": false,
+              "shield": {
+                "class": "medium",
+                "material": "boughsteel",
+                "quality": 2
+              },
+              "strategy": "balanced",
+              "weapon": {
+                "enchantments": [],
+                "id": "arming_sword",
+                "material": "boughsteel",
+                "quality": 2
+              }
+            }
+          ],
+          "max_rounds": 100,
+          "name": "dual_vs_shield",
+          "starting_distance": 5,
+          "swap_sides": true
+        },
+        {
+          "assumptions": {
+            "activation": "start_turn_when_expired_test",
+            "fire_tick": "end_target_turn_test",
+            "form_injury": "base_impact_test",
+            "initiative_refresh": "fixed_initial",
+            "movement_action_cost": 0,
+            "technique_cutoffs": [
+              0.2,
+              0.8,
+              1.25,
+              2.5,
+              5
+            ],
+            "weapon_handling": "halt_on_shortfall"
+          },
+          "combatants": [
+            {
+              "armor": null,
+              "attributes": {
+                "dex": 30,
+                "end": 32,
+                "int": 18,
+                "spd": 30,
+                "str": 40
+              },
+              "hero": true,
+              "level": 10,
+              "movement_tiles": 5,
+              "name": "A",
+              "offhand": null,
+              "player_character": false,
+              "shield": null,
+              "strategy": "aggressive",
+              "weapon": {
+                "enchantments": [
+                  {
+                    "fixture_mp_cost": 3,
+                    "fuel_available": true,
+                    "id": "burning_edge",
+                    "leywell_mp": 20,
+                    "leywell_tier": 2,
+                    "mode": "full",
+                    "slots": 1
+                  }
+                ],
+                "id": "arming_sword",
+                "material": "boughsteel",
+                "quality": 2
+              }
+            },
+            {
+              "armor": null,
+              "attributes": {
+                "dex": 30,
+                "end": 32,
+                "int": 18,
+                "spd": 30,
+                "str": 40
+              },
+              "hero": true,
+              "level": 10,
+              "movement_tiles": 5,
+              "name": "B",
+              "offhand": null,
+              "player_character": false,
+              "shield": null,
+              "strategy": "balanced",
+              "weapon": {
+                "enchantments": [],
+                "id": "arming_sword",
+                "material": "boughsteel",
+                "quality": 2
+              }
+            }
+          ],
+          "max_rounds": 100,
+          "name": "fire_vs_sword",
+          "starting_distance": 5,
+          "swap_sides": true
+        }
+      ],
+      "schema_version": 1,
+      "seed": 42,
+      "trace_trials": 0,
+      "trials": 2000
+    },
+    "ruleset": "physical-pilot-2026-11-19/duel-1",
+    "sampler": "sha256-semantic-event-rejection-d20-v1",
+    "simulation_sha256": "8109d81183fbe74cb2bbd342675857f6ff11f81e079bde36e313fcf6f543d64a"
+  },
+  "benchmark_result": {
+    "canon_commit": "9c463417fca0c71f23554df568c2e332be762293",
+    "comparisons_to_first_matchup": [],
+    "input": {
+      "experiment_type": "warrior_duel_v1",
+      "matchups": [
+        {
+          "assumptions": {
+            "form_injury": "base_impact_test",
+            "initiative_refresh": "fixed_initial",
+            "movement_action_cost": 0
+          },
+          "combatants": [
+            {
+              "attributes": {
+                "dex": 30,
+                "end": 32,
+                "int": 18,
+                "spd": 30,
+                "str": 40
+              },
+              "hero": true,
+              "level": 10,
+              "movement_tiles": 5,
+              "name": "A",
+              "strategy": "aggressive",
+              "weapon": {
+                "id": "arming_sword",
+                "material": "boughsteel",
+                "quality": 2
+              }
+            },
+            {
+              "attributes": {
+                "dex": 30,
+                "end": 32,
+                "int": 18,
+                "spd": 30,
+                "str": 40
+              },
+              "hero": true,
+              "level": 10,
+              "movement_tiles": 5,
+              "name": "B",
+              "strategy": "aggressive",
+              "weapon": {
+                "id": "arming_sword",
+                "material": "boughsteel",
+                "quality": 2
+              }
+            }
+          ],
+          "max_rounds": 100,
+          "name": "symmetric_swords",
+          "starting_distance": 5,
+          "swap_sides": true
+        }
+      ],
+      "schema_version": 1,
+      "seed": 42,
+      "trace_trials": 0,
+      "trials": 1000000
+    },
+    "matchups": [
+      {
+        "combatants": [
+          {
+            "decisive_win_rate_wilson95": null,
+            "initiative": {
+              "starts_first": 500000,
+              "starts_first_wins": 311163,
+              "starts_second": 500000,
+              "starts_second_wins": 189290
+            },
+            "injury_stage_distribution": {
+              "0": 8624,
+              "2": 106572,
+              "4": 385257,
+              "5": 499547
+            },
+            "metric_means": {
+              "activations": 0.0,
+              "attacks": 2.913928,
+              "double_strike": 0.0,
+              "elemental_contacts": 0.0,
+              "elemental_wounds": 0.0,
+              "full_dash": 0.0,
+              "half_dash": 0.0,
+              "hits": 2.37758,
+              "move_tiles": 2.0,
+              "parry_prepared": 0.0,
+              "parry_prevented": 0.0,
+              "power_attack": 2.913928,
+              "pressure_generated": 2.913928,
+              "quick_attack": 0.0,
+              "shield_contacts": 0.0,
+              "shield_losses": 0.0,
+              "wounds": 4.254707
+            },
+            "metric_totals": {
+              "activations": 0,
+              "attacks": 2913928,
+              "double_strike": 0,
+              "elemental_contacts": 0,
+              "elemental_wounds": 0,
+              "full_dash": 0,
+              "half_dash": 0,
+              "hits": 2377580,
+              "move_tiles": 2000000,
+              "parry_prepared": 0,
+              "parry_prevented": 0,
+              "power_attack": 2913928,
+              "pressure_generated": 2913928,
+              "quick_attack": 0,
+              "shield_contacts": 0,
+              "shield_losses": 0,
+              "wounds": 4254707
+            },
+            "name": "A",
+            "remaining_mp_distribution": {
+              "0": 1000000
+            },
+            "remaining_stage_distribution": {
+              "0": 499547,
+              "1": 385257,
+              "3": 106572,
+              "5": 8624
+            },
+            "shield_loss_distribution": {
+              "0": 1000000
+            },
+            "uncertainty": {
+              "ci95": [
+                0.4993078152125243,
+                0.5015981847874758
+              ],
+              "clusters": 500000,
+              "mean": 0.500453,
+              "method": "normal interval on independent seed-cluster means; descriptive for small samples"
+            },
+            "win_rate_all_encounters": 0.500453,
+            "win_rate_decisive_only": 0.500453,
+            "wins": 500453
+          },
+          {
+            "decisive_win_rate_wilson95": null,
+            "initiative": {
+              "starts_first": 500000,
+              "starts_first_wins": 310710,
+              "starts_second": 500000,
+              "starts_second_wins": 188837
+            },
+            "injury_stage_distribution": {
+              "0": 8458,
+              "2": 105957,
+              "4": 385132,
+              "5": 500453
+            },
+            "metric_means": {
+              "activations": 0.0,
+              "attacks": 2.913475,
+              "double_strike": 0.0,
+              "elemental_contacts": 0.0,
+              "elemental_wounds": 0.0,
+              "full_dash": 0.0,
+              "half_dash": 0.0,
+              "hits": 2.375727,
+              "move_tiles": 2.0,
+              "parry_prepared": 0.0,
+              "parry_prevented": 0.0,
+              "power_attack": 2.913475,
+              "pressure_generated": 2.913475,
+              "quick_attack": 0.0,
+              "shield_contacts": 0.0,
+              "shield_losses": 0.0,
+              "wounds": 4.251907
+            },
+            "metric_totals": {
+              "activations": 0,
+              "attacks": 2913475,
+              "double_strike": 0,
+              "elemental_contacts": 0,
+              "elemental_wounds": 0,
+              "full_dash": 0,
+              "half_dash": 0,
+              "hits": 2375727,
+              "move_tiles": 2000000,
+              "parry_prepared": 0,
+              "parry_prevented": 0,
+              "power_attack": 2913475,
+              "pressure_generated": 2913475,
+              "quick_attack": 0,
+              "shield_contacts": 0,
+              "shield_losses": 0,
+              "wounds": 4251907
+            },
+            "name": "B",
+            "remaining_mp_distribution": {
+              "0": 1000000
+            },
+            "remaining_stage_distribution": {
+              "0": 500453,
+              "1": 385132,
+              "3": 105957,
+              "5": 8458
+            },
+            "shield_loss_distribution": {
+              "0": 1000000
+            },
+            "uncertainty": {
+              "ci95": [
+                0.4984018152125243,
+                0.5006921847874757
+              ],
+              "clusters": 500000,
+              "mean": 0.499547,
+              "method": "normal interval on independent seed-cluster means; descriptive for small samples"
+            },
+            "win_rate_all_encounters": 0.499547,
+            "win_rate_decisive_only": 0.499547,
+            "wins": 499547
+          }
+        ],
+        "encounters": 1000000,
+        "name": "symmetric_swords",
+        "outcome_rates": {
+          "draw": 0.0,
+          "timeout": 0.0,
+          "unresolved": 0.0,
+          "victory": 1.0
+        },
+        "outcomes": {
+          "draw": 0,
+          "timeout": 0,
+          "unresolved": 0,
+          "victory": 1000000
+        },
+        "rounds": {
+          "histogram": {
+            "3": 795565,
+            "4": 185443,
+            "5": 17832,
+            "6": 1112,
+            "7": 45,
+            "8": 3
+          },
+          "mean": 3.224638,
+          "median": 3.0
+        },
+        "termination_reasons": {
+          "incapacitation": 1000000
+        },
+        "traces": []
+      }
+    ],
+    "performance": {
+      "checkpoint_wait_seconds": 201.2674162999174,
+      "compute_seconds": 164.55213960008405,
+      "encounters": 1000000,
+      "encounters_per_compute_second": 6077.101169455042,
+      "encounters_per_wall_second": 2733.588141672106,
+      "wall_seconds": 365.81955590000143,
+      "worker_memory": {
+        "peak_working_set_bytes": 24879104,
+        "private_commit_bytes": 14786560,
+        "process_peak_commit_bytes": 14839808
+      }
+    },
+    "provenance": {
+      "canon": {
+        "blobs": {
+          "00_Mystaria_Canon_Index.md": "0fd26d3694bac6eb5c1b103c76bf10c271046d30",
+          "01_World_and_Shimmer.md": "1c3692d474767cfee4731b18538b054c5e1d1cb0",
+          "09_Equipment_and_Economy.md": "d73fd15fdd914a48d1e074ebcd6f50228c13038a",
+          "10_Canon_Changelog.md": "062df0c7de9d6307c37c1b2dbaf7dd595540ca50",
+          "22_Combat_Endurance_and_Shimmer_Guard.md": "4ecca27d953dba6a989e138239d6f097c8904f9e",
+          "25_Melee_Weapon_Catalogue_DRAFT.md": "51406f99cfb9fb9e6ec0f5acce9ac134687b5f98",
+          "29_Physical_Shield_Profiles.md": "2f320974e83a0f65dc5457a9fb3dcda16474a554",
+          "35_Magical_Media_and_Contests.md": "338df23682591bb171914e3829c1314a59a9cb08",
+          "36_Weapon_Enchantments.md": "f385b085ff396f2afaeaaf9b5d25c07243afcbb9",
+          "AGENTS.md": "d04aaca5ab331402bb85f9b422fcd9dea56bdf31"
+        },
+        "commit": "9c463417fca0c71f23554df568c2e332be762293",
+        "ref_observed": "main",
+        "repository": "MyStalker/mystaria-codex",
+        "retrieved": "2026-11-19"
+      },
+      "experimental_configuration": [
+        {
+          "assumptions": {
+            "form_injury": "base_impact_test",
+            "initiative_refresh": "fixed_initial",
+            "movement_action_cost": 0,
+            "weapon_handling": "halt_on_shortfall"
+          },
+          "fixture_fields": "movement_tiles; supplied effective sheet attributes/bonuses; armor mobility/support; enchantment cost/activation and slot eligibility",
+          "name": "symmetric_swords"
+        }
+      ],
+      "interpretations": [
+        "collinear open grid; no terrain or rear weak points",
+        "first incoming melee attempt consumes the chosen prepared Parry trigger regardless of outcome",
+        "Parry PP expires at end of next own turn; refresh uses maximum",
+        "no automatic ordinary offhand or reach Pressure; only named supported sources",
+        "remaining initiative ties use a fixed seeded DM coin; side-pairs reverse that tie decision",
+        "no auto-draw or forced winner on round limit; missing required procedure yields unresolved",
+        "body contacts only for elemental delivery; shield heat transmission unsupported",
+        "per-weapon effect duration is five own turns under explicit activation timing policy"
+      ],
+      "model": "warrior_duel_v1",
+      "output_schema": 1,
+      "python": "3.15.2",
+      "rules_status": "CONDITIONAL EXPERIMENT; final weapon-form injuries and listed policies are not approved canon"
+    },
+    "resolved_configuration": {
+      "experiment_type": "warrior_duel_v1",
+      "matchups": [
+        {
+          "assumptions": {
+            "form_injury": "base_impact_test",
+            "initiative_refresh": "fixed_initial",
+            "movement_action_cost": 0,
+            "weapon_handling": "halt_on_shortfall"
+          },
+          "combatants": [
+            {
+              "armor": null,
+              "attributes": {
+                "dex": 30,
+                "end": 32,
+                "int": 18,
+                "spd": 30,
+                "str": 40
+              },
+              "hero": true,
+              "level": 10,
+              "movement_tiles": 5,
+              "name": "A",
+              "offhand": null,
+              "player_character": false,
+              "shield": null,
+              "strategy": "aggressive",
+              "weapon": {
+                "enchantments": [],
+                "id": "arming_sword",
+                "material": "boughsteel",
+                "quality": 2
+              }
+            },
+            {
+              "armor": null,
+              "attributes": {
+                "dex": 30,
+                "end": 32,
+                "int": 18,
+                "spd": 30,
+                "str": 40
+              },
+              "hero": true,
+              "level": 10,
+              "movement_tiles": 5,
+              "name": "B",
+              "offhand": null,
+              "player_character": false,
+              "shield": null,
+              "strategy": "aggressive",
+              "weapon": {
+                "enchantments": [],
+                "id": "arming_sword",
+                "material": "boughsteel",
+                "quality": 2
+              }
+            }
+          ],
+          "max_rounds": 100,
+          "name": "symmetric_swords",
+          "starting_distance": 5,
+          "swap_sides": true
+        }
+      ],
+      "schema_version": 1,
+      "seed": 42,
+      "trace_trials": 0,
+      "trials": 1000000
+    },
+    "ruleset": "physical-pilot-2026-11-19/duel-1",
+    "sampler": "sha256-semantic-event-rejection-d20-v1",
+    "simulation_sha256": "81439f1e8853706089d35c5e1d80e545dcbb372f6f2ceb99dd834bd5b9e8e6b5"
+  },
+  "cancellation_verified": true,
+  "adapter_restart_persistence_verified": true
+}

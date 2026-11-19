@@ -1,0 +1,18 @@
+{
+  "repository": "MyStalker/mystaria-codex",
+  "ref_observed": "main",
+  "commit": "9c463417fca0c71f23554df568c2e332be762293",
+  "retrieved": "2026-11-19",
+  "blobs": {
+    "00_Mystaria_Canon_Index.md": "0fd26d3694bac6eb5c1b103c76bf10c271046d30",
+    "10_Canon_Changelog.md": "062df0c7de9d6307c37c1b2dbaf7dd595540ca50",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "4ecca27d953dba6a989e138239d6f097c8904f9e",
+    "09_Equipment_and_Economy.md": "d73fd15fdd914a48d1e074ebcd6f50228c13038a",
+    "36_Weapon_Enchantments.md": "f385b085ff396f2afaeaaf9b5d25c07243afcbb9",
+    "AGENTS.md": "d04aaca5ab331402bb85f9b422fcd9dea56bdf31",
+    "25_Melee_Weapon_Catalogue_DRAFT.md": "51406f99cfb9fb9e6ec0f5acce9ac134687b5f98",
+    "29_Physical_Shield_Profiles.md": "2f320974e83a0f65dc5457a9fb3dcda16474a554",
+    "01_World_and_Shimmer.md": "1c3692d474767cfee4731b18538b054c5e1d1cb0",
+    "35_Magical_Media_and_Contests.md": "338df23682591bb171914e3829c1314a59a9cb08"
+  }
+}

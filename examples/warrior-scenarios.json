@@ -1,0 +1,553 @@
+{
+  "experiment_type": "warrior_duel_v1",
+  "schema_version": 1,
+  "seed": 42,
+  "trials": 2000,
+  "trace_trials": 0,
+  "matchups": [
+    {
+      "name": "enchanted_sword_vs_shield",
+      "combatants": [
+        {
+          "name": "A",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "full",
+                "slots": 2,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive"
+        },
+        {
+          "name": "B",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "balanced",
+          "shield": {
+            "class": "medium",
+            "material": "boughsteel",
+            "quality": 2
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test",
+        "fire_tick": "end_target_turn_test"
+      }
+    },
+    {
+      "name": "sword_vs_heavy",
+      "combatants": [
+        {
+          "name": "A",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "full",
+                "slots": 2,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive"
+        },
+        {
+          "name": "Heavy",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "maul",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "heavy"
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test",
+        "fire_tick": "end_target_turn_test"
+      }
+    },
+    {
+      "name": "sword_vs_reach",
+      "combatants": [
+        {
+          "name": "A",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "full",
+                "slots": 2,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive"
+        },
+        {
+          "name": "Reach",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "greatsword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "reach"
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test",
+        "fire_tick": "end_target_turn_test"
+      }
+    },
+    {
+      "name": "dual_vs_shield",
+      "combatants": [
+        {
+          "name": "A",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2,
+            "enchantments": [
+              {
+                "id": "mantis_blade",
+                "mode": "full",
+                "slots": 2,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "dual",
+          "offhand": {
+            "id": "dagger",
+            "material": "boughsteel",
+            "quality": 2
+          }
+        },
+        {
+          "name": "B",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "balanced",
+          "shield": {
+            "class": "medium",
+            "material": "boughsteel",
+            "quality": 2
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test",
+        "fire_tick": "end_target_turn_test"
+      }
+    },
+    {
+      "name": "fire_vs_sword",
+      "combatants": [
+        {
+          "name": "A",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2,
+            "enchantments": [
+              {
+                "id": "burning_edge",
+                "mode": "full",
+                "slots": 1,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2,
+                "fuel_available": true
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive"
+        },
+        {
+          "name": "B",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "balanced"
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test",
+        "fire_tick": "end_target_turn_test"
+      }
+    },
+    {
+      "name": "armored_generalists",
+      "combatants": [
+        {
+          "name": "A",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "full",
+                "slots": 2,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "armor": {
+            "class": "light",
+            "material": "boughsteel",
+            "quality": 1,
+            "fixture_speed_multiplier": 0.9,
+            "fixture_str_requirement": 15
+          }
+        },
+        {
+          "name": "B",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "balanced",
+          "shield": {
+            "class": "medium",
+            "material": "boughsteel",
+            "quality": 2
+          },
+          "armor": {
+            "class": "light",
+            "material": "boughsteel",
+            "quality": 1,
+            "fixture_speed_multiplier": 0.9,
+            "fixture_str_requirement": 15
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test",
+        "fire_tick": "end_target_turn_test"
+      }
+    },
+    {
+      "name": "mobile_vs_defensive",
+      "combatants": [
+        {
+          "name": "A",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2,
+            "enchantments": [
+              {
+                "id": "berserker",
+                "mode": "full",
+                "slots": 2,
+                "fixture_mp_cost": 3,
+                "leywell_mp": 20,
+                "leywell_tier": 2
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "mobile"
+        },
+        {
+          "name": "B",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 2
+          },
+          "movement_tiles": 5,
+          "strategy": "defensive",
+          "shield": {
+            "class": "medium",
+            "material": "boughsteel",
+            "quality": 2
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test",
+        "fire_tick": "end_target_turn_test"
+      }
+    }
+  ]
+}
