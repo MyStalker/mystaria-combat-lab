@@ -1,0 +1,190 @@
+{
+  "experiment_type": "spatial_resolution_v1",
+  "schema_version": 1,
+  "seed": 42,
+  "trials": 1,
+  "entities": [
+    {
+      "id": "attacker",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "facing": [
+        -1,
+        0
+      ],
+      "sheet": {
+        "name": "attacker",
+        "level": 10,
+        "attributes": {
+          "str": 20,
+          "dex": 30,
+          "end": 32,
+          "int": 40,
+          "spd": 30
+        },
+        "hero": true,
+        "weapon": {
+          "id": "arming_sword",
+          "material": "boughsteel",
+          "quality": 2,
+          "fixture_slot_capacity": 2
+        },
+        "movement_tiles": 5,
+        "strategy": "aggressive"
+      },
+      "attack_range": 100,
+      "extra_mr": 0,
+      "guard_available": true,
+      "net_pressure": 0,
+      "caster": {
+        "discipline": "pyromancy",
+        "qualification": "effective_sheet_fixture",
+        "source_profile": "ordinary_mana_generating_fixture",
+        "natural_end": 32,
+        "equipment_soul_strain": 0,
+        "initial_mp": 28,
+        "implements": [
+          {
+            "quality": 2,
+            "tuning": {
+              "offense": 0,
+              "defense": 0,
+              "utility": 0,
+              "mana_efficiency": 0,
+              "reservoir": 0,
+              "reach": 0,
+              "soul_strain": 0
+            },
+            "medium": "flame",
+            "medium_units": 20,
+            "fixture_medium_capacity": 20,
+            "fixture_capacity_by_level": [
+              0,
+              6,
+              20,
+              60,
+              180,
+              540
+            ]
+          }
+        ],
+        "loose_medium_units": 8,
+        "spell_reach_tiles": 5,
+        "strategy": "aggressive",
+        "defensive_response": "ward",
+        "fallback": "weapon",
+        "mp_reserve": 4,
+        "training": {
+          "status": "effective_sheet_fixture",
+          "sp_invested": 0
+        }
+      }
+    },
+    {
+      "id": "target",
+      "position": [
+        45,
+        0,
+        0
+      ],
+      "facing": [
+        -1,
+        0
+      ],
+      "sheet": {
+        "name": "target",
+        "level": 10,
+        "attributes": {
+          "str": 40,
+          "dex": 30,
+          "end": 32,
+          "int": 18,
+          "spd": 30
+        },
+        "hero": true,
+        "weapon": {
+          "id": "arming_sword",
+          "material": "boughsteel",
+          "quality": 2,
+          "fixture_slot_capacity": 2
+        },
+        "movement_tiles": 5,
+        "strategy": "aggressive"
+      },
+      "attack_range": 100,
+      "extra_mr": 0,
+      "guard_available": true,
+      "net_pressure": 0
+    }
+  ],
+  "events": [
+    {
+      "kind": "attack",
+      "actor": "attacker",
+      "target": "target",
+      "delivery": "spell",
+      "power": 1200,
+      "form": "slashing",
+      "damage": "delivery_only",
+      "origin": "medium",
+      "attack_range": 100,
+      "perceive_target": true,
+      "placement_legal": true,
+      "visible": true,
+      "targets": [
+        {
+          "id": "target",
+          "roll": 8,
+          "ordinary_category": 2
+        }
+      ],
+      "medium": "flame",
+      "implement_index": 0,
+      "actions": 1,
+      "mixed": false,
+      "mana_rounding": "ceil_test"
+    }
+  ],
+  "barriers": [
+    {
+      "id": "old_wall",
+      "classification": "magical",
+      "defense_power": 1000,
+      "wounds": 0,
+      "max_wounds": 3,
+      "cover": 1,
+      "material": "ice",
+      "center": [
+        25,
+        0,
+        0
+      ],
+      "normal": [
+        1,
+        0
+      ],
+      "half_width": 2,
+      "half_height": 2
+    }
+  ],
+  "media": [
+    {
+      "id": "flame",
+      "position": [
+        40,
+        0,
+        0
+      ],
+      "perceived": true,
+      "eligible": true,
+      "remote_capable": true,
+      "units": 1
+    }
+  ],
+  "shield_damage_policy": "piercing_blunt_test",
+  "ceramic_conflict_policy": "preserve_material",
+  "energy_to_solid_policy": "physical_thresholds_test"
+}

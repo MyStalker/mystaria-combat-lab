@@ -51,40 +51,889 @@
         "caster_duel_v1",
         "caster_vs_warrior_v1",
         "elemental_coefficient_study_v1",
-        "spellcasting_resource_study_v1"
+        "spellcasting_resource_study_v1",
+        "spatial_resolution_v1"
       ]
     },
     "configuration": {
-      "type": "object",
-      "properties": {
-        "schema_version": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 2,
-          "description": "Duel schema 1; opt-in elemental schema 2 for magic experiment types."
-        },
-        "matchups": {
-          "type": "array",
-          "minItems": 1,
-          "maxItems": 16,
-          "items": {
-            "type": "object",
-            "additionalProperties": true
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2,
+              "description": "Duel schema 1; opt-in elemental schema 2 for magic experiment types."
+            },
+            "matchups": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 16,
+              "items": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "Each: name, two combatants, starting_distance, max_rounds, swap_sides, assumptions; magic types also require explicit magic policies, caster resources and magic_defense fixtures. Optional targeting-v1 requires precision-1 or newer. Optional per-caster pyromancy flame-1 fields and exact-zero typed-SR MR weight require a flame-1 worker; see docs/THREE_FLAME_PYROMANCY.md and schemas/pyromancy-v1.schema.json. See docs/PRECISION_TARGETING.md, schemas/targeting-v1.schema.json and docs/MAGIC_EXPERIMENTS.md."
+            },
+            "trace_trials": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2,
+              "description": "Optional bounded debug traces per matchup."
+            }
           },
-          "description": "Each: name, two combatants, starting_distance, max_rounds, swap_sides, assumptions; magic types also require explicit magic policies, caster resources and magic_defense fixtures. Optional targeting-v1 requires precision-1 or newer. Optional per-caster pyromancy flame-1 fields and exact-zero typed-SR MR weight require a flame-1 worker; see docs/THREE_FLAME_PYROMANCY.md and schemas/pyromancy-v1.schema.json. See docs/PRECISION_TARGETING.md, schemas/targeting-v1.schema.json and docs/MAGIC_EXPERIMENTS.md."
+          "required": [
+            "schema_version",
+            "matchups"
+          ],
+          "additionalProperties": false
         },
-        "trace_trials": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 2,
-          "description": "Optional bounded debug traces per matchup."
+        {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "enum": [
+                1
+              ]
+            },
+            "entities": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "position": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": -1000000.0,
+                      "maximum": 1000000.0
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "facing": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "sheet": {
+                    "type": "object"
+                  },
+                  "caster": {
+                    "type": "object"
+                  },
+                  "attack_range": {
+                    "type": "number",
+                    "minimum": 0.001,
+                    "maximum": 1000000.0
+                  },
+                  "extra_mr": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10000
+                  },
+                  "guard_available": {
+                    "type": "boolean"
+                  },
+                  "net_pressure": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000
+                  },
+                  "shield_arc_degrees": {
+                    "type": "number",
+                    "minimum": 0.001,
+                    "maximum": 360
+                  },
+                  "may_turn_shield": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "position",
+                  "facing",
+                  "sheet",
+                  "attack_range",
+                  "extra_mr",
+                  "guard_available",
+                  "net_pressure"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 32
+            },
+            "barriers": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "classification": {
+                        "enum": [
+                          "magical"
+                        ]
+                      },
+                      "defense_power": {
+                        "type": "number",
+                        "minimum": 0.001,
+                        "maximum": 1000000000000.0
+                      },
+                      "wounds": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 3
+                      },
+                      "max_wounds": {
+                        "enum": [
+                          3
+                        ]
+                      },
+                      "cover": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 2
+                      },
+                      "material": {
+                        "enum": [
+                          "ice",
+                          "blue_construct",
+                          "green_structure"
+                        ]
+                      },
+                      "center": {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": -1000000.0,
+                          "maximum": 1000000.0
+                        },
+                        "minItems": 3,
+                        "maxItems": 3
+                      },
+                      "normal": {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": -1,
+                          "maximum": 1
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      "half_width": {
+                        "type": "number",
+                        "minimum": 0.001,
+                        "maximum": 1000000.0
+                      },
+                      "half_height": {
+                        "type": "number",
+                        "minimum": 0.001,
+                        "maximum": 1000000.0
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "classification",
+                      "defense_power",
+                      "wounds",
+                      "max_wounds",
+                      "cover",
+                      "material",
+                      "center",
+                      "normal",
+                      "half_width",
+                      "half_height"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "classification": {
+                        "enum": [
+                          "physical"
+                        ]
+                      },
+                      "owner": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "wounds": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 3
+                      },
+                      "max_wounds": {
+                        "enum": [
+                          2,
+                          3
+                        ]
+                      },
+                      "defense_multiplier": {
+                        "type": "number",
+                        "minimum": 0.001,
+                        "maximum": 100
+                      },
+                      "material_policy": {
+                        "enum": [
+                          "equipment_table"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "classification",
+                      "owner",
+                      "wounds",
+                      "max_wounds",
+                      "defense_multiplier",
+                      "material_policy"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "classification": {
+                        "enum": [
+                          "magical_energy"
+                        ]
+                      },
+                      "owner": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "defense_power": {
+                        "type": "number",
+                        "minimum": 0.001,
+                        "maximum": 1000000000000.0
+                      },
+                      "arc_degrees": {
+                        "type": "number",
+                        "minimum": 0.001,
+                        "maximum": 360
+                      },
+                      "expires_after_owner_turns": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 1000
+                      },
+                      "defense_policy": {
+                        "enum": [
+                          "power_subtraction_test"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "classification",
+                      "owner",
+                      "defense_power",
+                      "arc_degrees",
+                      "expires_after_owner_turns",
+                      "defense_policy"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "minItems": 0,
+              "maxItems": 64
+            },
+            "media": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "position": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": -1000000.0,
+                      "maximum": 1000000.0
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "perceived": {
+                    "type": "boolean"
+                  },
+                  "eligible": {
+                    "type": "boolean"
+                  },
+                  "remote_capable": {
+                    "type": "boolean"
+                  },
+                  "units": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100000
+                  }
+                },
+                "required": [
+                  "id",
+                  "position",
+                  "perceived",
+                  "eligible",
+                  "remote_capable",
+                  "units"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 64
+            },
+            "events": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "attack"
+                        ]
+                      },
+                      "actor": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "target": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "delivery": {
+                        "enum": [
+                          "melee",
+                          "ranged",
+                          "spell"
+                        ]
+                      },
+                      "implement_index": {
+                        "type": "integer",
+                        "minimum": -1,
+                        "maximum": 1
+                      },
+                      "actions": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 2
+                      },
+                      "mixed": {
+                        "type": "boolean"
+                      },
+                      "mana_rounding": {
+                        "enum": [
+                          "ceil_test",
+                          "fractional_test"
+                        ]
+                      },
+                      "power": {
+                        "type": "number",
+                        "minimum": 0.001,
+                        "maximum": 1000000000000.0
+                      },
+                      "form": {
+                        "enum": [
+                          "piercing",
+                          "blunt",
+                          "slashing"
+                        ]
+                      },
+                      "damage": {
+                        "enum": [
+                          "physical",
+                          "magical_energy",
+                          "delivery_only"
+                        ]
+                      },
+                      "origin": {
+                        "enum": [
+                          "caster",
+                          "medium"
+                        ]
+                      },
+                      "medium": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "attack_range": {
+                        "type": "number",
+                        "minimum": 0.001,
+                        "maximum": 1000000.0
+                      },
+                      "perceive_target": {
+                        "type": "boolean"
+                      },
+                      "placement_legal": {
+                        "type": "boolean"
+                      },
+                      "visible": {
+                        "type": "boolean"
+                      },
+                      "targets": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "roll": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 20
+                            },
+                            "ordinary_category": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 5
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "roll"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "minItems": 1,
+                        "maxItems": 32
+                      },
+                      "center": {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": -1000000.0,
+                          "maximum": 1000000.0
+                        },
+                        "minItems": 3,
+                        "maxItems": 3
+                      },
+                      "radius": {
+                        "type": "number",
+                        "minimum": 0.001,
+                        "maximum": 1000000.0
+                      },
+                      "threat_speed": {
+                        "type": "number",
+                        "minimum": 0.001,
+                        "maximum": 1000000.0
+                      },
+                      "avoidance": {
+                        "type": "object",
+                        "properties": {
+                          "policy": {
+                            "enum": [
+                              "speed_ratio_d20_test"
+                            ]
+                          },
+                          "partial_score": {
+                            "type": "number",
+                            "minimum": 0.001,
+                            "maximum": 1000000.0
+                          },
+                          "escape_score": {
+                            "type": "number",
+                            "minimum": 0.001,
+                            "maximum": 1000000.0
+                          },
+                          "partial_power_multiplier": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          }
+                        },
+                        "required": [
+                          "policy",
+                          "partial_score",
+                          "escape_score",
+                          "partial_power_multiplier"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "blast": {
+                        "type": "object",
+                        "properties": {
+                          "policy": {
+                            "enum": [
+                              "stop",
+                              "residual_on_break_test",
+                              "wrap_fraction_test"
+                            ]
+                          },
+                          "wrap_fraction": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1
+                          }
+                        },
+                        "required": [
+                          "policy"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "impact_barrier": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "simultaneous_group": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "actor",
+                      "target",
+                      "delivery",
+                      "power",
+                      "form",
+                      "damage",
+                      "origin",
+                      "attack_range",
+                      "perceive_target",
+                      "placement_legal",
+                      "visible",
+                      "targets"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "cast_wall",
+                          "prepare_wall"
+                        ]
+                      },
+                      "actor": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "implement_index": {
+                        "type": "integer",
+                        "minimum": -1,
+                        "maximum": 1
+                      },
+                      "actions": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 2
+                      },
+                      "mixed": {
+                        "type": "boolean"
+                      },
+                      "mana_rounding": {
+                        "enum": [
+                          "ceil_test",
+                          "fractional_test"
+                        ]
+                      },
+                      "spell_policy": {
+                        "type": "object",
+                        "properties": {
+                          "spell_power": {
+                            "enum": [
+                              "int_squared_plus_implement_test"
+                            ]
+                          },
+                          "attribute_power_multiplier": {
+                            "type": "number",
+                            "minimum": 0.01,
+                            "maximum": 10
+                          }
+                        },
+                        "required": [
+                          "spell_power",
+                          "attribute_power_multiplier"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "wall": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "configuration": {
+                            "enum": [
+                              "standard",
+                              "protective"
+                            ]
+                          },
+                          "center": {
+                            "type": "array",
+                            "items": {
+                              "type": "number",
+                              "minimum": -1000000.0,
+                              "maximum": 1000000.0
+                            },
+                            "minItems": 3,
+                            "maxItems": 3
+                          },
+                          "normal": {
+                            "type": "array",
+                            "items": {
+                              "type": "number",
+                              "minimum": -1,
+                              "maximum": 1
+                            },
+                            "minItems": 2,
+                            "maxItems": 2
+                          },
+                          "half_width": {
+                            "type": "number",
+                            "minimum": 0.001,
+                            "maximum": 1000000.0
+                          },
+                          "half_height": {
+                            "type": "number",
+                            "minimum": 0.001,
+                            "maximum": 1000000.0
+                          },
+                          "duration_turns": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 1000
+                          },
+                          "placement_legal": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "configuration",
+                          "center",
+                          "normal",
+                          "half_width",
+                          "half_height",
+                          "duration_turns",
+                          "placement_legal"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "qualified": {
+                        "type": "boolean"
+                      },
+                      "trigger": {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "enum": [
+                              "next_attack_by",
+                              "next_attack_against"
+                            ]
+                          },
+                          "entity": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "entity"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "face_threat": {
+                        "type": "boolean"
+                      },
+                      "offset": {
+                        "type": "number",
+                        "minimum": 0.001,
+                        "maximum": 100000.0
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "actor",
+                      "implement_index",
+                      "actions",
+                      "mixed",
+                      "mana_rounding",
+                      "spell_policy",
+                      "wall",
+                      "qualified"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "start_turn"
+                        ]
+                      },
+                      "actor": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "actor"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "move"
+                        ]
+                      },
+                      "actor": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "position": {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": -1000000.0,
+                          "maximum": 1000000.0
+                        },
+                        "minItems": 3,
+                        "maxItems": 3
+                      },
+                      "legal": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "actor",
+                      "position",
+                      "legal"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "face"
+                        ]
+                      },
+                      "actor": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "normal": {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": -1,
+                          "maximum": 1
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      "legal": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "actor",
+                      "normal",
+                      "legal"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 64
+            },
+            "shield_damage_policy": {
+              "enum": [
+                "legacy",
+                "piercing_blunt_test"
+              ]
+            },
+            "ceramic_conflict_policy": {
+              "enum": [
+                "preserve_material",
+                "piercing_overflow_test"
+              ]
+            },
+            "energy_to_solid_policy": {
+              "enum": [
+                "unresolved",
+                "physical_thresholds_test",
+                "absorb_no_wear_test"
+              ]
+            }
+          },
+          "required": [
+            "schema_version",
+            "entities",
+            "barriers",
+            "media",
+            "events",
+            "shield_damage_policy",
+            "ceramic_conflict_policy",
+            "energy_to_solid_policy"
+          ],
+          "additionalProperties": false
         }
-      },
-      "required": [
-        "schema_version",
-        "matchups"
-      ],
-      "additionalProperties": false
+      ]
     }
   },
   "required": [

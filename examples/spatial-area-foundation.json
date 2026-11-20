@@ -1,0 +1,476 @@
+{
+  "experiment_type": "spatial_resolution_v1",
+  "schema_version": 1,
+  "seed": 42,
+  "trials": 1,
+  "entities": [
+    {
+      "id": "attacker",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "facing": [
+        -1,
+        0
+      ],
+      "sheet": {
+        "name": "attacker",
+        "level": 10,
+        "attributes": {
+          "str": 20,
+          "dex": 30,
+          "end": 32,
+          "int": 40,
+          "spd": 30
+        },
+        "hero": true,
+        "weapon": {
+          "id": "arming_sword",
+          "material": "boughsteel",
+          "quality": 2,
+          "fixture_slot_capacity": 2
+        },
+        "movement_tiles": 5,
+        "strategy": "aggressive"
+      },
+      "attack_range": 100,
+      "extra_mr": 0,
+      "guard_available": true,
+      "net_pressure": 0,
+      "caster": {
+        "discipline": "pyromancy",
+        "qualification": "effective_sheet_fixture",
+        "source_profile": "ordinary_mana_generating_fixture",
+        "natural_end": 32,
+        "equipment_soul_strain": 0,
+        "initial_mp": 28,
+        "implements": [
+          {
+            "quality": 2,
+            "tuning": {
+              "offense": 0,
+              "defense": 0,
+              "utility": 0,
+              "mana_efficiency": 0,
+              "reservoir": 0,
+              "reach": 0,
+              "soul_strain": 0
+            },
+            "medium": "flame",
+            "medium_units": 20,
+            "fixture_medium_capacity": 20,
+            "fixture_capacity_by_level": [
+              0,
+              6,
+              20,
+              60,
+              180,
+              540
+            ]
+          }
+        ],
+        "loose_medium_units": 8,
+        "spell_reach_tiles": 5,
+        "strategy": "aggressive",
+        "defensive_response": "ward",
+        "fallback": "weapon",
+        "mp_reserve": 4,
+        "training": {
+          "status": "effective_sheet_fixture",
+          "sp_invested": 0
+        }
+      }
+    },
+    {
+      "id": "wake",
+      "position": [
+        15,
+        4,
+        0
+      ],
+      "facing": [
+        -1,
+        0
+      ],
+      "sheet": {
+        "name": "wake",
+        "level": 10,
+        "attributes": {
+          "str": 20,
+          "dex": 30,
+          "end": 32,
+          "int": 18,
+          "spd": 30
+        },
+        "hero": true,
+        "weapon": {
+          "id": "arming_sword",
+          "material": "boughsteel",
+          "quality": 2,
+          "fixture_slot_capacity": 2
+        },
+        "movement_tiles": 5,
+        "strategy": "aggressive"
+      },
+      "attack_range": 100,
+      "extra_mr": 0,
+      "guard_available": true,
+      "net_pressure": 0,
+      "caster": {
+        "discipline": "wakecraft",
+        "qualification": "effective_sheet_fixture",
+        "source_profile": "ordinary_mana_generating_fixture",
+        "natural_end": 32,
+        "equipment_soul_strain": 0,
+        "initial_mp": 28,
+        "implements": [
+          {
+            "quality": 1,
+            "tuning": {
+              "offense": 0,
+              "defense": 0,
+              "utility": 0,
+              "mana_efficiency": 0,
+              "reservoir": 0,
+              "reach": 0,
+              "soul_strain": 0
+            },
+            "medium": "liquid_water",
+            "medium_units": 6,
+            "fixture_medium_capacity": 6,
+            "fixture_capacity_by_level": [
+              0,
+              6,
+              20,
+              60,
+              180,
+              540
+            ]
+          }
+        ],
+        "loose_medium_units": 8,
+        "spell_reach_tiles": 5,
+        "strategy": "aggressive",
+        "defensive_response": "ward",
+        "fallback": "weapon",
+        "mp_reserve": 4,
+        "training": {
+          "status": "effective_sheet_fixture",
+          "sp_invested": 0
+        }
+      }
+    },
+    {
+      "id": "guard",
+      "position": [
+        10,
+        8,
+        0
+      ],
+      "facing": [
+        0,
+        1
+      ],
+      "sheet": {
+        "name": "guard",
+        "level": 10,
+        "attributes": {
+          "str": 40,
+          "dex": 30,
+          "end": 32,
+          "int": 18,
+          "spd": 30
+        },
+        "hero": true,
+        "weapon": {
+          "id": "arming_sword",
+          "material": "boughsteel",
+          "quality": 2,
+          "fixture_slot_capacity": 2
+        },
+        "movement_tiles": 5,
+        "strategy": "aggressive",
+        "shield": {
+          "class": "medium",
+          "quality": 2,
+          "material": "boughsteel"
+        }
+      },
+      "attack_range": 100,
+      "extra_mr": 0,
+      "guard_available": true,
+      "net_pressure": 0,
+      "shield_arc_degrees": 90,
+      "may_turn_shield": true
+    },
+    {
+      "id": "full",
+      "position": [
+        8,
+        0,
+        0
+      ],
+      "facing": [
+        -1,
+        0
+      ],
+      "sheet": {
+        "name": "full",
+        "level": 10,
+        "attributes": {
+          "str": 40,
+          "dex": 30,
+          "end": 32,
+          "int": 18,
+          "spd": 30
+        },
+        "hero": true,
+        "weapon": {
+          "id": "arming_sword",
+          "material": "boughsteel",
+          "quality": 2,
+          "fixture_slot_capacity": 2
+        },
+        "movement_tiles": 5,
+        "strategy": "aggressive"
+      },
+      "attack_range": 100,
+      "extra_mr": 0,
+      "guard_available": true,
+      "net_pressure": 0
+    },
+    {
+      "id": "partial",
+      "position": [
+        10,
+        4,
+        0
+      ],
+      "facing": [
+        -1,
+        0
+      ],
+      "sheet": {
+        "name": "partial",
+        "level": 10,
+        "attributes": {
+          "str": 40,
+          "dex": 30,
+          "end": 32,
+          "int": 18,
+          "spd": 30
+        },
+        "hero": true,
+        "weapon": {
+          "id": "arming_sword",
+          "material": "boughsteel",
+          "quality": 2,
+          "fixture_slot_capacity": 2
+        },
+        "movement_tiles": 5,
+        "strategy": "aggressive"
+      },
+      "attack_range": 100,
+      "extra_mr": 0,
+      "guard_available": true,
+      "net_pressure": 0
+    },
+    {
+      "id": "escaped",
+      "position": [
+        15,
+        -2,
+        0
+      ],
+      "facing": [
+        -1,
+        0
+      ],
+      "sheet": {
+        "name": "escaped",
+        "level": 10,
+        "attributes": {
+          "str": 40,
+          "dex": 30,
+          "end": 32,
+          "int": 18,
+          "spd": 30
+        },
+        "hero": true,
+        "weapon": {
+          "id": "arming_sword",
+          "material": "boughsteel",
+          "quality": 2,
+          "fixture_slot_capacity": 2
+        },
+        "movement_tiles": 5,
+        "strategy": "aggressive"
+      },
+      "attack_range": 100,
+      "extra_mr": 0,
+      "guard_available": true,
+      "net_pressure": 0
+    },
+    {
+      "id": "guarded",
+      "position": [
+        15,
+        0,
+        0
+      ],
+      "facing": [
+        -1,
+        0
+      ],
+      "sheet": {
+        "name": "guarded",
+        "level": 10,
+        "attributes": {
+          "str": 40,
+          "dex": 30,
+          "end": 32,
+          "int": 18,
+          "spd": 30
+        },
+        "hero": true,
+        "weapon": {
+          "id": "arming_sword",
+          "material": "boughsteel",
+          "quality": 2,
+          "fixture_slot_capacity": 2
+        },
+        "movement_tiles": 5,
+        "strategy": "aggressive"
+      },
+      "attack_range": 100,
+      "extra_mr": 0,
+      "guard_available": true,
+      "net_pressure": 0
+    }
+  ],
+  "events": [
+    {
+      "kind": "prepare_wall",
+      "actor": "wake",
+      "implement_index": 0,
+      "actions": 1,
+      "mixed": false,
+      "mana_rounding": "ceil_test",
+      "qualified": true,
+      "spell_policy": {
+        "spell_power": "int_squared_plus_implement_test",
+        "attribute_power_multiplier": 1
+      },
+      "wall": {
+        "id": "ice",
+        "configuration": "standard",
+        "center": [
+          5,
+          0,
+          0
+        ],
+        "normal": [
+          1,
+          0
+        ],
+        "half_width": 2,
+        "half_height": 2,
+        "duration_turns": 3,
+        "placement_legal": true
+      },
+      "trigger": {
+        "kind": "next_attack_against",
+        "entity": "guarded"
+      },
+      "face_threat": true,
+      "offset": 2
+    },
+    {
+      "kind": "attack",
+      "actor": "attacker",
+      "target": "guarded",
+      "delivery": "spell",
+      "power": 1200,
+      "form": "slashing",
+      "damage": "delivery_only",
+      "origin": "medium",
+      "attack_range": 100,
+      "perceive_target": true,
+      "placement_legal": true,
+      "visible": true,
+      "targets": [
+        {
+          "id": "full",
+          "roll": 1
+        },
+        {
+          "id": "partial",
+          "roll": 8
+        },
+        {
+          "id": "escaped",
+          "roll": 20
+        },
+        {
+          "id": "guarded",
+          "roll": 1
+        },
+        {
+          "id": "guard",
+          "roll": 1
+        }
+      ],
+      "implement_index": 0,
+      "actions": 1,
+      "mixed": false,
+      "mana_rounding": "ceil_test",
+      "medium": "flame",
+      "center": [
+        10,
+        0,
+        0
+      ],
+      "radius": 20,
+      "threat_speed": 37.5,
+      "avoidance": {
+        "policy": "speed_ratio_d20_test",
+        "partial_score": 5,
+        "escape_score": 15,
+        "partial_power_multiplier": 0.3
+      },
+      "blast": {
+        "policy": "stop"
+      }
+    }
+  ],
+  "barriers": [
+    {
+      "id": "held",
+      "classification": "physical",
+      "owner": "guard",
+      "wounds": 0,
+      "max_wounds": 3,
+      "defense_multiplier": 1,
+      "material_policy": "equipment_table"
+    }
+  ],
+  "media": [
+    {
+      "id": "flame",
+      "position": [
+        40,
+        0,
+        0
+      ],
+      "perceived": true,
+      "eligible": true,
+      "remote_capable": true,
+      "units": 2
+    }
+  ],
+  "shield_damage_policy": "piercing_blunt_test",
+  "ceramic_conflict_policy": "preserve_material",
+  "energy_to_solid_policy": "physical_thresholds_test"
+}

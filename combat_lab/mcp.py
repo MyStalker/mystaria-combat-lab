@@ -10,6 +10,7 @@ from . import VERSION, store
 from .engine import CATEGORIES, MAX_TRIALS, canonical
 from .experiments import total_trials
 from .magic_schema import TYPES as MAGIC_TYPES
+from .spatial_schema import TYPE as SPATIAL_TYPE, CONFIG as SPATIAL_CONFIG
 
 PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE = 262144  # bounded space for 16 fully declared magic configurations
@@ -75,11 +76,27 @@ _submit_schema["properties"] = dict(FIELDS, **{
         "required": ["schema_version", "matchups"], "additionalProperties": False}
 })
 _submit_schema["required"] = ["experiment_id", "seed", "trials"]
+_submit_schema["properties"]["experiment_type"]["enum"].append(SPATIAL_TYPE)
+_submit_schema["properties"]["configuration"] = {"oneOf": [
+    _submit_schema["properties"]["configuration"], SPATIAL_CONFIG]}
+TOOLS["submit_experiment"]["description"] += (
+    " spatial_resolution_v1 is an opt-in deterministic spatial script (trials must be 1), "
+    "requiring a spatial-1 worker; see docs/SPATIAL_COMBAT.md. It does not run a matchup batch.")
 
 
 def validate(name, args):
     if name == "submit_experiment" and isinstance(args, dict):
         mode = args.get("experiment_type", "attack_comparison_v1")
+        if mode == SPATIAL_TYPE:
+            from .spatial_schema import validate as validate_spatial, check, CONFIG
+            from .duel_schema import obj
+            obj(args, ("experiment_id", "seed", "trials", "experiment_type", "configuration"),
+                ("experiment_id", "seed", "trials", "experiment_type", "configuration"))
+            check(args["configuration"], CONFIG)
+            validate_spatial({"experiment_type": mode, "seed": args["seed"], "trials": args["trials"], **args["configuration"]})
+            if not isinstance(args["experiment_id"], str) or len(args["experiment_id"]) > 36:
+                raise ValueError("experiment_id must be a UUID string")
+            return str(UUID(args["experiment_id"]))
         if mode in ("warrior_duel_v1", *MAGIC_TYPES):
             from copy import deepcopy
             from .duel_schema import validate as validate_duel, obj
@@ -117,7 +134,7 @@ def call(db, name, args):
         raise ValueError("Unknown tool")
     experiment_id = validate(name, args)
     if name == "submit_experiment":
-        if args.get("experiment_type") in ("warrior_duel_v1", *MAGIC_TYPES):
+        if args.get("experiment_type") in ("warrior_duel_v1", *MAGIC_TYPES, SPATIAL_TYPE):
             spec = {"experiment_type": args["experiment_type"], "seed": args["seed"], "trials": args["trials"], **args["configuration"]}
         else:
             spec = {key: val for key, val in args.items() if key not in ("experiment_id", "experiment_type")}

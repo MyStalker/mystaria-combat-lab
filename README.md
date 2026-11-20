@@ -1,5 +1,15 @@
 # Mystaria Combat Lab
 
+## Spatial shield foundation — 0.7.0 review
+
+Opt-in `spatial_resolution_v1` adds deterministic Ice Wall, held-shield contact,
+remote spell origins, prepared deployment and independently resolved area
+exposure. It requires a **spatial-1** worker and `trials: 1`. Existing duel modes
+retain their behavior. This is a scripted foundation, not autonomous group
+balance simulation. See [mechanics, policies and limitations](docs/SPATIAL_COMBAT.md)
+and [minimal verification](docs/SPATIAL_VERIFICATION.md). No balance experiments
+or live deployment are part of this upgrade.
+
 ## Three-flame Pyromancy default (0.6.0 / flame-1)
 
 The optional experimental three-flame extension supports Ordinary, Blue, White

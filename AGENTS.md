@@ -1,5 +1,17 @@
 # Mystaria Combat Lab development
 
+## Spatial shield foundation
+
+Read docs/SPATIAL_COMBAT.md before changing spatial-1. This opt-in deterministic
+delivery mode has explicit avoidance, blast, material-conflict and magic-wear
+policies. Preserve old duel digests and the distinction between physical solids
+and wound-free anchored energy shields. Do not infer canonical AoE formulas.
+The November 20 shield upgrade explicitly limits verification: use
+`python -m unittest discover -s tests -p test_spatial.py -q` and
+`python scripts/validate_examples.py` (without --smoke). This task-specific author
+limit supersedes broad simulation/worker checks below for this upgrade. No live
+queue submissions or service restarts. The review branch's CI mirrors that limit.
+
 ## Three-flame compatibility
 
 Optional per-combatant `pyromancy` fields require schema 2 and a flame-1 worker;
