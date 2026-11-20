@@ -1,5 +1,13 @@
 # Experiment schemas
 
+## Spatial deterministic extension
+
+`spatial-v1.schema.json` is exported from `combat_lab.spatial_schema.SCHEMA`.
+The existing submission schema accepts `spatial_resolution_v1` with `trials: 1`;
+its configuration is a separate strict variant, so old inputs need no migration.
+See [spatial mechanics and limits](../docs/SPATIAL_COMBAT.md). Avoidance, partial
+Power and blast policies are explicit experimental inputs, not canon defaults.
+
 `targeting-v1.schema.json` describes the optional targeting extension for one
 matchup. The strict executable `combat_lab/targeting_schema.py` also enforces
 cross-field semantics and projects through the existing schemas. The extension

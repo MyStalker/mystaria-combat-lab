@@ -4,6 +4,9 @@ from .magic_schema import TYPES as MAGIC_TYPES
 
 
 def _simulate(spec, checkpoint):
+    if spec.get("experiment_type") == "spatial_resolution_v1":
+        from .spatial_engine import simulate as spatial
+        return spatial(spec, checkpoint)
     if spec.get("experiment_type") in MAGIC_TYPES and spec.get("schema_version") == 2:
         from .elemental_batch import simulate as elemental
         return elemental(spec, checkpoint)

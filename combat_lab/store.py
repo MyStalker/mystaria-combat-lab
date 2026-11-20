@@ -53,16 +53,18 @@ def submit(db, job_id, spec):
             raise ValueError("Combat Lab worker is offline")
         if "experiment_type" in spec:
             capability = db.execute("SELECT version FROM worker_capabilities WHERE id = 1").fetchone()
+            if spec.get("experiment_type") == "spatial_resolution_v1" and (capability is None or capability["version"] != "spatial-1"):
+                raise ValueError("Running worker lacks spatial-1. Install the reviewed build after active jobs finish; restart the existing launcher and refresh the plugin.")
             from .pyromancy_schema import present as flame_present
             zero_sr = any(m.get("magic",{}).get("typed_sr",{}).get("mr_weight") == 0 for m in spec.get("matchups",[]))
-            if (flame_present(spec) or zero_sr) and (capability is None or capability["version"] != "flame-1"):
+            if (flame_present(spec) or zero_sr) and (capability is None or capability["version"] not in ("flame-1", "spatial-1")):
                 raise ValueError("Running worker lacks flame-1 for three-flame Pyromancy / exact-zero SR. Finish active jobs and restart the reviewed build through the existing launcher; refresh the existing plugin.")
             from .targeting_schema import present
-            if present(spec) and (capability is None or capability["version"] not in ("precision-1", "flame-1")):
+            if present(spec) and (capability is None or capability["version"] not in ("precision-1", "flame-1", "spatial-1")):
                 raise ValueError("Running worker lacks precision-1. Finish active jobs, then start the reviewed targeting build with the existing launcher; refresh the existing plugin.")
-            if spec.get("schema_version") == 2 and (capability is None or capability["version"] not in ("elemental-2","precision-1","flame-1")):
+            if spec.get("schema_version") == 2 and (capability is None or capability["version"] not in ("elemental-2","precision-1","flame-1","spatial-1")):
                 raise ValueError("Running worker lacks elemental-2. Let active jobs finish, then Stop and Start the existing Combat Lab launcher; refresh the existing plugin.")
-            if capability is None or capability["version"] not in ("magic-1", "elemental-2", "precision-1", "flame-1"):
+            if capability is None or capability["version"] not in ("magic-1", "elemental-2", "precision-1", "flame-1", "spatial-1"):
                 raise ValueError("Running worker predates Combat Speed initiative / magic-1. Stop and Start the existing Combat Lab launcher first.")
         counts = db.execute(
             "SELECT count(*), sum(state IN ('queued', 'running')) FROM jobs"

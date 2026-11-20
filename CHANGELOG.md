@@ -1,5 +1,18 @@
 # Combat Lab changelog
 
+## 0.7.0 — Spatial shield foundation (review branch; not deployed)
+
+- Added opt-in deterministic `spatial_resolution_v1`: physical/magical/energy
+  classification, Ice Wall, one-roll geometric cover, explicit experimental
+  damage-form policies, remote origins, prepared walls and per-target blast exposure.
+- Reused existing sheet, resource, implement, Channel Limit and wound primitives.
+  Kept legacy/magic/elemental/flame duel paths unchanged. Added a spatial-1 worker
+  capability gate, executable/exported schemas and three tiny example scripts.
+- Verification is six bounded assertion groups and JSON/static checks only.
+  No Monte Carlo, matchup analysis, production submissions or deployment.
+- Unapproved avoidance/partial/blast/ceramic-conflict/magic-wear values are explicit
+  policies. Full group AI and elemental lifecycle adapters remain future work.
+
 ## 0.6.0 - Three-flame Pyromancy (default release)
 
 - Add opt-in schema-2 Ordinary/Blue/White/adaptive Pyromancy and source-aware

@@ -1,0 +1,181 @@
+{
+  "experiment_type": "spatial_resolution_v1",
+  "schema_version": 1,
+  "seed": 42,
+  "trials": 1,
+  "entities": [
+    {
+      "id": "wake",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "facing": [
+        -1,
+        0
+      ],
+      "sheet": {
+        "name": "wake",
+        "level": 10,
+        "attributes": {
+          "str": 20,
+          "dex": 30,
+          "end": 32,
+          "int": 18,
+          "spd": 30
+        },
+        "hero": true,
+        "weapon": {
+          "id": "arming_sword",
+          "material": "boughsteel",
+          "quality": 2,
+          "fixture_slot_capacity": 2
+        },
+        "movement_tiles": 5,
+        "strategy": "aggressive"
+      },
+      "attack_range": 100,
+      "extra_mr": 0,
+      "guard_available": true,
+      "net_pressure": 0,
+      "caster": {
+        "discipline": "wakecraft",
+        "qualification": "effective_sheet_fixture",
+        "source_profile": "ordinary_mana_generating_fixture",
+        "natural_end": 32,
+        "equipment_soul_strain": 0,
+        "initial_mp": 28,
+        "implements": [
+          {
+            "quality": 1,
+            "tuning": {
+              "offense": 0,
+              "defense": 0,
+              "utility": 0,
+              "mana_efficiency": 0,
+              "reservoir": 0,
+              "reach": 0,
+              "soul_strain": 0
+            },
+            "medium": "liquid_water",
+            "medium_units": 6,
+            "fixture_medium_capacity": 6,
+            "fixture_capacity_by_level": [
+              0,
+              6,
+              20,
+              60,
+              180,
+              540
+            ]
+          }
+        ],
+        "loose_medium_units": 8,
+        "spell_reach_tiles": 5,
+        "strategy": "aggressive",
+        "defensive_response": "ward",
+        "fallback": "weapon",
+        "mp_reserve": 4,
+        "training": {
+          "status": "effective_sheet_fixture",
+          "sp_invested": 0
+        }
+      }
+    },
+    {
+      "id": "attacker",
+      "position": [
+        10,
+        0,
+        0
+      ],
+      "facing": [
+        -1,
+        0
+      ],
+      "sheet": {
+        "name": "attacker",
+        "level": 10,
+        "attributes": {
+          "str": 40,
+          "dex": 30,
+          "end": 32,
+          "int": 18,
+          "spd": 30
+        },
+        "hero": true,
+        "weapon": {
+          "id": "arming_sword",
+          "material": "boughsteel",
+          "quality": 2,
+          "fixture_slot_capacity": 2
+        },
+        "movement_tiles": 5,
+        "strategy": "aggressive"
+      },
+      "attack_range": 100,
+      "extra_mr": 0,
+      "guard_available": true,
+      "net_pressure": 0
+    }
+  ],
+  "events": [
+    {
+      "kind": "cast_wall",
+      "actor": "wake",
+      "implement_index": 0,
+      "actions": 1,
+      "mixed": false,
+      "mana_rounding": "ceil_test",
+      "qualified": true,
+      "spell_policy": {
+        "spell_power": "int_squared_plus_implement_test",
+        "attribute_power_multiplier": 1
+      },
+      "wall": {
+        "id": "ice",
+        "configuration": "standard",
+        "center": [
+          5,
+          0,
+          0
+        ],
+        "normal": [
+          1,
+          0
+        ],
+        "half_width": 2,
+        "half_height": 2,
+        "duration_turns": 3,
+        "placement_legal": true
+      }
+    },
+    {
+      "kind": "attack",
+      "actor": "attacker",
+      "target": "wake",
+      "delivery": "ranged",
+      "power": 1200,
+      "form": "slashing",
+      "damage": "delivery_only",
+      "origin": "caster",
+      "attack_range": 100,
+      "perceive_target": true,
+      "placement_legal": true,
+      "visible": true,
+      "targets": [
+        {
+          "id": "wake",
+          "roll": 8,
+          "ordinary_category": 2
+        }
+      ]
+    }
+  ],
+  "barriers": [],
+  "media": [],
+  "shield_damage_policy": "piercing_blunt_test",
+  "ceramic_conflict_policy": "preserve_material",
+  "energy_to_solid_policy": "physical_thresholds_test"
+}
