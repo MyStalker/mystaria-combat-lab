@@ -1,0 +1,33 @@
+{
+  "repository": "MyStalker/mystaria-codex",
+  "branch": "main",
+  "commit": "ab443757a496062aa2f101b814eff49d406ff1ec",
+  "retrieved_date": "2026-11-20",
+  "files": [
+    {
+      "path": "00_Mystaria_Canon_Index.md",
+      "blob_sha": "0f1c74af38ee445d7397c1efea7166f33e2149b1"
+    },
+    {
+      "path": "10_Canon_Changelog.md",
+      "blob_sha": "905bb442f54ad67f3b739c90d6641ec24fc31238"
+    },
+    {
+      "path": "35_Magical_Media_and_Contests.md",
+      "blob_sha": "d63f9d8280c4ec6e6973b17db821aebfc972918f"
+    },
+    {
+      "path": "22_Combat_Endurance_and_Shimmer_Guard.md",
+      "blob_sha": "bfbef7549b20d9f0fa81c8c39a9f193692a8d8d4"
+    },
+    {
+      "path": "09_Equipment_and_Economy.md",
+      "blob_sha": "eee0b5eb98a29fb6e10ea661a0fdf1fb2dcb48e2"
+    },
+    {
+      "path": "AGENTS.md",
+      "blob_sha": "d04aaca5ab331402bb85f9b422fcd9dea56bdf31"
+    }
+  ],
+  "scope": "Blue Flame half ordinary Burning approved; bypass, White Flame and typed SR numeric policies remain experimental. Legacy elemental provenance pin retained separately."
+}

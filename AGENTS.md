@@ -1,5 +1,18 @@
 # Mystaria Combat Lab development
 
+## Three-flame compatibility
+
+Optional per-combatant `pyromancy` fields require schema 2 and a flame-1 worker;
+exact-zero typed-SR MR weight requires flame-1 on either magic schema. Read
+docs/THREE_FLAME_PYROMANCY.md. Preserve old untargeted/targeted digests, the END²
+foundation, finite MP/medium, actual shields and independent MR. Only the armor
+share of direct-impact MR may be bypassed under the current experiment. Local
+coverage precedes bypass; square the resulting MR once. Never apply this to SR
+or physical AR. White contributes/refreshes no Fire and does not extinguish it.
+Blue's half buildup is canon; bypass percentages, White and typed SR are not.
+Run scripts/validate_flames.py for protected local MCP/worker verification.
+This is disposable development execution, not live deployment or a restart.
+
 ## Precision targeting compatibility
 
 The targeting-v1 extension is optional on schemas 1 and 2 and requires a

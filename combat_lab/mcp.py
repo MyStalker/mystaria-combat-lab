@@ -70,7 +70,7 @@ _submit_schema["properties"] = dict(FIELDS, **{
         "schema_version": integer(1, 2, "Duel schema 1; opt-in elemental schema 2 for magic experiment types."),
         "matchups": {"type": "array", "minItems": 1, "maxItems": 16,
                      "items": {"type": "object", "additionalProperties": True},
-                     "description": "Each: name, two combatants, starting_distance, max_rounds, swap_sides, assumptions; magic types also require explicit magic policies, caster resources and magic_defense fixtures. Optional targeting-v1 policies and per-combatant location/strategy fixtures require a precision-1 worker. See docs/PRECISION_TARGETING.md, schemas/targeting-v1.schema.json and docs/MAGIC_EXPERIMENTS.md."},
+                     "description": "Each: name, two combatants, starting_distance, max_rounds, swap_sides, assumptions; magic types also require explicit magic policies, caster resources and magic_defense fixtures. Optional targeting-v1 requires precision-1 or newer. Optional per-caster pyromancy flame-1 fields and exact-zero typed-SR MR weight require a flame-1 worker; see docs/THREE_FLAME_PYROMANCY.md and schemas/pyromancy-v1.schema.json. See docs/PRECISION_TARGETING.md, schemas/targeting-v1.schema.json and docs/MAGIC_EXPERIMENTS.md."},
         "trace_trials": integer(0, 2, "Optional bounded debug traces per matchup.")},
         "required": ["schema_version", "matchups"], "additionalProperties": False}
 })

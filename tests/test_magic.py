@@ -488,7 +488,7 @@ class SchemaTests(unittest.TestCase):
                    lambda s:s["matchups"][0]["combatants"][0]["caster"].update(source_profile="moontouched"),
                    lambda s:s["matchups"][0]["combatants"][0]["caster"].update(discipline="lightning"),
                    lambda s:s["matchups"][0]["combatants"][0].update(armor={"class":"heavy","quality":5,"material":"trufula"}),
-                   lambda s:s["matchups"][0]["magic"]["typed_sr"].update(mr_weight=0),
+                   lambda s:s["matchups"][0]["magic"]["typed_sr"].update(mr_weight=-.001),
                    lambda s:s["matchups"][0]["magic"].update(elemental_coefficient=float("nan"))]
         for mutation in mutations:
             s=spec(2); mutation(s)

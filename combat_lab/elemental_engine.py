@@ -322,6 +322,8 @@ class ElementalFighter(MagicFighter):
         self.metric("ar_peak_reduction", max(0, self.acid_peak_loss-self.stats.get("ar_peak_reduction", 0)))
         stages = board.fire_tick()
         wounds = self.receive(stages)
+        if enemy.spec.get("pyromancy"):
+            enemy.metric("burning_wounds", wounds)
         if board.pools["fire"].remaining:
             self.emit({"event": "fire_tick", "cadence": board.pools["fire"].cadence,
                        "injury_stages_requested": stages, "injuries": wounds})
@@ -456,7 +458,16 @@ def cast(actor, enemy, actions, mixed, rng, round_number, log):
     if enemy.board.trapped:
         cat = 0
     selection, available = None, False
-    if targeting.enabled(actor):
+    flame = actor.spec.get("pyromancy")
+    flame_mode, bypass, burning_multiplier = None, 0, 1
+    if flame:
+        from . import pyromancy
+        flame_mode, selection, available = pyromancy.select(actor,enemy,cat,power)
+        bypass, burning_multiplier = pyromancy.profile(flame,flame_mode)
+        actor.metric("flame_"+flame_mode+"_attempts")
+        if selection:
+            cat = shifted(cat,targeting.SHIFTS[selection["kind"]])
+    elif targeting.enabled(actor):
         physical = not energy
         ss = (2 if enemy.spec["shield"]["class"] == "heavy" else 1) if physical and enemy.shield_ready(pressure(enemy,actor)) else 0
         selection, _, available = targeting.select(actor,enemy,cat,power,delivery=mode,
@@ -501,14 +512,17 @@ def cast(actor, enemy, actions, mixed, rng, round_number, log):
         actor.metric("spell_power_delivered", power)
         if mode != "freeze" and (physical or actor.policy["direct_damage"] != "status_only_test"):
             defense = targeting.defense(enemy,actual_target,form if physical else None) if selection else (enemy.attributes()["end"]**2 + (enemy.armor_value()*(1-PENETRATION[form]))**2 if physical else enemy.attributes()["end"]**2+enemy.effective_mr()**2)
+            if flame:
+                defense = enemy.attributes()["end"]**2 + pyromancy.effective_mr(enemy,actual_target,bypass)**2
             stages = injury_stages(power,defense)
             wounds = (targeting.receive_physical(enemy,stages,actual_target) if selection else enemy.receive_physical(stages)) if physical else enemy.receive(stages)
             actor.metric("wounds", wounds)
             actor.metric("spell_wounds", wounds)
         if outcome != "body" and actor.epolicy["shield_status_delivery"] == "unresolved_breakthrough":
             raise Unresolved("elemental_shield_breakthrough_pathway_missing")
-        magnitude = power * actor.policy["elemental_coefficient"] * (2 if mode == "freeze" else 1)
-        actor.deliver(enemy, element, magnitude, f"combatant_{actor.index}:spell:{mode}")
+        magnitude = power * actor.policy["elemental_coefficient"] * (2 if mode == "freeze" else 1) * burning_multiplier
+        if not flame or magnitude > 0 or flame_mode == "ordinary_fire":
+            actor.deliver(enemy, element, magnitude, f"combatant_{actor.index}:spell:{flame_mode or mode}")
         if mode == "freeze":
             converted = enemy.board.convert_water()
             actor.metric("water_to_freeze_magnitude", converted)
@@ -523,6 +537,16 @@ def cast(actor, enemy, actions, mixed, rng, round_number, log):
              "local_ar":targeting.local_ar(enemy,actual_target),"local_mr":targeting.local_mr(enemy,actual_target),
              "category_shift":targeting.SHIFTS[selection["kind"]],"status_mr":actor.targeting_policy["status_mr"]})
     enemy.impact_target = None
+    if flame:
+        prefix = "flame_"+flame_mode+"_"
+        actor.metric(prefix+"hits", int(hit))
+        actor.metric(prefix+"direct_wounds", wounds)
+        actor.metric(prefix+"magnitude", magnitude)
+        actor.metric(prefix+"armor_mr_bypassed", targeting.local_mr(enemy,actual_target)-pyromancy.effective_mr(enemy,actual_target,bypass))
+        log({"event":"flame_choice","actor":actor.index,"round":round_number,"mode":flame_mode,
+             "mr_scope":flame["mr_scope"],"bypass":bypass,"burning_multiplier":burning_multiplier,
+             "effective_impact_mr":pyromancy.effective_mr(enemy,actual_target,bypass),
+             "whole_body_fire_sr":enemy.status_resistance("fire")})
     log({"event": "cast", "actor": actor.index, "round": round_number, "mode": mode,
          "classification": "magical_energy_status" if mode == "freeze" else "physical" if physical else "magical_energy",
          "raw_power": original, "incoming_power": power, "roll": roll, "category": cat, "route": outcome,

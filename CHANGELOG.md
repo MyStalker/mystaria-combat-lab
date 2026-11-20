@@ -1,5 +1,17 @@
 # Combat Lab changelog
 
+## 0.6.0 — Three-flame Pyromancy (review build)
+
+- Add opt-in schema-2 Ordinary/Blue/White/adaptive Pyromancy and source-aware
+  armor MR bypass before the existing squared defense contribution.
+- Preserve ordinary Power, spell pricing, actions, independent MR, shields,
+  wards, precision accuracy, shared Burning cadence and non-Pyromancy behavior.
+- Permit an exact-zero experimental MR contribution to typed SR, retaining END².
+- Add public expected-injury/discounted-Burning decisions, per-mode metrics,
+  strict schemas, fixture generators, regression tests and protected MCP suite.
+- No automatic deployment, old-result rewrite or Mystaria Codex canon update.
+
+
 ## 0.5.0 - 2026-11-20 (review branch)
 
 - Optional targeting-v1 coverage/trajectory fixtures and ordinary/precision AI

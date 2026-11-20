@@ -49,7 +49,8 @@ def defense(enemy, target, form=None):
 
 
 def preview(actor, enemy, target, baseline, power, *, form=None, weapon=False,
-            shield_shift=0, parry_shift=0, element=None, status_factor=0, direct=True):
+            shield_shift=0, parry_shift=0, element=None, status_factor=0, direct=True,
+            mr_bypass=0, flame_forecast=False):
     """Exact 20-face expected current injury, then bounded status utility.
 
     This is a greedy diagnostic policy, not an optimal-combat solver. All
@@ -57,9 +58,13 @@ def preview(actor, enemy, target, baseline, power, *, form=None, weapon=False,
     """
     cat = shifted(baseline, SHIFTS[target["kind"]])
     score = 0
+    flame_body_score = None
     for roll in range(1, 21):
         outcome = route(roll, cat, shield_shift, parry_shift)
         if outcome not in ("body", "shield"):
+            continue
+        if flame_forecast and outcome == "body" and flame_body_score is not None:
+            score += flame_body_score
             continue
         actual = target if outcome == "body" else ORDINARY
         incoming = power * head_multiplier(actual, weapon)
@@ -84,19 +89,28 @@ def preview(actor, enemy, target, baseline, power, *, form=None, weapon=False,
             return p
         p=residual(incoming)
         d = defense(enemy, actual, form)
+        if mr_bypass:
+            from .pyromancy import effective_mr
+            d = enemy.attributes()["end"]**2 + effective_mr(enemy,actual,mr_bypass)**2
         board = getattr(enemy, "board", None)
         frozen=board and (board.severity("ice")=="frozen" or board.severity("ice")=="entombed" and enemy.epolicy["shatter_entombed"]=="include_entombed_test")
         if form and frozen and injury_stages(p,d):
             p=residual(incoming*2)
         injuries = min(enemy.limit-enemy.wounds, injury_stages(p,d)) if direct else 0
         utility = 0
-        if status_factor and element:
+        if flame_forecast:
+            from .pyromancy import burning_utility
+            utility = burning_utility(enemy, p*status_factor, injuries)
+        elif status_factor and element:
             # Existing SR and existing magnitude/Power conversion, no new
             # delivery normalization or covert spell-Power increase.
             sr = max(1,enemy.status_resistance(element))
             current = board.effective(element)/sr if board else 0
             utility = (min(4,current+p*status_factor/sr)-min(4,current))/4
-        score += delivery_chance*(injuries + .1*utility)
+        contribution = delivery_chance*(injuries + (utility if flame_forecast else .1*utility))
+        score += contribution
+        if flame_forecast and outcome == "body":
+            flame_body_score = contribution
     return score/20
 
 

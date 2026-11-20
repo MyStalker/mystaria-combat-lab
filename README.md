@@ -1,5 +1,15 @@
 # Mystaria Combat Lab
 
+## Three-flame Pyromancy development (0.6.0 / flame-1)
+
+The optional experimental three-flame extension supports Ordinary, Blue, White
+and adaptive public-state casting, armor-only MR bypass, independent exact-zero
+typed-SR MR weight and targeting-v1. See
+[configuration, boundaries and deployment](docs/THREE_FLAME_PYROMANCY.md).
+The source is a major-code review; local validation does not mean the connected
+production worker is upgraded. Proposed numerical values are not gameplay canon.
+
+
 Version **0.5.0** adds optional **targeting-v1** to the existing warrior, magic
 and elemental encounter types. See [precision targeting](docs/PRECISION_TARGETING.md)
 and the [controlled Nullporcelain comparison](examples/precision-pyromancer-nullporcelain.json).

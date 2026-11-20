@@ -68,6 +68,9 @@ def validate_policies(p):
 
 
 def validate(spec):
+    from .pyromancy_schema import present as flame_present, validate as flame_validate
+    if flame_present(spec):
+        return flame_validate(spec, validate)
     from .targeting_schema import present, validate as targeting_validate
     if present(spec):
         return targeting_validate(spec, validate)

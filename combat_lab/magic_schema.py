@@ -113,6 +113,9 @@ def caster(value, fighter):
 
 
 def validate(spec):
+    from .pyromancy_schema import present as flame_present, validate as flame_validate
+    if flame_present(spec):
+        return flame_validate(spec, validate)
     from .targeting_schema import present, validate as targeting_validate
     if present(spec):
         return targeting_validate(spec, validate)
@@ -139,7 +142,7 @@ def validate(spec):
         number(policy["elemental_coefficient"], 0, 10, "experimental spell elemental coefficient")
         obj(policy["typed_sr"], ("policy", "mr_weight"), ("policy", "mr_weight"))
         choice(policy["typed_sr"]["policy"], ("end_plus_mr_squared_test", "sum_of_squares_test"), "experimental typed-SR equation")
-        number(policy["typed_sr"]["mr_weight"], .001, 10, "experimental positive MR contribution")
+        number(policy["typed_sr"]["mr_weight"], 0, 10, "experimental nonnegative MR contribution")
         if not isinstance(m["combatants"], list) or len(m["combatants"]) != 2:
             raise ValueError("Each matchup needs two combatants")
         casters = 0

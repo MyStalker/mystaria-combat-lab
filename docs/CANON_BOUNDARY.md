@@ -1,5 +1,15 @@
 # Canon and experimental simulation boundary
 
+## Three-flame Pyromancy / 0.6.0 (review build)
+
+Current canon reference is Mystaria Codex main
+`ab443757a496062aa2f101b814eff49d406ff1ec`; individual retrieved blobs are in
+flame-canon-manifest.json. Blue Flame's half Burning buildup is author-approved.
+Blue/White armor-MR bypass, White's no-Burning mode, typed-SR MR weights and
+public-sheet forecast are conditional experiments, not canonical spell rules.
+Glassweave's approximately 40% caster-victory design goal is not universal parity.
+Existing Ice Stab still delivers Freeze. No Codex file was modified.
+
 ## Precision targeting v1 / 0.5.0 (review branch)
 
 Latest main canon was retrieved for this task in index/changelog/subject order.

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mystaria flame-1 optional Pyromancy combatant extension",
+  "description": "Apply alongside elemental schema 2 and optional targeting-v1. Python validation additionally requires a Pyromancy caster and a flame-1 worker. Bypass, White Flame and numerical typed SR remain experimental.",
+  "type": "object",
+  "required": ["pyromancy"],
+  "properties": {
+    "pyromancy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "strategy", "mr_scope", "evaluation", "knowledge", "blue_mr_bypass", "white_mr_bypass", "blue_burning_multiplier", "white_burning_multiplier"],
+      "properties": {
+        "version": {"const": 1},
+        "strategy": {"enum": ["ordinary_fire", "blue_flame", "white_flame", "adaptive_flame"]},
+        "mr_scope": {"const": "armor_only_test"},
+        "evaluation": {"const": "expected_injury_discounted_burning_test"},
+        "knowledge": {"const": "public_effective_sheet_test"},
+        "blue_mr_bypass": {"type": "number", "minimum": 0, "maximum": 1},
+        "white_mr_bypass": {"type": "number", "minimum": 0, "maximum": 1},
+        "blue_burning_multiplier": {"type": "number", "minimum": 0, "maximum": 1},
+        "white_burning_multiplier": {"const": 0}
+      }
+    }
+  }
+}

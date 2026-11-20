@@ -115,7 +115,8 @@ def main():
     if exported != json.loads(json.dumps(mcp.TOOLS['submit_experiment']['inputSchema'])):
         raise RuntimeError('Exported submission schema differs from MCP discovery')
     examples = {}
-    for path in sorted((ROOT / 'examples').glob('*.json')):
+    paths = sorted((ROOT / 'examples').glob('*.json')) + sorted((ROOT / 'examples/flame-1').glob('*.json'))
+    for path in paths:
         spec = json.loads(path.read_text(encoding='utf-8'))
         mcp.validate('submit_experiment', arguments(spec))
         examples[path.name] = spec
