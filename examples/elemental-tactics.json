@@ -1,0 +1,2699 @@
+{
+  "experiment_type": "spellcasting_resource_study_v1",
+  "schema_version": 2,
+  "seed": 42,
+  "trials": 200,
+  "trace_trials": 0,
+  "matchups": [
+    {
+      "name": "water_only_baseline",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 10,
+          "attributes": {
+            "str": 20,
+            "dex": 30,
+            "end": 32,
+            "int": 40,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 6
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "ice": 1,
+              "lightning": 1,
+              "water": 1,
+              "air": 1,
+              "hex": 1,
+              "acid": 1,
+              "toxic": 1
+            }
+          },
+          "caster": {
+            "discipline": "wakecraft",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 32,
+            "equipment_soul_strain": 0,
+            "initial_mp": 28,
+            "implements": [
+              {
+                "quality": 2,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "liquid_water",
+                "medium_units": 20,
+                "fixture_medium_capacity": 20,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "elemental": {
+            "personal_mp": 0,
+            "wake_tactic": "water_only",
+            "cleanse": true,
+            "strategy": "baseline",
+            "lightning_mode": "at_four",
+            "sharpness_slots": 0
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 6,
+            "enchantments": [
+              {
+                "id": "elemental_edge",
+                "element": "fire",
+                "slots": 2,
+                "mode": "mixed",
+                "fixture_mp_cost": 1,
+                "leywell_mp": 20,
+                "leywell_tier": 2,
+                "medium_kind": "flame",
+                "medium_units": 30
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "ice": 1,
+              "lightning": 1,
+              "water": 1,
+              "air": 1,
+              "hex": 1,
+              "acid": 1,
+              "toxic": 1
+            }
+          },
+          "elemental": {
+            "personal_mp": 20,
+            "wake_tactic": "water_only",
+            "cleanse": false,
+            "strategy": "adaptive",
+            "lightning_mode": "at_four",
+            "sharpness_slots": 0
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test",
+        "fire_tick": "end_target_turn_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      },
+      "elemental_policies": {
+        "event_order": "physical_injury_then_delivery_then_conversion_then_reactions_test",
+        "shield_status_delivery": "residual_body_contact_test",
+        "wake_physical_forms": "water_blunt_ice_piercing_test",
+        "water_conversion_erosion": "clear_water_restore_mr_immediately_test",
+        "hex_disruption": "on_intense_transition_and_hex_reapplication_test",
+        "activation_choice": "scheduled_test",
+        "resistance_feedback": "water_snapshot_air_uneroded_other_current_mr_test",
+        "erosion_rounding": "fractional_test",
+        "ice_movement_rounding": "floor_test",
+        "frozen_magic": "held_implement_casts_test",
+        "struggle": "one_action_once_per_turn_test",
+        "entombed_expiry": "ordinary_three_turn_test",
+        "shatter_entombed": "frozen_only_test",
+        "cleanse_scope": "selected_pool_test",
+        "cleanse_active": "recompute_test",
+        "cleanse_magnitude": "ordinary_offense_pre_defense_test",
+        "cleanse_medium": "one_level_one_aliquot_test",
+        "lightning_delivery": "add_contact_then_discharge_test",
+        "subthreshold_discharge": "retain_test",
+        "shock_duration": "stun_counts_in_three_test",
+        "lightning_stacking": "no_refresh_test",
+        "lightning_interruption": "next_available_action_test",
+        "trapped_defense": "certain_baseline_keep_shield_and_parry_test",
+        "air_order": "add_then_double_test",
+        "air_timing": "after_delivery_test",
+        "air_explosion": "raw_sum_times_four_test",
+        "air_defense": "end_squared_plus_mr_squared_snapshot_before_clear_test",
+        "water_fire": "no_automatic_extinguish_test",
+        "hearthiron_factors": "typed_sr_multiplier_test",
+        "toxic": "tracking_only",
+        "hex": {
+          "policy": "declared_drain_test",
+          "onset": "above_sr_test",
+          "personal_drain": 1,
+          "intense_personal_drain": 2,
+          "leywell_drain_each": 1,
+          "intense_leywell_drain_each": 2,
+          "dry_injury_stages": 1,
+          "dry_every_turns": 2,
+          "drain_order": "personal_then_all_leywells_then_dry_injury_test"
+        },
+        "acid": {
+          "policy": "fraction_of_intact_ar_test",
+          "ar_fraction_at_one": 0.15,
+          "ar_fraction_at_four": 0.3,
+          "recovery": "restore_on_expiry_test"
+        }
+      }
+    },
+    {
+      "name": "water_only_adaptive",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 10,
+          "attributes": {
+            "str": 20,
+            "dex": 30,
+            "end": 32,
+            "int": 40,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 6
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "ice": 1,
+              "lightning": 1,
+              "water": 1,
+              "air": 1,
+              "hex": 1,
+              "acid": 1,
+              "toxic": 1
+            }
+          },
+          "caster": {
+            "discipline": "wakecraft",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 32,
+            "equipment_soul_strain": 0,
+            "initial_mp": 28,
+            "implements": [
+              {
+                "quality": 2,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "liquid_water",
+                "medium_units": 20,
+                "fixture_medium_capacity": 20,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "elemental": {
+            "personal_mp": 0,
+            "wake_tactic": "water_only",
+            "cleanse": true,
+            "strategy": "adaptive",
+            "lightning_mode": "at_four",
+            "sharpness_slots": 0
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 6,
+            "enchantments": [
+              {
+                "id": "elemental_edge",
+                "element": "fire",
+                "slots": 2,
+                "mode": "mixed",
+                "fixture_mp_cost": 1,
+                "leywell_mp": 20,
+                "leywell_tier": 2,
+                "medium_kind": "flame",
+                "medium_units": 30
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "ice": 1,
+              "lightning": 1,
+              "water": 1,
+              "air": 1,
+              "hex": 1,
+              "acid": 1,
+              "toxic": 1
+            }
+          },
+          "elemental": {
+            "personal_mp": 20,
+            "wake_tactic": "water_only",
+            "cleanse": false,
+            "strategy": "adaptive",
+            "lightning_mode": "at_four",
+            "sharpness_slots": 0
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test",
+        "fire_tick": "end_target_turn_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      },
+      "elemental_policies": {
+        "event_order": "physical_injury_then_delivery_then_conversion_then_reactions_test",
+        "shield_status_delivery": "residual_body_contact_test",
+        "wake_physical_forms": "water_blunt_ice_piercing_test",
+        "water_conversion_erosion": "clear_water_restore_mr_immediately_test",
+        "hex_disruption": "on_intense_transition_and_hex_reapplication_test",
+        "activation_choice": "scheduled_test",
+        "resistance_feedback": "water_snapshot_air_uneroded_other_current_mr_test",
+        "erosion_rounding": "fractional_test",
+        "ice_movement_rounding": "floor_test",
+        "frozen_magic": "held_implement_casts_test",
+        "struggle": "one_action_once_per_turn_test",
+        "entombed_expiry": "ordinary_three_turn_test",
+        "shatter_entombed": "frozen_only_test",
+        "cleanse_scope": "selected_pool_test",
+        "cleanse_active": "recompute_test",
+        "cleanse_magnitude": "ordinary_offense_pre_defense_test",
+        "cleanse_medium": "one_level_one_aliquot_test",
+        "lightning_delivery": "add_contact_then_discharge_test",
+        "subthreshold_discharge": "retain_test",
+        "shock_duration": "stun_counts_in_three_test",
+        "lightning_stacking": "no_refresh_test",
+        "lightning_interruption": "next_available_action_test",
+        "trapped_defense": "certain_baseline_keep_shield_and_parry_test",
+        "air_order": "add_then_double_test",
+        "air_timing": "after_delivery_test",
+        "air_explosion": "raw_sum_times_four_test",
+        "air_defense": "end_squared_plus_mr_squared_snapshot_before_clear_test",
+        "water_fire": "no_automatic_extinguish_test",
+        "hearthiron_factors": "typed_sr_multiplier_test",
+        "toxic": "tracking_only",
+        "hex": {
+          "policy": "declared_drain_test",
+          "onset": "above_sr_test",
+          "personal_drain": 1,
+          "intense_personal_drain": 2,
+          "leywell_drain_each": 1,
+          "intense_leywell_drain_each": 2,
+          "dry_injury_stages": 1,
+          "dry_every_turns": 2,
+          "drain_order": "personal_then_all_leywells_then_dry_injury_test"
+        },
+        "acid": {
+          "policy": "fraction_of_intact_ar_test",
+          "ar_fraction_at_one": 0.15,
+          "ar_fraction_at_four": 0.3,
+          "recovery": "restore_on_expiry_test"
+        }
+      },
+      "control": "water_only_baseline"
+    },
+    {
+      "name": "water_to_freeze_baseline",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 10,
+          "attributes": {
+            "str": 20,
+            "dex": 30,
+            "end": 32,
+            "int": 40,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 6
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "ice": 1,
+              "lightning": 1,
+              "water": 1,
+              "air": 1,
+              "hex": 1,
+              "acid": 1,
+              "toxic": 1
+            }
+          },
+          "caster": {
+            "discipline": "wakecraft",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 32,
+            "equipment_soul_strain": 0,
+            "initial_mp": 28,
+            "implements": [
+              {
+                "quality": 2,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "liquid_water",
+                "medium_units": 20,
+                "fixture_medium_capacity": 20,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "elemental": {
+            "personal_mp": 0,
+            "wake_tactic": "water_to_freeze",
+            "cleanse": true,
+            "strategy": "baseline",
+            "lightning_mode": "at_four",
+            "sharpness_slots": 0
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 6,
+            "enchantments": [
+              {
+                "id": "elemental_edge",
+                "element": "fire",
+                "slots": 2,
+                "mode": "mixed",
+                "fixture_mp_cost": 1,
+                "leywell_mp": 20,
+                "leywell_tier": 2,
+                "medium_kind": "flame",
+                "medium_units": 30
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "ice": 1,
+              "lightning": 1,
+              "water": 1,
+              "air": 1,
+              "hex": 1,
+              "acid": 1,
+              "toxic": 1
+            }
+          },
+          "elemental": {
+            "personal_mp": 20,
+            "wake_tactic": "water_only",
+            "cleanse": false,
+            "strategy": "adaptive",
+            "lightning_mode": "at_four",
+            "sharpness_slots": 0
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test",
+        "fire_tick": "end_target_turn_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      },
+      "elemental_policies": {
+        "event_order": "physical_injury_then_delivery_then_conversion_then_reactions_test",
+        "shield_status_delivery": "residual_body_contact_test",
+        "wake_physical_forms": "water_blunt_ice_piercing_test",
+        "water_conversion_erosion": "clear_water_restore_mr_immediately_test",
+        "hex_disruption": "on_intense_transition_and_hex_reapplication_test",
+        "activation_choice": "scheduled_test",
+        "resistance_feedback": "water_snapshot_air_uneroded_other_current_mr_test",
+        "erosion_rounding": "fractional_test",
+        "ice_movement_rounding": "floor_test",
+        "frozen_magic": "held_implement_casts_test",
+        "struggle": "one_action_once_per_turn_test",
+        "entombed_expiry": "ordinary_three_turn_test",
+        "shatter_entombed": "frozen_only_test",
+        "cleanse_scope": "selected_pool_test",
+        "cleanse_active": "recompute_test",
+        "cleanse_magnitude": "ordinary_offense_pre_defense_test",
+        "cleanse_medium": "one_level_one_aliquot_test",
+        "lightning_delivery": "add_contact_then_discharge_test",
+        "subthreshold_discharge": "retain_test",
+        "shock_duration": "stun_counts_in_three_test",
+        "lightning_stacking": "no_refresh_test",
+        "lightning_interruption": "next_available_action_test",
+        "trapped_defense": "certain_baseline_keep_shield_and_parry_test",
+        "air_order": "add_then_double_test",
+        "air_timing": "after_delivery_test",
+        "air_explosion": "raw_sum_times_four_test",
+        "air_defense": "end_squared_plus_mr_squared_snapshot_before_clear_test",
+        "water_fire": "no_automatic_extinguish_test",
+        "hearthiron_factors": "typed_sr_multiplier_test",
+        "toxic": "tracking_only",
+        "hex": {
+          "policy": "declared_drain_test",
+          "onset": "above_sr_test",
+          "personal_drain": 1,
+          "intense_personal_drain": 2,
+          "leywell_drain_each": 1,
+          "intense_leywell_drain_each": 2,
+          "dry_injury_stages": 1,
+          "dry_every_turns": 2,
+          "drain_order": "personal_then_all_leywells_then_dry_injury_test"
+        },
+        "acid": {
+          "policy": "fraction_of_intact_ar_test",
+          "ar_fraction_at_one": 0.15,
+          "ar_fraction_at_four": 0.3,
+          "recovery": "restore_on_expiry_test"
+        }
+      }
+    },
+    {
+      "name": "water_to_freeze_adaptive",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 10,
+          "attributes": {
+            "str": 20,
+            "dex": 30,
+            "end": 32,
+            "int": 40,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 6
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "ice": 1,
+              "lightning": 1,
+              "water": 1,
+              "air": 1,
+              "hex": 1,
+              "acid": 1,
+              "toxic": 1
+            }
+          },
+          "caster": {
+            "discipline": "wakecraft",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 32,
+            "equipment_soul_strain": 0,
+            "initial_mp": 28,
+            "implements": [
+              {
+                "quality": 2,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "liquid_water",
+                "medium_units": 20,
+                "fixture_medium_capacity": 20,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "elemental": {
+            "personal_mp": 0,
+            "wake_tactic": "water_to_freeze",
+            "cleanse": true,
+            "strategy": "adaptive",
+            "lightning_mode": "at_four",
+            "sharpness_slots": 0
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 6,
+            "enchantments": [
+              {
+                "id": "elemental_edge",
+                "element": "fire",
+                "slots": 2,
+                "mode": "mixed",
+                "fixture_mp_cost": 1,
+                "leywell_mp": 20,
+                "leywell_tier": 2,
+                "medium_kind": "flame",
+                "medium_units": 30
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "ice": 1,
+              "lightning": 1,
+              "water": 1,
+              "air": 1,
+              "hex": 1,
+              "acid": 1,
+              "toxic": 1
+            }
+          },
+          "elemental": {
+            "personal_mp": 20,
+            "wake_tactic": "water_only",
+            "cleanse": false,
+            "strategy": "adaptive",
+            "lightning_mode": "at_four",
+            "sharpness_slots": 0
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test",
+        "fire_tick": "end_target_turn_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      },
+      "elemental_policies": {
+        "event_order": "physical_injury_then_delivery_then_conversion_then_reactions_test",
+        "shield_status_delivery": "residual_body_contact_test",
+        "wake_physical_forms": "water_blunt_ice_piercing_test",
+        "water_conversion_erosion": "clear_water_restore_mr_immediately_test",
+        "hex_disruption": "on_intense_transition_and_hex_reapplication_test",
+        "activation_choice": "scheduled_test",
+        "resistance_feedback": "water_snapshot_air_uneroded_other_current_mr_test",
+        "erosion_rounding": "fractional_test",
+        "ice_movement_rounding": "floor_test",
+        "frozen_magic": "held_implement_casts_test",
+        "struggle": "one_action_once_per_turn_test",
+        "entombed_expiry": "ordinary_three_turn_test",
+        "shatter_entombed": "frozen_only_test",
+        "cleanse_scope": "selected_pool_test",
+        "cleanse_active": "recompute_test",
+        "cleanse_magnitude": "ordinary_offense_pre_defense_test",
+        "cleanse_medium": "one_level_one_aliquot_test",
+        "lightning_delivery": "add_contact_then_discharge_test",
+        "subthreshold_discharge": "retain_test",
+        "shock_duration": "stun_counts_in_three_test",
+        "lightning_stacking": "no_refresh_test",
+        "lightning_interruption": "next_available_action_test",
+        "trapped_defense": "certain_baseline_keep_shield_and_parry_test",
+        "air_order": "add_then_double_test",
+        "air_timing": "after_delivery_test",
+        "air_explosion": "raw_sum_times_four_test",
+        "air_defense": "end_squared_plus_mr_squared_snapshot_before_clear_test",
+        "water_fire": "no_automatic_extinguish_test",
+        "hearthiron_factors": "typed_sr_multiplier_test",
+        "toxic": "tracking_only",
+        "hex": {
+          "policy": "declared_drain_test",
+          "onset": "above_sr_test",
+          "personal_drain": 1,
+          "intense_personal_drain": 2,
+          "leywell_drain_each": 1,
+          "intense_leywell_drain_each": 2,
+          "dry_injury_stages": 1,
+          "dry_every_turns": 2,
+          "drain_order": "personal_then_all_leywells_then_dry_injury_test"
+        },
+        "acid": {
+          "policy": "fraction_of_intact_ar_test",
+          "ar_fraction_at_one": 0.15,
+          "ar_fraction_at_four": 0.3,
+          "recovery": "restore_on_expiry_test"
+        }
+      },
+      "control": "water_to_freeze_baseline"
+    },
+    {
+      "name": "shatter_baseline",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 10,
+          "attributes": {
+            "str": 20,
+            "dex": 30,
+            "end": 32,
+            "int": 40,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 6
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "ice": 1,
+              "lightning": 1,
+              "water": 1,
+              "air": 1,
+              "hex": 1,
+              "acid": 1,
+              "toxic": 1
+            }
+          },
+          "caster": {
+            "discipline": "wakecraft",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 32,
+            "equipment_soul_strain": 0,
+            "initial_mp": 28,
+            "implements": [
+              {
+                "quality": 2,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "liquid_water",
+                "medium_units": 20,
+                "fixture_medium_capacity": 20,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "elemental": {
+            "personal_mp": 0,
+            "wake_tactic": "shatter",
+            "cleanse": true,
+            "strategy": "baseline",
+            "lightning_mode": "at_four",
+            "sharpness_slots": 0
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 6,
+            "enchantments": [
+              {
+                "id": "elemental_edge",
+                "element": "fire",
+                "slots": 2,
+                "mode": "mixed",
+                "fixture_mp_cost": 1,
+                "leywell_mp": 20,
+                "leywell_tier": 2,
+                "medium_kind": "flame",
+                "medium_units": 30
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "ice": 1,
+              "lightning": 1,
+              "water": 1,
+              "air": 1,
+              "hex": 1,
+              "acid": 1,
+              "toxic": 1
+            }
+          },
+          "elemental": {
+            "personal_mp": 20,
+            "wake_tactic": "water_only",
+            "cleanse": false,
+            "strategy": "adaptive",
+            "lightning_mode": "at_four",
+            "sharpness_slots": 0
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test",
+        "fire_tick": "end_target_turn_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      },
+      "elemental_policies": {
+        "event_order": "physical_injury_then_delivery_then_conversion_then_reactions_test",
+        "shield_status_delivery": "residual_body_contact_test",
+        "wake_physical_forms": "water_blunt_ice_piercing_test",
+        "water_conversion_erosion": "clear_water_restore_mr_immediately_test",
+        "hex_disruption": "on_intense_transition_and_hex_reapplication_test",
+        "activation_choice": "scheduled_test",
+        "resistance_feedback": "water_snapshot_air_uneroded_other_current_mr_test",
+        "erosion_rounding": "fractional_test",
+        "ice_movement_rounding": "floor_test",
+        "frozen_magic": "held_implement_casts_test",
+        "struggle": "one_action_once_per_turn_test",
+        "entombed_expiry": "ordinary_three_turn_test",
+        "shatter_entombed": "frozen_only_test",
+        "cleanse_scope": "selected_pool_test",
+        "cleanse_active": "recompute_test",
+        "cleanse_magnitude": "ordinary_offense_pre_defense_test",
+        "cleanse_medium": "one_level_one_aliquot_test",
+        "lightning_delivery": "add_contact_then_discharge_test",
+        "subthreshold_discharge": "retain_test",
+        "shock_duration": "stun_counts_in_three_test",
+        "lightning_stacking": "no_refresh_test",
+        "lightning_interruption": "next_available_action_test",
+        "trapped_defense": "certain_baseline_keep_shield_and_parry_test",
+        "air_order": "add_then_double_test",
+        "air_timing": "after_delivery_test",
+        "air_explosion": "raw_sum_times_four_test",
+        "air_defense": "end_squared_plus_mr_squared_snapshot_before_clear_test",
+        "water_fire": "no_automatic_extinguish_test",
+        "hearthiron_factors": "typed_sr_multiplier_test",
+        "toxic": "tracking_only",
+        "hex": {
+          "policy": "declared_drain_test",
+          "onset": "above_sr_test",
+          "personal_drain": 1,
+          "intense_personal_drain": 2,
+          "leywell_drain_each": 1,
+          "intense_leywell_drain_each": 2,
+          "dry_injury_stages": 1,
+          "dry_every_turns": 2,
+          "drain_order": "personal_then_all_leywells_then_dry_injury_test"
+        },
+        "acid": {
+          "policy": "fraction_of_intact_ar_test",
+          "ar_fraction_at_one": 0.15,
+          "ar_fraction_at_four": 0.3,
+          "recovery": "restore_on_expiry_test"
+        }
+      }
+    },
+    {
+      "name": "shatter_adaptive",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 10,
+          "attributes": {
+            "str": 20,
+            "dex": 30,
+            "end": 32,
+            "int": 40,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 6
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "ice": 1,
+              "lightning": 1,
+              "water": 1,
+              "air": 1,
+              "hex": 1,
+              "acid": 1,
+              "toxic": 1
+            }
+          },
+          "caster": {
+            "discipline": "wakecraft",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 32,
+            "equipment_soul_strain": 0,
+            "initial_mp": 28,
+            "implements": [
+              {
+                "quality": 2,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "liquid_water",
+                "medium_units": 20,
+                "fixture_medium_capacity": 20,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "elemental": {
+            "personal_mp": 0,
+            "wake_tactic": "shatter",
+            "cleanse": true,
+            "strategy": "adaptive",
+            "lightning_mode": "at_four",
+            "sharpness_slots": 0
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 6,
+            "enchantments": [
+              {
+                "id": "elemental_edge",
+                "element": "fire",
+                "slots": 2,
+                "mode": "mixed",
+                "fixture_mp_cost": 1,
+                "leywell_mp": 20,
+                "leywell_tier": 2,
+                "medium_kind": "flame",
+                "medium_units": 30
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "ice": 1,
+              "lightning": 1,
+              "water": 1,
+              "air": 1,
+              "hex": 1,
+              "acid": 1,
+              "toxic": 1
+            }
+          },
+          "elemental": {
+            "personal_mp": 20,
+            "wake_tactic": "water_only",
+            "cleanse": false,
+            "strategy": "adaptive",
+            "lightning_mode": "at_four",
+            "sharpness_slots": 0
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test",
+        "fire_tick": "end_target_turn_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      },
+      "elemental_policies": {
+        "event_order": "physical_injury_then_delivery_then_conversion_then_reactions_test",
+        "shield_status_delivery": "residual_body_contact_test",
+        "wake_physical_forms": "water_blunt_ice_piercing_test",
+        "water_conversion_erosion": "clear_water_restore_mr_immediately_test",
+        "hex_disruption": "on_intense_transition_and_hex_reapplication_test",
+        "activation_choice": "scheduled_test",
+        "resistance_feedback": "water_snapshot_air_uneroded_other_current_mr_test",
+        "erosion_rounding": "fractional_test",
+        "ice_movement_rounding": "floor_test",
+        "frozen_magic": "held_implement_casts_test",
+        "struggle": "one_action_once_per_turn_test",
+        "entombed_expiry": "ordinary_three_turn_test",
+        "shatter_entombed": "frozen_only_test",
+        "cleanse_scope": "selected_pool_test",
+        "cleanse_active": "recompute_test",
+        "cleanse_magnitude": "ordinary_offense_pre_defense_test",
+        "cleanse_medium": "one_level_one_aliquot_test",
+        "lightning_delivery": "add_contact_then_discharge_test",
+        "subthreshold_discharge": "retain_test",
+        "shock_duration": "stun_counts_in_three_test",
+        "lightning_stacking": "no_refresh_test",
+        "lightning_interruption": "next_available_action_test",
+        "trapped_defense": "certain_baseline_keep_shield_and_parry_test",
+        "air_order": "add_then_double_test",
+        "air_timing": "after_delivery_test",
+        "air_explosion": "raw_sum_times_four_test",
+        "air_defense": "end_squared_plus_mr_squared_snapshot_before_clear_test",
+        "water_fire": "no_automatic_extinguish_test",
+        "hearthiron_factors": "typed_sr_multiplier_test",
+        "toxic": "tracking_only",
+        "hex": {
+          "policy": "declared_drain_test",
+          "onset": "above_sr_test",
+          "personal_drain": 1,
+          "intense_personal_drain": 2,
+          "leywell_drain_each": 1,
+          "intense_leywell_drain_each": 2,
+          "dry_injury_stages": 1,
+          "dry_every_turns": 2,
+          "drain_order": "personal_then_all_leywells_then_dry_injury_test"
+        },
+        "acid": {
+          "policy": "fraction_of_intact_ar_test",
+          "ar_fraction_at_one": 0.15,
+          "ar_fraction_at_four": 0.3,
+          "recovery": "restore_on_expiry_test"
+        }
+      },
+      "control": "shatter_baseline"
+    },
+    {
+      "name": "mixed_baseline",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 10,
+          "attributes": {
+            "str": 20,
+            "dex": 30,
+            "end": 32,
+            "int": 40,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 6
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "ice": 1,
+              "lightning": 1,
+              "water": 1,
+              "air": 1,
+              "hex": 1,
+              "acid": 1,
+              "toxic": 1
+            }
+          },
+          "caster": {
+            "discipline": "wakecraft",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 32,
+            "equipment_soul_strain": 0,
+            "initial_mp": 28,
+            "implements": [
+              {
+                "quality": 2,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "liquid_water",
+                "medium_units": 20,
+                "fixture_medium_capacity": 20,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "elemental": {
+            "personal_mp": 0,
+            "wake_tactic": "mixed",
+            "cleanse": true,
+            "strategy": "baseline",
+            "lightning_mode": "at_four",
+            "sharpness_slots": 0
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 6,
+            "enchantments": [
+              {
+                "id": "elemental_edge",
+                "element": "fire",
+                "slots": 2,
+                "mode": "mixed",
+                "fixture_mp_cost": 1,
+                "leywell_mp": 20,
+                "leywell_tier": 2,
+                "medium_kind": "flame",
+                "medium_units": 30
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "ice": 1,
+              "lightning": 1,
+              "water": 1,
+              "air": 1,
+              "hex": 1,
+              "acid": 1,
+              "toxic": 1
+            }
+          },
+          "elemental": {
+            "personal_mp": 20,
+            "wake_tactic": "water_only",
+            "cleanse": false,
+            "strategy": "adaptive",
+            "lightning_mode": "at_four",
+            "sharpness_slots": 0
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test",
+        "fire_tick": "end_target_turn_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      },
+      "elemental_policies": {
+        "event_order": "physical_injury_then_delivery_then_conversion_then_reactions_test",
+        "shield_status_delivery": "residual_body_contact_test",
+        "wake_physical_forms": "water_blunt_ice_piercing_test",
+        "water_conversion_erosion": "clear_water_restore_mr_immediately_test",
+        "hex_disruption": "on_intense_transition_and_hex_reapplication_test",
+        "activation_choice": "scheduled_test",
+        "resistance_feedback": "water_snapshot_air_uneroded_other_current_mr_test",
+        "erosion_rounding": "fractional_test",
+        "ice_movement_rounding": "floor_test",
+        "frozen_magic": "held_implement_casts_test",
+        "struggle": "one_action_once_per_turn_test",
+        "entombed_expiry": "ordinary_three_turn_test",
+        "shatter_entombed": "frozen_only_test",
+        "cleanse_scope": "selected_pool_test",
+        "cleanse_active": "recompute_test",
+        "cleanse_magnitude": "ordinary_offense_pre_defense_test",
+        "cleanse_medium": "one_level_one_aliquot_test",
+        "lightning_delivery": "add_contact_then_discharge_test",
+        "subthreshold_discharge": "retain_test",
+        "shock_duration": "stun_counts_in_three_test",
+        "lightning_stacking": "no_refresh_test",
+        "lightning_interruption": "next_available_action_test",
+        "trapped_defense": "certain_baseline_keep_shield_and_parry_test",
+        "air_order": "add_then_double_test",
+        "air_timing": "after_delivery_test",
+        "air_explosion": "raw_sum_times_four_test",
+        "air_defense": "end_squared_plus_mr_squared_snapshot_before_clear_test",
+        "water_fire": "no_automatic_extinguish_test",
+        "hearthiron_factors": "typed_sr_multiplier_test",
+        "toxic": "tracking_only",
+        "hex": {
+          "policy": "declared_drain_test",
+          "onset": "above_sr_test",
+          "personal_drain": 1,
+          "intense_personal_drain": 2,
+          "leywell_drain_each": 1,
+          "intense_leywell_drain_each": 2,
+          "dry_injury_stages": 1,
+          "dry_every_turns": 2,
+          "drain_order": "personal_then_all_leywells_then_dry_injury_test"
+        },
+        "acid": {
+          "policy": "fraction_of_intact_ar_test",
+          "ar_fraction_at_one": 0.15,
+          "ar_fraction_at_four": 0.3,
+          "recovery": "restore_on_expiry_test"
+        }
+      }
+    },
+    {
+      "name": "mixed_adaptive",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 10,
+          "attributes": {
+            "str": 20,
+            "dex": 30,
+            "end": 32,
+            "int": 40,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 6
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "ice": 1,
+              "lightning": 1,
+              "water": 1,
+              "air": 1,
+              "hex": 1,
+              "acid": 1,
+              "toxic": 1
+            }
+          },
+          "caster": {
+            "discipline": "wakecraft",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 32,
+            "equipment_soul_strain": 0,
+            "initial_mp": 28,
+            "implements": [
+              {
+                "quality": 2,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "liquid_water",
+                "medium_units": 20,
+                "fixture_medium_capacity": 20,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "elemental": {
+            "personal_mp": 0,
+            "wake_tactic": "mixed",
+            "cleanse": true,
+            "strategy": "adaptive",
+            "lightning_mode": "at_four",
+            "sharpness_slots": 0
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 6,
+            "enchantments": [
+              {
+                "id": "elemental_edge",
+                "element": "fire",
+                "slots": 2,
+                "mode": "mixed",
+                "fixture_mp_cost": 1,
+                "leywell_mp": 20,
+                "leywell_tier": 2,
+                "medium_kind": "flame",
+                "medium_units": 30
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "ice": 1,
+              "lightning": 1,
+              "water": 1,
+              "air": 1,
+              "hex": 1,
+              "acid": 1,
+              "toxic": 1
+            }
+          },
+          "elemental": {
+            "personal_mp": 20,
+            "wake_tactic": "water_only",
+            "cleanse": false,
+            "strategy": "adaptive",
+            "lightning_mode": "at_four",
+            "sharpness_slots": 0
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test",
+        "fire_tick": "end_target_turn_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      },
+      "elemental_policies": {
+        "event_order": "physical_injury_then_delivery_then_conversion_then_reactions_test",
+        "shield_status_delivery": "residual_body_contact_test",
+        "wake_physical_forms": "water_blunt_ice_piercing_test",
+        "water_conversion_erosion": "clear_water_restore_mr_immediately_test",
+        "hex_disruption": "on_intense_transition_and_hex_reapplication_test",
+        "activation_choice": "scheduled_test",
+        "resistance_feedback": "water_snapshot_air_uneroded_other_current_mr_test",
+        "erosion_rounding": "fractional_test",
+        "ice_movement_rounding": "floor_test",
+        "frozen_magic": "held_implement_casts_test",
+        "struggle": "one_action_once_per_turn_test",
+        "entombed_expiry": "ordinary_three_turn_test",
+        "shatter_entombed": "frozen_only_test",
+        "cleanse_scope": "selected_pool_test",
+        "cleanse_active": "recompute_test",
+        "cleanse_magnitude": "ordinary_offense_pre_defense_test",
+        "cleanse_medium": "one_level_one_aliquot_test",
+        "lightning_delivery": "add_contact_then_discharge_test",
+        "subthreshold_discharge": "retain_test",
+        "shock_duration": "stun_counts_in_three_test",
+        "lightning_stacking": "no_refresh_test",
+        "lightning_interruption": "next_available_action_test",
+        "trapped_defense": "certain_baseline_keep_shield_and_parry_test",
+        "air_order": "add_then_double_test",
+        "air_timing": "after_delivery_test",
+        "air_explosion": "raw_sum_times_four_test",
+        "air_defense": "end_squared_plus_mr_squared_snapshot_before_clear_test",
+        "water_fire": "no_automatic_extinguish_test",
+        "hearthiron_factors": "typed_sr_multiplier_test",
+        "toxic": "tracking_only",
+        "hex": {
+          "policy": "declared_drain_test",
+          "onset": "above_sr_test",
+          "personal_drain": 1,
+          "intense_personal_drain": 2,
+          "leywell_drain_each": 1,
+          "intense_leywell_drain_each": 2,
+          "dry_injury_stages": 1,
+          "dry_every_turns": 2,
+          "drain_order": "personal_then_all_leywells_then_dry_injury_test"
+        },
+        "acid": {
+          "policy": "fraction_of_intact_ar_test",
+          "ar_fraction_at_one": 0.15,
+          "ar_fraction_at_four": 0.3,
+          "recovery": "restore_on_expiry_test"
+        }
+      },
+      "control": "mixed_baseline"
+    },
+    {
+      "name": "lightning_build",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 10,
+          "attributes": {
+            "str": 20,
+            "dex": 30,
+            "end": 32,
+            "int": 40,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 6
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "ice": 1,
+              "lightning": 1,
+              "water": 1,
+              "air": 1,
+              "hex": 1,
+              "acid": 1,
+              "toxic": 1
+            }
+          },
+          "caster": {
+            "discipline": "wakecraft",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 32,
+            "equipment_soul_strain": 0,
+            "initial_mp": 28,
+            "implements": [
+              {
+                "quality": 2,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "liquid_water",
+                "medium_units": 20,
+                "fixture_medium_capacity": 20,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "elemental": {
+            "personal_mp": 0,
+            "wake_tactic": "water_only",
+            "cleanse": false,
+            "strategy": "adaptive",
+            "lightning_mode": "at_four",
+            "sharpness_slots": 0
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 6,
+            "enchantments": [
+              {
+                "id": "elemental_edge",
+                "element": "lightning",
+                "slots": 2,
+                "mode": "mixed",
+                "fixture_mp_cost": 1,
+                "leywell_mp": 20,
+                "leywell_tier": 2,
+                "medium_kind": "conductive_metal",
+                "medium_units": 30
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "ice": 1,
+              "lightning": 1,
+              "water": 1,
+              "air": 1,
+              "hex": 1,
+              "acid": 1,
+              "toxic": 1
+            }
+          },
+          "elemental": {
+            "personal_mp": 20,
+            "wake_tactic": "water_only",
+            "cleanse": false,
+            "strategy": "adaptive",
+            "lightning_mode": "build",
+            "sharpness_slots": 0
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test",
+        "fire_tick": "end_target_turn_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      },
+      "elemental_policies": {
+        "event_order": "physical_injury_then_delivery_then_conversion_then_reactions_test",
+        "shield_status_delivery": "residual_body_contact_test",
+        "wake_physical_forms": "water_blunt_ice_piercing_test",
+        "water_conversion_erosion": "clear_water_restore_mr_immediately_test",
+        "hex_disruption": "on_intense_transition_and_hex_reapplication_test",
+        "activation_choice": "scheduled_test",
+        "resistance_feedback": "water_snapshot_air_uneroded_other_current_mr_test",
+        "erosion_rounding": "fractional_test",
+        "ice_movement_rounding": "floor_test",
+        "frozen_magic": "held_implement_casts_test",
+        "struggle": "one_action_once_per_turn_test",
+        "entombed_expiry": "ordinary_three_turn_test",
+        "shatter_entombed": "frozen_only_test",
+        "cleanse_scope": "selected_pool_test",
+        "cleanse_active": "recompute_test",
+        "cleanse_magnitude": "ordinary_offense_pre_defense_test",
+        "cleanse_medium": "one_level_one_aliquot_test",
+        "lightning_delivery": "add_contact_then_discharge_test",
+        "subthreshold_discharge": "retain_test",
+        "shock_duration": "stun_counts_in_three_test",
+        "lightning_stacking": "no_refresh_test",
+        "lightning_interruption": "next_available_action_test",
+        "trapped_defense": "certain_baseline_keep_shield_and_parry_test",
+        "air_order": "add_then_double_test",
+        "air_timing": "after_delivery_test",
+        "air_explosion": "raw_sum_times_four_test",
+        "air_defense": "end_squared_plus_mr_squared_snapshot_before_clear_test",
+        "water_fire": "no_automatic_extinguish_test",
+        "hearthiron_factors": "typed_sr_multiplier_test",
+        "toxic": "tracking_only",
+        "hex": {
+          "policy": "declared_drain_test",
+          "onset": "above_sr_test",
+          "personal_drain": 1,
+          "intense_personal_drain": 2,
+          "leywell_drain_each": 1,
+          "intense_leywell_drain_each": 2,
+          "dry_injury_stages": 1,
+          "dry_every_turns": 2,
+          "drain_order": "personal_then_all_leywells_then_dry_injury_test"
+        },
+        "acid": {
+          "policy": "fraction_of_intact_ar_test",
+          "ar_fraction_at_one": 0.15,
+          "ar_fraction_at_four": 0.3,
+          "recovery": "restore_on_expiry_test"
+        }
+      }
+    },
+    {
+      "name": "lightning_at_one",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 10,
+          "attributes": {
+            "str": 20,
+            "dex": 30,
+            "end": 32,
+            "int": 40,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 6
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "ice": 1,
+              "lightning": 1,
+              "water": 1,
+              "air": 1,
+              "hex": 1,
+              "acid": 1,
+              "toxic": 1
+            }
+          },
+          "caster": {
+            "discipline": "wakecraft",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 32,
+            "equipment_soul_strain": 0,
+            "initial_mp": 28,
+            "implements": [
+              {
+                "quality": 2,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "liquid_water",
+                "medium_units": 20,
+                "fixture_medium_capacity": 20,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "elemental": {
+            "personal_mp": 0,
+            "wake_tactic": "water_only",
+            "cleanse": false,
+            "strategy": "adaptive",
+            "lightning_mode": "at_four",
+            "sharpness_slots": 0
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 6,
+            "enchantments": [
+              {
+                "id": "elemental_edge",
+                "element": "lightning",
+                "slots": 2,
+                "mode": "mixed",
+                "fixture_mp_cost": 1,
+                "leywell_mp": 20,
+                "leywell_tier": 2,
+                "medium_kind": "conductive_metal",
+                "medium_units": 30
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "ice": 1,
+              "lightning": 1,
+              "water": 1,
+              "air": 1,
+              "hex": 1,
+              "acid": 1,
+              "toxic": 1
+            }
+          },
+          "elemental": {
+            "personal_mp": 20,
+            "wake_tactic": "water_only",
+            "cleanse": false,
+            "strategy": "adaptive",
+            "lightning_mode": "at_one",
+            "sharpness_slots": 0
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test",
+        "fire_tick": "end_target_turn_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      },
+      "elemental_policies": {
+        "event_order": "physical_injury_then_delivery_then_conversion_then_reactions_test",
+        "shield_status_delivery": "residual_body_contact_test",
+        "wake_physical_forms": "water_blunt_ice_piercing_test",
+        "water_conversion_erosion": "clear_water_restore_mr_immediately_test",
+        "hex_disruption": "on_intense_transition_and_hex_reapplication_test",
+        "activation_choice": "scheduled_test",
+        "resistance_feedback": "water_snapshot_air_uneroded_other_current_mr_test",
+        "erosion_rounding": "fractional_test",
+        "ice_movement_rounding": "floor_test",
+        "frozen_magic": "held_implement_casts_test",
+        "struggle": "one_action_once_per_turn_test",
+        "entombed_expiry": "ordinary_three_turn_test",
+        "shatter_entombed": "frozen_only_test",
+        "cleanse_scope": "selected_pool_test",
+        "cleanse_active": "recompute_test",
+        "cleanse_magnitude": "ordinary_offense_pre_defense_test",
+        "cleanse_medium": "one_level_one_aliquot_test",
+        "lightning_delivery": "add_contact_then_discharge_test",
+        "subthreshold_discharge": "retain_test",
+        "shock_duration": "stun_counts_in_three_test",
+        "lightning_stacking": "no_refresh_test",
+        "lightning_interruption": "next_available_action_test",
+        "trapped_defense": "certain_baseline_keep_shield_and_parry_test",
+        "air_order": "add_then_double_test",
+        "air_timing": "after_delivery_test",
+        "air_explosion": "raw_sum_times_four_test",
+        "air_defense": "end_squared_plus_mr_squared_snapshot_before_clear_test",
+        "water_fire": "no_automatic_extinguish_test",
+        "hearthiron_factors": "typed_sr_multiplier_test",
+        "toxic": "tracking_only",
+        "hex": {
+          "policy": "declared_drain_test",
+          "onset": "above_sr_test",
+          "personal_drain": 1,
+          "intense_personal_drain": 2,
+          "leywell_drain_each": 1,
+          "intense_leywell_drain_each": 2,
+          "dry_injury_stages": 1,
+          "dry_every_turns": 2,
+          "drain_order": "personal_then_all_leywells_then_dry_injury_test"
+        },
+        "acid": {
+          "policy": "fraction_of_intact_ar_test",
+          "ar_fraction_at_one": 0.15,
+          "ar_fraction_at_four": 0.3,
+          "recovery": "restore_on_expiry_test"
+        }
+      },
+      "control": "lightning_build"
+    },
+    {
+      "name": "lightning_at_four",
+      "combatants": [
+        {
+          "name": "Caster A",
+          "level": 10,
+          "attributes": {
+            "str": 20,
+            "dex": 30,
+            "end": 32,
+            "int": 40,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 6
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "ice": 1,
+              "lightning": 1,
+              "water": 1,
+              "air": 1,
+              "hex": 1,
+              "acid": 1,
+              "toxic": 1
+            }
+          },
+          "caster": {
+            "discipline": "wakecraft",
+            "qualification": "effective_sheet_fixture",
+            "source_profile": "ordinary_mana_generating_fixture",
+            "natural_end": 32,
+            "equipment_soul_strain": 0,
+            "initial_mp": 28,
+            "implements": [
+              {
+                "quality": 2,
+                "tuning": {
+                  "offense": 0,
+                  "defense": 0,
+                  "utility": 0,
+                  "mana_efficiency": 0,
+                  "reservoir": 0,
+                  "reach": 0,
+                  "soul_strain": 0
+                },
+                "medium": "liquid_water",
+                "medium_units": 20,
+                "fixture_medium_capacity": 20,
+                "fixture_capacity_by_level": [
+                  0,
+                  6,
+                  20,
+                  60,
+                  180,
+                  540
+                ]
+              }
+            ],
+            "loose_medium_units": 8,
+            "spell_reach_tiles": 5,
+            "strategy": "aggressive",
+            "defensive_response": "ward",
+            "fallback": "weapon",
+            "mp_reserve": 4,
+            "training": {
+              "status": "effective_sheet_fixture",
+              "sp_invested": 0
+            }
+          },
+          "elemental": {
+            "personal_mp": 0,
+            "wake_tactic": "water_only",
+            "cleanse": false,
+            "strategy": "adaptive",
+            "lightning_mode": "at_four",
+            "sharpness_slots": 0
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        },
+        {
+          "name": "Warrior",
+          "level": 10,
+          "attributes": {
+            "str": 40,
+            "dex": 30,
+            "end": 32,
+            "int": 18,
+            "spd": 30
+          },
+          "hero": true,
+          "weapon": {
+            "id": "arming_sword",
+            "material": "boughsteel",
+            "quality": 2,
+            "fixture_slot_capacity": 6,
+            "enchantments": [
+              {
+                "id": "elemental_edge",
+                "element": "lightning",
+                "slots": 2,
+                "mode": "mixed",
+                "fixture_mp_cost": 1,
+                "leywell_mp": 20,
+                "leywell_tier": 2,
+                "medium_kind": "conductive_metal",
+                "medium_units": 30
+              }
+            ]
+          },
+          "movement_tiles": 5,
+          "strategy": "aggressive",
+          "build_label": "Declared level-10 diagnostic effective sheet; SP/wealth parity unverified",
+          "magic_defense": {
+            "fixture_extra_mr": 0,
+            "fixture_element_resistance": {
+              "fire": 1,
+              "ice": 1,
+              "lightning": 1,
+              "water": 1,
+              "air": 1,
+              "hex": 1,
+              "acid": 1,
+              "toxic": 1
+            }
+          },
+          "elemental": {
+            "personal_mp": 20,
+            "wake_tactic": "water_only",
+            "cleanse": false,
+            "strategy": "adaptive",
+            "lightning_mode": "at_four",
+            "sharpness_slots": 0
+          },
+          "armor": {
+            "class": "light",
+            "quality": 2,
+            "material": "boughsteel"
+          }
+        }
+      ],
+      "starting_distance": 5,
+      "max_rounds": 100,
+      "swap_sides": true,
+      "assumptions": {
+        "form_injury": "base_impact_test",
+        "movement_action_cost": 0,
+        "initiative_refresh": "fixed_initial",
+        "technique_cutoffs": [
+          0.2,
+          0.8,
+          1.25,
+          2.5,
+          5
+        ],
+        "activation": "start_turn_when_expired_test",
+        "fire_tick": "end_target_turn_test"
+      },
+      "magic": {
+        "spell_power": "int_squared_plus_implement_test",
+        "spell_accuracy": "fixed_category_test",
+        "base_accuracy": "average",
+        "direct_damage": "end_squared_plus_mr_squared_test",
+        "mana_rounding": "fractional_test",
+        "medium_accounting": "declared_level_one_aliquots_test",
+        "water_erosion": "snapshot_uneroded_sr_restore_on_expiry_test",
+        "defense": "power_subtraction_test",
+        "seizure": "prepared_deny_only_test",
+        "shield_absorption": "subtract_magic_defense_no_wear_test",
+        "mixed_actions": "halve_then_per_action_test",
+        "mp_capacity": "fixed_initial_test",
+        "line_of_sight": "open_collinear_test",
+        "elemental_tick": "end_target_turn_test",
+        "equipment_switch": "one_action_stow_and_draw_test",
+        "attribute_power_multiplier": 1,
+        "elemental_coefficient": 0.7,
+        "typed_sr": {
+          "policy": "end_plus_mr_squared_test",
+          "mr_weight": 0.65
+        }
+      },
+      "elemental_policies": {
+        "event_order": "physical_injury_then_delivery_then_conversion_then_reactions_test",
+        "shield_status_delivery": "residual_body_contact_test",
+        "wake_physical_forms": "water_blunt_ice_piercing_test",
+        "water_conversion_erosion": "clear_water_restore_mr_immediately_test",
+        "hex_disruption": "on_intense_transition_and_hex_reapplication_test",
+        "activation_choice": "scheduled_test",
+        "resistance_feedback": "water_snapshot_air_uneroded_other_current_mr_test",
+        "erosion_rounding": "fractional_test",
+        "ice_movement_rounding": "floor_test",
+        "frozen_magic": "held_implement_casts_test",
+        "struggle": "one_action_once_per_turn_test",
+        "entombed_expiry": "ordinary_three_turn_test",
+        "shatter_entombed": "frozen_only_test",
+        "cleanse_scope": "selected_pool_test",
+        "cleanse_active": "recompute_test",
+        "cleanse_magnitude": "ordinary_offense_pre_defense_test",
+        "cleanse_medium": "one_level_one_aliquot_test",
+        "lightning_delivery": "add_contact_then_discharge_test",
+        "subthreshold_discharge": "retain_test",
+        "shock_duration": "stun_counts_in_three_test",
+        "lightning_stacking": "no_refresh_test",
+        "lightning_interruption": "next_available_action_test",
+        "trapped_defense": "certain_baseline_keep_shield_and_parry_test",
+        "air_order": "add_then_double_test",
+        "air_timing": "after_delivery_test",
+        "air_explosion": "raw_sum_times_four_test",
+        "air_defense": "end_squared_plus_mr_squared_snapshot_before_clear_test",
+        "water_fire": "no_automatic_extinguish_test",
+        "hearthiron_factors": "typed_sr_multiplier_test",
+        "toxic": "tracking_only",
+        "hex": {
+          "policy": "declared_drain_test",
+          "onset": "above_sr_test",
+          "personal_drain": 1,
+          "intense_personal_drain": 2,
+          "leywell_drain_each": 1,
+          "intense_leywell_drain_each": 2,
+          "dry_injury_stages": 1,
+          "dry_every_turns": 2,
+          "drain_order": "personal_then_all_leywells_then_dry_injury_test"
+        },
+        "acid": {
+          "policy": "fraction_of_intact_ar_test",
+          "ar_fraction_at_one": 0.15,
+          "ar_fraction_at_four": 0.3,
+          "recovery": "restore_on_expiry_test"
+        }
+      },
+      "control": "lightning_build"
+    }
+  ]
+}

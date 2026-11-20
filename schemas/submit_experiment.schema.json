@@ -60,8 +60,8 @@
         "schema_version": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 1,
-          "description": "Duel schema version."
+          "maximum": 2,
+          "description": "Duel schema 1; opt-in elemental schema 2 for magic experiment types."
         },
         "matchups": {
           "type": "array",
@@ -71,7 +71,7 @@
             "type": "object",
             "additionalProperties": true
           },
-          "description": "Each: name, two combatants, starting_distance, max_rounds, swap_sides, assumptions; magic types also require explicit magic policies, caster resources and magic_defense fixtures. See docs/MAGIC_EXPERIMENTS.md and examples/mage-*.json."
+          "description": "Each: name, two combatants, starting_distance, max_rounds, swap_sides, assumptions; magic types also require explicit magic policies, caster resources and magic_defense fixtures. Optional targeting-v1 policies and per-combatant location/strategy fixtures require a precision-1 worker. See docs/PRECISION_TARGETING.md, schemas/targeting-v1.schema.json and docs/MAGIC_EXPERIMENTS.md."
         },
         "trace_trials": {
           "type": "integer",

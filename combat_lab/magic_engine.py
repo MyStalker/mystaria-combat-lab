@@ -13,6 +13,8 @@ from .elemental import Water, typed_sr
 from .magic_equipment import armor_stats, CERAMIC
 from .spellcasting import CastingResources, channel_limit, channel_cap, spell_power, mp_cost, seize_category
 from .engine import CATEGORIES
+from .duel_rules import shifted
+from . import targeting
 
 MAGIC_METRICS = ("spells_attempted", "spells_hit", "spell_wounds", "spell_power_delivered", "mp_spent", "medium_spent",
                  "defenses_prepared", "defenses_triggered", "defense_power_prevented", "defense_wounds_prevented",
@@ -251,11 +253,19 @@ def cast(actor, enemy, actions, mixed, rng, round_number, log):
     actor.stats["mp_spent"], actor.stats["medium_spent"] = r.spent_mp, r.spent_medium
     power = spell_power(actor.attributes(), item, policy)
     original_power = power
-    power = enemy.mitigate(power, actor, actor.element, rng, round_number, log)
+    if not targeting.enabled(actor):
+        power = enemy.mitigate(power, actor, actor.element, rng, round_number, log)
     if policy["spell_accuracy"] == "fixed_category_test":
         cat = CATEGORIES.index(policy["base_accuracy"])
     else:
         cat = category(enemy.speeds()[1], actor.speeds()[1])
+    selection, available = None, False
+    if targeting.enabled(actor):
+        selection, _, available = targeting.select(actor,enemy,cat,original_power,delivery=actor.element,
+            element=actor.element,status_factor=policy["elemental_coefficient"],
+            direct=policy["direct_damage"]!="status_only_test")
+        cat = shifted(cat,targeting.SHIFTS[selection["kind"]])
+        power = enemy.mitigate(power,actor,actor.element,rng,round_number,log)
     # No physical Parry or ordinary shield category is silently copied to spells.
     roll = rng.d20(round_number, actor.index, 10)
     hit = succeeds(roll, cat)
@@ -269,11 +279,13 @@ def cast(actor, enemy, actions, mixed, rng, round_number, log):
         enemy.stats["defense_power_prevented"] += shield_absorbed
         enemy.stats["shield_contacts"] += 1
     wounds, magnitude = 0, 0
+    naked_defense = enemy.attributes()["end"]**2
+    remaining_before = enemy.limit-enemy.wounds
     if hit and power > 0:
         actor.stats["spells_hit"] += 1
         actor.stats["spell_power_delivered"] += power
         if policy["direct_damage"] == "end_squared_plus_mr_squared_test":
-            defense = enemy.attributes()["end"] ** 2 + enemy.effective_mr() ** 2
+            defense = enemy.attributes()["end"] ** 2 + (targeting.local_mr(enemy,selection) if selection else enemy.effective_mr()) ** 2
             wounds = enemy.receive(injury_stages(power, defense))
             actor.stats["wounds"] += wounds
             actor.stats["spell_wounds"] += wounds
@@ -288,6 +300,12 @@ def cast(actor, enemy, actions, mixed, rng, round_number, log):
             actor.stats["fire_contacts"] += 1
         enemy.elemental_contact(actor.element)
         actor.stats["elemental_contacts"] += 1
+    if selection:
+        targeting.record(actor,enemy,selection,selection,available,"body" if hit else "miss",wounds,power,
+            naked_defense=naked_defense,remaining_before=remaining_before,direct=policy["direct_damage"]!="status_only_test")
+        log({"event":"targeting","round":round_number,"actor":actor.index,"delivery":actor.element,
+             "selected":selection["id"],"kind":selection["kind"],"local_mr":targeting.local_mr(enemy,selection),
+             "category_shift":targeting.SHIFTS[selection["kind"]],"status_mr":actor.targeting_policy["status_mr"]})
     log({"round": round_number, "actor": actor.index, "event": "cast", "element": actor.element,
          "nominal_mp": 1, "actual_mp": actual_mp, "action_cost": cost_actions, "mixed_turn": mixed,
          "implement": index, "raw_power": original_power, "delivered_power": power if hit else 0,

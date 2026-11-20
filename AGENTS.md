@@ -1,5 +1,26 @@
 # Mystaria Combat Lab development
 
+## Precision targeting compatibility
+
+The targeting-v1 extension is optional on schemas 1 and 2 and requires a
+precision-1 worker. Read docs/PRECISION_TARGETING.md before changing targeting.
+Never infer an opening from an armor name. Preserve independent MR, real shield
+interception, spell/weapon distinctions and all old untargeted digests. Localized
+MR coverage and public-sheet AI are experimental policies. Ongoing elemental
+pools still use whole-body SR; do not imply a local elemental-SR model exists.
+Use scripts/validate_precision.py for protected, disposable-worker development
+verification. That script does not deploy or restart the live installation.
+
+## Elemental compatibility
+
+Schema 2 is opt-in and requires an `elemental-2` worker. Keep old schema-1 and
+original attack digests frozen. Read docs/ELEMENTAL_ENGINE.md before editing
+status rules. Numerical Hex, Acid, Air, typed SR and unresolved timing policies
+must remain explicit validated experiments, never silently promoted to canon.
+Run scripts/validate_elemental.py alongside the existing Windows checks after
+elemental engine changes. Its temporary worker is developer verification only;
+it is not the connected live ChatGPT smoke test or a deployment restart.
+
 ## Repository and scope
 
 The private development source of truth is `MyStalker/mystaria-combat-lab`, default

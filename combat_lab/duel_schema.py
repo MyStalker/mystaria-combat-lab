@@ -150,6 +150,9 @@ def fighter(value):
 
 
 def validate(spec):
+    from .targeting_schema import present, validate as targeting_validate
+    if present(spec):
+        return targeting_validate(spec, validate)
     original = deepcopy(spec)
     obj(spec, ("experiment_type", "schema_version", "seed", "trials", "matchups", "trace_trials"),
         ("experiment_type", "schema_version", "seed", "trials", "matchups"))

@@ -1,0 +1,29 @@
+{
+  "repository": "MyStalker/mystaria-codex",
+  "branch": "main",
+  "head_observed": "e935953aba850cff1f982e6ab6d8478d0d7a422d",
+  "date": "2026-11-20",
+  "files": [
+    {
+      "path": "00_Mystaria_Canon_Index.md",
+      "blob_sha": "69a6f05e0943f021a5b4c0b0c156fd0fef8296e7"
+    },
+    {
+      "path": "10_Canon_Changelog.md",
+      "blob_sha": "5a1bf026dcc9e7532918bc8da8bab013fd32bfdd"
+    },
+    {
+      "path": "22_Combat_Endurance_and_Shimmer_Guard.md",
+      "blob_sha": "32bb5d11b9d97eb6249cc6ac8292dd3dd58e0ca1"
+    },
+    {
+      "path": "09_Equipment_and_Economy.md",
+      "blob_sha": "eee0b5eb98a29fb6e10ea661a0fdf1fb2dcb48e2"
+    },
+    {
+      "path": "35_Magical_Media_and_Contests.md",
+      "blob_sha": "b7885cf04b592b6d9af99a244651c1db78df1da2"
+    }
+  ],
+  "status": "Source references; MR coverage/ongoing-status localization and AI remain explicitly conditional"
+}

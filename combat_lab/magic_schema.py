@@ -113,6 +113,12 @@ def caster(value, fighter):
 
 
 def validate(spec):
+    from .targeting_schema import present, validate as targeting_validate
+    if present(spec):
+        return targeting_validate(spec, validate)
+    if spec.get("schema_version") == 2:
+        from .elemental_schema import validate as validate_elemental
+        return validate_elemental(spec)
     raw = deepcopy(spec)
     obj(spec, ("experiment_type", "schema_version", "seed", "trials", "matchups", "trace_trials"),
         ("experiment_type", "schema_version", "seed", "trials", "matchups"))

@@ -1,5 +1,32 @@
 # Canon and experimental simulation boundary
 
+## Precision targeting v1 / 0.5.0 (review branch)
+
+Latest main canon was retrieved for this task in index/changelog/subject order.
+Physical exposed/gap/head-gap rules and Power Attack retain their approved
+distinctions. Localized versus whole-body armor MR, public-sheet AI and declared
+location/trajectory fixtures are explicitly conditional. Ongoing elemental SR
+is unchanged, so this does not resolve localized Burning/Freeze resistance.
+See [precision scope and limits](PRECISION_TARGETING.md). No Codex rules changed.
+
+## Elemental schema 2 / 0.4.0
+
+The latest retrieved canon for this upgrade is main
+`895b1729da172c7f60065f908a9b955e68c4846c`, including the author-approved
+Wakecraft offensive modes, incoming-Power Shatter and Cleanse. The
+[elemental manifest](elemental-canon-manifest.json) pins each retrieved file.
+Earlier magic provenance below remains historical rather than being rewritten.
+
+[ELEMENTAL_ENGINE.md](ELEMENTAL_ENGINE.md) distinguishes approved status behavior
+from every required experimental timing, defense, rounding and quantitative
+policy. Hex drain numbers, Acid fractions, Air damage conversion, typed SR,
+Cleanse active-condition scope, Entombed expiry and shield breakthrough are not
+canonized. Sharpness is exclusively a simulation comparator. Toxic is tracking
+only. Effective-sheet examples cannot certify equal SP/wealth development.
+No Mystaria Codex file was modified by the engine upgrade.
+
+## Historical schema-1 provenance
+
 This simulator does not approve Mystaria rules. The current authority is
 [Mystaria Codex main](https://github.com/MyStalker/mystaria-codex), beginning with
 its Canon Index and Changelog. The original engine audits used commit

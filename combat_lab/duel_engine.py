@@ -11,6 +11,7 @@ from .duel_enchantments import Effect, Fire
 from .duel_rules import (category, dash_tiles, injury_stages, pressure_shift,
                          route, shield_contact, shifted, succeeds, wound_factor, PENETRATION)
 from .duel_strategy import choose
+from . import targeting
 
 METRICS = ("attacks", "hits", "wounds", "pressure_generated", "parry_prepared", "parry_prevented",
            "shield_contacts", "shield_losses", "elemental_contacts", "elemental_wounds", "activations",
@@ -36,6 +37,8 @@ class Fighter:
     double_committed: bool = False
     actions_remaining: int = 2
     offensive_used: bool = False
+    targeting_policy: dict | None = None
+    impact_target: dict | None = None
     stats: dict = field(default_factory=lambda: dict.fromkeys(METRICS, 0))
     effects: list = field(default_factory=list)
     fire: Fire = field(default_factory=Fire)
@@ -109,6 +112,28 @@ class Fighter:
     def before_status_tick(self):
         pass
 
+    def extra_pressure(self):
+        return 0
+
+    def movement_allowance(self):
+        return self.spec["movement_tiles"]
+
+    def controls_movement(self):
+        return True
+
+    def completed_physical_power(self, power, hand):
+        return power
+
+    def incoming_physical_power(self, power, attacker, outcome, form, rng, round_number, log):
+        return power
+
+    def physical_elemental_contact(self, enemy, effects, outcome, round_number, log):
+        return False
+
+    def tick_statuses(self, enemy, round_number, log):
+        self.before_status_tick()
+        return self.receive(self.fire.tick(self.status_resistance("fire")))
+
     def start(self):
         self.turn += 1
         self.self_pressure = 0
@@ -143,7 +168,7 @@ def distance(a, b):
 
 def pressure(target, enemy):
     # Only explicit single-duel sources, no automatic adjacency/offhand/reach PP.
-    return target.self_pressure + enemy.parry_pp + target.fire.pressure(target.status_resistance("fire"))
+    return target.self_pressure + enemy.parry_pp + target.fire.pressure(target.status_resistance("fire")) + target.extra_pressure()
 
 
 def range_penalty(profile, separation):
@@ -156,7 +181,7 @@ def range_penalty(profile, separation):
 
 def control_zone(controller, mover, assumptions):
     p = WEAPONS[controller.spec["weapon"]["id"]]
-    if not controller.alive or not controller.weapon_ready or pressure(controller, mover) > 0:
+    if not controller.alive or not controller.weapon_ready or not controller.controls_movement() or pressure(controller, mover) > 0:
         return 0
     legal_weapon(controller, controller.spec["weapon"], assumptions)
     return 2 if p.reach == "long" else 1
@@ -205,14 +230,35 @@ def attack(actor, enemy, item, hand, maneuver, assumptions, rng, round_number, l
     shield_shift = (2 if enemy.spec["shield"]["class"] == "heavy" else 1) if enemy.shield_ready(points) else 0
     # Trigger is first eligible incoming melee attempt, chosen before its outcome.
     parry_shift, enemy.parry = enemy.parry, 0
+    selection, available = None, False
+    if targeting.enabled(actor):
+        baseline = category(enemy.speeds()[1],actor.speeds()[1])+penalty+int(maneuver=="quick")+pressure_shift(points)
+        if getattr(enemy,"board",None) and enemy.board.trapped:
+            baseline = 0
+        grave = actor.wounds >= (4 if actor.spec["hero"] else 2)
+        effect_bonus = max((e.power_bonus(actor.turn, actor.wounds, actor.dash_moved, grave)
+                            for e in actor.effects[hand] if hand < 2), default=0)
+        estimate = weapon_power(item, actor.attributes()) * {"power":1.25,"double":.60}.get(maneuver,1) * (1+effect_bonus)
+        # The hypothetical Sharpness comparator is an independently calculated
+        # existing physical term; do not spend or mutate effects during preview.
+        estimate *= 1+.05*getattr(actor,"ep",{}).get("sharpness_slots",0)
+        selection, _, available = targeting.select(actor,enemy,baseline,estimate,delivery="physical",
+            form=profile.form,weapon=True,shield_shift=shield_shift,parry_shift=parry_shift)
+        baseline = shifted(baseline,targeting.SHIFTS[selection["kind"]])
     roll = rng.d20(round_number, actor.index, 1, hand)
     outcome = enemy.incoming_route(roll, baseline, shield_shift, parry_shift)
+    actual_target = selection if outcome == "body" else targeting.ORDINARY
+    enemy.impact_target = actual_target if selection else None
     multiplier = {"power": 1.25, "double": .60}.get(maneuver, 1)
     effects = actor.effects[hand] if hand < 2 else []
     grave = actor.wounds >= (4 if actor.spec["hero"] else 2)
     bonuses = [e.power_bonus(actor.turn, actor.wounds, actor.dash_moved, grave) for e in effects]
     bonus = max(bonuses, default=0)
     power = weapon_power(item, actor.attributes()) * multiplier * (1 + bonus)
+    power = actor.completed_physical_power(power, hand)
+    if selection:
+        power *= targeting.head_multiplier(actual_target,True)
+    power = enemy.incoming_physical_power(power, actor, outcome, profile.form, rng, round_number, log)
     power = enemy.mitigate(power, actor, None, rng, round_number, log)
     if power <= 0:
         outcome = "magic_defense"
@@ -230,16 +276,19 @@ def attack(actor, enemy, item, hand, maneuver, assumptions, rng, round_number, l
         enemy.shield_losses, body_power, shield_taken = shield_contact(power, defense, enemy.shield_losses, ceramic)
         enemy.stats["shield_losses"] += shield_taken
     wounds = 0
+    naked_defense = enemy.attributes()["end"]**2
+    remaining_before = enemy.limit-enemy.wounds
     contact = (outcome == "body" or outcome == "shield") and body_power > 0
     if contact:
         actor.stats["hits"] += 1
         if assumptions["form_injury"] == "unresolved":
             raise Unresolved("final_damage_form_injury_adjustment_missing")
-        ar = enemy.armor_value() * (1 - PENETRATION[profile.form])
+        ar = (targeting.local_ar(enemy,actual_target) if selection else enemy.armor_value()) * (1 - PENETRATION[profile.form])
         defense = enemy.attributes()["end"] ** 2 + ar ** 2
-        wounds = enemy.receive_physical(injury_stages(body_power, defense))
+        stages = injury_stages(body_power, defense)
+        wounds = targeting.receive_physical(enemy,stages,actual_target) if selection else enemy.receive_physical(stages)
         actor.stats["wounds"] += wounds
-        for e in effects:
+        for e in (() if actor.physical_elemental_contact(enemy, effects, outcome, round_number, log) else effects):
             fire = e.fire_power(actor.turn)
             if fire:
                 # Shield-overflow heat transmission is unresolved: do not infer it.
@@ -251,6 +300,12 @@ def attack(actor, enemy, item, hand, maneuver, assumptions, rng, round_number, l
                 if not prior_pressure and enemy.fire.pressure(enemy.status_resistance("fire")):
                     actor.stats["pressure_generated"] += 1
                 actor.stats["elemental_contacts"] += 1
+    if selection:
+        targeting.record(actor,enemy,selection,actual_target,available,outcome,wounds,body_power,profile.form,maneuver,naked_defense,remaining_before)
+        log({"round":round_number,"actor":actor.index,"event":"targeting","delivery":"physical",
+             "selected":selection["id"],"kind":selection["kind"],"resolved":actual_target["kind"],
+             "category_shift":targeting.SHIFTS[selection["kind"]],"local_ar":targeting.local_ar(enemy,actual_target)})
+    enemy.impact_target = None
     log({"round": round_number, "actor": actor.index, "event": "attack", "maneuver": maneuver,
          "hand": hand, "roll": roll, "baseline": baseline, "shield_shift": shield_shift,
          "parry_shift": parry_shift, "route": outcome, "power": power, "body_power": body_power,
@@ -267,7 +322,7 @@ def take_turn(actor, enemy, m, rng, round_number, log, *, begin=True, finish=Tru
     profile = WEAPONS[actor.spec["weapon"]["id"]]
     desired = 2 if actor.spec["strategy"] == "reach" and profile.reach == "long" else 1
     if movement_available and (range_penalty(profile, distance(actor, enemy)) is None or distance(actor, enemy) > desired or (actor.spec["strategy"] == "reach" and distance(actor, enemy) < desired)):
-        cost, allowance = assumptions["movement_action_cost"], actor.spec["movement_tiles"]
+        cost, allowance = assumptions["movement_action_cost"], actor.movement_allowance()
         gap = distance(actor, enemy) - desired
         if gap > allowance:
             if gap <= dash_tiles(allowance):
@@ -291,6 +346,16 @@ def take_turn(actor, enemy, m, rng, round_number, log, *, begin=True, finish=Tru
     own_power = weapon_power(actor.spec["weapon"], actor.attributes())
     plan = choose(actor.spec["strategy"], actions, distance(actor, enemy), can_dual,
                   not actor.parry_cooldown, own_power > .75 * defense, own_power * 1.25 > .75 * defense)
+    if (targeting.enabled(actor) and actor.spec["targeting"]["strategy"] == "precision"
+            and plan.attack in ("full","power") and range_penalty(profile,distance(actor,enemy)) is not None):
+        from .duel_strategy import Plan
+        baseline = category(enemy.speeds()[1],actor.speeds()[1])+range_penalty(profile,distance(actor,enemy))+pressure_shift(pressure(enemy,actor))
+        shield_shift = (2 if enemy.spec["shield"]["class"] == "heavy" else 1) if enemy.shield_ready(pressure(enemy,actor)) else 0
+        options = dict(delivery="physical",form=profile.form,weapon=True,shield_shift=shield_shift,parry_shift=enemy.parry)
+        full = targeting.select(actor,enemy,baseline,own_power,**options)[1]
+        powered = targeting.select(actor,enemy,baseline,own_power*1.25,**options)[1]
+        # An equal-yield blow avoids Power Attack's needless self-Pressure.
+        plan = Plan("power" if powered > full+1e-12 else "full")
     if plan.defense.endswith("parry"):
         actor.parry = 2 if plan.defense == "full_parry" else 1
         if actor.parry <= actions and not actor.parry_cooldown:
@@ -305,7 +370,7 @@ def take_turn(actor, enemy, m, rng, round_number, log, *, begin=True, finish=Tru
         actor.stats["half_dash"] += 1
         target = 2 if profile.reach != "short" else 1
         before = actor.x
-        move(actor, enemy, target, dash_tiles(actor.spec["movement_tiles"]), assumptions, rng, round_number, 3)
+        move(actor, enemy, target, dash_tiles(actor.movement_allowance()), assumptions, rng, round_number, 3)
         actor.dash_moved = actor.x != before
         actions -= 1
     cost = 1 if plan.attack == "quick" else 2
@@ -346,8 +411,7 @@ def take_turn(actor, enemy, m, rng, round_number, log, *, begin=True, finish=Tru
 
 def finish_turn(actor, enemy, round_number, log):
     if actor.alive and enemy.alive:
-        actor.before_status_tick()
-        fire_wounds = actor.receive(actor.fire.tick(actor.status_resistance("fire")))
+        fire_wounds = actor.tick_statuses(enemy, round_number, log)
         enemy.stats["elemental_wounds"] += fire_wounds
         enemy.stats["wounds"] += fire_wounds
     log({"round": round_number, "actor": actor.index, "event": "turn_end",
@@ -360,6 +424,7 @@ def encounter(m, rng, trial, trace=False, pulse=lambda: True, *, fighter_class=F
     swap = m["swap_sides"] and trial % 2 == 1
     combatants = [fighter_class(c, i, (m["starting_distance"] if (i == 0) == swap else 0)) for i, c in enumerate(m["combatants"])]
     for c in combatants:
+        c.targeting_policy = m.get("targeting")
         if hasattr(c, "set_policy"):
             c.set_policy(m["magic"])
     a, b = combatants

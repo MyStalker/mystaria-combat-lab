@@ -80,6 +80,18 @@ class CastingResources:
         cost = mp_cost(self.selected(index), rounding)
         self.mp = round(max(0, self.mp-cost), 10)
         self.spent_mp = round(self.spent_mp + cost, 10)
+        self.consume_medium(index)
+        return True
+
+    def pay_cleanse(self, index):
+        if self.mp < 1 or self.available_medium() < 1:
+            return False
+        self.mp = round(self.mp-1, 10)
+        self.spent_mp = round(self.spent_mp+1, 10)
+        self.consume_medium(index)
+        return True
+
+    def consume_medium(self, index):
         # Quantified Level-I aliquots; chosen implement first, compatible pooled
         # reservoirs next, then separately declared loose accessible stock.
         order = ([index] if index is not None else []) + [i for i in range(len(self.medium)) if i != index]
@@ -91,7 +103,6 @@ class CastingResources:
             if not remaining:
                 break
         self.spent_medium += 1
-        return True
 
 
 def seize_category(defending_power, attacking_power):
