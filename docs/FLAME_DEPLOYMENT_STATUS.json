@@ -1,6 +1,21 @@
 {
   "date": "2026-11-20",
-  "connected_smoke": {
+  "default_branch": "main",
+  "source_commit": "1e5bf6f903061abb6bc7870b0ce5f21742d89dc5",
+  "engine_version": "0.6.0",
+  "author_approved_default": true,
+  "upgraded_live": true,
+  "worker_capability": "flame-1",
+  "worker_heartbeat_verified": true,
+  "existing_launcher_restarted": true,
+  "existing_tunnel_ready": true,
+  "saved_production_experiments": 28,
+  "running_production_experiments": 0,
+  "queued_production_experiments": 0,
+  "additional_tests_run": false,
+  "connected_flame_simulation_run_for_deployment": false,
+  "verification": "Read-only worker capability/heartbeat and existing launcher readiness; no experiment submitted.",
+  "historical_connected_v050_smoke": {
     "experiment_id": "62b0e64d-286a-47de-b51e-c7440b124038",
     "state": "completed",
     "trials": 4,
@@ -8,11 +23,11 @@
     "engine_version": "0.5.0",
     "simulation_sha256": "3c9f5510facdff59a3affdabce992a0c4092cc455d235f65d603a9127bb6aba3"
   },
-  "flame_probe": {
+  "historical_v050_flame_probe": {
     "experiment_id": "dca0432d-a125-4b43-a40a-7d40820540da",
     "accepted": false,
     "error": "v0.5.0 adapter rejects optional pyromancy combatant fields"
   },
-  "upgraded_live": false,
-  "required_action": "Review engine PR; select tested source through existing installation; let active jobs finish; Stop and Start existing launcher; refresh plugin; repeat connected flame smoke."
+  "canon_status": "Penetration percentages, White Flame and typed SR remain experimental; no Mystaria Codex edits.",
+  "user_action": "Refresh the existing plugin tools if its schema is cached."
 }

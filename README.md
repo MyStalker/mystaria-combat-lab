@@ -1,13 +1,15 @@
 # Mystaria Combat Lab
 
-## Three-flame Pyromancy development (0.6.0 / flame-1)
+## Three-flame Pyromancy default (0.6.0 / flame-1)
 
 The optional experimental three-flame extension supports Ordinary, Blue, White
 and adaptive public-state casting, armor-only MR bypass, independent exact-zero
 typed-SR MR weight and targeting-v1. See
 [configuration, boundaries and deployment](docs/THREE_FLAME_PYROMANCY.md).
-The source is a major-code review; local validation does not mean the connected
-production worker is upgraded. Proposed numerical values are not gameplay canon.
+The author approved this build as the default on November 20, 2026. It is live
+on main, and the existing installation was restarted with a healthy flame-1
+worker and its original connection/history. No additional tests were run for
+this deployment, as requested. Proposed numerical values remain experimental.
 
 
 Version **0.5.0** adds optional **targeting-v1** to the existing warrior, magic

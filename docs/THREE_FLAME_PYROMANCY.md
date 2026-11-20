@@ -1,5 +1,13 @@
 # Three-flame Pyromancy: experimental flame-1
 
+**Deployment update - November 20, 2026:** The author approved this upgrade as
+the new default. Source is live on main. The existing launcher was stopped and
+started, its worker advertises flame-1 with a fresh heartbeat, and its tunnel
+reports ready. All 28 saved production experiments remain, with no queued or
+running experiments. Verification was read-only; no new simulation or tests
+were run for deployment at the author's request. Gameplay candidates below
+remain explicitly experimental.
+
 This extension changes attack form, never ordinary spell Power, accuracy,
 nominal 1 MP price, channel budget, medium aliquot or legal action count.
 It requires schema 2 and a **flame-1** worker (engine 0.6.0). Older inputs

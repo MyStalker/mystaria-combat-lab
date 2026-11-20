@@ -1,6 +1,6 @@
 # Combat Lab changelog
 
-## 0.6.0 — Three-flame Pyromancy (review build)
+## 0.6.0 - Three-flame Pyromancy (default release)
 
 - Add opt-in schema-2 Ordinary/Blue/White/adaptive Pyromancy and source-aware
   armor MR bypass before the existing squared defense contribution.
@@ -9,7 +9,9 @@
 - Permit an exact-zero experimental MR contribution to typed SR, retaining END².
 - Add public expected-injury/discounted-Burning decisions, per-mode metrics,
   strict schemas, fixture generators, regression tests and protected MCP suite.
-- No automatic deployment, old-result rewrite or Mystaria Codex canon update.
+- Author approved publication to main and deployment through the existing
+  launcher on November 20, 2026. The worker advertises flame-1; all 28 saved
+  production experiments remain. No additional tests or canon edits were made.
 
 
 ## 0.5.0 - 2026-11-20 (review branch)
