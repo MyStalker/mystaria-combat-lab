@@ -10,7 +10,7 @@ from .duel_random import EventRolls, SAMPLER
 from .duel_batch import Moments, wilson
 from .hp_d20_v2_batch import source_provenance as physical_source_provenance
 from .training_rules import (RULESET, damage, probabilities, resolve, new_state,
-    apply_damage, apply_sleep, technique_probability)
+    apply_damage, apply_sleep, technique_probability, flexible)
 from .training_schema import validate, TYPES
 
 ROOT=Path(__file__).resolve().parent.parent
@@ -49,7 +49,7 @@ def cluster_interval(moment):
 
 def analysis(a,b,p):
     d=damage(a,b,p)
-    chance=probabilities(a['attack_bonus'],b['evasion'])
+    chance=probabilities(a['attack_bonus'],b['evasion'],p)
     normal=d['normal']
     status=a['attack']['kind']=='sleep_status'
     return dict(**d,hit_chance=chance['hit_including_critical'],
@@ -111,10 +111,12 @@ def encounter(matchup,p,rolls,trial,study,trace,pulse):
             seat=seats.index(actor)
             roll=rolls.d20(rnd,seat,1)
             confirmation=rolls.d20(rnd,seat,2) if roll==20 else None
-            resolution=resolve(roll,attack,evasion,confirmation)
+            resolution=resolve(roll,attack,evasion,confirmation,p)
             d=damage(f,t,p,resolution['critical'])
             metrics[actor]['attempts']+=1
-            metrics[actor]['expected_hits']+=probabilities(attack,evasion)['hit_including_critical']
+            metrics[actor]['expected_hits']+=probabilities(attack,evasion,p)['hit_including_critical']
+            if flexible(p) or any('temporary_modifiers' in x for x in fighters):
+                metrics[actor]['expected_criticals']+=probabilities(attack,evasion,p)['critical_success']
             metrics[actor]['critical_threats']+=int(resolution['critical_threat'])
             metrics[actor]['confirmed_criticals']+=int(resolution['critical'])
             received={}
@@ -156,7 +158,9 @@ def encounter(matchup,p,rolls,trial,study,trace,pulse):
 
 
 class Aggregate:
-    def __init__(self):
+    def __init__(self,enhanced=False):
+        self.enhanced=enhanced
+        self.remaining=[dict(hp=Counter(),reserve=Counter(),guard=Counter()) for _ in (0,1)]
         self.wins=[0,0]
         self.metrics=[Counter(),Counter()]
         self.endpoints=[dict(hits_to_ordinary_exhaustion=Counter(),hits_to_defeat=Counter()) for _ in (0,1)]
@@ -172,6 +176,9 @@ class Aggregate:
         self.rounds[r['rounds']]+=1
         for i in (0,1):
             self.metrics[i].update(r['metrics'][i])
+            if self.enhanced:
+                for key in self.remaining[i]:
+                    self.remaining[i][key][r['state'][i][key]]+=1
             for key,value in r['endpoints'][i].items():
                 self.endpoints[i][key][value]+=1
         if trace:
@@ -196,6 +203,16 @@ class Aggregate:
                 normal_one_hit_ordinary_frequency=met['normal_one_hit_ordinary_exhaustions']/n,
                 critical_one_hit_ordinary_frequency=met['critical_one_hit_ordinary_exhaustions']/n,
                 endpoints={k:distribution(v) for k,v in self.endpoints[i].items()}))
+        if self.enhanced:
+            for i,c in enumerate(fighters):
+                met=self.metrics[i]
+                attempts=met['attempts']
+                c.update(remaining_hp=distribution(self.remaining[i]['hp']),
+                    remaining_shimmer=distribution(self.remaining[i]['reserve']),
+                    final_guard_counts=dict(self.remaining[i]['guard']),
+                    realized_confirmed_critical_probability=met['confirmed_criticals']/attempts if attempts else None,
+                    mean_confirmed_critical_probability=met['expected_criticals']/attempts if attempts else None,
+                    investment=m['resolved'][i]['ledger'],attributes=m['resolved'][i]['attributes'])
         population=('hero_vs_nonhero' if m['resolved'][0]['hero']!=m['resolved'][1]['hero'] else
                     'hero_vs_hero' if m['resolved'][0]['hero'] else 'nonhero_vs_nonhero')
         return dict(name=m['name'],population=population,trials=n,intentional_counter=m['intentional_counter'],
@@ -213,7 +230,9 @@ def simulate(spec,checkpoint):
     raw,cfg=validate(spec)
     study=cfg['experiment_type']==TYPES[0]
     paired=not study and cfg['matchups'][0]['swap_sides']
-    aggregates=[Aggregate() for _ in cfg['matchups']]
+    enhanced = flexible(cfg['parameters']) or 'build_generation' in cfg or any(
+        'temporary_modifiers' in f for m in cfg['matchups'] for f in m['combatants'])
+    aggregates=[Aggregate(enhanced) for _ in cfg['matchups']]
     completed=0
     last=time.monotonic()
     def pulse(force=False):
@@ -259,6 +278,28 @@ def simulate(spec,checkpoint):
         sampler=SAMPLER,canon_manifest=MANIFEST,matchups=matchups,
         per_build_population_summary=summaries,
         summary_warning='Descriptive pool results only. Pool weights/opponents must be reviewed; symmetric matrix averages do not prove balance. Attack study rates mean target defeat, not duel victory.')
+    if enhanced:
+        for m,fixture in zip(matchups,cfg['matchups']):
+            for i,a in enumerate(m['analytic']):
+                a.update(static_normal_hits_to_defeat=static_hits_to_defeat(fixture['resolved'][1-i],a['normal']),
+                    one_shot_scope='Ordinary HP potential is separate from Hero Break/reserve defeat')
+            limit=fixture['max_attempts'] if study else fixture['max_rounds']
+            m['offensive_route_diagnostics']=[dict(direction=i,
+                no_post_armor_route=a['no_static_offensive_route'],
+                expected_ordinary_hp_progress_within_limit=(a['expected_damage_per_attempt']*limit/
+                    fixture['resolved'][1-i]['max_hp']),
+                expected_damage_below_one_ordinary_hp_pool_in_limit=(
+                    a['expected_damage_per_attempt']*limit<fixture['resolved'][1-i]['max_hp']),
+                scope='Initial-state damage-only warning; not a proof of defeat, status failure or unavailable tactical counterplay')
+                for i,a in enumerate(m['analytic'])]
+        data['diagnostic_version']='flexible-specialization-1'
+        data['upgrade_manifest']=json.loads((ROOT/'docs/training-3.2-canon-manifest.json').read_text(encoding='utf-8'))
+        data['balance_preferences']=dict(damage=[.45,.55],evasion=[.45,.55],health=[.40,.55],
+            accuracy=[.35,.50],generalist=[.45,.55],intentional_counter_approximate_max=.90,
+            status='Flexible preferences only; Hero/ordinary advantage is intentional; no forced counter hierarchy')
+        if 'build_generation' in cfg:
+            from .training_generation import generation_diagnostics
+            data['build_generation_diagnostics']=generation_diagnostics(cfg['build_generation'],cfg['matchups'],cfg['parameters'])
     return dict(**data,simulation_sha256=sha256(canonical(data).encode()).hexdigest(),
         provenance=dict(engine_version=VERSION,**source_provenance(),
             rules_status='EXPERIMENTAL; prices/effects and numerical balance are not approved canon',
@@ -269,3 +310,15 @@ def simulate(spec,checkpoint):
             candidate_policies=cfg['parameters'],
             endpoints='Ordinary exhaustion, reserve exhaustion and advanced Sleep are distinct. No injury/death assertion. Sleep duel ends at incapacitation; no ally rescue model.'),
         performance=dict(completed_trials=completed))
+
+
+def static_hits_to_defeat(target, normal):
+    """Full-health stationary damage-only route, including dormant Break loss."""
+    if normal <= 0:
+        return None
+    hp = target['max_hp']
+    if not target['hero']:
+        return (hp+normal-1)//normal
+    if normal >= (102*hp+99)//100:
+        return 1+(hp+normal-1)//normal
+    return (2*hp+normal-1)//normal

@@ -4533,6 +4533,103 @@
                           "enum": [
                             "stationary_duel_derived_only"
                           ]
+                        },
+                        "attack_roll_policy": {
+                          "enum": [
+                            "legacy",
+                            "natural_1_20"
+                          ]
+                        },
+                        "weapon_rating_multiplier": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 10
+                        },
+                        "hp_training": {
+                          "type": "object",
+                          "properties": {
+                            "cap": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "kind": {
+                                      "enum": [
+                                        "uncapped"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "kind"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "kind": {
+                                      "enum": [
+                                        "percent_untrained"
+                                      ]
+                                    },
+                                    "percent": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 10000
+                                    }
+                                  },
+                                  "required": [
+                                    "kind",
+                                    "percent"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ]
+                            },
+                            "benefit": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "kind": {
+                                      "enum": [
+                                        "static"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "kind"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "kind": {
+                                      "enum": [
+                                        "linear_level"
+                                      ]
+                                    },
+                                    "per_level": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 100000
+                                    }
+                                  },
+                                  "required": [
+                                    "kind",
+                                    "per_level"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "cap",
+                            "benefit"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -5382,6 +5479,26 @@
                                     "mp",
                                     "medium_required",
                                     "medium_units"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "temporary_modifiers": {
+                                  "type": "object",
+                                  "properties": {
+                                    "attack_bonus": {
+                                      "type": "number",
+                                      "minimum": -1000,
+                                      "maximum": 1000
+                                    },
+                                    "evasion": {
+                                      "type": "number",
+                                      "minimum": -1000,
+                                      "maximum": 1000
+                                    }
+                                  },
+                                  "required": [
+                                    "attack_bonus",
+                                    "evasion"
                                   ],
                                   "additionalProperties": false
                                 }
@@ -7086,6 +7203,103 @@
                           "enum": [
                             "stationary_duel_derived_only"
                           ]
+                        },
+                        "attack_roll_policy": {
+                          "enum": [
+                            "legacy",
+                            "natural_1_20"
+                          ]
+                        },
+                        "weapon_rating_multiplier": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 10
+                        },
+                        "hp_training": {
+                          "type": "object",
+                          "properties": {
+                            "cap": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "kind": {
+                                      "enum": [
+                                        "uncapped"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "kind"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "kind": {
+                                      "enum": [
+                                        "percent_untrained"
+                                      ]
+                                    },
+                                    "percent": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 10000
+                                    }
+                                  },
+                                  "required": [
+                                    "kind",
+                                    "percent"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ]
+                            },
+                            "benefit": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "kind": {
+                                      "enum": [
+                                        "static"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "kind"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "kind": {
+                                      "enum": [
+                                        "linear_level"
+                                      ]
+                                    },
+                                    "per_level": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 100000
+                                    }
+                                  },
+                                  "required": [
+                                    "kind",
+                                    "per_level"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "cap",
+                            "benefit"
+                          ],
+                          "additionalProperties": false
                         }
                       },
                       "required": [
@@ -7937,6 +8151,26 @@
                                     "medium_units"
                                   ],
                                   "additionalProperties": false
+                                },
+                                "temporary_modifiers": {
+                                  "type": "object",
+                                  "properties": {
+                                    "attack_bonus": {
+                                      "type": "number",
+                                      "minimum": -1000,
+                                      "maximum": 1000
+                                    },
+                                    "evasion": {
+                                      "type": "number",
+                                      "minimum": -1000,
+                                      "maximum": 1000
+                                    }
+                                  },
+                                  "required": [
+                                    "attack_bonus",
+                                    "evasion"
+                                  ],
+                                  "additionalProperties": false
                                 }
                               },
                               "required": [
@@ -8005,6 +8239,2003 @@
                     "ruleset",
                     "parameters",
                     "matchups"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "schema_version": {
+                      "enum": [
+                        3
+                      ]
+                    },
+                    "ruleset": {
+                      "enum": [
+                        "training-1"
+                      ]
+                    },
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                        "label": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        },
+                        "physical_attribute_coefficient": {
+                          "type": "number",
+                          "minimum": 0.01,
+                          "maximum": 2
+                        },
+                        "magic_attribute_coefficient": {
+                          "type": "number",
+                          "minimum": 0.01,
+                          "maximum": 2
+                        },
+                        "agile_damage_ratio": {
+                          "enum": [
+                            0.5,
+                            0.6,
+                            0.75,
+                            1.0
+                          ]
+                        },
+                        "agile_reduction_scope": {
+                          "enum": [
+                            "attribute_only",
+                            "whole_output"
+                          ]
+                        },
+                        "training_schedule": {
+                          "type": "object",
+                          "properties": {
+                            "accuracy": {
+                              "type": "object",
+                              "properties": {
+                                "cost_multiplier": {
+                                  "type": "number",
+                                  "minimum": 0.1,
+                                  "maximum": 100
+                                },
+                                "unit": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 100000
+                                },
+                                "price_ladder": {
+                                  "type": "object",
+                                  "properties": {
+                                    "bands": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "first_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100000
+                                          },
+                                          "last_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100000
+                                          },
+                                          "tp_per_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 1000000
+                                          }
+                                        },
+                                        "required": [
+                                          "first_rank",
+                                          "last_rank",
+                                          "tp_per_rank"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      "minItems": 1,
+                                      "maxItems": 32
+                                    },
+                                    "continuation": {
+                                      "oneOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "enum": [
+                                                "original_ladder"
+                                              ]
+                                            },
+                                            "source_start_rank": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100000
+                                            },
+                                            "source_ranks_per_rank": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "source_start_rank",
+                                            "source_ranks_per_rank"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "enum": [
+                                                "quadratic_bands"
+                                              ]
+                                            },
+                                            "ranks_per_band": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100000
+                                            },
+                                            "initial_cost": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 1000000
+                                            },
+                                            "linear": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 1000000
+                                            },
+                                            "quadratic": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 1000000
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "ranks_per_band",
+                                            "initial_cost",
+                                            "linear",
+                                            "quadratic"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "bands",
+                                    "continuation"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "cost_multiplier",
+                                "unit"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "magical_accuracy": {
+                              "type": "object",
+                              "properties": {
+                                "cost_multiplier": {
+                                  "type": "number",
+                                  "minimum": 0.1,
+                                  "maximum": 100
+                                },
+                                "unit": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 100000
+                                },
+                                "price_ladder": {
+                                  "type": "object",
+                                  "properties": {
+                                    "bands": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "first_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100000
+                                          },
+                                          "last_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100000
+                                          },
+                                          "tp_per_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 1000000
+                                          }
+                                        },
+                                        "required": [
+                                          "first_rank",
+                                          "last_rank",
+                                          "tp_per_rank"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      "minItems": 1,
+                                      "maxItems": 32
+                                    },
+                                    "continuation": {
+                                      "oneOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "enum": [
+                                                "original_ladder"
+                                              ]
+                                            },
+                                            "source_start_rank": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100000
+                                            },
+                                            "source_ranks_per_rank": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "source_start_rank",
+                                            "source_ranks_per_rank"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "enum": [
+                                                "quadratic_bands"
+                                              ]
+                                            },
+                                            "ranks_per_band": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100000
+                                            },
+                                            "initial_cost": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 1000000
+                                            },
+                                            "linear": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 1000000
+                                            },
+                                            "quadratic": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 1000000
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "ranks_per_band",
+                                            "initial_cost",
+                                            "linear",
+                                            "quadratic"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "bands",
+                                    "continuation"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "cost_multiplier",
+                                "unit"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "evasion": {
+                              "type": "object",
+                              "properties": {
+                                "cost_multiplier": {
+                                  "type": "number",
+                                  "minimum": 0.1,
+                                  "maximum": 100
+                                },
+                                "unit": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 100000
+                                },
+                                "price_ladder": {
+                                  "type": "object",
+                                  "properties": {
+                                    "bands": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "first_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100000
+                                          },
+                                          "last_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100000
+                                          },
+                                          "tp_per_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 1000000
+                                          }
+                                        },
+                                        "required": [
+                                          "first_rank",
+                                          "last_rank",
+                                          "tp_per_rank"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      "minItems": 1,
+                                      "maxItems": 32
+                                    },
+                                    "continuation": {
+                                      "oneOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "enum": [
+                                                "original_ladder"
+                                              ]
+                                            },
+                                            "source_start_rank": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100000
+                                            },
+                                            "source_ranks_per_rank": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "source_start_rank",
+                                            "source_ranks_per_rank"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "enum": [
+                                                "quadratic_bands"
+                                              ]
+                                            },
+                                            "ranks_per_band": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100000
+                                            },
+                                            "initial_cost": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 1000000
+                                            },
+                                            "linear": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 1000000
+                                            },
+                                            "quadratic": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 1000000
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "ranks_per_band",
+                                            "initial_cost",
+                                            "linear",
+                                            "quadratic"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "bands",
+                                    "continuation"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "cost_multiplier",
+                                "unit"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "hp": {
+                              "type": "object",
+                              "properties": {
+                                "cost_multiplier": {
+                                  "type": "number",
+                                  "minimum": 0.1,
+                                  "maximum": 100
+                                },
+                                "unit": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 100000
+                                },
+                                "price_ladder": {
+                                  "type": "object",
+                                  "properties": {
+                                    "bands": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "first_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100000
+                                          },
+                                          "last_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100000
+                                          },
+                                          "tp_per_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 1000000
+                                          }
+                                        },
+                                        "required": [
+                                          "first_rank",
+                                          "last_rank",
+                                          "tp_per_rank"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      "minItems": 1,
+                                      "maxItems": 32
+                                    },
+                                    "continuation": {
+                                      "oneOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "enum": [
+                                                "original_ladder"
+                                              ]
+                                            },
+                                            "source_start_rank": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100000
+                                            },
+                                            "source_ranks_per_rank": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "source_start_rank",
+                                            "source_ranks_per_rank"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "enum": [
+                                                "quadratic_bands"
+                                              ]
+                                            },
+                                            "ranks_per_band": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100000
+                                            },
+                                            "initial_cost": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 1000000
+                                            },
+                                            "linear": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 1000000
+                                            },
+                                            "quadratic": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 1000000
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "ranks_per_band",
+                                            "initial_cost",
+                                            "linear",
+                                            "quadratic"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "bands",
+                                    "continuation"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "cost_multiplier",
+                                "unit"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "physical_damage": {
+                              "type": "object",
+                              "properties": {
+                                "cost_multiplier": {
+                                  "type": "number",
+                                  "minimum": 0.1,
+                                  "maximum": 100
+                                },
+                                "unit": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 100000
+                                },
+                                "price_ladder": {
+                                  "type": "object",
+                                  "properties": {
+                                    "bands": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "first_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100000
+                                          },
+                                          "last_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100000
+                                          },
+                                          "tp_per_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 1000000
+                                          }
+                                        },
+                                        "required": [
+                                          "first_rank",
+                                          "last_rank",
+                                          "tp_per_rank"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      "minItems": 1,
+                                      "maxItems": 32
+                                    },
+                                    "continuation": {
+                                      "oneOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "enum": [
+                                                "original_ladder"
+                                              ]
+                                            },
+                                            "source_start_rank": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100000
+                                            },
+                                            "source_ranks_per_rank": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "source_start_rank",
+                                            "source_ranks_per_rank"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "enum": [
+                                                "quadratic_bands"
+                                              ]
+                                            },
+                                            "ranks_per_band": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100000
+                                            },
+                                            "initial_cost": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 1000000
+                                            },
+                                            "linear": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 1000000
+                                            },
+                                            "quadratic": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 1000000
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "ranks_per_band",
+                                            "initial_cost",
+                                            "linear",
+                                            "quadratic"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "bands",
+                                    "continuation"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "cost_multiplier",
+                                "unit"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "magical_damage": {
+                              "type": "object",
+                              "properties": {
+                                "cost_multiplier": {
+                                  "type": "number",
+                                  "minimum": 0.1,
+                                  "maximum": 100
+                                },
+                                "unit": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 100000
+                                },
+                                "price_ladder": {
+                                  "type": "object",
+                                  "properties": {
+                                    "bands": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "first_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100000
+                                          },
+                                          "last_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100000
+                                          },
+                                          "tp_per_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 1000000
+                                          }
+                                        },
+                                        "required": [
+                                          "first_rank",
+                                          "last_rank",
+                                          "tp_per_rank"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      "minItems": 1,
+                                      "maxItems": 32
+                                    },
+                                    "continuation": {
+                                      "oneOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "enum": [
+                                                "original_ladder"
+                                              ]
+                                            },
+                                            "source_start_rank": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100000
+                                            },
+                                            "source_ranks_per_rank": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "source_start_rank",
+                                            "source_ranks_per_rank"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "enum": [
+                                                "quadratic_bands"
+                                              ]
+                                            },
+                                            "ranks_per_band": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100000
+                                            },
+                                            "initial_cost": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 1000000
+                                            },
+                                            "linear": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 1000000
+                                            },
+                                            "quadratic": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 1000000
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "ranks_per_band",
+                                            "initial_cost",
+                                            "linear",
+                                            "quadratic"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "bands",
+                                    "continuation"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "cost_multiplier",
+                                "unit"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "technique": {
+                              "type": "object",
+                              "properties": {
+                                "cost_multiplier": {
+                                  "type": "number",
+                                  "minimum": 0.1,
+                                  "maximum": 100
+                                },
+                                "unit": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 100000
+                                },
+                                "price_ladder": {
+                                  "type": "object",
+                                  "properties": {
+                                    "bands": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "first_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100000
+                                          },
+                                          "last_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100000
+                                          },
+                                          "tp_per_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 1000000
+                                          }
+                                        },
+                                        "required": [
+                                          "first_rank",
+                                          "last_rank",
+                                          "tp_per_rank"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      "minItems": 1,
+                                      "maxItems": 32
+                                    },
+                                    "continuation": {
+                                      "oneOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "enum": [
+                                                "original_ladder"
+                                              ]
+                                            },
+                                            "source_start_rank": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100000
+                                            },
+                                            "source_ranks_per_rank": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "source_start_rank",
+                                            "source_ranks_per_rank"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "enum": [
+                                                "quadratic_bands"
+                                              ]
+                                            },
+                                            "ranks_per_band": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100000
+                                            },
+                                            "initial_cost": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 1000000
+                                            },
+                                            "linear": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 1000000
+                                            },
+                                            "quadratic": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 1000000
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "ranks_per_band",
+                                            "initial_cost",
+                                            "linear",
+                                            "quadratic"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "bands",
+                                    "continuation"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "cost_multiplier",
+                                "unit"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "movement": {
+                              "type": "object",
+                              "properties": {
+                                "cost_multiplier": {
+                                  "type": "number",
+                                  "minimum": 0.1,
+                                  "maximum": 100
+                                },
+                                "unit": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 100000
+                                },
+                                "price_ladder": {
+                                  "type": "object",
+                                  "properties": {
+                                    "bands": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "first_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100000
+                                          },
+                                          "last_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100000
+                                          },
+                                          "tp_per_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 1000000
+                                          }
+                                        },
+                                        "required": [
+                                          "first_rank",
+                                          "last_rank",
+                                          "tp_per_rank"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      "minItems": 1,
+                                      "maxItems": 32
+                                    },
+                                    "continuation": {
+                                      "oneOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "enum": [
+                                                "original_ladder"
+                                              ]
+                                            },
+                                            "source_start_rank": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100000
+                                            },
+                                            "source_ranks_per_rank": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "source_start_rank",
+                                            "source_ranks_per_rank"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "enum": [
+                                                "quadratic_bands"
+                                              ]
+                                            },
+                                            "ranks_per_band": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100000
+                                            },
+                                            "initial_cost": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 1000000
+                                            },
+                                            "linear": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 1000000
+                                            },
+                                            "quadratic": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 1000000
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "ranks_per_band",
+                                            "initial_cost",
+                                            "linear",
+                                            "quadratic"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "bands",
+                                    "continuation"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "cost_multiplier",
+                                "unit"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "reflex": {
+                              "type": "object",
+                              "properties": {
+                                "cost_multiplier": {
+                                  "type": "number",
+                                  "minimum": 0.1,
+                                  "maximum": 100
+                                },
+                                "unit": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 100000
+                                },
+                                "price_ladder": {
+                                  "type": "object",
+                                  "properties": {
+                                    "bands": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "first_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100000
+                                          },
+                                          "last_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100000
+                                          },
+                                          "tp_per_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 1000000
+                                          }
+                                        },
+                                        "required": [
+                                          "first_rank",
+                                          "last_rank",
+                                          "tp_per_rank"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      "minItems": 1,
+                                      "maxItems": 32
+                                    },
+                                    "continuation": {
+                                      "oneOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "enum": [
+                                                "original_ladder"
+                                              ]
+                                            },
+                                            "source_start_rank": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100000
+                                            },
+                                            "source_ranks_per_rank": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "source_start_rank",
+                                            "source_ranks_per_rank"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "enum": [
+                                                "quadratic_bands"
+                                              ]
+                                            },
+                                            "ranks_per_band": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100000
+                                            },
+                                            "initial_cost": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 1000000
+                                            },
+                                            "linear": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 1000000
+                                            },
+                                            "quadratic": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 1000000
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "ranks_per_band",
+                                            "initial_cost",
+                                            "linear",
+                                            "quadratic"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "bands",
+                                    "continuation"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "cost_multiplier",
+                                "unit"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "armor": {
+                              "type": "object",
+                              "properties": {
+                                "cost_multiplier": {
+                                  "type": "number",
+                                  "minimum": 0.1,
+                                  "maximum": 100
+                                },
+                                "unit": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 100000
+                                },
+                                "price_ladder": {
+                                  "type": "object",
+                                  "properties": {
+                                    "bands": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "first_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100000
+                                          },
+                                          "last_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100000
+                                          },
+                                          "tp_per_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 1000000
+                                          }
+                                        },
+                                        "required": [
+                                          "first_rank",
+                                          "last_rank",
+                                          "tp_per_rank"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      "minItems": 1,
+                                      "maxItems": 32
+                                    },
+                                    "continuation": {
+                                      "oneOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "enum": [
+                                                "original_ladder"
+                                              ]
+                                            },
+                                            "source_start_rank": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100000
+                                            },
+                                            "source_ranks_per_rank": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "source_start_rank",
+                                            "source_ranks_per_rank"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "enum": [
+                                                "quadratic_bands"
+                                              ]
+                                            },
+                                            "ranks_per_band": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100000
+                                            },
+                                            "initial_cost": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 1000000
+                                            },
+                                            "linear": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 1000000
+                                            },
+                                            "quadratic": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 1000000
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "ranks_per_band",
+                                            "initial_cost",
+                                            "linear",
+                                            "quadratic"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "bands",
+                                    "continuation"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "cost_multiplier",
+                                "unit"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "magic_resistance": {
+                              "type": "object",
+                              "properties": {
+                                "cost_multiplier": {
+                                  "type": "number",
+                                  "minimum": 0.1,
+                                  "maximum": 100
+                                },
+                                "unit": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 100000
+                                },
+                                "price_ladder": {
+                                  "type": "object",
+                                  "properties": {
+                                    "bands": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "first_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100000
+                                          },
+                                          "last_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100000
+                                          },
+                                          "tp_per_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 1000000
+                                          }
+                                        },
+                                        "required": [
+                                          "first_rank",
+                                          "last_rank",
+                                          "tp_per_rank"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      "minItems": 1,
+                                      "maxItems": 32
+                                    },
+                                    "continuation": {
+                                      "oneOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "enum": [
+                                                "original_ladder"
+                                              ]
+                                            },
+                                            "source_start_rank": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100000
+                                            },
+                                            "source_ranks_per_rank": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "source_start_rank",
+                                            "source_ranks_per_rank"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "enum": [
+                                                "quadratic_bands"
+                                              ]
+                                            },
+                                            "ranks_per_band": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100000
+                                            },
+                                            "initial_cost": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 1000000
+                                            },
+                                            "linear": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 1000000
+                                            },
+                                            "quadratic": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 1000000
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "ranks_per_band",
+                                            "initial_cost",
+                                            "linear",
+                                            "quadratic"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "bands",
+                                    "continuation"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "cost_multiplier",
+                                "unit"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "status_resistance": {
+                              "type": "object",
+                              "properties": {
+                                "cost_multiplier": {
+                                  "type": "number",
+                                  "minimum": 0.1,
+                                  "maximum": 100
+                                },
+                                "unit": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 100000
+                                },
+                                "price_ladder": {
+                                  "type": "object",
+                                  "properties": {
+                                    "bands": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "first_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100000
+                                          },
+                                          "last_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 100000
+                                          },
+                                          "tp_per_rank": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 1000000
+                                          }
+                                        },
+                                        "required": [
+                                          "first_rank",
+                                          "last_rank",
+                                          "tp_per_rank"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      "minItems": 1,
+                                      "maxItems": 32
+                                    },
+                                    "continuation": {
+                                      "oneOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "enum": [
+                                                "original_ladder"
+                                              ]
+                                            },
+                                            "source_start_rank": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100000
+                                            },
+                                            "source_ranks_per_rank": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "source_start_rank",
+                                            "source_ranks_per_rank"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "kind": {
+                                              "enum": [
+                                                "quadratic_bands"
+                                              ]
+                                            },
+                                            "ranks_per_band": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 100000
+                                            },
+                                            "initial_cost": {
+                                              "type": "integer",
+                                              "minimum": 1,
+                                              "maximum": 1000000
+                                            },
+                                            "linear": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 1000000
+                                            },
+                                            "quadratic": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 1000000
+                                            }
+                                          },
+                                          "required": [
+                                            "kind",
+                                            "ranks_per_band",
+                                            "initial_cost",
+                                            "linear",
+                                            "quadratic"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "bands",
+                                    "continuation"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "required": [
+                                "cost_multiplier",
+                                "unit"
+                              ],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": [
+                            "accuracy",
+                            "magical_accuracy",
+                            "evasion",
+                            "hp",
+                            "physical_damage",
+                            "magical_damage",
+                            "technique",
+                            "movement",
+                            "reflex",
+                            "armor",
+                            "magic_resistance",
+                            "status_resistance"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "ap_policy": {
+                          "enum": [
+                            "frozen_hp_d20_2_construction"
+                          ]
+                        },
+                        "shimmer_overflow_policy": {
+                          "enum": [
+                            "carry_overflow_test"
+                          ]
+                        },
+                        "status_policy": {
+                          "enum": [
+                            "pure_sleep_hp_thresholds_auto_break_test"
+                          ]
+                        },
+                        "technique_policy": {
+                          "enum": [
+                            "proficiency_diagnostic_only"
+                          ]
+                        },
+                        "magic_policy": {
+                          "enum": [
+                            "linear_int_times_mp_candidate"
+                          ]
+                        },
+                        "movement_policy": {
+                          "enum": [
+                            "stationary_duel_derived_only"
+                          ]
+                        },
+                        "attack_roll_policy": {
+                          "enum": [
+                            "legacy",
+                            "natural_1_20"
+                          ]
+                        },
+                        "weapon_rating_multiplier": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 10
+                        },
+                        "hp_training": {
+                          "type": "object",
+                          "properties": {
+                            "cap": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "kind": {
+                                      "enum": [
+                                        "uncapped"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "kind"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "kind": {
+                                      "enum": [
+                                        "percent_untrained"
+                                      ]
+                                    },
+                                    "percent": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 10000
+                                    }
+                                  },
+                                  "required": [
+                                    "kind",
+                                    "percent"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ]
+                            },
+                            "benefit": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "kind": {
+                                      "enum": [
+                                        "static"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "kind"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "kind": {
+                                      "enum": [
+                                        "linear_level"
+                                      ]
+                                    },
+                                    "per_level": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 100000
+                                    }
+                                  },
+                                  "required": [
+                                    "kind",
+                                    "per_level"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "cap",
+                            "benefit"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "label",
+                        "physical_attribute_coefficient",
+                        "magic_attribute_coefficient",
+                        "agile_damage_ratio",
+                        "agile_reduction_scope",
+                        "training_schedule",
+                        "ap_policy",
+                        "shimmer_overflow_policy",
+                        "status_policy",
+                        "technique_policy",
+                        "magic_policy",
+                        "movement_policy"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "build_generation": {
+                      "type": "object",
+                      "properties": {
+                        "version": {
+                          "enum": [
+                            1
+                          ]
+                        },
+                        "matchups": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "level": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 100
+                              },
+                              "population": {
+                                "enum": [
+                                  "hero_vs_nonhero",
+                                  "nonhero_vs_nonhero",
+                                  "hero_vs_hero"
+                                ]
+                              },
+                              "left": {
+                                "type": "object",
+                                "properties": {
+                                  "specializations": {
+                                    "type": "array",
+                                    "items": {
+                                      "enum": [
+                                        "generalist",
+                                        "accuracy",
+                                        "damage",
+                                        "evasion",
+                                        "health",
+                                        "armor"
+                                      ]
+                                    },
+                                    "minItems": 1,
+                                    "maxItems": 2
+                                  },
+                                  "primary_share": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 1
+                                  },
+                                  "support_fraction": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 1
+                                  },
+                                  "attribute_weights": {
+                                    "type": "object",
+                                    "properties": {
+                                      "str": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 100
+                                      },
+                                      "dex": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 100
+                                      },
+                                      "end": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 100
+                                      },
+                                      "int": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 100
+                                      },
+                                      "skill": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 100
+                                      }
+                                    },
+                                    "required": [
+                                      "str",
+                                      "dex",
+                                      "end",
+                                      "int",
+                                      "skill"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "equipment_profile": {
+                                    "enum": [
+                                      "light",
+                                      "medium",
+                                      "heavy"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "specializations",
+                                  "primary_share",
+                                  "support_fraction",
+                                  "attribute_weights",
+                                  "equipment_profile"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "right": {
+                                "type": "object",
+                                "properties": {
+                                  "specializations": {
+                                    "type": "array",
+                                    "items": {
+                                      "enum": [
+                                        "generalist",
+                                        "accuracy",
+                                        "damage",
+                                        "evasion",
+                                        "health",
+                                        "armor"
+                                      ]
+                                    },
+                                    "minItems": 1,
+                                    "maxItems": 2
+                                  },
+                                  "primary_share": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 1
+                                  },
+                                  "support_fraction": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 1
+                                  },
+                                  "attribute_weights": {
+                                    "type": "object",
+                                    "properties": {
+                                      "str": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 100
+                                      },
+                                      "dex": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 100
+                                      },
+                                      "end": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 100
+                                      },
+                                      "int": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 100
+                                      },
+                                      "skill": {
+                                        "type": "number",
+                                        "minimum": 0,
+                                        "maximum": 100
+                                      }
+                                    },
+                                    "required": [
+                                      "str",
+                                      "dex",
+                                      "end",
+                                      "int",
+                                      "skill"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "equipment_profile": {
+                                    "enum": [
+                                      "light",
+                                      "medium",
+                                      "heavy"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "specializations",
+                                  "primary_share",
+                                  "support_fraction",
+                                  "attribute_weights",
+                                  "equipment_profile"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "intentional_counter": {
+                                "type": "boolean"
+                              },
+                              "limit": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 1000
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "level",
+                              "population",
+                              "left",
+                              "right",
+                              "intentional_counter",
+                              "limit"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "minItems": 1,
+                          "maxItems": 16
+                        }
+                      },
+                      "required": [
+                        "version",
+                        "matchups"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "trace_trials": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2
+                    }
+                  },
+                  "required": [
+                    "schema_version",
+                    "ruleset",
+                    "parameters",
+                    "build_generation"
                   ],
                   "additionalProperties": false
                 }

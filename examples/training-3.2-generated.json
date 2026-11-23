@@ -1,0 +1,208 @@
+{
+  "experiment_type": "hp_d20_duel_v1",
+  "schema_version": 3,
+  "ruleset": "training-1",
+  "seed": 42,
+  "trials": 20,
+  "trace_trials": 2,
+  "parameters": {
+    "label": "Upgrade 3.2 configurable candidates",
+    "physical_attribute_coefficient": 0.3,
+    "magic_attribute_coefficient": 0.3,
+    "agile_damage_ratio": 1.0,
+    "agile_reduction_scope": "attribute_only",
+    "training_schedule": {
+      "accuracy": {
+        "cost_multiplier": 1,
+        "unit": 1,
+        "price_ladder": {
+          "bands": [
+            {
+              "first_rank": 1,
+              "last_rank": 4,
+              "tp_per_rank": 2
+            }
+          ],
+          "continuation": {
+            "kind": "quadratic_bands",
+            "ranks_per_band": 4,
+            "initial_cost": 5,
+            "linear": 5,
+            "quadratic": 2
+          }
+        }
+      },
+      "magical_accuracy": {
+        "cost_multiplier": 1,
+        "unit": 1
+      },
+      "evasion": {
+        "cost_multiplier": 1,
+        "unit": 1,
+        "price_ladder": {
+          "bands": [
+            {
+              "first_rank": 1,
+              "last_rank": 4,
+              "tp_per_rank": 2
+            },
+            {
+              "first_rank": 5,
+              "last_rank": 6,
+              "tp_per_rank": 8
+            },
+            {
+              "first_rank": 7,
+              "last_rank": 8,
+              "tp_per_rank": 14
+            },
+            {
+              "first_rank": 9,
+              "last_rank": 10,
+              "tp_per_rank": 22
+            },
+            {
+              "first_rank": 11,
+              "last_rank": 12,
+              "tp_per_rank": 32
+            },
+            {
+              "first_rank": 13,
+              "last_rank": 14,
+              "tp_per_rank": 44
+            },
+            {
+              "first_rank": 15,
+              "last_rank": 16,
+              "tp_per_rank": 58
+            },
+            {
+              "first_rank": 17,
+              "last_rank": 18,
+              "tp_per_rank": 74
+            }
+          ],
+          "continuation": {
+            "kind": "original_ladder",
+            "source_start_rank": 33,
+            "source_ranks_per_rank": 2
+          }
+        }
+      },
+      "hp": {
+        "cost_multiplier": 1,
+        "unit": 40,
+        "price_ladder": {
+          "bands": [
+            {
+              "first_rank": 1,
+              "last_rank": 4,
+              "tp_per_rank": 1
+            },
+            {
+              "first_rank": 5,
+              "last_rank": 8,
+              "tp_per_rank": 2
+            }
+          ],
+          "continuation": {
+            "kind": "original_ladder",
+            "source_start_rank": 9,
+            "source_ranks_per_rank": 1
+          }
+        }
+      },
+      "physical_damage": {
+        "cost_multiplier": 1,
+        "unit": 24
+      },
+      "magical_damage": {
+        "cost_multiplier": 1,
+        "unit": 8
+      },
+      "technique": {
+        "cost_multiplier": 1,
+        "unit": 1
+      },
+      "movement": {
+        "cost_multiplier": 1,
+        "unit": 1
+      },
+      "reflex": {
+        "cost_multiplier": 1,
+        "unit": 1
+      },
+      "armor": {
+        "cost_multiplier": 1,
+        "unit": 2
+      },
+      "magic_resistance": {
+        "cost_multiplier": 1,
+        "unit": 2
+      },
+      "status_resistance": {
+        "cost_multiplier": 1,
+        "unit": 40
+      }
+    },
+    "ap_policy": "frozen_hp_d20_2_construction",
+    "shimmer_overflow_policy": "carry_overflow_test",
+    "status_policy": "pure_sleep_hp_thresholds_auto_break_test",
+    "technique_policy": "proficiency_diagnostic_only",
+    "magic_policy": "linear_int_times_mp_candidate",
+    "movement_policy": "stationary_duel_derived_only",
+    "attack_roll_policy": "natural_1_20",
+    "weapon_rating_multiplier": 1.4,
+    "hp_training": {
+      "cap": {
+        "kind": "percent_untrained",
+        "percent": 100
+      },
+      "benefit": {
+        "kind": "static"
+      }
+    }
+  },
+  "build_generation": {
+    "version": 1,
+    "matchups": [
+      {
+        "name": "generated-L10-health-v-generalist",
+        "level": 10,
+        "population": "hero_vs_nonhero",
+        "left": {
+          "specializations": [
+            "health"
+          ],
+          "primary_share": 0.5,
+          "support_fraction": 0.2,
+          "attribute_weights": {
+            "str": 0.2,
+            "dex": 0.15,
+            "end": 0.55,
+            "int": 0,
+            "skill": 0.1
+          },
+          "equipment_profile": "medium"
+        },
+        "right": {
+          "specializations": [
+            "generalist"
+          ],
+          "primary_share": 0.5,
+          "support_fraction": 0.2,
+          "attribute_weights": {
+            "str": 0.35,
+            "dex": 0.15,
+            "end": 0.35,
+            "int": 0,
+            "skill": 0.15
+          },
+          "equipment_profile": "medium"
+        },
+        "intentional_counter": false,
+        "limit": 100
+      }
+    ]
+  }
+}

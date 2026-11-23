@@ -1,3 +1,16 @@
+## 0.11.0 — Flexible specialization (Upgrade 3.2)
+
+- Optional natural 1/20 attack and confirmation overrides, sharing exact analytic/sampled rules.
+- Independently configurable ordinary-HP percentage caps, static/level-scaled rank benefits,
+  rejected zero-benefit purchases and explicit partial-rank diagnostics.
+- Reusable schema-3 build generation across seven levels, all populations and six core hybrids,
+  configurable attributes/TP ratios, legal ledgers and offensive safeguards.
+- Expanded route, investment, critical, remaining HP/reserve and defeat diagnostics;
+  flexible author-approved balance preferences, without forced counter cycles.
+- Preserved historical digests, independent price ladders and numerical candidates;
+  new worker capability gating and worker-produced version/source attestation.
+- Existing guarded Windows deployment retained and strengthened. See docs/FLEXIBLE_SPECIALIZATION.md.
+
 # Combat Lab changelog
 
 ## 0.8.0 — HP/d20 Upgrade 1 (review)
