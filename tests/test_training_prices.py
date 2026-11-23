@@ -131,3 +131,13 @@ class TrainingPriceTests(unittest.TestCase):
                 self.assertEqual(mcp.call(db,'submit_experiment',args)['state'],'queued')
             finally:
                 db.close()
+
+    def test_json_transport_whole_number_ratio(self):
+        s=specification(trials=2)
+        s['parameters']['agile_damage_ratio']=1
+        raw,cfg=validate(s)
+        self.assertIs(type(raw['parameters']['agile_damage_ratio']),int)
+        self.assertIs(type(cfg['parameters']['agile_damage_ratio']),int)
+        self.assertEqual(simulate(s,lambda _:True)['output_schema'],3)
+        s['parameters']['agile_damage_ratio']=True
+        with self.assertRaises(ValueError): validate(s)

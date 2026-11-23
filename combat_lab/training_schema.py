@@ -71,7 +71,13 @@ def validate(spec):
     mode=spec.get('experiment_type')
     if mode not in TYPES:
         raise ValueError('Unknown training experiment type')
-    check(spec,SCHEMAS[mode],'training-1')
+    # JSON transports may serialize 1.0 as 1. Validate that numeric enum value
+    # consistently without rewriting the saved input or historical float digests.
+    checked=deepcopy(spec)
+    parameters=checked.get('parameters')
+    if isinstance(parameters,dict) and type(parameters.get('agile_damage_ratio')) is int and parameters['agile_damage_ratio']==1:
+        parameters['agile_damage_ratio']=1.0
+    check(checked,SCHEMAS[mode],'training-1')
     raw, cfg=deepcopy(spec),deepcopy(spec)
     if spec['trials']*len(spec['matchups'])>MAX_ENCOUNTERS:
         raise ValueError('Existing encounter ceiling exceeded')
