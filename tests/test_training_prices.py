@@ -90,9 +90,11 @@ class TrainingPriceTests(unittest.TestCase):
                         f=fighter(build,level,hero,p=p)
                         r=resolve_fighter(f,p)
                         self.assertGreaterEqual(r['ledger']['tp_unspent'],0)
-                        self.assertGreaterEqual(r['attack_bonus'],reference['physical_accuracy'],build)
                         if build in ('dex_evasion','end_hp','armor','technique'):
                             self.assertGreater(f['training']['physical_damage'],0)
+                            self.assertGreater(f['training']['accuracy'],0)
+                        else:
+                            self.assertGreaterEqual(r['attack_bonus'],reference['physical_accuracy'],build)
         p=parameters()
         f=fighter('damage_strength',100,p=p)
         costs=resolve_fighter(f,p)['ledger']['tp_costs']

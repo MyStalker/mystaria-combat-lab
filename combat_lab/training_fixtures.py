@@ -160,10 +160,11 @@ def fighter(build,level=50,hero=True,variant='specialist',p=None):
         return f
 
     # A roughly 20% weakness allocation. Accuracy may need more than that share.
-    # Defensive specialists always buy damage before concentrating on defense.
+    # Defensive specialists keep damage and accuracy without copying an offensive budget.
     support=[accuracy,'hp',damage,'evasion']
     support=[k for k in support if k not in specialty]
-    if build in ('dex_evasion','end_hp','armor','technique'):
+    defensive=build in ('dex_evasion','end_hp','armor','technique')
+    if defensive:
         buy(damage,total)
     fill(support,total//5)
     reference=fighter('generalist',level,hero,'balanced',p)
@@ -171,6 +172,8 @@ def fighter(build,level=50,hero=True,variant='specialist',p=None):
     attrs=progression(f)[0]
     target=int((ref_attrs['str']+ref_attrs['dex'])//20)+reference['training']['accuracy']
     base=int((attrs['int' if magical else 'str']+attrs['dex'])//20)
+    if defensive:
+        target=base+max(1,reference['training']['accuracy']//2)
     while base+ranks[accuracy]<target and buy(accuracy,total):
         pass
     fill(specialty,total)

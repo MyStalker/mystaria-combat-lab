@@ -57,8 +57,10 @@ small [duel](../examples/training-3.1-duel.json) and
 Routine specialists aim for approximately 80% specialty / 20% weakness TP.
 Discrete prices can move those shares. Offensive builds target at least the
 same-level, same-resource generalist's accuracy, exceeding 20% support when
-needed. Defensive specialists buy damage training and maintain that accuracy
-benchmark. Weakness spending covers accuracy, damage, HP and evasion outside
+needed. Defensive specialists buy damage training and target at least half the
+generalist's purchased accuracy ranks, preserving most TP for their specialty.
+This offensive floor is an explicit diagnostic policy, not a new approved combat
+rule. Weakness spending covers accuracy, damage, HP and evasion outside
 the specialty. Remaining TP too small for the next specialty rank can fund
 support; every purchase remains budget-checked. These are diagnostic fixture
 policies, not character-building restrictions or a claim of achieved balance.

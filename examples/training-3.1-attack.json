@@ -164,10 +164,10 @@
           },
           "sp_purchases": [],
           "training": {
-            "accuracy": 5,
+            "accuracy": 4,
             "magical_accuracy": 0,
             "evasion": 9,
-            "hp": 3,
+            "hp": 4,
             "physical_damage": 4,
             "magical_damage": 0,
             "technique": 0,
