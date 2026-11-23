@@ -1,0 +1,18 @@
+{
+  "repository": "MyStalker/mystaria-codex",
+  "ref_observed": "main",
+  "commit": "b6a192a23d81562d1379d78c739b66f6beee4f15",
+  "approval_date": "2026-11-22",
+  "rules_status": "approved experimental replacement-prototype canon; operative wound engine preserved",
+  "engine_base_commit": "d4c79f42869726929c0d5b0ac3e066a86223c3d0",
+  "blobs": {
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "5ed052e5dbc1e49c07d5ff3876dd23a4b666e2d5",
+    "10_Canon_Changelog.md": "24b0e45a4f97c90e198874c38332693d0c48e8e7",
+    "00_Mystaria_Canon_Index.md": "f52dfc7141e9e9078ddbdcfbfae4b1769c679c2a",
+    "01_World_and_Shimmer.md": "c4d5c684e9d238300079302b6b8dc5b56a48e977",
+    "09_Equipment_and_Economy.md": "c2f88cb8ee90f69e334b3ae7ee5762892944050f",
+    "25_Melee_Weapon_Catalogue_DRAFT.md": "51406f99cfb9fb9e6ec0f5acce9ac134687b5f98",
+    "29_Physical_Shield_Profiles.md": "76f707e5b0c549c61d9aeecf7c54b1609a05fdcd",
+    "AGENTS.md": "d04aaca5ab331402bb85f9b422fcd9dea56bdf31"
+  }
+}

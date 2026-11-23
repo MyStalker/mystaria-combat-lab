@@ -1,5 +1,18 @@
 # Canon and experimental simulation boundary
 
+## HP/d20 experimental replacement foundation / 0.8.0
+
+The author-approved Batch 1 foundation was independently documented in Codex
+commit `b6a192a23d81562d1379d78c739b66f6beee4f15`. See
+[the exact manifest](hp-d20-canon-manifest.json) and [HP scope](HP_D20.md).
+It is approved experimental replacement-prototype canon, preserving operative
+wound rules and all prior legacy provenance. WR, weights, construction and
+requirements supplied by experiments are explicit fixtures, not finalized
+catalogue conversions. Initiative/turn order and flat temporary raw-damage
+fixtures are declared experimental policies. HP exhaustion is not death,
+incapacitation or Shimmer resolution. This simulator publication does not
+authorize additional canon changes or establish deployment.
+
 ## Three-flame Pyromancy / 0.6.0 (review build)
 
 Current canon reference is Mystaria Codex main

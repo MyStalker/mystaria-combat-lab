@@ -1,0 +1,87 @@
+{
+  "experiment_id": "4021f457-f2c8-4de6-b29b-2a0e1274d881",
+  "seed": 42,
+  "trials": 20,
+  "experiment_type": "hp_d20_attack_study_v1",
+  "configuration": {
+    "schema_version": 1,
+    "ruleset": "hp-d20-1",
+    "matchups": [
+      {
+        "name": "reference",
+        "combatants": [
+          {
+            "name": "A",
+            "level": 100,
+            "attributes": {
+              "str": 136,
+              "dex": 36,
+              "end": 136
+            },
+            "purchased_ranks": {
+              "attack": 0,
+              "evasion": 0
+            },
+            "weapon": {
+              "name": "test warhammer",
+              "construction_label": "diagnostic only; provisional minimum",
+              "weight": 5,
+              "modes": [
+                {
+                  "name": "hammer",
+                  "scaling": "str",
+                  "form": "blunt",
+                  "weapon_rating": 77,
+                  "requirements": {
+                    "str": 11
+                  }
+                }
+              ]
+            },
+            "attack_mode": "hammer",
+            "armor": {
+              "rating": 115,
+              "weight": 55
+            }
+          },
+          {
+            "name": "B",
+            "level": 100,
+            "attributes": {
+              "str": 136,
+              "dex": 36,
+              "end": 136
+            },
+            "purchased_ranks": {
+              "attack": 0,
+              "evasion": 0
+            },
+            "weapon": {
+              "name": "test warhammer",
+              "construction_label": "diagnostic only; provisional minimum",
+              "weight": 5,
+              "modes": [
+                {
+                  "name": "hammer",
+                  "scaling": "str",
+                  "form": "blunt",
+                  "weapon_rating": 77,
+                  "requirements": {
+                    "str": 11
+                  }
+                }
+              ]
+            },
+            "attack_mode": "hammer",
+            "armor": {
+              "rating": 115,
+              "weight": 55
+            }
+          }
+        ],
+        "max_attempts": 50
+      }
+    ],
+    "trace_trials": 0
+  }
+}

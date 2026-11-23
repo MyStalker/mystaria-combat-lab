@@ -1,5 +1,14 @@
 # Experiment schemas
 
+## HP/d20 schema 1
+
+`hp-d20-v1.schema.json` is the complete strict worker specification from
+`combat_lab.hp_d20_schema.SCHEMA`. It has separate attack-study and duel variants,
+both selecting ruleset hp-d20-1. The transport discovery schema nests the HP
+configuration variants alongside existing formats. Semantic validation additionally
+checks equipment eligibility, shared Weight, proficiency ceilings, pairing and
+existing work/trial ceilings. See [HP_D20.md](../docs/HP_D20.md).
+
 ## Spatial deterministic extension
 
 `spatial-v1.schema.json` is exported from `combat_lab.spatial_schema.SCHEMA`.

@@ -1,5 +1,17 @@
 # ChatGPT-controlled experiments, adapter 0.3.0
 
+## HP/d20 experiment extension — adapter 0.8.0
+
+Use `hp_d20_attack_study_v1` or `hp_d20_duel_v1` with configuration schema 1,
+`ruleset: "hp-d20-1"`, and the explicit fixtures in [HP_D20.md](HP_D20.md).
+These modes require hp-d20-1 and preserve the legacy experiment formats below.
+They add ordinary-HP exhaustion metrics without changing legacy wound results.
+Status now exposes `worker_capability` when online. New submissions fail safely
+against an older worker; identical historical submission retries remain readable.
+No connected worker restart is implied. After review/merge, refresh the existing
+installation source before using its Stop/Start shortcuts and refreshing the same
+plugin. Do not pull across the installation's unrelated local import history.
+
 For the new caster types, strict magic fixtures and ready examples, see
 [MAGIC_EXPERIMENTS.md](MAGIC_EXPERIMENTS.md). Physical pilot inputs below remain
 valid; initiative now uses ordinary Combat Speed under the separate duel-2 revision.
@@ -88,7 +100,7 @@ Balanced/Defensive prepare Parry when legal. No policy sees future d20 values.
   event and hand. Chunk sizes, polling and wall-clock timing do not change rolls.
 - One to 2,000,000 encounters total, up to 16 matchups, up to 1,000 rounds each, and
   `sum(trials * max_rounds) <= 200,000,000`. Eight pending jobs and 1,000 retained records
-  remain the existing store limits. MCP input retains the existing 32KiB message bound.
+  remain the existing store limits. MCP input retains the current 262,144-byte message bound.
 - `trials` is encounters **per matchup**. Status progress is total completed encounters
   across matchups, so multiple-matchup experiments have a larger `trials` status total.
 - `swap_sides: true` requires an even encounter count. Each independent seed cluster runs

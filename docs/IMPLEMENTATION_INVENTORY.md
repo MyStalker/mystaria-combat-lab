@@ -1,5 +1,16 @@
 # Warrior engine implementation inventory
 
+## Isolated HP/d20 foundation — 0.8.0
+
+The historical wound-engine inventory below is preserved. The separate HP
+implementation lives in `hp_d20_rules.py`, `hp_d20_schema.py`,
+`hp_d20_batch.py`, and `hp_d20_fixtures.py`.
+It implements only linear ordinary HP, explicit melee profiles and requirements,
+fixed per-mode AP, subtractive armor, post-mitigation critical damage, equipped
+Weight, martial d20/rank caps, deterministic analytic studies and seeded
+side-paired physical duels. See [full inventory/unsupported boundaries](HP_D20.md).
+No old catalogue, resource, elemental, spatial or wound module was converted.
+
 Canon was retrieved in the required order from the observed latest `main`, commit
 `9c463417fca0c71f23554df568c2e332be762293`, on November 19, 2026.
 The exact reference bytes and Git blob IDs are in `canon/manifest.json`.

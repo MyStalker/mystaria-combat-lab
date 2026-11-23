@@ -1,0 +1,84 @@
+{
+  "experiment_type": "hp_d20_attack_study_v1",
+  "schema_version": 1,
+  "ruleset": "hp-d20-1",
+  "seed": 42,
+  "trials": 20,
+  "matchups": [
+    {
+      "name": "reference",
+      "combatants": [
+        {
+          "name": "A",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "test warhammer",
+            "construction_label": "diagnostic only; provisional minimum",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "str",
+                "form": "blunt",
+                "weapon_rating": 77,
+                "requirements": {
+                  "str": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          }
+        },
+        {
+          "name": "B",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "test warhammer",
+            "construction_label": "diagnostic only; provisional minimum",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "str",
+                "form": "blunt",
+                "weapon_rating": 77,
+                "requirements": {
+                  "str": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          }
+        }
+      ],
+      "max_attempts": 50
+    }
+  ],
+  "trace_trials": 0
+}

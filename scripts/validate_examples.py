@@ -21,6 +21,10 @@ from combat_lab.lifecycle import read_json, write_json
 
 
 def arguments(spec):
+    if "configuration" in spec:
+        args = deepcopy(spec)
+        args["experiment_id"] = str(uuid4())
+        return args
     return dict(experiment_id=str(uuid4()), seed=spec['seed'], trials=spec['trials'],
                 experiment_type=spec['experiment_type'], configuration={
                     k: v for k, v in spec.items()

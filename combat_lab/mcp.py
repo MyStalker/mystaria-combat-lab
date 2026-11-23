@@ -11,6 +11,7 @@ from .engine import CATEGORIES, MAX_TRIALS, canonical
 from .experiments import total_trials
 from .magic_schema import TYPES as MAGIC_TYPES
 from .spatial_schema import TYPE as SPATIAL_TYPE, CONFIG as SPATIAL_CONFIG
+from .hp_d20_schema import TYPES as HP_TYPES, CONFIG as HP_CONFIG
 
 PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE = 262144  # bounded space for 16 fully declared magic configurations
@@ -26,7 +27,7 @@ def integer(minimum, maximum, description):
 FIELDS = {
     "experiment_id": EXPERIMENT_ID,
     "seed": integer(0, 2**32 - 1, "Unsigned 32-bit seed."),
-    "trials": integer(1, MAX_TRIALS, "Number of paired attack attempts."),
+    "trials": integer(1, MAX_TRIALS, "Legacy paired attempts, or sequences/encounters per matchup for versioned experiments. HP attack studies count repeated-attack sequences."),
     "difficulty": {"type": "string", "enum": CATEGORIES,
                    "description": "Resolved Naked-d20 category before Quick Attack."},
     "attack_power": integer(1, 10**9, "Lawful final physical Attack Power before the maneuver."),
@@ -82,11 +83,31 @@ _submit_schema["properties"]["configuration"] = {"oneOf": [
 TOOLS["submit_experiment"]["description"] += (
     " spatial_resolution_v1 is an opt-in deterministic spatial script (trials must be 1), "
     "requiring a spatial-1 worker; see docs/SPATIAL_COMBAT.md. It does not run a matchup batch.")
+_submit_schema["properties"]["experiment_type"]["enum"].extend(HP_TYPES)
+_submit_schema["properties"]["configuration"]["oneOf"].append(HP_CONFIG)
+TOOLS["submit_experiment"]["description"] += (
+    " hp_d20_attack_study_v1 and hp_d20_duel_v1 require hp-d20-1 and configuration "
+    "schema_version 1, ruleset hp-d20-1, and explicit physical fixtures. These are "
+    "experimental ordinary-HP exhaustion tests, preserving the legacy wound engine; "
+    "see docs/HP_D20.md and schemas/hp-d20-v1.schema.json.")
 
 
 def validate(name, args):
     if name == "submit_experiment" and isinstance(args, dict):
         mode = args.get("experiment_type", "attack_comparison_v1")
+        if mode in HP_TYPES:
+            from .hp_d20_schema import validate as validate_hp
+            from .duel_schema import obj
+            obj(args, ("experiment_id", "seed", "trials", "experiment_type", "configuration"),
+                ("experiment_id", "seed", "trials", "experiment_type", "configuration"))
+            if not isinstance(args["configuration"], dict):
+                raise ValueError("configuration must be an HP/d20 object")
+            if set(args["configuration"]) - {"schema_version", "ruleset", "matchups", "trace_trials"}:
+                raise ValueError("Unknown HP/d20 configuration fields; unsupported mechanics are not approximated")
+            validate_hp({"experiment_type": mode, "seed": args["seed"], "trials": args["trials"], **args["configuration"]})
+            if not isinstance(args["experiment_id"], str) or len(args["experiment_id"]) > 36:
+                raise ValueError("experiment_id must be a UUID string")
+            return str(UUID(args["experiment_id"]))
         if mode == SPATIAL_TYPE:
             from .spatial_schema import validate as validate_spatial, check, CONFIG
             from .duel_schema import obj
@@ -134,7 +155,7 @@ def call(db, name, args):
         raise ValueError("Unknown tool")
     experiment_id = validate(name, args)
     if name == "submit_experiment":
-        if args.get("experiment_type") in ("warrior_duel_v1", *MAGIC_TYPES, SPATIAL_TYPE):
+        if args.get("experiment_type") in ("warrior_duel_v1", *MAGIC_TYPES, SPATIAL_TYPE, *HP_TYPES):
             spec = {"experiment_type": args["experiment_type"], "seed": args["seed"], "trials": args["trials"], **args["configuration"]}
         else:
             spec = {key: val for key, val in args.items() if key not in ("experiment_id", "experiment_type")}
@@ -151,6 +172,8 @@ def call(db, name, args):
         "completed_trials": job["progress"], "trials": total_trials(json.loads(job["spec"])),
         "worker_online": store.online(db),
     }
+    capability = db.execute("SELECT version FROM worker_capabilities WHERE id = 1").fetchone()
+    output["worker_capability"] = capability["version"] if capability and output["worker_online"] else None
     if job["error"]:
         output["error"] = job["error"]
     if name == "experiment_results" and job["result"]:

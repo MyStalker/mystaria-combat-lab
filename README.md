@@ -1,5 +1,18 @@
 # Mystaria Combat Lab
 
+## HP/d20 experimental foundation — 0.8.0 review
+
+`hp_d20_attack_study_v1` and `hp_d20_duel_v1` add isolated linear ordinary-HP
+physical studies and paired duels through the same four MCP tools. Configuration
+schema 1 explicitly selects `ruleset: "hp-d20-1"`; the running worker must
+advertise **hp-d20-1**. The operative wound engine and legacy inputs/history remain
+intact. See [rules, fixtures, statistics and deployment](docs/HP_D20.md),
+[20-trial study](examples/hp-d20-attack.json), and
+[20-trial paired duel](examples/hp-d20-duel.json).
+This review build has not been installed or verified through the connected plugin.
+The existing installation needs its source refresh and authorized Stop/Start after
+review/merge, followed by existing-plugin discovery refresh and a ChatGPT smoke test.
+
 ## Spatial shield foundation — 0.7.0 review
 
 Opt-in `spatial_resolution_v1` adds deterministic Ice Wall, held-shield contact,
