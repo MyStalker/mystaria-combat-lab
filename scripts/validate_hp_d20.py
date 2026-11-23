@@ -72,7 +72,7 @@ def main():
                 raise RuntimeError(status)
             result = call("experiment_results",dict(experiment_id=args["experiment_id"]))["result"]
             assert status["completed_trials"] == spec["trials"]*len(spec["matchups"])
-            assert status["worker_capability"] == "training-1"
+            assert status["worker_capability"] == "training-prices-1"
             assert result["simulation_sha256"] == simulate(spec,lambda _: True)["simulation_sha256"]
             return args["experiment_id"], result
         try:
@@ -98,7 +98,7 @@ def main():
             legacy_result = call("experiment_results",dict(experiment_id=legacy["experiment_id"]))["result"]
             assert legacy_result["simulation_sha256"] == "14cc883cde7fb886d082f3e0375f13e4bbb600c485bee84fe8faeac08a0180cd"
             print("PASS: protected worker, below-normal priority, four tools, frozen seed-42 legacy digest",flush=True)
-            for filename in ("hp-d20-attack.json","hp-d20-duel.json","hp-d20-2-attack.json","hp-d20-2-duel.json","hp-d20-2-critical.json","hp-d20-2-coordination.json","training-1-attack.json","training-1-duel.json"):
+            for filename in ("hp-d20-attack.json","hp-d20-duel.json","hp-d20-2-attack.json","hp-d20-2-duel.json","hp-d20-2-critical.json","hp-d20-2-coordination.json","training-1-attack.json","training-1-duel.json","training-3.1-attack.json","training-3.1-duel.json"):
                 spec = json.loads((ROOT/"examples"/filename).read_text(encoding="utf-8"))
                 spec["trials"] = 20
                 job, result = run(spec)
@@ -106,13 +106,13 @@ def main():
                 assert result["simulation_sha256"] == repeated["simulation_sha256"]
                 if spec['ruleset'] == 'training-1':
                     assert result['ruleset'] == 'training-1'
-                    assert result['provenance']['engine_version'] == '0.10.0'
+                    assert result['provenance']['engine_version'] == '0.10.1'
                     assert result['output_schema'] == 3
                     for matchup in result['resolved_configuration']['matchups']:
                         assert all(f['ledger']['tp_unspent'] >= 0 for f in matchup['resolved'])
                 if spec['ruleset'] == 'hp-d20-2':
                     assert result['ruleset'] == 'hp-d20-2'
-                    assert result['provenance']['engine_version'] == '0.10.0'
+                    assert result['provenance']['engine_version'] == '0.10.1'
                     assert result['provenance']['output_schema'] == 2
                     if filename == 'hp-d20-2-critical.json':
                         events=[e for m in result['matchups'] for t in m['traces'] for e in t['trace']]

@@ -58,7 +58,7 @@ try {
     $taskPublished=Invoke-TaskGit rev-parse origin/main
     if ($taskPublished -ne $ExpectedMainCommit) { throw 'Main moved since review. Review the newer release before installing.' }
     $taskVersion=Invoke-TaskGit show 'origin/main:combat_lab/__init__.py'
-    if ($taskVersion -notmatch '0\.10\.0') { throw 'Remote main is not Upgrade 3.' }
+    if ($taskVersion -notmatch '0\.10\.1') { throw 'Remote main is not Upgrade 3.' }
     $taskPrevious=Invoke-TaskGit rev-parse HEAD
     & $GitPath -C $taskInstallation merge-base --is-ancestor HEAD origin/main
     if ($LASTEXITCODE -ne 0) { throw 'Installed history diverges. No source replaced; reconcile without losing local branches.' }
@@ -68,6 +68,7 @@ try {
     Invoke-TaskPython -m unittest discover -s tests -q
     Invoke-TaskPython scripts/validate_examples.py --smoke
     Invoke-TaskPython scripts/validate_hp_d20.py
+    Invoke-TaskPython scripts/verify_training_exports.py
     Assert-TaskIdle
     Invoke-TaskPython -m combat_lab.launcher stop --console --confirm-stop
     Invoke-TaskPython -m combat_lab.launcher start --console
@@ -78,8 +79,8 @@ from combat_lab.training_batch import source_provenance
 p=pathlib.Path(os.environ['LOCALAPPDATA'])/'MystariaCombatLab/v1/experiments.sqlite3'
 with sqlite3.connect(p.as_uri()+'?mode=ro',uri=True) as db:
     row=db.execute('SELECT version FROM worker_capabilities WHERE id=1').fetchone()
-assert row and row[0]=='training-1','Running worker is not training-1'
-assert VERSION=='0.10.0'
+assert row and row[0]=='training-prices-1','Running worker is not training-prices-1'
+assert VERSION=='0.10.1'
 print(json.dumps(dict(engine_version=VERSION,worker_capability=row[0],source=source_provenance()),indent=2))
 '@
     Write-Output "Installed $taskPublished. Previous HEAD preserved: $taskPrevious."

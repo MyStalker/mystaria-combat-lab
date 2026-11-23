@@ -1,5 +1,17 @@
 # Mystaria Combat Lab
 
+## Configurable training prices — Upgrade 3.1 / 0.10.1
+
+Schema 3 / `training-1` now accepts independent per-statistic price bands and
+explicit continuation formulas. Missing ladders keep legacy prices. The approved
+evasion experiment grants +1 every rank at the new paired prices; routine
+specialists use roughly 80/20 TP with accuracy and offensive safeguards.
+See [complete configuration and testing method](docs/TRAINING_PRICES.md),
+[small duel](examples/training-3.1-duel.json) and
+[attack study](examples/training-3.1-attack.json). Historical reports are frozen.
+Use the existing guarded deployment script for 0.10.1, then refresh the existing
+plugin and verify both new examples twice through ChatGPT.
+
 ## Training economy and asymmetric combat — Upgrade 3 / 0.10.0
 
 Opt into **schema 3 / training-1** using the existing HP attack-study/duel names.

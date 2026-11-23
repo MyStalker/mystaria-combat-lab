@@ -8,12 +8,12 @@ import sys
 
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
-from combat_lab.training_fixtures import parameters,fighter,matchup,BUILDS
+from combat_lab.training_fixtures import parameters,fighter,matchup,ROUTINE_BUILDS
 from combat_lab.training_rules import resolve_fighter
 from combat_lab.training_batch import simulate
 from combat_lab.engine import canonical
 
-OUTPUT=ROOT/'docs/training-diagnostics'
+OUTPUT=ROOT/'docs/training-diagnostics-3.1'
 
 
 def run_set(name,inputs,trials):
@@ -39,11 +39,11 @@ def run_set(name,inputs,trials):
 
 def main():
     OUTPUT.mkdir(exist_ok=True)
-    p=parameters()
+    p=parameters(prices='evasion_3_1')
     roster=[]
     for level in (10,50,100):
-        for build in BUILDS:
-            for variant in ('attribute_only','balanced','extreme'):
+        for build in ROUTINE_BUILDS:
+            for variant in ('balanced','specialist'):
                 for hero in (True,False):
                     f=fighter(build,level,hero,variant,p)
                     roster.append(dict(fixture=f,resolved=resolve_fighter(f,p)))
@@ -51,7 +51,7 @@ def main():
     baseline=[]
     pairs=[('pure_strength','generalist'),('damage_strength','end_hp'),
         ('damage_strength','dex_evasion'),('accuracy','dex_evasion'),('end_hp','dex_evasion'),
-        ('int_skill','soldier'),('status','end_hp'),('noncombatant','soldier')]
+        ('int_skill','soldier'),('status','end_hp')]
     for level in (10,50,100):
         for population in ('HN','NN','HH'):
             for left,right in pairs:
@@ -59,7 +59,7 @@ def main():
                 b=fighter(right,level,population[1]=='H',p=p)
                 baseline.append((p,matchup(a,b,f'{population}-L{level}-{left}-{right}')))
     # A common pool, not a symmetric tournament average. Include every requested archetype.
-    for build in BUILDS:
+    for build in ROUTINE_BUILDS:
         for opponent in ('soldier','generalist','dex_evasion','end_hp'):
             a=fighter(build,50,True,p=p)
             b=fighter(opponent,50,False,p=p)
@@ -86,20 +86,20 @@ def main():
     calibration=[]
     for schedule in ('restrained','balanced','generous'):
         for coefficient in (.25,.5,.75,1.0):
-            q=parameters(schedule,coefficient)
+            q=parameters(schedule,coefficient,prices='evasion_3_1')
             for left,right in [('pure_strength','soldier'),('damage_strength','soldier'),('damage_strength','end_hp'),('end_hp','dex_evasion')]:
                 calibration.append((q,matchup(fighter(left,100,False,p=q),fighter(right,100,False,p=q),
                     f'{schedule}-c{coefficient}-{left}-{right}')))
     for ratio in (.5,.6,.75,1.0):
         for scope in ('attribute_only','whole_output'):
-            q=parameters(agile=ratio,scope=scope)
+            q=parameters(prices='evasion_3_1',agile=ratio,scope=scope)
             for left,right in [('dex_evasion','soldier'),('dex_evasion','armor'),('dex_skill','damage_strength')]:
                 calibration.append((q,matchup(fighter(left,100,False,p=q),fighter(right,100,False,p=q),
                     f'agile-{ratio}-{scope}-{left}-{right}')))
     # Orthogonal effects: prevent a fixed HP:damage unit ratio from hiding useful regions.
     for hp_unit in (20,40,80):
         for damage_unit in (8,16,32):
-            q=parameters()
+            q=parameters(prices='evasion_3_1')
             q['label']=f'orthogonal-hp{hp_unit}-damage{damage_unit}'
             q['training_schedule']['hp']['unit']=hp_unit
             q['training_schedule']['physical_damage']['unit']=damage_unit
@@ -142,9 +142,9 @@ def main():
             groups[m['combatants'][0]['build']].append(m['combatants'][0]['win_rate'])
     lines=['# Training economy — initial diagnostic balance report','',
         '**Experimental evidence only. Numerical balance is incomplete; no winning configuration is approved.**','',
-        'The full input, seed, paired uncertainty, metrics and simulation digest for every condition are in baseline.json and calibration.json. roster.json contains every legal L10/50/100 attribute-only, balanced and extreme fixture in both populations. The neutral starting fixture and explicit equal-budget non-Hero progression are experimental comparison assumptions, not automatic mortal leveling or a converted racial table.','',
+        'Upgrade 3.1 rounded specialists; historical Upgrade 3 reports remain in training-diagnostics. The full input, seed, paired uncertainty, metrics and simulation digest for every condition are in baseline.json and calibration.json. roster.json contains every legal L10/50/100 balanced and rounded specialist fixture in both populations. The neutral starting fixture and explicit equal-budget non-Hero progression are experimental comparison assumptions, not automatic mortal leveling or a converted racial table.','',
         f'Completed {len(base)+len(cal)} controlled conditions × 400 encounters = {(len(base)+len(cal))*400:,} encounters. Seed 42, mirrored sides, 200 independent seed clusters per condition.','',
-        (ROOT/'docs/TRAINING_FINDINGS.md').read_text(encoding='utf-8'),'',
+        'These are new conditional results. The historical Upgrade 3 findings remain in their original report and are not restated as Upgrade 3.1 evidence.','',
         '## Priority 1: Hero versus non-Hero','',
         'Uniform L50 common pool: soldier, STR/END generalist, DEX/evasion and END/HP. This includes specialist and civilian outliers; it is a diagnostic pool, not an asserted campaign encounter frequency.','',
         '| Hero build | Average win rate | Opponent range |','|---|---:|---:|']
@@ -159,7 +159,7 @@ def main():
             lines.append(f"| {m['name']} | {c['win_rate']:.1%} | {c['win_ci95']['ci95']} | {c['break_frequency']:.1%} |")
     lines+=['','## Priority 2 and 3: ordinary duels and Hero duels','',
         '| Matchup | Left win rate | Paired CI95 | Mean / median rounds |','|---|---:|---|---:|']
-    for r in base[:72]:
+    for r in (r for r in base if r['result']['name'].startswith(('NN-','HH-'))):
         m=r['result']; c=m['combatants'][0]; d=m['duration_rounds']
         lines.append(f"| {m['name']} | {c['win_rate']:.1%} | {c['win_ci95']['ci95']} | {d['mean']:.2f} / {d['median']} |")
     lines+=['','## Candidate tradeoffs','',

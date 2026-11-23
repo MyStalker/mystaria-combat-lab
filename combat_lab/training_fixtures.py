@@ -11,14 +11,29 @@ BUILDS={
     'accuracy':('str','skill'), 'armor':('str','end'), 'status':('int','skill'),
     'technique':('str','dex')}
 
+ROUTINE_BUILDS = tuple(k for k in BUILDS if k != 'noncombatant')
 
-def parameters(schedule='balanced', coefficient=.5, agile=1.0, scope='attribute_only'):
+
+def evasion_price_ladder():
+    """Approved Upgrade 3.1 experiment; every purchased rank still grants +1."""
+    bands=[dict(first_rank=1,last_rank=4,tp_per_rank=2)]
+    for first,cost in zip(range(5,19,2),(8,14,22,32,44,58,74)):
+        bands.append(dict(first_rank=first,last_rank=first+1,tp_per_rank=cost))
+    return dict(bands=bands,continuation=dict(kind='original_ladder',
+        source_start_rank=33,source_ranks_per_rank=2))
+
+
+def parameters(schedule='balanced', coefficient=.5, agile=1.0, scope='attribute_only', prices='legacy'):
     factor={'restrained':.5,'balanced':1,'generous':2}[schedule]
     units=dict(accuracy=1,magical_accuracy=1,evasion=1,hp=40,physical_damage=8,
         magical_damage=8,technique=1,movement=1,reflex=1,armor=2,
         magic_resistance=2,status_resistance=40)
     training={k:dict(cost_multiplier=1,unit=v if k in ('accuracy','magical_accuracy','evasion') else v*factor)
               for k,v in units.items()}
+    if prices not in ('legacy','evasion_3_1'):
+        raise ValueError('Unknown training price preset')
+    if prices=='evasion_3_1':
+        training['evasion']['price_ladder']=evasion_price_ladder()
     return dict(label=f'{schedule}-str{coefficient}-dex{agile}-{scope}',
         physical_attribute_coefficient=coefficient,magic_attribute_coefficient=coefficient,
         agile_damage_ratio=float(agile),agile_reduction_scope=scope,training_schedule=training,
@@ -31,7 +46,7 @@ def distribute(total, keys):
     return {k:(total//len(keys)+int(keys.index(k)<total%len(keys))) if k in keys else 0 for k in ATTRIBUTES}
 
 
-def fighter(build,level=50,hero=True,variant='extreme',p=None):
+def historical_fighter(build,level=50,hero=True,variant='extreme',p=None):
     p=p or parameters()
     allocated=distribute(2*(level-1),BUILDS[build])
     # Equal-resource neutral fixtures: non-Hero advancement is supplied explicitly.
@@ -100,6 +115,70 @@ def fighter(build,level=50,hero=True,variant='extreme',p=None):
                 f['training'][k]+=1
                 spent+=delta
                 changed=True
+    return f
+
+
+def fighter(build,level=50,hero=True,variant='specialist',p=None):
+    """Routine rounded specialists; historical pure inputs remain explicit archives."""
+    if variant not in ('specialist','extreme','balanced','attribute_only'):
+        raise ValueError('Unknown diagnostic build variant')
+    p=p or parameters()
+    f=historical_fighter(build,level,hero,'attribute_only',p)
+    f['name']=f'{build}-L{level}-{"H" if hero else "N"}-{variant}'
+    if variant=='attribute_only' or build=='noncombatant':
+        return f
+    total=progression(f)[1]['total_tp']
+    magical=f['attack']['kind']!='physical'
+    accuracy='magical_accuracy' if magical else 'accuracy'
+    damage='magical_damage' if magical else 'physical_damage'
+    ranks=f['training']
+    spent=0
+
+    def buy(stat,limit):
+        nonlocal spent
+        s=p['training_schedule'][stat]
+        delta=training_cost(ranks[stat]+1,s)-training_cost(ranks[stat],s)
+        if spent+delta>limit:
+            return False
+        ranks[stat]+=1
+        spent+=delta
+        return True
+
+    def fill(stats,limit):
+        while True:
+            changed=False
+            for stat in stats:
+                changed=buy(stat,limit) or changed
+            if not changed:
+                break
+
+    specialty={'damage_strength':[damage], 'dex_evasion':['evasion'], 'end_hp':['hp'],
+        'accuracy':[accuracy], 'armor':['armor'], 'status':['magical_damage'],
+        'technique':['technique']}.get(build)
+    if variant=='balanced' or specialty is None:
+        fill([accuracy,'hp',damage,'evasion'],total)
+        return f
+
+    # A roughly 20% weakness allocation. Accuracy may need more than that share.
+    # Defensive specialists keep damage and accuracy without copying an offensive budget.
+    support=[accuracy,'hp',damage,'evasion']
+    support=[k for k in support if k not in specialty]
+    defensive=build in ('dex_evasion','end_hp','armor','technique')
+    if defensive:
+        buy(damage,total)
+    fill(support,total//5)
+    reference=fighter('generalist',level,hero,'balanced',p)
+    ref_attrs=progression(reference)[0]
+    attrs=progression(f)[0]
+    target=int((ref_attrs['str']+ref_attrs['dex'])//20)+reference['training']['accuracy']
+    base=int((attrs['int' if magical else 'str']+attrs['dex'])//20)
+    if defensive:
+        target=base+max(1,reference['training']['accuracy']//2)
+    while base+ranks[accuracy]<target and buy(accuracy,total):
+        pass
+    fill(specialty,total)
+    # Discrete rank costs can leave a remainder too small for the next specialty rank.
+    fill(support,total)
     return f
 
 

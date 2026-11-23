@@ -1,5 +1,10 @@
 # Upgrade 3 — Training economy and asymmetric combat
 
+**Upgrade 3.1 adds independent optional price ladders, the approved evasion
+experiment and rounded specialist testing.** See [current prices and method](TRAINING_PRICES.md).
+The original 0.10.0 description and reports below remain historical; the current
+engine is 0.10.1. Omitted ladders preserve the original schedule exactly.
+
 Engine **0.10.0**, worker capability **training-1**, configuration/output schema
 **3**, opt-in ruleset **training-1**. Use the existing `hp_d20_attack_study_v1`
 and `hp_d20_duel_v1` experiment names through the same four ChatGPT tools.

@@ -5,7 +5,7 @@ from .hp_d20_v2_schema import MODE
 from .hp_d20_schema import TYPES
 from .duel_schema import MAX_ENCOUNTERS, MAX_WORK
 from .engine import MAX_TRIALS
-from .training_rules import ATTRIBUTES, STATISTICS, resolve_fighter
+from .training_rules import ATTRIBUTES, STATISTICS, resolve_fighter, validate_ladder
 
 def attributes(low, high, integer=False):
     return obj({k:num(low,high,integer) for k in ATTRIBUTES})
@@ -31,7 +31,17 @@ FIGHTER = obj(dict(name=ID, build=ID, level=num(1,100,True), hero=BOOL,
     sp_purchases=array(PURCHASE,0,32), training=obj({k:num(0,100000,True) for k in STATISTICS}),
     equipment=GEAR, attack=ATTACK, resources=obj(dict(mp=num(0,100000,True),
         medium_required=BOOL,medium_units=num(0,100000,True)))))
-SCHEDULE = obj({k:obj(dict(cost_multiplier=num(.1,100),unit=num(0,100000))) for k in STATISTICS})
+PRICE_LADDER = obj(dict(
+    bands=array(obj(dict(first_rank=num(1,100000,True),last_rank=num(1,100000,True),
+                         tp_per_rank=num(1,1000000,True))),1,32),
+    continuation={'oneOf':[
+        obj(dict(kind=enum('original_ladder'),source_start_rank=num(1,100000,True),
+                 source_ranks_per_rank=num(1,100,True))),
+        obj(dict(kind=enum('quadratic_bands'),ranks_per_band=num(1,100000,True),
+                 initial_cost=num(1,1000000,True),linear=num(0,1000000,True),
+                 quadratic=num(0,1000000,True)))]}))
+SCHEDULE = obj({k:obj(dict(cost_multiplier=num(.1,100),unit=num(0,100000),
+    price_ladder=PRICE_LADDER),['cost_multiplier','unit']) for k in STATISTICS})
 PARAMETERS = obj(dict(label=ID, physical_attribute_coefficient=num(.01,2),
     magic_attribute_coefficient=num(.01,2), agile_damage_ratio=enum(.5,.6,.75,1.0),
     agile_reduction_scope=enum('attribute_only','whole_output'), training_schedule=SCHEDULE,
@@ -61,7 +71,13 @@ def validate(spec):
     mode=spec.get('experiment_type')
     if mode not in TYPES:
         raise ValueError('Unknown training experiment type')
-    check(spec,SCHEMAS[mode],'training-1')
+    # JSON transports may serialize 1.0 as 1. Validate that numeric enum value
+    # consistently without rewriting the saved input or historical float digests.
+    checked=deepcopy(spec)
+    parameters=checked.get('parameters')
+    if isinstance(parameters,dict) and type(parameters.get('agile_damage_ratio')) is int and parameters['agile_damage_ratio']==1:
+        parameters['agile_damage_ratio']=1.0
+    check(checked,SCHEMAS[mode],'training-1')
     raw, cfg=deepcopy(spec),deepcopy(spec)
     if spec['trials']*len(spec['matchups'])>MAX_ENCOUNTERS:
         raise ValueError('Existing encounter ceiling exceeded')
@@ -76,9 +92,11 @@ def validate(spec):
         if len(paired)!=1 or (True in paired and cfg['trials']%2):
             raise ValueError('Consistent mirrored sides require even trials')
     p=cfg['parameters']
-    for k in ('accuracy','magical_accuracy','evasion'):
-        if p['training_schedule'][k] != dict(cost_multiplier=1,unit=1):
-            raise ValueError('Approved accuracy/evasion cost ladder and +1 unit required')
+    for k,schedule in p['training_schedule'].items():
+        if k in ('accuracy','magical_accuracy','evasion') and (schedule['cost_multiplier'] != 1 or schedule['unit'] != 1):
+            raise ValueError('Accuracy/evasion require cost multiplier 1 and +1 per rank')
+        if 'price_ladder' in schedule:
+            validate_ladder(schedule['price_ladder'])
     for m in cfg['matchups']:
         if m['combatants'][0]['name']==m['combatants'][1]['name']:
             raise ValueError('Distinct combatant names required')
