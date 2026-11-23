@@ -1,5 +1,13 @@
 # Experiment schemas
 
+## HP/d20 schema 2
+
+`hp-d20-v2.schema.json` exports `combat_lab.hp_d20_v2_schema.SCHEMA`.
+It selects hp-d20-2 while retaining the two existing HP experiment names.
+Every fighter declares its experimental Coordination strength, strategy,
+initial stance and cap policy. Schema 1 remains frozen. Both versions appear
+in the existing submission discovery export. See [Upgrade 2](../docs/HP_D20_2.md).
+
 ## HP/d20 schema 1
 
 `hp-d20-v1.schema.json` is the complete strict worker specification from

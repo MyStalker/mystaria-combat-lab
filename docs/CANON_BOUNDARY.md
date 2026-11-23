@@ -85,3 +85,13 @@ Examples are diagnostic effective-sheet fixtures, not verified equal-SP,
 equal-wealth or campaign-legal progression builds. Their results cannot establish
 the requested definitive 50% caster/warrior parity. Unsupported spells, trained
 techniques and missing mechanics remain rejected or explicitly unresolved.
+# Upgrade 2 version boundary (November 23, 2026)
+
+hp-d20-2 implements the approved experimental full Both-stat damage and
+natural-20 confirmation rules using exact original Attack/defense totals.
+Coordination strengths 1..4, initial stance, cap treatment and adaptive utility
+are explicit experiments, not final canon. hp-d20-1 remains historically
+executable. Natural-20 auto-hit remains unresolved and is not added. Status
+delivery remains outside these physical HP experiments; the confirmed multiplier
+is diagnostic only. All operative wound/equipment/material/Craft/SP/MP/pricing
+identities remain preserved. See HP_D20_2.md for precise supported scope.

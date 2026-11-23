@@ -1,5 +1,20 @@
 # Mystaria Combat Lab
 
+## HP/d20 Upgrade 2 — 0.9.0
+
+Select configuration schema **2**, ruleset **hp-d20-2**, on the existing HP
+experiment names. Adds full Both-stat STR+DEX damage with corrected fixed AP,
+natural-20 confirmed criticals using identical modified Attack/defense totals,
+and explicit experimental +1/+2/+3/+4 per-turn Coordination strategies.
+Schema 1 / hp-d20-1 stays frozen; wound/magic/spatial types and history remain.
+See [complete rules, decisions and deployment](docs/HP_D20_2.md),
+[small duel](examples/hp-d20-2-duel.json),
+[critical trace check](examples/hp-d20-2-critical.json), and
+[Coordination check](examples/hp-d20-2-coordination.json).
+Publication does not install or restart the existing Windows worker. Use the
+existing launcher after a guarded source update; then refresh the existing
+plugin and verify live digests before broad balance testing.
+
 ## HP/d20 experimental foundation — 0.8.0 review
 
 `hp_d20_attack_study_v1` and `hp_d20_duel_v1` add isolated linear ordinary-HP

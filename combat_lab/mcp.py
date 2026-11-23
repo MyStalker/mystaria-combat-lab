@@ -13,6 +13,8 @@ from .magic_schema import TYPES as MAGIC_TYPES
 from .spatial_schema import TYPE as SPATIAL_TYPE, CONFIG as SPATIAL_CONFIG
 from .hp_d20_schema import TYPES as HP_TYPES, CONFIG as HP_CONFIG
 
+from .hp_d20_v2_schema import CONFIG as HP_V2_CONFIG
+
 PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE = 262144  # bounded space for 16 fully declared magic configurations
 EXPERIMENT_ID = {"type": "string", "format": "uuid", "maxLength": 36,
@@ -84,19 +86,27 @@ TOOLS["submit_experiment"]["description"] += (
     " spatial_resolution_v1 is an opt-in deterministic spatial script (trials must be 1), "
     "requiring a spatial-1 worker; see docs/SPATIAL_COMBAT.md. It does not run a matchup batch.")
 _submit_schema["properties"]["experiment_type"]["enum"].extend(HP_TYPES)
-_submit_schema["properties"]["configuration"]["oneOf"].append(HP_CONFIG)
+_submit_schema["properties"]["configuration"]["oneOf"].append({"oneOf": [HP_CONFIG, HP_V2_CONFIG]})
 TOOLS["submit_experiment"]["description"] += (
     " hp_d20_attack_study_v1 and hp_d20_duel_v1 require hp-d20-1 and configuration "
     "schema_version 1, ruleset hp-d20-1, and explicit physical fixtures. These are "
     "experimental ordinary-HP exhaustion tests, preserving the legacy wound engine; "
     "see docs/HP_D20.md and schemas/hp-d20-v1.schema.json.")
 
+TOOLS['submit_experiment']['description'] += (
+    ' Upgrade 2 uses the same experiment names with schema_version 2 and ruleset hp-d20-2, '
+    'requiring hp-d20-2 worker capability. Full Both-stat damage, natural-20 confirmed criticals '
+    'and experimental per-turn Coordination are isolated from frozen hp-d20-1; see docs/HP_D20_2.md.')
+
 
 def validate(name, args):
     if name == "submit_experiment" and isinstance(args, dict):
         mode = args.get("experiment_type", "attack_comparison_v1")
         if mode in HP_TYPES:
-            from .hp_d20_schema import validate as validate_hp
+            if isinstance(args.get('configuration'),dict) and args['configuration'].get('ruleset') == 'hp-d20-2':
+                from .hp_d20_v2_schema import validate as validate_hp
+            else:
+                from .hp_d20_schema import validate as validate_hp
             from .duel_schema import obj
             obj(args, ("experiment_id", "seed", "trials", "experiment_type", "configuration"),
                 ("experiment_id", "seed", "trials", "experiment_type", "configuration"))

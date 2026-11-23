@@ -72,3 +72,14 @@ See [elemental engine](docs/ELEMENTAL_ENGINE.md) and its validation report.
 
 Existing conditional spellcasting engine, implements and finite casting resources.
 Historical details remain in README and docs/MAGIC_EXPERIMENTS.md.
+# 0.9.0 — HP/d20 Upgrade 2 (November 23, 2026)
+
+- Isolated schema 2 / hp-d20-2; hp-d20-1 arithmetic, sampler and golden digests preserved.
+- Full Both-stat STR+DEX scaling and construction-fixed penetration recalculation.
+- Landed natural-20 threats, independent confirmations with identical actual totals,
+  post-armor critical doubling; unreachable defense does not auto-hit.
+- Explicit experimental Coordination strengths 1..4 and none/fixed/adaptive turn
+  policies, initial stances, outside-permanent-cap treatment and inspected traces.
+- Strict/exported schemas, controlled examples, protected-worker regression checks
+  and source-only guarded deployment procedure updated together.
+- No operative canon/equipment catalogue changes or automatic deployment claim.

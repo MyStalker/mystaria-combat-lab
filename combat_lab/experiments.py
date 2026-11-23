@@ -6,7 +6,10 @@ from .hp_d20_schema import TYPES as HP_TYPES
 
 def _simulate(spec, checkpoint):
     if spec.get("experiment_type") in HP_TYPES:
-        from .hp_d20_batch import simulate as hp
+        if spec.get('ruleset') == 'hp-d20-2':
+            from .hp_d20_v2_batch import simulate as hp
+        else:
+            from .hp_d20_batch import simulate as hp
         return hp(spec, checkpoint)
     if spec.get("experiment_type") == "spatial_resolution_v1":
         from .spatial_engine import simulate as spatial

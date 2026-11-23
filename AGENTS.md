@@ -1,5 +1,16 @@
 # Mystaria Combat Lab development
 
+## HP/d20 Upgrade 2 isolation and deployment
+
+Read docs/HP_D20_2.md before changing hp-d20-2. Preserve the hp-d20-1 modules,
+manifest and exact example digests. Schema 2 selects separate versioned modules;
+Coordination strengths/policies remain experiments, never approved numerical canon.
+Run the full unit suite, example --smoke and scripts/validate_hp_d20.py; the last
+script covers both HP versions in a disposable protected worker. Publication and
+deployment are separate. Live source updates, launcher Stop/Start and connected
+smoke checks require explicit deployment authorization, as supplied by the
+November 23 Upgrade 2 task; routine synchronization alone does not authorize them.
+
 ## HP/d20 experimental isolation
 
 Read docs/HP_D20.md before changing hp-d20-1. Keep the approved Batch 1
