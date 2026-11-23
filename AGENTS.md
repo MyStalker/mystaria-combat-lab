@@ -1,5 +1,19 @@
 # Mystaria Combat Lab development
 
+## Training economy Upgrade 3 isolation
+
+Read docs/TRAINING_ECONOMY.md before changing training-1 (schema 3). Preserve
+hp-d20-1 and hp-d20-2 arithmetic, examples and golden simulation digests. Attribute,
+SP and TP budgets are separate and validated; ordinary-character advancement is
+explicit. Cost/effect schedules and linear magic are candidates, not canon.
+Keep ordinary exhaustion, reserve, Break and status endpoints distinct. Never
+silently substitute the proficiency Technique diagnostic for raw contests or
+infer a race-to-Skill conversion. Run the full unit suite, example --smoke,
+scripts/validate_hp_d20.py and scripts/verify_training_exports.py. The Upgrade 3
+mission explicitly authorizes publication and guarded local deployment after
+validation; protections and private-state safeguards still apply. Connected
+ChatGPT checks are distinct from disposable development worker checks.
+
 ## HP/d20 Upgrade 2 isolation and deployment
 
 Read docs/HP_D20_2.md before changing hp-d20-2. Preserve the hp-d20-1 modules,

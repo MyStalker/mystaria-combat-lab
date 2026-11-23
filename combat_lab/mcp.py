@@ -14,6 +14,7 @@ from .spatial_schema import TYPE as SPATIAL_TYPE, CONFIG as SPATIAL_CONFIG
 from .hp_d20_schema import TYPES as HP_TYPES, CONFIG as HP_CONFIG
 
 from .hp_d20_v2_schema import CONFIG as HP_V2_CONFIG
+from .training_schema import CONFIG as TRAINING_CONFIG
 
 PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 MAX_LINE = 262144  # bounded space for 16 fully declared magic configurations
@@ -86,7 +87,7 @@ TOOLS["submit_experiment"]["description"] += (
     " spatial_resolution_v1 is an opt-in deterministic spatial script (trials must be 1), "
     "requiring a spatial-1 worker; see docs/SPATIAL_COMBAT.md. It does not run a matchup batch.")
 _submit_schema["properties"]["experiment_type"]["enum"].extend(HP_TYPES)
-_submit_schema["properties"]["configuration"]["oneOf"].append({"oneOf": [HP_CONFIG, HP_V2_CONFIG]})
+_submit_schema["properties"]["configuration"]["oneOf"].append({"oneOf": [HP_CONFIG, HP_V2_CONFIG, TRAINING_CONFIG]})
 TOOLS["submit_experiment"]["description"] += (
     " hp_d20_attack_study_v1 and hp_d20_duel_v1 require hp-d20-1 and configuration "
     "schema_version 1, ruleset hp-d20-1, and explicit physical fixtures. These are "
@@ -98,12 +99,20 @@ TOOLS['submit_experiment']['description'] += (
     'requiring hp-d20-2 worker capability. Full Both-stat damage, natural-20 confirmed criticals '
     'and experimental per-turn Coordination are isolated from frozen hp-d20-1; see docs/HP_D20_2.md.')
 
+TOOLS['submit_experiment']['description'] += (
+    ' Upgrade 3: select schema_version 3 and ruleset training-1 on the same HP experiment names, '
+    'with explicit parameters and legal Attribute/SP/TP ledgers. Requires training-1 worker. '
+    'Hero reserves/Break, finite candidate magic and isolated Sleep diagnostics are supported; '
+    'see docs/TRAINING_ECONOMY.md. All other conversions and numeric coefficients are experimental.')
+
 
 def validate(name, args):
     if name == "submit_experiment" and isinstance(args, dict):
         mode = args.get("experiment_type", "attack_comparison_v1")
         if mode in HP_TYPES:
-            if isinstance(args.get('configuration'),dict) and args['configuration'].get('ruleset') == 'hp-d20-2':
+            if isinstance(args.get('configuration'),dict) and args['configuration'].get('ruleset') == 'training-1':
+                from .training_schema import validate as validate_hp
+            elif isinstance(args.get('configuration'),dict) and args['configuration'].get('ruleset') == 'hp-d20-2':
                 from .hp_d20_v2_schema import validate as validate_hp
             else:
                 from .hp_d20_schema import validate as validate_hp
@@ -112,7 +121,10 @@ def validate(name, args):
                 ("experiment_id", "seed", "trials", "experiment_type", "configuration"))
             if not isinstance(args["configuration"], dict):
                 raise ValueError("configuration must be an HP/d20 object")
-            if set(args["configuration"]) - {"schema_version", "ruleset", "matchups", "trace_trials"}:
+            allowed = {"schema_version", "ruleset", "matchups", "trace_trials"}
+            if args['configuration'].get('ruleset') == 'training-1':
+                allowed.add('parameters')
+            if set(args["configuration"]) - allowed:
                 raise ValueError("Unknown HP/d20 configuration fields; unsupported mechanics are not approximated")
             validate_hp({"experiment_type": mode, "seed": args["seed"], "trials": args["trials"], **args["configuration"]})
             if not isinstance(args["experiment_id"], str) or len(args["experiment_id"]) > 36:

@@ -140,3 +140,11 @@ After that succeeds through the refreshed live plugin, a 100,000-encounter compa
 ready. It remains a conditional mechanics experiment until the missing injury, movement,
 Technique and applicable timing decisions are approved. A level and weapon name alone
 do not specify a lawful build: retrieve latest GitHub canon and declare the resolved sheets.
+# Upgrade 3 training experiment
+
+Use existing `hp_d20_attack_study_v1` or `hp_d20_duel_v1` with configuration
+`schema_version: 3`, `ruleset: "training-1"`, explicit `parameters` and `matchups`.
+The worker must advertise training-1. See [the full reference](TRAINING_ECONOMY.md)
+and `examples/training-1-duel.json`; supply a fresh experiment UUID and move
+fields other than experiment_type/seed/trials into configuration. Preserve
+existing UUIDs for identical retries. Older versions remain available.

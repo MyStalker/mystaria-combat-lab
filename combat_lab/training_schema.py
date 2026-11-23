@@ -1,0 +1,92 @@
+"""Strict schema 3; training-1 remains opt-in on the existing two HP tools."""
+from copy import deepcopy
+from .spatial_schema import obj, num, enum, array, check, ID, BOOL
+from .hp_d20_v2_schema import MODE
+from .hp_d20_schema import TYPES
+from .duel_schema import MAX_ENCOUNTERS, MAX_WORK
+from .engine import MAX_TRIALS
+from .training_rules import ATTRIBUTES, STATISTICS, resolve_fighter
+
+def attributes(low, high, integer=False):
+    return obj({k:num(low,high,integer) for k in ATTRIBUTES})
+
+NONHERO_BUDGET = obj(dict(policy=enum('explicit_nonhero'), attribute_points=num(0,10000,True),
+    milestone_all=num(0,1000,True), base_sp=num(0,10000,True), base_tp=num(0,10000,True),
+    skill_sp=num(0,10,True), skill_tp=num(0,10,True)))
+PROGRESSION = obj(dict(starting_base=attributes(-1000,10000),
+    multipliers=attributes(.01,10), hero_bonus=attributes(0,1000), allocated=attributes(0,10000,True),
+    extra_earned_sp=num(0,10000,True), budget={'oneOf':[obj(dict(policy=enum('hero'))), NONHERO_BUDGET]},
+    source_label=ID))
+PURCHASE = obj(dict(name=ID, category=enum('craft','ability','utility','option'), cost=num(0,10000,True)))
+WEAPON = obj(dict(name=ID, construction_label=ID, weight=num(0,100000),
+    hands=enum(1,2), handling=enum('ordinary_explicit_fixture'), modes=array(MODE,1,4)))
+ARMOR = obj(dict(rating=num(0,1000000,True), magic_resistance=num(0,1000000,True),
+    weight=num(0,100000), requirements=obj({k:num(1,10000) for k in ('str','dex','end')})))
+GEAR = obj(dict(weapon=WEAPON, armor=ARMOR, attack_mode=ID, available_hands=num(0,2,True),
+    other_items=array(obj(dict(name=ID,weight=num(0,100000))),0,16)))
+ATTACK = obj(dict(kind=enum('physical','magic_damage','sleep_status'), rating=num(0,100000),
+    mp_cost=num(0,100,True), medium_cost=num(0,100,True), actions=enum(1,2)))
+FIGHTER = obj(dict(name=ID, build=ID, level=num(1,100,True), hero=BOOL,
+    classification=enum('ordinary','hero','legend'), progression=PROGRESSION,
+    sp_purchases=array(PURCHASE,0,32), training=obj({k:num(0,100000,True) for k in STATISTICS}),
+    equipment=GEAR, attack=ATTACK, resources=obj(dict(mp=num(0,100000,True),
+        medium_required=BOOL,medium_units=num(0,100000,True)))))
+SCHEDULE = obj({k:obj(dict(cost_multiplier=num(.1,100),unit=num(0,100000))) for k in STATISTICS})
+PARAMETERS = obj(dict(label=ID, physical_attribute_coefficient=num(.01,2),
+    magic_attribute_coefficient=num(.01,2), agile_damage_ratio=enum(.5,.6,.75,1.0),
+    agile_reduction_scope=enum('attribute_only','whole_output'), training_schedule=SCHEDULE,
+    ap_policy=enum('frozen_hp_d20_2_construction'),
+    shimmer_overflow_policy=enum('carry_overflow_test'),
+    status_policy=enum('pure_sleep_hp_thresholds_auto_break_test'),
+    technique_policy=enum('proficiency_diagnostic_only'),
+    magic_policy=enum('linear_int_times_mp_candidate'),
+    movement_policy=enum('stationary_duel_derived_only')))
+COMMON = dict(name=ID, combatants=array(FIGHTER,2,2),
+    intentional_counter=BOOL, asymmetry_label=ID)
+MATCHUPS = {
+    TYPES[0]:obj(dict(**COMMON,max_attempts=num(1,1000,True))),
+    TYPES[1]:obj(dict(**COMMON,max_rounds=num(1,1000,True),swap_sides=BOOL,
+        turn_order_policy=enum('seeded_coin_fixed_test','reflex_d20_fixed_test')))}
+CONFIGS = {kind:obj(dict(schema_version=enum(3),ruleset=enum('training-1'),
+    parameters=PARAMETERS,matchups=array(matchup,1,16),trace_trials=num(0,2,True)),
+    ['schema_version','ruleset','parameters','matchups']) for kind,matchup in MATCHUPS.items()}
+CONFIG = {'oneOf':list(CONFIGS.values())}
+SCHEMAS = {kind:obj(dict(experiment_type=enum(kind),seed=num(0,2**32-1,True),
+    trials=num(1,MAX_TRIALS,True),**cfg['properties']),
+    ['experiment_type','seed','trials',*cfg['required']]) for kind,cfg in CONFIGS.items()}
+SCHEMA={'oneOf':list(SCHEMAS.values())}
+
+
+def validate(spec):
+    mode=spec.get('experiment_type')
+    if mode not in TYPES:
+        raise ValueError('Unknown training experiment type')
+    check(spec,SCHEMAS[mode],'training-1')
+    raw, cfg=deepcopy(spec),deepcopy(spec)
+    if spec['trials']*len(spec['matchups'])>MAX_ENCOUNTERS:
+        raise ValueError('Existing encounter ceiling exceeded')
+    bound='max_attempts' if mode==TYPES[0] else 'max_rounds'
+    if sum(spec['trials']*m[bound] for m in spec['matchups'])>MAX_WORK:
+        raise ValueError('Existing work ceiling exceeded')
+    names=[m['name'] for m in cfg['matchups']]
+    if len(names)!=len(set(names)):
+        raise ValueError('Duplicate matchup names')
+    if mode==TYPES[1]:
+        paired={m['swap_sides'] for m in cfg['matchups']}
+        if len(paired)!=1 or (True in paired and cfg['trials']%2):
+            raise ValueError('Consistent mirrored sides require even trials')
+    p=cfg['parameters']
+    for k in ('accuracy','magical_accuracy','evasion'):
+        if p['training_schedule'][k] != dict(cost_multiplier=1,unit=1):
+            raise ValueError('Approved accuracy/evasion cost ladder and +1 unit required')
+    for m in cfg['matchups']:
+        if m['combatants'][0]['name']==m['combatants'][1]['name']:
+            raise ValueError('Distinct combatant names required')
+        for f in m['combatants']:
+            if (f['classification']=='hero') != f['hero'] and f['classification']!='legend':
+                raise ValueError('Hero flag and classification disagree')
+            if f['attack']['kind']=='physical' and (f['attack']['mp_cost'] or f['attack']['medium_cost']):
+                raise ValueError('Physical attacks do not spend magical resources')
+        m['resolved']=[resolve_fighter(f,p) for f in m['combatants']]
+    cfg.setdefault('trace_trials',0)
+    return raw,cfg
