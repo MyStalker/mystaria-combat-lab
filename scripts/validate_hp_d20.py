@@ -72,7 +72,7 @@ def main():
                 raise RuntimeError(status)
             result = call("experiment_results",dict(experiment_id=args["experiment_id"]))["result"]
             assert status["completed_trials"] == spec["trials"]*len(spec["matchups"])
-            assert status["worker_capability"] == "hp-d20-1"
+            assert status["worker_capability"] == "hp-d20-2"
             assert result["simulation_sha256"] == simulate(spec,lambda _: True)["simulation_sha256"]
             return args["experiment_id"], result
         try:
@@ -98,12 +98,23 @@ def main():
             legacy_result = call("experiment_results",dict(experiment_id=legacy["experiment_id"]))["result"]
             assert legacy_result["simulation_sha256"] == "14cc883cde7fb886d082f3e0375f13e4bbb600c485bee84fe8faeac08a0180cd"
             print("PASS: protected worker, below-normal priority, four tools, frozen seed-42 legacy digest",flush=True)
-            for filename in ("hp-d20-attack.json","hp-d20-duel.json"):
+            for filename in ("hp-d20-attack.json","hp-d20-duel.json","hp-d20-2-attack.json","hp-d20-2-duel.json","hp-d20-2-critical.json","hp-d20-2-coordination.json"):
                 spec = json.loads((ROOT/"examples"/filename).read_text(encoding="utf-8"))
                 spec["trials"] = 20
                 job, result = run(spec)
                 _, repeated = run(spec)
                 assert result["simulation_sha256"] == repeated["simulation_sha256"]
+                if spec['ruleset'] == 'hp-d20-2':
+                    assert result['ruleset'] == 'hp-d20-2'
+                    assert result['provenance']['engine_version'] == '0.9.0'
+                    assert result['provenance']['output_schema'] == 2
+                    if filename == 'hp-d20-2-critical.json':
+                        events=[e for m in result['matchups'] for t in m['traces'] for e in t['trace']]
+                        assert any(e['critical'] for e in events), 'fixture needs confirmed crit trace'
+                        assert any(e['critical_threat'] and not e['critical'] for e in events), 'fixture needs failed confirmation trace'
+                    if filename == 'hp-d20-2-coordination.json':
+                        assert any(c['metrics']['coordination_switches'] for m in result['matchups'] for c in m['combatants'])
+                print('DIGEST:',filename,result['simulation_sha256'],flush=True)
                 stop_adapter()
                 adapter = start_adapter()
                 assert call("experiment_results",dict(experiment_id=job))["result"]["simulation_sha256"] == result["simulation_sha256"]

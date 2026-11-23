@@ -1,5 +1,10 @@
 # GitHub-first development and recovery
 
+For the explicitly authorized Upgrade 2 deployment, see
+[HP_D20_2.md](HP_D20_2.md) and `scripts/deploy_hp_d20_2.ps1`. They preserve
+the installed branch/history, reject dirty or unknown divergent source and
+active jobs, validate before restarting, and reuse the existing launcher/plugin.
+
 Repository: https://github.com/MyStalker/mystaria-combat-lab (private, main).
 Mystaria Codex is separate and unchanged by this workflow.
 

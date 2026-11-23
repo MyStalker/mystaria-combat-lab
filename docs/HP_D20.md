@@ -1,5 +1,10 @@
 # HP/d20 Upgrade 1 — experimental physical foundation
 
+**Historical version boundary:** This document specifies frozen schema 1 /
+hp-d20-1. Upgrade 2, engine 0.9.0, uses schema 2 / hp-d20-2 with corrected
+Both-stat damage, confirmed criticals and experimental Coordination; see
+[HP_D20_2.md](HP_D20_2.md). Both versions remain executable.
+
 Version 0.8.0 adds `hp_d20_attack_study_v1` and `hp_d20_duel_v1`, configuration
 schema **1**, output schema **1**, ruleset and required worker capability
 **hp-d20-1**. This is an approved experimental replacement foundation. The

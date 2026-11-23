@@ -1,0 +1,100 @@
+{
+  "experiment_type": "hp_d20_duel_v1",
+  "schema_version": 2,
+  "ruleset": "hp-d20-2",
+  "seed": 42,
+  "trials": 20,
+  "matchups": [
+    {
+      "name": "reference",
+      "combatants": [
+        {
+          "name": "A",
+          "level": 100,
+          "attributes": {
+            "str": 86,
+            "dex": 86,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "test warhammer",
+            "construction_label": "diagnostic only; provisional minimum",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "Both-test",
+                "scaling": "both",
+                "form": "blunt",
+                "weapon_rating": 46,
+                "requirements": {
+                  "str": 11,
+                  "dex": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "Both-test",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          },
+          "coordination": {
+            "strength": 1,
+            "strategy": "none",
+            "initial_stance": "none",
+            "cap_policy": "outside_permanent_cap"
+          }
+        },
+        {
+          "name": "B",
+          "level": 100,
+          "attributes": {
+            "str": 86,
+            "dex": 86,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "test warhammer",
+            "construction_label": "diagnostic only; provisional minimum",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "Both-test",
+                "scaling": "both",
+                "form": "blunt",
+                "weapon_rating": 46,
+                "requirements": {
+                  "str": 11,
+                  "dex": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "Both-test",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          },
+          "coordination": {
+            "strength": 1,
+            "strategy": "none",
+            "initial_stance": "none",
+            "cap_policy": "outside_permanent_cap"
+          }
+        }
+      ],
+      "max_rounds": 50,
+      "swap_sides": true,
+      "turn_order_policy": "seeded_coin_fixed_test"
+    }
+  ],
+  "trace_trials": 2
+}

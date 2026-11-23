@@ -1,0 +1,11 @@
+{
+  "commit": "d9b51957af3aa9fca1a56102aae9662763406ba1",
+  "engine_base_commit": "1c45a4ab2b3fa5faf96ff8480d0605ec68d34639",
+  "status": "Approved experimental full Both-stat and confirmed criticals; Coordination policies and strength are experimental only",
+  "files": {
+    "00_Mystaria_Canon_Index.md": "ff7bcd7081ca95b1cb64dcb79116f5b3ca1cdb19",
+    "10_Canon_Changelog.md": "132cd4c505ed964a28217a559edd7d218a6059c4",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "f492980a99d255a5b16029e0a1b269784247aceb",
+    "09_Equipment_and_Economy.md": "c2f88cb8ee90f69e334b3ae7ee5762892944050f"
+  }
+}
