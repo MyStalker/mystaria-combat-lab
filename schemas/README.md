@@ -44,3 +44,9 @@ not certification of canonical or equal-development character builds.
 Run `python scripts/validate_examples.py` to check every published example through
 MCP validation and verify that the exported schema matches discovery. Add --smoke
 on Windows for an isolated protected-worker test of both caster experiment types.
+# Upgrade 3
+
+`training-v1.schema.json` exports schema 3 / training-1. The existing HP attack
+study and duel experiment names now accept this strictly separate configuration;
+the connected worker must advertise training-1. All policies, progression,
+equipment, SP purchases and TP ranks are explicit. See `docs/TRAINING_ECONOMY.md`.

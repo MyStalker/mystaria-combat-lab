@@ -1,0 +1,15 @@
+{
+  "commit": "d9b51957af3aa9fca1a56102aae9662763406ba1",
+  "engine_base_commit": "03ae9a861af8e2f147b507de99e0c503ab0c775d",
+  "status": "New author-approved design directions in Upgrade 3 task; numerical coefficients remain candidates",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "ff7bcd7081ca95b1cb64dcb79116f5b3ca1cdb19",
+    "01_World_and_Shimmer.md": "c4d5c684e9d238300079302b6b8dc5b56a48e977",
+    "02_Races.md": "6cd1413b40be78952408120aad58e7e88db9e770",
+    "05_Jestercraft.md": "ee120abba1a9d63dd11bd72923e16348437a597b",
+    "09_Equipment_and_Economy.md": "c2f88cb8ee90f69e334b3ae7ee5762892944050f",
+    "10_Canon_Changelog.md": "132cd4c505ed964a28217a559edd7d218a6059c4",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "f492980a99d255a5b16029e0a1b269784247aceb",
+    "35_Magical_Media_and_Contests.md": "5dff3d1d5f3944b3d25efacefcf908255073e6f0"
+  }
+}

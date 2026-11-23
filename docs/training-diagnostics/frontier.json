@@ -1,0 +1,167 @@
+{
+  "status": "Restricted diagnostic Pareto frontier only; no campaign-wide balance or canon winner",
+  "objectives": [
+    "ordinary_onehit_shortfall",
+    "damage_vs_hp_duel_deviation_outside_45_55"
+  ],
+  "candidates": [
+    {
+      "hp_unit": 20,
+      "damage_unit": 8,
+      "ordinary_onehit_shortfall": 0.6099706744868035,
+      "damage_vs_hp_duel_deviation_outside_45_55": 0,
+      "ordinary_soldier_hp": 682,
+      "ordinary_soldier_damage": 266,
+      "dedicated_hp": 1410,
+      "damage_to_dedicated_hp": 316,
+      "dedicated_hp_survives_normal": true,
+      "dedicated_hp_survives_confirmed_critical": true
+    },
+    {
+      "hp_unit": 20,
+      "damage_unit": 16,
+      "ordinary_onehit_shortfall": 0.36363636363636365,
+      "damage_vs_hp_duel_deviation_outside_45_55": 0.305,
+      "ordinary_soldier_hp": 682,
+      "ordinary_soldier_damage": 434,
+      "dedicated_hp": 1410,
+      "damage_to_dedicated_hp": 484,
+      "dedicated_hp_survives_normal": true,
+      "dedicated_hp_survives_confirmed_critical": true
+    },
+    {
+      "hp_unit": 20,
+      "damage_unit": 32,
+      "ordinary_onehit_shortfall": 0,
+      "damage_vs_hp_duel_deviation_outside_45_55": 0.415,
+      "ordinary_soldier_hp": 682,
+      "ordinary_soldier_damage": 770,
+      "dedicated_hp": 1410,
+      "damage_to_dedicated_hp": 820,
+      "dedicated_hp_survives_normal": true,
+      "dedicated_hp_survives_confirmed_critical": false
+    },
+    {
+      "hp_unit": 40,
+      "damage_unit": 8,
+      "ordinary_onehit_shortfall": 0.70509977827051,
+      "damage_vs_hp_duel_deviation_outside_45_55": 0.10250000000000002,
+      "ordinary_soldier_hp": 902,
+      "ordinary_soldier_damage": 266,
+      "dedicated_hp": 1830,
+      "damage_to_dedicated_hp": 316,
+      "dedicated_hp_survives_normal": true,
+      "dedicated_hp_survives_confirmed_critical": true
+    },
+    {
+      "hp_unit": 40,
+      "damage_unit": 16,
+      "ordinary_onehit_shortfall": 0.5188470066518847,
+      "damage_vs_hp_duel_deviation_outside_45_55": 0.11749999999999998,
+      "ordinary_soldier_hp": 902,
+      "ordinary_soldier_damage": 434,
+      "dedicated_hp": 1830,
+      "damage_to_dedicated_hp": 484,
+      "dedicated_hp_survives_normal": true,
+      "dedicated_hp_survives_confirmed_critical": true
+    },
+    {
+      "hp_unit": 40,
+      "damage_unit": 32,
+      "ordinary_onehit_shortfall": 0.14634146341463414,
+      "damage_vs_hp_duel_deviation_outside_45_55": 0.305,
+      "ordinary_soldier_hp": 902,
+      "ordinary_soldier_damage": 770,
+      "dedicated_hp": 1830,
+      "damage_to_dedicated_hp": 820,
+      "dedicated_hp_survives_normal": true,
+      "dedicated_hp_survives_confirmed_critical": true
+    },
+    {
+      "hp_unit": 80,
+      "damage_unit": 8,
+      "ordinary_onehit_shortfall": 0.8017883755588674,
+      "damage_vs_hp_duel_deviation_outside_45_55": 0.3975,
+      "ordinary_soldier_hp": 1342,
+      "ordinary_soldier_damage": 266,
+      "dedicated_hp": 2670,
+      "damage_to_dedicated_hp": 316,
+      "dedicated_hp_survives_normal": true,
+      "dedicated_hp_survives_confirmed_critical": true
+    },
+    {
+      "hp_unit": 80,
+      "damage_unit": 16,
+      "ordinary_onehit_shortfall": 0.676602086438152,
+      "damage_vs_hp_duel_deviation_outside_45_55": 0.10250000000000002,
+      "ordinary_soldier_hp": 1342,
+      "ordinary_soldier_damage": 434,
+      "dedicated_hp": 2670,
+      "damage_to_dedicated_hp": 484,
+      "dedicated_hp_survives_normal": true,
+      "dedicated_hp_survives_confirmed_critical": true
+    },
+    {
+      "hp_unit": 80,
+      "damage_unit": 32,
+      "ordinary_onehit_shortfall": 0.4262295081967213,
+      "damage_vs_hp_duel_deviation_outside_45_55": 0.11749999999999998,
+      "ordinary_soldier_hp": 1342,
+      "ordinary_soldier_damage": 770,
+      "dedicated_hp": 2670,
+      "damage_to_dedicated_hp": 820,
+      "dedicated_hp_survives_normal": true,
+      "dedicated_hp_survives_confirmed_critical": true
+    }
+  ],
+  "frontier": [
+    {
+      "hp_unit": 20,
+      "damage_unit": 8,
+      "ordinary_onehit_shortfall": 0.6099706744868035,
+      "damage_vs_hp_duel_deviation_outside_45_55": 0,
+      "ordinary_soldier_hp": 682,
+      "ordinary_soldier_damage": 266,
+      "dedicated_hp": 1410,
+      "damage_to_dedicated_hp": 316,
+      "dedicated_hp_survives_normal": true,
+      "dedicated_hp_survives_confirmed_critical": true
+    },
+    {
+      "hp_unit": 20,
+      "damage_unit": 32,
+      "ordinary_onehit_shortfall": 0,
+      "damage_vs_hp_duel_deviation_outside_45_55": 0.415,
+      "ordinary_soldier_hp": 682,
+      "ordinary_soldier_damage": 770,
+      "dedicated_hp": 1410,
+      "damage_to_dedicated_hp": 820,
+      "dedicated_hp_survives_normal": true,
+      "dedicated_hp_survives_confirmed_critical": false
+    },
+    {
+      "hp_unit": 40,
+      "damage_unit": 32,
+      "ordinary_onehit_shortfall": 0.14634146341463414,
+      "damage_vs_hp_duel_deviation_outside_45_55": 0.305,
+      "ordinary_soldier_hp": 902,
+      "ordinary_soldier_damage": 770,
+      "dedicated_hp": 1830,
+      "damage_to_dedicated_hp": 820,
+      "dedicated_hp_survives_normal": true,
+      "dedicated_hp_survives_confirmed_critical": true
+    },
+    {
+      "hp_unit": 80,
+      "damage_unit": 32,
+      "ordinary_onehit_shortfall": 0.4262295081967213,
+      "damage_vs_hp_duel_deviation_outside_45_55": 0.11749999999999998,
+      "ordinary_soldier_hp": 1342,
+      "ordinary_soldier_damage": 770,
+      "dedicated_hp": 2670,
+      "damage_to_dedicated_hp": 820,
+      "dedicated_hp_survives_normal": true,
+      "dedicated_hp_survives_confirmed_critical": true
+    }
+  ]
+}

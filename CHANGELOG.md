@@ -86,3 +86,11 @@ Historical details remain in README and docs/MAGIC_EXPERIMENTS.md.
 - Strict/exported schemas, controlled examples, protected-worker regression checks
   and source-only guarded deployment procedure updated together.
 - No operative canon/equipment catalogue changes or automatic deployment claim.
+# 0.10.0 — Training economy and asymmetric combat experiment
+
+- Isolated schema 3 / training-1 on existing HP experiment names; frozen versions remain.
+- Explicit Attribute/SP/TP budgets, escalating unbounded training ladder and configurable effects.
+- Hero/ordinary populations, reserve/Break, normal/critical one-hit and status/resource metrics.
+- Legal roster, deterministic tests, protected worker verification and sanitized calibration exports.
+- Guarded source-only deployment and explicit connected discovery verification procedure.
+- Candidate coefficients remain experimental; numerical balance is incomplete.

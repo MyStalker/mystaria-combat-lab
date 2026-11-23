@@ -1,0 +1,291 @@
+{
+  "experiment_type": "hp_d20_attack_study_v1",
+  "schema_version": 3,
+  "ruleset": "training-1",
+  "parameters": {
+    "label": "balanced-str0.5-dex1.0-attribute_only",
+    "physical_attribute_coefficient": 0.5,
+    "magic_attribute_coefficient": 0.5,
+    "agile_damage_ratio": 1.0,
+    "agile_reduction_scope": "attribute_only",
+    "training_schedule": {
+      "accuracy": {
+        "cost_multiplier": 1,
+        "unit": 1
+      },
+      "magical_accuracy": {
+        "cost_multiplier": 1,
+        "unit": 1
+      },
+      "evasion": {
+        "cost_multiplier": 1,
+        "unit": 1
+      },
+      "hp": {
+        "cost_multiplier": 1,
+        "unit": 40
+      },
+      "physical_damage": {
+        "cost_multiplier": 1,
+        "unit": 8
+      },
+      "magical_damage": {
+        "cost_multiplier": 1,
+        "unit": 8
+      },
+      "technique": {
+        "cost_multiplier": 1,
+        "unit": 1
+      },
+      "movement": {
+        "cost_multiplier": 1,
+        "unit": 1
+      },
+      "reflex": {
+        "cost_multiplier": 1,
+        "unit": 1
+      },
+      "armor": {
+        "cost_multiplier": 1,
+        "unit": 2
+      },
+      "magic_resistance": {
+        "cost_multiplier": 1,
+        "unit": 2
+      },
+      "status_resistance": {
+        "cost_multiplier": 1,
+        "unit": 40
+      }
+    },
+    "ap_policy": "frozen_hp_d20_2_construction",
+    "shimmer_overflow_policy": "carry_overflow_test",
+    "status_policy": "pure_sleep_hp_thresholds_auto_break_test",
+    "technique_policy": "proficiency_diagnostic_only",
+    "magic_policy": "linear_int_times_mp_candidate",
+    "movement_policy": "stationary_duel_derived_only"
+  },
+  "seed": 42,
+  "trials": 20,
+  "trace_trials": 2,
+  "matchups": [
+    {
+      "name": "diagnostic",
+      "combatants": [
+        {
+          "name": "damage_strength-L50-H-extreme",
+          "build": "damage_strength",
+          "level": 50,
+          "hero": true,
+          "classification": "hero",
+          "progression": {
+            "starting_base": {
+              "str": 17,
+              "dex": 16,
+              "end": 17,
+              "int": 17,
+              "skill": 16
+            },
+            "multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "skill": 1
+            },
+            "hero_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "skill": 0
+            },
+            "allocated": {
+              "str": 98,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "skill": 0
+            },
+            "extra_earned_sp": 0,
+            "budget": {
+              "policy": "hero"
+            },
+            "source_label": "neutral equal-start fixture; Skill16 candidate; no automatic race/SPD conversion"
+          },
+          "sp_purchases": [],
+          "training": {
+            "accuracy": 0,
+            "magical_accuracy": 0,
+            "evasion": 0,
+            "hp": 0,
+            "physical_damage": 16,
+            "magical_damage": 0,
+            "technique": 0,
+            "movement": 0,
+            "reflex": 0,
+            "armor": 0,
+            "magic_resistance": 0,
+            "status_resistance": 0
+          },
+          "equipment": {
+            "weapon": {
+              "name": "explicit candidate weapon",
+              "construction_label": "no catalogue conversion",
+              "weight": 2,
+              "hands": 1,
+              "handling": "ordinary_explicit_fixture",
+              "modes": [
+                {
+                  "name": "primary",
+                  "scaling": "str",
+                  "form": "blunt",
+                  "weapon_rating": 45,
+                  "requirements": {
+                    "str": 1
+                  }
+                }
+              ]
+            },
+            "armor": {
+              "rating": 40,
+              "weight": 20,
+              "magic_resistance": 0,
+              "requirements": {
+                "str": 1,
+                "dex": 1,
+                "end": 1
+              }
+            },
+            "attack_mode": "primary",
+            "available_hands": 2,
+            "other_items": []
+          },
+          "attack": {
+            "kind": "physical",
+            "rating": 0,
+            "mp_cost": 0,
+            "medium_cost": 0,
+            "actions": 1
+          },
+          "resources": {
+            "mp": 0,
+            "medium_required": false,
+            "medium_units": 0
+          }
+        },
+        {
+          "name": "generalist-L50-N-extreme",
+          "build": "generalist",
+          "level": 50,
+          "hero": false,
+          "classification": "ordinary",
+          "progression": {
+            "starting_base": {
+              "str": 17,
+              "dex": 16,
+              "end": 17,
+              "int": 17,
+              "skill": 16
+            },
+            "multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "skill": 1
+            },
+            "hero_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "skill": 0
+            },
+            "allocated": {
+              "str": 49,
+              "dex": 0,
+              "end": 49,
+              "int": 0,
+              "skill": 0
+            },
+            "extra_earned_sp": 0,
+            "budget": {
+              "policy": "explicit_nonhero",
+              "attribute_points": 98,
+              "milestone_all": 10,
+              "base_sp": 100,
+              "base_tp": 100,
+              "skill_sp": 2,
+              "skill_tp": 2
+            },
+            "source_label": "neutral equal-start fixture; Skill16 candidate; no automatic race/SPD conversion"
+          },
+          "sp_purchases": [],
+          "training": {
+            "accuracy": 8,
+            "magical_accuracy": 0,
+            "evasion": 8,
+            "hp": 8,
+            "physical_damage": 8,
+            "magical_damage": 0,
+            "technique": 0,
+            "movement": 0,
+            "reflex": 0,
+            "armor": 0,
+            "magic_resistance": 0,
+            "status_resistance": 0
+          },
+          "equipment": {
+            "weapon": {
+              "name": "explicit candidate weapon",
+              "construction_label": "no catalogue conversion",
+              "weight": 2,
+              "hands": 1,
+              "handling": "ordinary_explicit_fixture",
+              "modes": [
+                {
+                  "name": "primary",
+                  "scaling": "str",
+                  "form": "blunt",
+                  "weapon_rating": 45,
+                  "requirements": {
+                    "str": 1
+                  }
+                }
+              ]
+            },
+            "armor": {
+              "rating": 75,
+              "weight": 35,
+              "magic_resistance": 0,
+              "requirements": {
+                "str": 1,
+                "dex": 1,
+                "end": 1
+              }
+            },
+            "attack_mode": "primary",
+            "available_hands": 2,
+            "other_items": []
+          },
+          "attack": {
+            "kind": "physical",
+            "rating": 0,
+            "mp_cost": 0,
+            "medium_cost": 0,
+            "actions": 1
+          },
+          "resources": {
+            "mp": 0,
+            "medium_required": false,
+            "medium_units": 0
+          }
+        }
+      ],
+      "intentional_counter": false,
+      "asymmetry_label": "explicit equal development; Hero defense is intentional",
+      "max_attempts": 100
+    }
+  ]
+}

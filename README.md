@@ -1,5 +1,18 @@
 # Mystaria Combat Lab
 
+## Training economy and asymmetric combat — Upgrade 3 / 0.10.0
+
+Opt into **schema 3 / training-1** using the existing HP attack-study/duel names.
+Adds legal Attribute/SP/TP ledgers, escalating training, configurable damage/HP
+effects, explicit ordinary-character budgets, Hero reserve/Break metrics, finite
+candidate magic and isolated HP-based Sleep diagnostics. Older engines remain.
+Read the [rules and limits](docs/TRAINING_ECONOMY.md),
+[initial balance report](docs/training-diagnostics/BALANCE_REPORT.md), and
+[small seed-42 duel](examples/training-1-duel.json).
+Numerical balance remains incomplete. Publication does not deploy the worker.
+Use [the guarded existing-installation procedure](scripts/deploy_training_1.ps1),
+then refresh the existing plugin and verify connected schema-3 digests twice.
+
 ## HP/d20 Upgrade 2 — 0.9.0
 
 Select configuration schema **2**, ruleset **hp-d20-2**, on the existing HP

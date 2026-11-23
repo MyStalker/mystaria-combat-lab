@@ -23,6 +23,9 @@ jobs:
           python scripts/validate_examples.py
       - name: Check tracked-file publication policy
         run: python scripts/check_repository.py
-      - name: HP/d20 isolated protected-worker verification
+      - name: HP/d20 and training isolated protected-worker verification
         if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
         run: python scripts/validate_hp_d20.py
+      - name: Verify training reproducibility manifests
+        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
+        run: python scripts/verify_training_exports.py

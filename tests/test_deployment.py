@@ -46,7 +46,7 @@ print(json.dumps({'quoted': "SELECT 'running', 'queued'", 'path': 'C:/a path/v1'
 
 @unittest.skipUnless(os.name == 'nt' and POWERSHELL.is_file(), 'Requires Windows PowerShell 5.1')
 class DeploymentTransportTests(unittest.TestCase):
-    def run_case(self, case, states=()):
+    def run_case(self, case, states=(), script_name='deploy_hp_d20_2.ps1'):
         # Sandboxed Windows package temp paths may be classified as remote by PS5.1.
         # Keep this local harness under the disposable, ignored workspace directory.
         scratch = ROOT/'validation-output'
@@ -58,14 +58,14 @@ class DeploymentTransportTests(unittest.TestCase):
             db = sqlite3.connect(data/'experiments.sqlite3')
             db.execute('CREATE TABLE jobs (state TEXT)')
             db.execute('CREATE TABLE worker_capabilities (id INTEGER PRIMARY KEY, version TEXT)')
-            db.execute("INSERT INTO worker_capabilities VALUES (1,'hp-d20-2')")
+            db.execute("INSERT INTO worker_capabilities VALUES (1,?)",('training-1' if script_name=='deploy_training_1.ps1' else 'hp-d20-2',))
             db.executemany('INSERT INTO jobs VALUES (?)',[(s,) for s in states])
             db.commit()
             db.close()
             script = root/'deployment-test.ps1'
             script.write_text(HARNESS, encoding='utf-8')
             env = dict(os.environ, LOCALAPPDATA=temporary,
-                DEPLOYMENT_SCRIPT=str(ROOT/'scripts/deploy_hp_d20_2.ps1'),
+                DEPLOYMENT_SCRIPT=str(ROOT/'scripts'/script_name),
                 DEPLOYMENT_PYTHON=sys.executable, DEPLOYMENT_CASE=case)
             return subprocess.run([str(POWERSHELL),'-NoProfile','-NonInteractive',
                 '-ExecutionPolicy','RemoteSigned','-File',str(script)],cwd=ROOT,
@@ -99,4 +99,17 @@ class DeploymentTransportTests(unittest.TestCase):
         self.assertIn('Running worker capability: hp-d20-2',result.stdout)
         result = self.run_case('provenance')
         self.assertEqual(result.returncode,0,result.stderr)
-        self.assertEqual(json.loads(result.stdout)['engine_version'],'0.9.0')
+        from combat_lab import VERSION
+        self.assertEqual(json.loads(result.stdout)['engine_version'],VERSION)
+
+    def test_upgrade3_actual_transport_queue_guard_and_runtime_snippet(self):
+        result=self.run_case('source',script_name='deploy_training_1.ps1')
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertIn("SELECT 'running', 'queued'",json.loads(result.stdout)['quoted'])
+        result=self.run_case('queue',['completed'],script_name='deploy_training_1.ps1')
+        self.assertEqual(result.returncode,0,result.stderr)
+        result=self.run_case('queue',['queued'],script_name='deploy_training_1.ps1')
+        self.assertNotEqual(result.returncode,0)
+        result=self.run_case('capability',script_name='deploy_training_1.ps1')
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertEqual(json.loads(result.stdout)['worker_capability'],'training-1')

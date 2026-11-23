@@ -1,0 +1,216 @@
+"""training-1 arithmetic. Candidate prices/effects are data, never global canon."""
+from decimal import Decimal, ROUND_CEILING
+from .hp_d20_v2_rules import decimal as D, floor, qualified, fixed_ap, resolve, probabilities
+
+RULESET = 'training-1'
+ATTRIBUTES = ('str', 'dex', 'end', 'int', 'skill')
+STATISTICS = ('accuracy', 'magical_accuracy', 'evasion', 'hp', 'physical_damage',
+              'magical_damage', 'technique', 'movement', 'reflex', 'armor',
+              'magic_resistance', 'status_resistance')
+
+
+def rank_cost(rank):
+    """Four-rank bands; after 20: 22,29,37,46,... TP per rank. No rank cap."""
+    band = (rank - 1) // 4
+    if rank < 1:
+        raise ValueError('Purchased rank must be positive')
+    return 2 + band * (band + 3) // 2
+
+
+def training_cost(ranks, schedule):
+    # Formula avoids a loop proportional to user input. Prices in blocks of four.
+    bands, remainder = divmod(ranks, 4)
+    ladder = 8*bands + 2*(bands*(bands-1)*(2*bands-1)//6 + 3*bands*(bands-1)//2)
+    ladder += remainder * (2 + bands*(bands+3)//2)
+    return int((D(ladder) * D(schedule['cost_multiplier'])).to_integral_value(rounding=ROUND_CEILING))
+
+
+def progression(fighter):
+    p, level = fighter['progression'], fighter['level']
+    allocated = p['allocated']
+    if fighter['hero']:
+        if p['budget']['policy'] != 'hero':
+            raise ValueError('Heroes require approved Hero progression bookkeeping')
+        budget = dict(attribute_points=2*(level-1), milestone_all=level//5,
+                      base_sp=2*level, base_tp=2*level, skill_sp=2, skill_tp=2)
+    else:
+        if p['budget']['policy'] != 'explicit_nonhero':
+            raise ValueError('Non-Hero advancement must be explicit')
+        budget = {k:v for k,v in p['budget'].items() if k != 'policy'}
+    if sum(allocated.values()) > budget['attribute_points']:
+        raise ValueError('Illegal allocated attribute budget')
+    if not fighter['hero'] and any(p['hero_bonus'].values()):
+        raise ValueError('Non-Hero cannot silently receive Hero-specific bonuses')
+    attrs = {k: max(D(1), (D(p['starting_base'][k]) + D(allocated[k]) +
+                 D(budget['milestone_all']) + D(p['hero_bonus'][k])) * D(p['multipliers'][k])) for k in ATTRIBUTES}
+    earned_sp = budget['base_sp'] + allocated['skill']*budget['skill_sp'] + p['extra_earned_sp']
+    earned_tp = budget['base_tp'] + allocated['skill']*budget['skill_tp'] + p['extra_earned_sp']
+    spent_sp = sum(x['cost'] for x in fighter['sp_purchases'])
+    if spent_sp > earned_sp:
+        raise ValueError('Illegal SP spending')
+    return attrs, dict(**budget, attribute_spent=sum(allocated.values()),
+        attribute_unspent=budget['attribute_points']-sum(allocated.values()),
+        attribute_allocation=dict(allocated), total_sp=earned_sp, sp_spent=spent_sp,
+        sp_unspent=earned_sp-spent_sp, total_tp=earned_tp)
+
+
+def resolve_fighter(fighter, parameters):
+    a, ledger = progression(fighter)
+    ranks = fighter['training']
+    costs = {k:training_cost(ranks[k], parameters['training_schedule'][k]) for k in STATISTICS}
+    spent = sum(costs.values())
+    if spent > ledger['total_tp']:
+        raise ValueError('Illegal TP allocation: spending exceeds earned TP')
+    exact_effects = {k:D(ranks[k])*D(parameters['training_schedule'][k]['unit']) for k in STATISTICS}
+    effects = {k:float(v) for k,v in exact_effects.items()}
+    ledger.update(tp_spent=spent, tp_unspent=ledger['total_tp']-spent, tp_costs=costs,
+                  purchased_ranks=dict(ranks), training_effects=effects)
+    gear = fighter['equipment']
+    selected = next((m for m in gear['weapon']['modes'] if m['name'] == gear['attack_mode']), None)
+    if selected is None or not qualified(selected, a):
+        raise ValueError('Illegal selected weapon mode/requirements')
+    if len({m['name'] for m in gear['weapon']['modes']}) != len(gear['weapon']['modes']):
+        raise ValueError('Duplicate weapon mode name')
+    if gear['weapon']['hands'] > gear['available_hands']:
+        raise ValueError('Insufficient free hands')
+    if any(D(a[k]) < D(v) for k,v in gear['armor']['requirements'].items()):
+        raise ValueError('Illegal armor requirements')
+    weight = floor(sum((D(x['weight']) for x in [gear['weapon'], gear['armor'], *gear['other_items']]), D(0)))
+    capacity = floor(D(a['str'])+D(a['end']))
+    if weight > capacity:
+        raise ValueError('Equipped Weight exceeds shared STR+END capacity')
+    attack = fighter['attack']
+    if attack['kind'] != 'physical':
+        if not any(x['category'] == 'craft' for x in fighter['sp_purchases']):
+            raise ValueError('Magical fixture requires an explicit SP Craft purchase')
+        if attack['mp_cost'] == 0 or fighter['resources']['mp'] < attack['mp_cost']:
+            raise ValueError('Magical fixture requires finite sufficient MP')
+        if fighter['resources']['medium_required'] and fighter['resources']['medium_units'] < attack['medium_cost']:
+            raise ValueError('Insufficient magical medium')
+    attr_accuracy = floor((D(a['str'])+D(a['dex']))/20)
+    magical_accuracy = floor((D(a['int'])+D(a['dex']))/20)
+    evasion = floor((D(a['dex'])+D(a['end']))/20)
+    hp = max(1, floor(D(50)+4*D(a['end'])+exact_effects['hp']))
+    # Technique is explicitly a proficiency candidate, not the old raw-attribute score.
+    technique = floor((D(a['str'])+D(a['dex']))/20)+effects['technique']
+    athletics = floor(D(a['dex'])/20)+effects['movement']
+    return dict(name=fighter['name'], build=fighter['build'], hero=fighter['hero'],
+        classification=fighter['classification'], level=fighter['level'],
+        attributes={k:float(v) for k,v in a.items()}, attributes_exact={k:str(v) for k,v in a.items()},
+        ledger=ledger, max_hp=hp, max_reserve=hp if fighter['hero'] else 0,
+        attack_bonus=(attr_accuracy+effects['accuracy'] if attack['kind']=='physical' else magical_accuracy+effects['magical_accuracy']),
+        physical_accuracy=attr_accuracy+effects['accuracy'], magical_accuracy=magical_accuracy+effects['magical_accuracy'],
+        evasion=evasion+effects['evasion'], technique_proficiency_candidate=technique,
+        athletics=athletics, movement_feet=30+5*floor(D(athletics)/2),
+        reflex=floor(D(a['dex'])/20)+effects['reflex'],
+        armor=gear['armor']['rating']+effects['armor'],
+        magic_resistance=gear['armor']['magic_resistance']+effects['magic_resistance'],
+        status_resistance_hp_candidate=effects['status_resistance'],
+        mode=selected, fixed_ap=fixed_ap(selected), weight=weight, weight_capacity=capacity,
+        attack=dict(attack), resources=dict(fighter['resources']), effects=effects,
+        effects_exact={k:str(v) for k,v in exact_effects.items()})
+
+
+def governing(mode, a):
+    if mode['scaling'] == 'both':
+        return D(a['str'])+D(a['dex']), False
+    if mode['scaling'] == 'either':
+        r = mode['requirements']
+        eligible = []
+        if D(a['str']) >= D(r['str']):
+            eligible.append((D(a['str']), False))
+        if D(a['dex']) >= D(r['dex']) and D(a['str']) >= D(r['support_str']):
+            eligible.append((D(a['dex']), True))
+        return max(eligible, key=lambda v:v[0])
+    return D(a[mode['scaling']]), mode['scaling']=='dex'
+
+
+def damage(attacker, defender, parameters, critical=False):
+    spell = attacker['attack']['kind'] != 'physical'
+    attrs=attacker['attributes_exact']
+    effects=attacker['effects_exact']
+    if spell:
+        raw = max(0, floor((D(attrs['int'])*D(parameters['magic_attribute_coefficient'])+
+            D(attacker['attack']['rating'])+D(effects['magical_damage']))*D(attacker['attack']['mp_cost'])))
+        armor, ap = defender['magic_resistance'], 0
+    else:
+        value, agile = governing(attacker['mode'], attrs)
+        attr = value*D(parameters['physical_attribute_coefficient'])
+        ratio = D(parameters['agile_damage_ratio']) if agile else D(1)
+        if parameters['agile_reduction_scope'] == 'attribute_only':
+            attr *= ratio
+        raw_value = attr+D(attacker['mode']['weapon_rating'])+D(effects['physical_damage'])
+        if parameters['agile_reduction_scope'] == 'whole_output':
+            raw_value *= ratio
+        raw = max(0, floor(raw_value))
+        armor, ap = defender['armor'], attacker['fixed_ap']
+    net = max(0, floor(D(raw)-max(D(0), D(armor)-D(ap))))
+    if attacker['attack']['kind'] == 'sleep_status':
+        net = 0
+    return dict(raw=raw, ap=ap, armor=armor, normal=net, delivered=net*(2 if critical else 1))
+
+
+def new_state(fighter):
+    return dict(hp=fighter['max_hp'], reserve=fighter['max_reserve'],
+        guard='dormant' if fighter['hero'] else 'absent', mp=fighter['resources']['mp'],
+        medium=fighter['resources']['medium_units'], sleep_pool=0.0, sleep_severity=0,
+        sleep_last_round=-100, defeated=False)
+
+
+def apply_damage(state, fighter, amount):
+    """Overflow policy is declared in schema; no death/injury conclusion is inferred."""
+    metric = dict(ordinary_hp_absorbed=0, shimmer_absorbed=0, break_count=0,
+                  reserve_activations=0, reserve_depletions=0, ordinary_exhaustions=0,
+                  post_break_damage=0, break_negated_damage=0)
+    threshold = (102*fighter['max_hp']+99)//100
+    if state['guard']=='dormant' and amount >= threshold:
+        state.update(guard='broken', reserve=0)
+        metric.update(break_count=1, break_negated_damage=amount)
+        return metric
+    ordinary = min(state['hp'], amount)
+    if state['guard']=='broken':
+        metric['post_break_damage'] = ordinary
+    metric['ordinary_hp_absorbed'] = ordinary
+    state['hp'] -= ordinary
+    remainder = amount-ordinary
+    if ordinary and state['hp']==0:
+        metric['ordinary_exhaustions'] = 1
+        if state['guard']=='dormant':
+            state['guard']='active'
+            metric['reserve_activations']=1
+    if state['guard']=='active':
+        absorbed=min(state['reserve'], remainder)
+        state['reserve']-=absorbed
+        metric['shimmer_absorbed']=absorbed
+        if state['reserve']==0:
+            metric['reserve_depletions']=1
+    state['defeated'] = state['hp']==0 and (state['guard']!='active' or state['reserve']==0)
+    return metric
+
+
+def status_hp(fighter, state):
+    return max(D(state['hp']), D(fighter['max_hp'])*D('.25') if fighter['hero'] else D(0)) + D(fighter['status_resistance_hp_candidate'])
+
+
+def apply_sleep(state, fighter, power, critical, round_number):
+    # Pure incapacitating status: 3x * 0.5. Reserve does not resist buildup.
+    h = status_hp(fighter, state)
+    state['sleep_pool'] += float(D(power)*D('1.5')*(2 if critical else 1))
+    state['sleep_last_round']=round_number
+    severity = 2 if D(state['sleep_pool'])>=2*h else 1 if D(state['sleep_pool'])>=h else 0
+    broken = 0
+    if severity==2 and state['guard']=='dormant':
+        # Explicit auto-use test policy; precise author timing/action cost remains open.
+        state.update(guard='broken', reserve=0, sleep_pool=float(h))
+        severity, broken = 1, 1
+    state['sleep_severity']=severity
+    if severity==2:
+        state['defeated']=True
+    return dict(status_applications=1, status_resisted=int(severity==0),
+                status_standard=int(severity==1), status_advanced=int(severity==2),
+                status_breaks=broken, status_buildup=float(D(power)*D('1.5')*(2 if critical else 1)))
+
+
+def technique_probability(a, b):
+    """Proficiency-scale diagnostic only; defender wins ties. No maneuver conversion."""
+    return sum(x+a > y+b for x in range(1,21) for y in range(1,21))/400
