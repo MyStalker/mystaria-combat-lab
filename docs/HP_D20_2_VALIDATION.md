@@ -45,6 +45,21 @@ record or original history archive was changed.
 
 ## Deployment boundary observed during development
 
+### Windows PowerShell 5.1 follow-up
+
+The first user execution was blocked by the user's script execution policy.
+After a process-only RemoteSigned setting, the initial queue check failed because
+Windows PowerShell 5.1 stripped embedded quotes from native Python `-c` arguments.
+The failure occurred before fetch, source switching or launcher restart.
+
+The deployment script now sends Python source through stdin. Four regression
+tests execute actual Windows PowerShell 5.1 with disposable SQLite state, covering
+quote preservation, idle/running/queued checks, Python failure handling, normal
+argument forwarding, and the actual post-restart capability/provenance snippets.
+The full suite now contains 288 passing tests. This changes no combat modules,
+engine-source hash or simulation digests. The follow-up additionally changes
+`tests/test_deployment.py`, bringing the complete Upgrade 2 file inventory to 28.
+
 The existing installation's readable source is version 0.8.0 at local commit
 `28c23798da1aaac79f3df9631d1b84c1ce14ded4`, an installation commit containing
 the source published at main `1c45a4ab2b3fa5faf96ff8480d0605ec68d34639`.
@@ -94,6 +109,7 @@ schemas/submit_experiment.schema.json
 scripts/deploy_hp_d20_2.ps1
 scripts/validate_hp_d20.py
 tests/test_hp_d20_v2.py
+tests/test_deployment.py
 ```
 
 ## Remaining mechanics

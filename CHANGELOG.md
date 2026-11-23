@@ -74,6 +74,9 @@ Existing conditional spellcasting engine, implements and finite casting resource
 Historical details remain in README and docs/MAGIC_EXPERIMENTS.md.
 # 0.9.0 — HP/d20 Upgrade 2 (November 23, 2026)
 
+- Deployment follow-up: preserve Python diagnostic quoting under Windows
+  PowerShell 5.1 using stdin transport, with four actual PS5.1 regression tests.
+
 - Isolated schema 2 / hp-d20-2; hp-d20-1 arithmetic, sampler and golden digests preserved.
 - Full Both-stat STR+DEX scaling and construction-fixed penetration recalculation.
 - Landed natural-20 threats, independent confirmations with identical actual totals,

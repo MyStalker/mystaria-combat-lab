@@ -19,8 +19,13 @@ function Invoke-TaskGit {
     return $taskOutput
 }
 function Assert-TaskIdle {
-    $taskCounts=& $PythonPath -c 'import os,sqlite3,pathlib,json; p=pathlib.Path(os.environ["LOCALAPPDATA"])/"MystariaCombatLab/v1/experiments.sqlite3"; d=sqlite3.connect(p.as_uri()+"?mode=ro",uri=True); print(json.dumps(dict(d.execute("SELECT state,count(*) FROM jobs WHERE state IN (\"running\",\"queued\") GROUP BY state")))); d.close()'
-    if ($LASTEXITCODE -ne 0) { throw 'Cannot safely inspect the existing queue.' }
+    $taskCounts=Invoke-TaskPythonSource @'
+import os, sqlite3, pathlib, json
+path = pathlib.Path(os.environ['LOCALAPPDATA']) / 'MystariaCombatLab/v1/experiments.sqlite3'
+with sqlite3.connect(path.as_uri() + '?mode=ro', uri=True) as db:
+    counts = dict(db.execute("SELECT state,count(*) FROM jobs WHERE state IN ('running','queued') GROUP BY state"))
+print(json.dumps(counts))
+'@
     $taskQueue=$taskCounts | ConvertFrom-Json
     if ($taskQueue.running -or $taskQueue.queued) { throw 'Active/queued experiments exist. Let them finish, then rerun; none were cancelled.' }
 }
@@ -28,6 +33,14 @@ function Invoke-TaskPython {
     param([Parameter(ValueFromRemainingArguments=$true)][string[]]$Arguments)
     & $PythonPath @Arguments
     if ($LASTEXITCODE -ne 0) { throw "Validation/launcher failed: $($Arguments -join ' ')" }
+}
+function Invoke-TaskPythonSource {
+    param([string]$Source)
+    # Windows PowerShell 5.1 strips embedded quotes in native -c arguments.
+    # Stdin preserves Python source verbatim across PowerShell 5.1 and 7.
+    $taskOutput=$Source | & $PythonPath -
+    if ($LASTEXITCODE -ne 0) { throw 'Deployment Python check failed; no unsafe continuation.' }
+    return $taskOutput
 }
 Push-Location -LiteralPath $taskInstallation
 try {
@@ -62,8 +75,20 @@ try {
     Assert-TaskIdle
     Invoke-TaskPython -m combat_lab.launcher stop --console --confirm-stop
     Invoke-TaskPython -m combat_lab.launcher start --console
-    Invoke-TaskPython -c 'import os,sqlite3,pathlib; p=pathlib.Path(os.environ["LOCALAPPDATA"])/"MystariaCombatLab/v1/experiments.sqlite3"; d=sqlite3.connect(p.as_uri()+"?mode=ro",uri=True); row=d.execute("SELECT version FROM worker_capabilities WHERE id=1").fetchone(); d.close(); assert row and row[0]=="hp-d20-2", "Restarted worker does not advertise hp-d20-2"; print("Running worker capability: hp-d20-2")'
-    Invoke-TaskPython -c 'import json; from combat_lab.hp_d20_v2_batch import source_provenance; from combat_lab import VERSION; print(json.dumps(dict(engine_version=VERSION,installed_source=source_provenance()),indent=2))'
+    Invoke-TaskPythonSource @'
+import os, sqlite3, pathlib
+path = pathlib.Path(os.environ['LOCALAPPDATA']) / 'MystariaCombatLab/v1/experiments.sqlite3'
+with sqlite3.connect(path.as_uri() + '?mode=ro', uri=True) as db:
+    row = db.execute('SELECT version FROM worker_capabilities WHERE id=1').fetchone()
+assert row and row[0] == 'hp-d20-2', 'Restarted worker does not advertise hp-d20-2'
+print('Running worker capability: hp-d20-2')
+'@
+    Invoke-TaskPythonSource @'
+import json
+from combat_lab.hp_d20_v2_batch import source_provenance
+from combat_lab import VERSION
+print(json.dumps(dict(engine_version=VERSION, installed_source=source_provenance()), indent=2))
+'@
     Write-Output "Installed remote main $taskPublished in $taskInstallation. Previous HEAD preserved: $taskOriginalHead."
     Write-Output 'Worker restarted through the existing launcher. Refresh the EXISTING ChatGPT plugin, then run the connected seed-42 checks. Local readiness alone does not verify executed live source.'
 } finally {
