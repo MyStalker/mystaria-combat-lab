@@ -9,19 +9,62 @@ STATISTICS = ('accuracy', 'magical_accuracy', 'evasion', 'hp', 'physical_damage'
               'magic_resistance', 'status_resistance')
 
 
-def rank_cost(rank):
+def rank_cost(rank, ladder=None):
     """Four-rank bands; after 20: 22,29,37,46,... TP per rank. No rank cap."""
     band = (rank - 1) // 4
     if rank < 1:
         raise ValueError('Purchased rank must be positive')
+    if ladder is not None:
+        return ladder_cost(rank, ladder)-ladder_cost(rank-1, ladder)
     return 2 + band * (band + 3) // 2
 
 
-def training_cost(ranks, schedule):
+def original_cost(ranks):
     # Formula avoids a loop proportional to user input. Prices in blocks of four.
     bands, remainder = divmod(ranks, 4)
     ladder = 8*bands + 2*(bands*(bands-1)*(2*bands-1)//6 + 3*bands*(bands-1)//2)
     ladder += remainder * (2 + bands*(bands+3)//2)
+    return ladder
+
+
+def ladder_cost(ranks, ladder):
+    """Bounded band arithmetic, independent of the number of purchased ranks."""
+    total, last = 0, 0
+    for band in ladder['bands']:
+        count = max(0, min(ranks, band['last_rank'])-band['first_rank']+1)
+        total += count*band['tp_per_rank']
+        last = band['last_rank']
+    remaining = max(0, ranks-last)
+    tail = ladder['continuation']
+    if tail['kind'] == 'original_ladder':
+        start = tail['source_start_rank']-1
+        total += original_cost(start+remaining*tail['source_ranks_per_rank'])-original_cost(start)
+    else:
+        bands, rem = divmod(remaining, tail['ranks_per_band'])
+        # Cost in continuation band b: c + linear*b + quadratic*b*(b-1)/2.
+        c, linear, quadratic = (tail[k] for k in ('initial_cost','linear','quadratic'))
+        total += tail['ranks_per_band']*(c*bands+linear*bands*(bands-1)//2+
+            quadratic*bands*(bands-1)*(bands-2)//6)
+        total += rem*(c+linear*bands+quadratic*bands*(bands-1)//2)
+    return total
+
+
+def validate_ladder(ladder):
+    """Structural bounds are checked by schema; reject gaps and falling prices."""
+    next_rank, previous = 1, 0
+    for band in ladder['bands']:
+        if band['first_rank'] != next_rank or band['last_rank'] < band['first_rank']:
+            raise ValueError('Price ladder bands must be contiguous from rank 1')
+        if band['tp_per_rank'] < previous:
+            raise ValueError('Price ladder costs must not decrease')
+        next_rank, previous = band['last_rank']+1, band['tp_per_rank']
+    if rank_cost(next_rank, ladder) < previous:
+        raise ValueError('Price ladder continuation must not decrease')
+
+
+def training_cost(ranks, schedule):
+    ladder = (ladder_cost(ranks, schedule['price_ladder']) if 'price_ladder' in schedule
+              else original_cost(ranks))
     return int((D(ladder) * D(schedule['cost_multiplier'])).to_integral_value(rounding=ROUND_CEILING))
 
 

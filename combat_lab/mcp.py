@@ -104,6 +104,11 @@ TOOLS['submit_experiment']['description'] += (
     'with explicit parameters and legal Attribute/SP/TP ledgers. Requires training-1 worker. '
     'Hero reserves/Break, finite candidate magic and isolated Sleep diagnostics are supported; '
     'see docs/TRAINING_ECONOMY.md. All other conversions and numeric coefficients are experimental.')
+TOOLS['submit_experiment']['description'] += (
+    ' Upgrade 3.1 / engine 0.10.1: each parameters.training_schedule statistic accepts an optional '
+    'price_ladder with contiguous bands and explicit original_ladder or quadratic_bands continuation. '
+    'Custom ladders require a training-prices-1 worker. Omission preserves legacy prices. The approved evasion_3_1 preset is in '
+    'examples/training-3.1-duel.json; every evasion rank grants +1. See docs/TRAINING_PRICES.md.')
 
 
 def validate(name, args):
