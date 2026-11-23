@@ -31,6 +31,7 @@ FIGHTER = obj(dict(name=ID, build=ID, level=num(1,100,True), hero=BOOL,
     sp_purchases=array(PURCHASE,0,32), training=obj({k:num(0,100000,True) for k in STATISTICS}),
     equipment=GEAR, attack=ATTACK, resources=obj(dict(mp=num(0,100000,True),
         medium_required=BOOL,medium_units=num(0,100000,True)))))
+FIGHTER['properties']['temporary_modifiers'] = obj(dict(attack_bonus=num(-1000,1000),evasion=num(-1000,1000)))
 PRICE_LADDER = obj(dict(
     bands=array(obj(dict(first_rank=num(1,100000,True),last_rank=num(1,100000,True),
                          tp_per_rank=num(1,1000000,True))),1,32),
@@ -51,6 +52,22 @@ PARAMETERS = obj(dict(label=ID, physical_attribute_coefficient=num(.01,2),
     technique_policy=enum('proficiency_diagnostic_only'),
     magic_policy=enum('linear_int_times_mp_candidate'),
     movement_policy=enum('stationary_duel_derived_only')))
+PARAMETERS['properties'].update(
+    attack_roll_policy=enum('legacy','natural_1_20'),
+    weapon_rating_multiplier=num(0,10),
+    hp_training=obj(dict(cap={'oneOf':[
+        obj(dict(kind=enum('uncapped'))),
+        obj(dict(kind=enum('percent_untrained'),percent=num(0,10000)))]},
+        benefit={'oneOf':[obj(dict(kind=enum('static'))),
+            obj(dict(kind=enum('linear_level'),per_level=num(0,100000)))]})))
+
+# Compact reusable builders are expanded and then validated as ordinary fixtures.
+BUILD = obj(dict(specializations=array(enum('generalist','accuracy','damage','evasion','health','armor'),1,2),
+    primary_share=num(0,1), support_fraction=num(0,1), attribute_weights=attributes(0,100),
+    equipment_profile=enum('light','medium','heavy')))
+GENERATION = obj(dict(version=enum(1),matchups=array(obj(dict(name=ID,
+    level=num(1,100,True),population=enum('hero_vs_nonhero','nonhero_vs_nonhero','hero_vs_hero'),
+    left=BUILD,right=BUILD,intentional_counter=BOOL,limit=num(1,1000,True))),1,16)))
 COMMON = dict(name=ID, combatants=array(FIGHTER,2,2),
     intentional_counter=BOOL, asymmetry_label=ID)
 MATCHUPS = {
@@ -60,11 +77,18 @@ MATCHUPS = {
 CONFIGS = {kind:obj(dict(schema_version=enum(3),ruleset=enum('training-1'),
     parameters=PARAMETERS,matchups=array(matchup,1,16),trace_trials=num(0,2,True)),
     ['schema_version','ruleset','parameters','matchups']) for kind,matchup in MATCHUPS.items()}
-CONFIG = {'oneOf':list(CONFIGS.values())}
+GENERATED_CONFIG = obj(dict(schema_version=enum(3),ruleset=enum('training-1'),
+    parameters=PARAMETERS,build_generation=GENERATION,trace_trials=num(0,2,True)),
+    ['schema_version','ruleset','parameters','build_generation'])
+CONFIG = {'oneOf':[*CONFIGS.values(),GENERATED_CONFIG]}
 SCHEMAS = {kind:obj(dict(experiment_type=enum(kind),seed=num(0,2**32-1,True),
     trials=num(1,MAX_TRIALS,True),**cfg['properties']),
     ['experiment_type','seed','trials',*cfg['required']]) for kind,cfg in CONFIGS.items()}
 SCHEMA={'oneOf':list(SCHEMAS.values())}
+GENERATED_SCHEMAS = {kind:obj(dict(experiment_type=enum(kind),seed=num(0,2**32-1,True),
+    trials=num(1,MAX_TRIALS,True),**GENERATED_CONFIG['properties']),
+    ['experiment_type','seed','trials',*GENERATED_CONFIG['required']]) for kind in TYPES}
+SCHEMA['oneOf'].extend(GENERATED_SCHEMAS.values())
 
 
 def validate(spec):
@@ -77,12 +101,23 @@ def validate(spec):
     parameters=checked.get('parameters')
     if isinstance(parameters,dict) and type(parameters.get('agile_damage_ratio')) is int and parameters['agile_damage_ratio']==1:
         parameters['agile_damage_ratio']=1.0
-    check(checked,SCHEMAS[mode],'training-1')
+    check(checked,GENERATED_SCHEMAS[mode] if 'build_generation' in spec else SCHEMAS[mode],'training-1')
     raw, cfg=deepcopy(spec),deepcopy(spec)
-    if spec['trials']*len(spec['matchups'])>MAX_ENCOUNTERS:
+    p=cfg['parameters']
+    for k,schedule in p['training_schedule'].items():
+        if k in ('accuracy','magical_accuracy','evasion') and (schedule['cost_multiplier'] != 1 or schedule['unit'] != 1):
+            raise ValueError('Accuracy/evasion require cost multiplier 1 and +1 per rank')
+        if 'price_ladder' in schedule:
+            validate_ladder(schedule['price_ladder'])
+    if 'build_generation' in cfg:
+        from .training_generation import generate_matchups
+        cfg['matchups'] = generate_matchups(cfg['build_generation'],cfg['parameters'],mode==TYPES[0])
+        for m in cfg['matchups']:
+            check(m,MATCHUPS[mode],'generated matchup')
+    if cfg['trials']*len(cfg['matchups'])>MAX_ENCOUNTERS:
         raise ValueError('Existing encounter ceiling exceeded')
     bound='max_attempts' if mode==TYPES[0] else 'max_rounds'
-    if sum(spec['trials']*m[bound] for m in spec['matchups'])>MAX_WORK:
+    if sum(cfg['trials']*m[bound] for m in cfg['matchups'])>MAX_WORK:
         raise ValueError('Existing work ceiling exceeded')
     names=[m['name'] for m in cfg['matchups']]
     if len(names)!=len(set(names)):
@@ -91,12 +126,6 @@ def validate(spec):
         paired={m['swap_sides'] for m in cfg['matchups']}
         if len(paired)!=1 or (True in paired and cfg['trials']%2):
             raise ValueError('Consistent mirrored sides require even trials')
-    p=cfg['parameters']
-    for k,schedule in p['training_schedule'].items():
-        if k in ('accuracy','magical_accuracy','evasion') and (schedule['cost_multiplier'] != 1 or schedule['unit'] != 1):
-            raise ValueError('Accuracy/evasion require cost multiplier 1 and +1 per rank')
-        if 'price_ladder' in schedule:
-            validate_ladder(schedule['price_ladder'])
     for m in cfg['matchups']:
         if m['combatants'][0]['name']==m['combatants'][1]['name']:
             raise ValueError('Distinct combatant names required')

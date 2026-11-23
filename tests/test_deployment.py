@@ -58,7 +58,14 @@ class DeploymentTransportTests(unittest.TestCase):
             db = sqlite3.connect(data/'experiments.sqlite3')
             db.execute('CREATE TABLE jobs (state TEXT)')
             db.execute('CREATE TABLE worker_capabilities (id INTEGER PRIMARY KEY, version TEXT)')
-            db.execute("INSERT INTO worker_capabilities VALUES (1,?)",('training-prices-1' if script_name=='deploy_training_1.ps1' else 'hp-d20-2',))
+            db.execute('CREATE TABLE worker (id INTEGER PRIMARY KEY, heartbeat REAL)')
+            db.execute('CREATE TABLE worker_runtime (id INTEGER PRIMARY KEY, engine_version TEXT, source_json TEXT)')
+            import time
+            from combat_lab import VERSION
+            from combat_lab.training_batch import source_provenance
+            db.execute('INSERT INTO worker VALUES (1,?)',(time.time(),))
+            db.execute('INSERT INTO worker_runtime VALUES (1,?,?)',(VERSION,json.dumps(source_provenance())))
+            db.execute("INSERT INTO worker_capabilities VALUES (1,?)",('flexible-specialization-1' if script_name=='deploy_training_1.ps1' else 'hp-d20-2',))
             db.executemany('INSERT INTO jobs VALUES (?)',[(s,) for s in states])
             db.commit()
             db.close()
@@ -112,4 +119,4 @@ class DeploymentTransportTests(unittest.TestCase):
         self.assertNotEqual(result.returncode,0)
         result=self.run_case('capability',script_name='deploy_training_1.ps1')
         self.assertEqual(result.returncode,0,result.stderr)
-        self.assertEqual(json.loads(result.stdout)['worker_capability'],'training-prices-1')
+        self.assertEqual(json.loads(result.stdout)['worker_capability'],'flexible-specialization-1')

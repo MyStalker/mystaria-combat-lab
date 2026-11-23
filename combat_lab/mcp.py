@@ -110,6 +110,18 @@ TOOLS['submit_experiment']['description'] += (
     'Custom ladders require a training-prices-1 worker. Omission preserves legacy prices. The approved evasion_3_1 preset is in '
     'examples/training-3.1-duel.json; every evasion rank grants +1. See docs/TRAINING_PRICES.md.')
 
+TOOLS['submit_experiment']['description'] += (
+    ' Upgrade 3.2 / engine 0.11.0 requires flexible-specialization-1 for optional '
+    'parameters.attack_roll_policy (natural_1_20), hp_training caps/level benefits, '
+    'weapon_rating_multiplier, temporary_modifiers or build_generation. All are schema 3 / training-1. '
+    'build_generation replaces matchups with version 1 and up to 16 declarations: name, level '
+    '(1,5,10,25,50,75,100), population, left/right build specifications, intentional_counter, limit. '
+    'Each build declares specializations (one or two accuracy/damage/evasion/health/armor, or generalist), '
+    'primary_share, support_fraction, all five attribute_weights and equipment_profile. '
+    'See docs/FLEXIBLE_SPECIALIZATION.md and examples/training-3.2-generated.json. '
+    'Results expose generated inputs, actual investment, partial HP ranks and expanded diagnostics. '
+    'Omitted policies preserve historical reproduction; no final HP cap or scaling is selected.')
+
 
 def validate(name, args):
     if name == "submit_experiment" and isinstance(args, dict):
@@ -128,7 +140,7 @@ def validate(name, args):
                 raise ValueError("configuration must be an HP/d20 object")
             allowed = {"schema_version", "ruleset", "matchups", "trace_trials"}
             if args['configuration'].get('ruleset') == 'training-1':
-                allowed.add('parameters')
+                allowed.update(('parameters','build_generation'))
             if set(args["configuration"]) - allowed:
                 raise ValueError("Unknown HP/d20 configuration fields; unsupported mechanics are not approximated")
             validate_hp({"experiment_type": mode, "seed": args["seed"], "trials": args["trials"], **args["configuration"]})
@@ -201,6 +213,13 @@ def call(db, name, args):
     }
     capability = db.execute("SELECT version FROM worker_capabilities WHERE id = 1").fetchone()
     output["worker_capability"] = capability["version"] if capability and output["worker_online"] else None
+    if output['worker_online'] and output['worker_capability']=='flexible-specialization-1':
+        runtime=db.execute('SELECT engine_version,source_json FROM worker_runtime WHERE id=1').fetchone()
+        if runtime:
+            output['worker_runtime']=dict(engine_version=runtime['engine_version'],
+                source=json.loads(runtime['source_json']),capabilities=[
+                    'natural_1_20','hp_training_caps','hp_training_level_scaling',
+                    'independent_training_prices','generated_builds','expanded_diagnostics'])
     if job["error"]:
         output["error"] = job["error"]
     if name == "experiment_results" and job["result"]:

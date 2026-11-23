@@ -1,0 +1,13 @@
+{
+  "commit": "0fa902f59bab1ae92c7abb56e5ffcd1fc5b6724c",
+  "engine_base_commit": "8296fa1ede9b89554da139c87325f5dac1361506",
+  "status": "Upgrade 3.2 author-approved experimental task. Operative canon and historical manifests preserved; no final cap, scaling or balance claimed.",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "07665b4271626ff89d4bf6085f063e1b023e8b5d",
+    "01_World_and_Shimmer.md": "c4d5c684e9d238300079302b6b8dc5b56a48e977",
+    "09_Equipment_and_Economy.md": "c2f88cb8ee90f69e334b3ae7ee5762892944050f",
+    "10_Canon_Changelog.md": "bb1dd1d182f6851bdd53fbf42fe03b7701c03526",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "687e33df9bda523a88ad3b4af809217c04218b87",
+    "AGENTS.md": "d04aaca5ab331402bb85f9b422fcd9dea56bdf31"
+  }
+}

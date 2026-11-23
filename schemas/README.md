@@ -1,3 +1,8 @@
+Upgrade 3.2 / 0.11.0 extends the schema-3 `training-1` exports below with optional
+`attack_roll_policy`, `hp_training`, `weapon_rating_multiplier`, fighter
+`temporary_modifiers`, and `build_generation` as an alternative to explicit matchups.
+Requires `flexible-specialization-1`. See [complete configuration](../docs/FLEXIBLE_SPECIALIZATION.md).
+
 # Experiment schemas
 
 ## HP/d20 schema 2

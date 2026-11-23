@@ -1,12 +1,80 @@
 """training-1 arithmetic. Candidate prices/effects are data, never global canon."""
 from decimal import Decimal, ROUND_CEILING
-from .hp_d20_v2_rules import decimal as D, floor, qualified, fixed_ap, resolve, probabilities
+from .hp_d20_v2_rules import (decimal as D, floor, qualified, fixed_ap,
+    resolve as legacy_resolve, probabilities as legacy_probabilities)
 
 RULESET = 'training-1'
 ATTRIBUTES = ('str', 'dex', 'end', 'int', 'skill')
 STATISTICS = ('accuracy', 'magical_accuracy', 'evasion', 'hp', 'physical_damage',
               'magical_damage', 'technique', 'movement', 'reflex', 'armor',
               'magic_resistance', 'status_resistance')
+
+
+def flexible(parameters):
+    return any(k in parameters for k in ('attack_roll_policy', 'hp_training', 'weapon_rating_multiplier'))
+
+
+def resolve(roll, attack, evasion, confirmation=None, parameters=None):
+    if (parameters or {}).get('attack_roll_policy', 'legacy') == 'legacy':
+        return legacy_resolve(roll, attack, evasion, confirmation)
+    result = legacy_resolve(roll, attack, evasion, confirmation)
+    hit = roll == 20 or (roll != 1 and result['margin'] >= 0)
+    threat = roll == 20
+    critical = threat and confirmation is not None and (confirmation == 20 or
+        (confirmation != 1 and confirmation + attack >= result['defense_target']))
+    result.update(hit=hit, critical_threat=threat, critical=critical,
+        critical_failure=not hit and (roll == 1 or result['margin'] <= -10),
+        confirmation_roll=confirmation if threat else None,
+        confirmation_total=confirmation+attack if threat and confirmation is not None else None,
+        status_buildup_multiplier=2 if critical else 1)
+    return result
+
+
+def probabilities(attack, evasion, parameters=None):
+    if (parameters or {}).get('attack_roll_policy', 'legacy') == 'legacy':
+        return legacy_probabilities(attack, evasion)
+    hits = 1+sum(r+attack >= 10+evasion for r in range(2,20))
+    h = hits/20
+    crit = hits/400
+    return dict(hit_including_critical=h, normal_hit=h-crit, critical_success=crit,
+        critical_failure=(1+sum(r+attack-(10+evasion)<=-10 for r in range(2,20)))/20, miss=1-h)
+
+
+def hp_benefit(fighter, parameters, end, ranks):
+    """Ordinary-HP cap only; every paid rank must improve rounded ordinary HP."""
+    policy = parameters['hp_training']
+    unit = D(parameters['training_schedule']['hp']['unit'])
+    if policy['benefit']['kind'] == 'linear_level':
+        unit += D(policy['benefit']['per_level'])*(fighter['level']-1)
+    base = D(50)+4*D(end)
+    untrained = max(1, floor(base))
+    cap = policy['cap']
+    maximum = (floor(D(untrained)*D(cap['percent'])/100)
+               if cap['kind'] == 'percent_untrained' else None)
+    nominal = unit*ranks
+    applied = min(nominal,D(maximum)) if maximum is not None else nominal
+    # Rounding is exactly the existing final HP floor; cap is an integer HP allowance.
+    hp = max(1, floor(base+applied))
+    per_rank = []
+    previous = untrained
+    for rank in range(1,ranks+1):
+        amount = min(unit*rank,D(maximum)) if maximum is not None else unit*rank
+        current = max(1,floor(base+amount))
+        gain = current-previous
+        if gain <= 0:
+            raise ValueError(f'HP rank {rank} provides no ordinary HP benefit; do not spend TP on it')
+        per_rank.append(gain)
+        previous = current
+    previous_nominal = unit*max(0,ranks-1)
+    partial = bool(ranks and maximum is not None and previous_nominal < maximum < nominal)
+    return applied, dict(untrained_ordinary_hp=untrained, cap_hp=maximum,
+        cap_excludes_shimmer=True, benefit_per_rank=float(unit),
+        nominal_purchased_hp=float(nominal), effective_purchased_hp=hp-untrained,
+        effective_hp_per_rank=per_rank, partially_effective_rank=ranks if partial else None,
+        partial_rank_nominal_hp=float(unit) if partial else None,
+        partial_rank_effective_hp=per_rank[-1] if partial else None,
+        cap_reached=maximum is not None and nominal >= maximum,
+        warnings=['Final HP rank is partially effective; full rank TP price applies'] if partial else [])
 
 
 def rank_cost(rank, ladder=None):
@@ -105,9 +173,16 @@ def resolve_fighter(fighter, parameters):
     if spent > ledger['total_tp']:
         raise ValueError('Illegal TP allocation: spending exceeds earned TP')
     exact_effects = {k:D(ranks[k])*D(parameters['training_schedule'][k]['unit']) for k in STATISTICS}
+    hp_diagnostic = None
+    if 'hp_training' in parameters:
+        exact_effects['hp'], hp_diagnostic = hp_benefit(fighter,parameters,a['end'],ranks['hp'])
     effects = {k:float(v) for k,v in exact_effects.items()}
     ledger.update(tp_spent=spent, tp_unspent=ledger['total_tp']-spent, tp_costs=costs,
                   purchased_ranks=dict(ranks), training_effects=effects)
+    if hp_diagnostic is not None:
+        ledger['hp_training'] = hp_diagnostic
+    if flexible(parameters) or 'temporary_modifiers' in fighter:
+        ledger['tp_investment_shares'] = {k:v/spent if spent else 0 for k,v in costs.items()}
     gear = fighter['equipment']
     selected = next((m for m in gear['weapon']['modes'] if m['name'] == gear['attack_mode']), None)
     if selected is None or not qualified(selected, a):
@@ -137,7 +212,7 @@ def resolve_fighter(fighter, parameters):
     # Technique is explicitly a proficiency candidate, not the old raw-attribute score.
     technique = floor((D(a['str'])+D(a['dex']))/20)+effects['technique']
     athletics = floor(D(a['dex'])/20)+effects['movement']
-    return dict(name=fighter['name'], build=fighter['build'], hero=fighter['hero'],
+    result = dict(name=fighter['name'], build=fighter['build'], hero=fighter['hero'],
         classification=fighter['classification'], level=fighter['level'],
         attributes={k:float(v) for k,v in a.items()}, attributes_exact={k:str(v) for k,v in a.items()},
         ledger=ledger, max_hp=hp, max_reserve=hp if fighter['hero'] else 0,
@@ -152,6 +227,12 @@ def resolve_fighter(fighter, parameters):
         mode=selected, fixed_ap=fixed_ap(selected), weight=weight, weight_capacity=capacity,
         attack=dict(attack), resources=dict(fighter['resources']), effects=effects,
         effects_exact={k:str(v) for k,v in exact_effects.items()})
+    if 'temporary_modifiers' in fighter:
+        modifiers = dict(fighter['temporary_modifiers'])
+        result['temporary_modifiers'] = modifiers
+        result['attack_bonus'] += modifiers['attack_bonus']
+        result['evasion'] += modifiers['evasion']
+    return result
 
 
 def governing(mode, a):
@@ -182,7 +263,7 @@ def damage(attacker, defender, parameters, critical=False):
         ratio = D(parameters['agile_damage_ratio']) if agile else D(1)
         if parameters['agile_reduction_scope'] == 'attribute_only':
             attr *= ratio
-        raw_value = attr+D(attacker['mode']['weapon_rating'])+D(effects['physical_damage'])
+        raw_value = attr+D(attacker['mode']['weapon_rating'])*D(parameters.get('weapon_rating_multiplier',1))+D(effects['physical_damage'])
         if parameters['agile_reduction_scope'] == 'whole_output':
             raw_value *= ratio
         raw = max(0, floor(raw_value))

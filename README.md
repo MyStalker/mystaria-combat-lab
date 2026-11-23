@@ -1,5 +1,18 @@
 # Mystaria Combat Lab
 
+## Flexible specialization — Upgrade 3.2 / 0.11.0
+
+Schema 3 / `training-1` adds opt-in natural 1/20 overrides, ordinary-HP training
+caps and level-scaled benefits, compact legal build generation and expanded
+investment, damage, one-shot, duration and Shimmer diagnostics. Historical inputs
+retain their exact behavior. No final HP cap or scaling is adopted.
+See [configuration, approved assessment philosophy and deployment](docs/FLEXIBLE_SPECIALIZATION.md),
+[small duel](examples/training-3.2-duel.json), [attack study](examples/training-3.2-attack.json)
+and [generated-build request](examples/training-3.2-generated.json).
+Requires worker **flexible-specialization-1**. Run the existing guarded deployment
+script against the reviewed main commit, refresh the existing plugin, and repeat
+all three examples twice through ChatGPT. Publication and CI do not deploy the PC.
+
 ## Configurable training prices — Upgrade 3.1 / 0.10.1
 
 Schema 3 / `training-1` now accepts independent per-statistic price bands and

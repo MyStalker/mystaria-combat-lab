@@ -1,0 +1,394 @@
+{
+  "experiment_type": "hp_d20_attack_study_v1",
+  "schema_version": 3,
+  "ruleset": "training-1",
+  "seed": 42,
+  "trials": 20,
+  "trace_trials": 2,
+  "parameters": {
+    "label": "Upgrade 3.2 configurable candidates",
+    "physical_attribute_coefficient": 0.3,
+    "magic_attribute_coefficient": 0.3,
+    "agile_damage_ratio": 1.0,
+    "agile_reduction_scope": "attribute_only",
+    "training_schedule": {
+      "accuracy": {
+        "cost_multiplier": 1,
+        "unit": 1,
+        "price_ladder": {
+          "bands": [
+            {
+              "first_rank": 1,
+              "last_rank": 4,
+              "tp_per_rank": 2
+            }
+          ],
+          "continuation": {
+            "kind": "quadratic_bands",
+            "ranks_per_band": 4,
+            "initial_cost": 5,
+            "linear": 5,
+            "quadratic": 2
+          }
+        }
+      },
+      "magical_accuracy": {
+        "cost_multiplier": 1,
+        "unit": 1
+      },
+      "evasion": {
+        "cost_multiplier": 1,
+        "unit": 1,
+        "price_ladder": {
+          "bands": [
+            {
+              "first_rank": 1,
+              "last_rank": 4,
+              "tp_per_rank": 2
+            },
+            {
+              "first_rank": 5,
+              "last_rank": 6,
+              "tp_per_rank": 8
+            },
+            {
+              "first_rank": 7,
+              "last_rank": 8,
+              "tp_per_rank": 14
+            },
+            {
+              "first_rank": 9,
+              "last_rank": 10,
+              "tp_per_rank": 22
+            },
+            {
+              "first_rank": 11,
+              "last_rank": 12,
+              "tp_per_rank": 32
+            },
+            {
+              "first_rank": 13,
+              "last_rank": 14,
+              "tp_per_rank": 44
+            },
+            {
+              "first_rank": 15,
+              "last_rank": 16,
+              "tp_per_rank": 58
+            },
+            {
+              "first_rank": 17,
+              "last_rank": 18,
+              "tp_per_rank": 74
+            }
+          ],
+          "continuation": {
+            "kind": "original_ladder",
+            "source_start_rank": 33,
+            "source_ranks_per_rank": 2
+          }
+        }
+      },
+      "hp": {
+        "cost_multiplier": 1,
+        "unit": 40,
+        "price_ladder": {
+          "bands": [
+            {
+              "first_rank": 1,
+              "last_rank": 4,
+              "tp_per_rank": 1
+            },
+            {
+              "first_rank": 5,
+              "last_rank": 8,
+              "tp_per_rank": 2
+            }
+          ],
+          "continuation": {
+            "kind": "original_ladder",
+            "source_start_rank": 9,
+            "source_ranks_per_rank": 1
+          }
+        }
+      },
+      "physical_damage": {
+        "cost_multiplier": 1,
+        "unit": 24
+      },
+      "magical_damage": {
+        "cost_multiplier": 1,
+        "unit": 8
+      },
+      "technique": {
+        "cost_multiplier": 1,
+        "unit": 1
+      },
+      "movement": {
+        "cost_multiplier": 1,
+        "unit": 1
+      },
+      "reflex": {
+        "cost_multiplier": 1,
+        "unit": 1
+      },
+      "armor": {
+        "cost_multiplier": 1,
+        "unit": 2
+      },
+      "magic_resistance": {
+        "cost_multiplier": 1,
+        "unit": 2
+      },
+      "status_resistance": {
+        "cost_multiplier": 1,
+        "unit": 40
+      }
+    },
+    "ap_policy": "frozen_hp_d20_2_construction",
+    "shimmer_overflow_policy": "carry_overflow_test",
+    "status_policy": "pure_sleep_hp_thresholds_auto_break_test",
+    "technique_policy": "proficiency_diagnostic_only",
+    "magic_policy": "linear_int_times_mp_candidate",
+    "movement_policy": "stationary_duel_derived_only",
+    "attack_roll_policy": "natural_1_20",
+    "weapon_rating_multiplier": 1.4,
+    "hp_training": {
+      "cap": {
+        "kind": "percent_untrained",
+        "percent": 100
+      },
+      "benefit": {
+        "kind": "static"
+      }
+    }
+  },
+  "matchups": [
+    {
+      "name": "3.2-small-seed-42",
+      "combatants": [
+        {
+          "name": "rounded-damage-L10-H",
+          "build": "damage",
+          "level": 10,
+          "hero": true,
+          "classification": "hero",
+          "progression": {
+            "starting_base": {
+              "str": 17,
+              "dex": 16,
+              "end": 17,
+              "int": 17,
+              "skill": 16
+            },
+            "multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "skill": 1
+            },
+            "hero_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "skill": 0
+            },
+            "allocated": {
+              "str": 12,
+              "dex": 2,
+              "end": 2,
+              "int": 0,
+              "skill": 2
+            },
+            "extra_earned_sp": 0,
+            "budget": {
+              "policy": "hero"
+            },
+            "source_label": "3.2 rounded diagnostic; equal explicit nonhero budget; no racial conversion"
+          },
+          "sp_purchases": [],
+          "training": {
+            "accuracy": 4,
+            "magical_accuracy": 0,
+            "evasion": 1,
+            "hp": 2,
+            "physical_damage": 5,
+            "magical_damage": 0,
+            "technique": 0,
+            "movement": 0,
+            "reflex": 0,
+            "armor": 0,
+            "magic_resistance": 0,
+            "status_resistance": 0
+          },
+          "equipment": {
+            "weapon": {
+              "name": "explicit candidate weapon",
+              "construction_label": "no catalogue conversion",
+              "weight": 2,
+              "hands": 1,
+              "handling": "ordinary_explicit_fixture",
+              "modes": [
+                {
+                  "name": "primary",
+                  "scaling": "str",
+                  "form": "blunt",
+                  "weapon_rating": 12,
+                  "requirements": {
+                    "str": 1
+                  }
+                }
+              ]
+            },
+            "armor": {
+              "rating": 20,
+              "weight": 12,
+              "magic_resistance": 0,
+              "requirements": {
+                "str": 1,
+                "dex": 1,
+                "end": 1
+              }
+            },
+            "attack_mode": "primary",
+            "available_hands": 2,
+            "other_items": []
+          },
+          "attack": {
+            "kind": "physical",
+            "rating": 0,
+            "mp_cost": 0,
+            "medium_cost": 0,
+            "actions": 1
+          },
+          "resources": {
+            "mp": 0,
+            "medium_required": false,
+            "medium_units": 0
+          },
+          "temporary_modifiers": {
+            "attack_bonus": 0,
+            "evasion": 0
+          }
+        },
+        {
+          "name": "generalist-L10-N",
+          "build": "generalist",
+          "level": 10,
+          "hero": false,
+          "classification": "ordinary",
+          "progression": {
+            "starting_base": {
+              "str": 17,
+              "dex": 16,
+              "end": 17,
+              "int": 17,
+              "skill": 16
+            },
+            "multipliers": {
+              "str": 1,
+              "dex": 1,
+              "end": 1,
+              "int": 1,
+              "skill": 1
+            },
+            "hero_bonus": {
+              "str": 0,
+              "dex": 0,
+              "end": 0,
+              "int": 0,
+              "skill": 0
+            },
+            "allocated": {
+              "str": 6,
+              "dex": 3,
+              "end": 6,
+              "int": 0,
+              "skill": 3
+            },
+            "extra_earned_sp": 0,
+            "budget": {
+              "policy": "explicit_nonhero",
+              "attribute_points": 18,
+              "milestone_all": 2,
+              "base_sp": 20,
+              "base_tp": 20,
+              "skill_sp": 2,
+              "skill_tp": 2
+            },
+            "source_label": "3.2 rounded diagnostic; equal explicit nonhero budget; no racial conversion"
+          },
+          "sp_purchases": [],
+          "training": {
+            "accuracy": 4,
+            "magical_accuracy": 0,
+            "evasion": 4,
+            "hp": 4,
+            "physical_damage": 3,
+            "magical_damage": 0,
+            "technique": 0,
+            "movement": 0,
+            "reflex": 0,
+            "armor": 0,
+            "magic_resistance": 0,
+            "status_resistance": 0
+          },
+          "equipment": {
+            "weapon": {
+              "name": "explicit candidate weapon",
+              "construction_label": "no catalogue conversion",
+              "weight": 2,
+              "hands": 1,
+              "handling": "ordinary_explicit_fixture",
+              "modes": [
+                {
+                  "name": "primary",
+                  "scaling": "str",
+                  "form": "blunt",
+                  "weapon_rating": 12,
+                  "requirements": {
+                    "str": 1
+                  }
+                }
+              ]
+            },
+            "armor": {
+              "rating": 20,
+              "weight": 12,
+              "magic_resistance": 0,
+              "requirements": {
+                "str": 1,
+                "dex": 1,
+                "end": 1
+              }
+            },
+            "attack_mode": "primary",
+            "available_hands": 2,
+            "other_items": []
+          },
+          "attack": {
+            "kind": "physical",
+            "rating": 0,
+            "mp_cost": 0,
+            "medium_cost": 0,
+            "actions": 1
+          },
+          "resources": {
+            "mp": 0,
+            "medium_required": false,
+            "medium_units": 0
+          },
+          "temporary_modifiers": {
+            "attack_bonus": 0,
+            "evasion": 0
+          }
+        }
+      ],
+      "intentional_counter": false,
+      "asymmetry_label": "explicit equal development; Hero defense is intentional",
+      "max_attempts": 100
+    }
+  ]
+}

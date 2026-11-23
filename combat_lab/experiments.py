@@ -75,4 +75,6 @@ def simulate(spec, checkpoint):
 
 
 def total_trials(spec):
+    if spec.get('ruleset')=='training-1' and 'build_generation' in spec:
+        return spec['trials']*len(spec['build_generation']['matchups'])
     return spec["trials"] * (len(spec["matchups"]) if spec.get("experiment_type") in ("warrior_duel_v1", *MAGIC_TYPES, *HP_TYPES) else 1)

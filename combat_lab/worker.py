@@ -6,15 +6,24 @@ import msvcrt
 import sys
 import time
 
-from . import store, windows
+from . import VERSION, store, windows
+from functools import lru_cache
+from .training_batch import source_provenance
 from .engine import canonical
 from .experiments import simulate
 from .lifecycle import WorkerControl
 
 
+@lru_cache(maxsize=1)
+def runtime_source():
+    return canonical(source_provenance())
+
+
 def heartbeat(db):
     db.execute("INSERT OR REPLACE INTO worker VALUES (1, ?)", (time.time(),))
-    db.execute("INSERT OR REPLACE INTO worker_capabilities VALUES (1, 'training-prices-1')")
+    db.execute("INSERT OR REPLACE INTO worker_capabilities VALUES (1, 'flexible-specialization-1')")
+
+    db.execute('INSERT OR REPLACE INTO worker_runtime VALUES (1,?,?)',(VERSION,runtime_source()))
 
 
 def run(db, control):
@@ -104,6 +113,7 @@ def main():
                                "WHERE state = 'running'")
                     db.execute("DELETE FROM worker")
                     db.execute("DELETE FROM worker_capabilities")
+                    db.execute("DELETE FROM worker_runtime")
                 control.close()
 
 
