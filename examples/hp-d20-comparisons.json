@@ -1,0 +1,912 @@
+{
+  "experiment_type": "hp_d20_attack_study_v1",
+  "schema_version": 1,
+  "ruleset": "hp-d20-1",
+  "seed": 42,
+  "trials": 20,
+  "matchups": [
+    {
+      "name": "reference",
+      "combatants": [
+        {
+          "name": "A",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "abstract reference fixture",
+            "construction_label": "abstract comparison only; no catalogue identity",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "str",
+                "form": "blunt",
+                "weapon_rating": 77,
+                "requirements": {
+                  "str": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          }
+        },
+        {
+          "name": "B",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "test warhammer",
+            "construction_label": "diagnostic only; provisional minimum",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "str",
+                "form": "blunt",
+                "weapon_rating": 77,
+                "requirements": {
+                  "str": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          }
+        }
+      ],
+      "max_attempts": 50
+    },
+    {
+      "name": "WR 60",
+      "combatants": [
+        {
+          "name": "A",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "abstract WR 60 fixture",
+            "construction_label": "abstract comparison only; no catalogue identity",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "str",
+                "form": "blunt",
+                "weapon_rating": 60,
+                "requirements": {
+                  "str": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          }
+        },
+        {
+          "name": "B",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "test warhammer",
+            "construction_label": "diagnostic only; provisional minimum",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "str",
+                "form": "blunt",
+                "weapon_rating": 77,
+                "requirements": {
+                  "str": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          }
+        }
+      ],
+      "max_attempts": 50
+    },
+    {
+      "name": "WR 100",
+      "combatants": [
+        {
+          "name": "A",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "abstract WR 100 fixture",
+            "construction_label": "abstract comparison only; no catalogue identity",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "str",
+                "form": "blunt",
+                "weapon_rating": 100,
+                "requirements": {
+                  "str": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          }
+        },
+        {
+          "name": "B",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "test warhammer",
+            "construction_label": "diagnostic only; provisional minimum",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "str",
+                "form": "blunt",
+                "weapon_rating": 77,
+                "requirements": {
+                  "str": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          }
+        }
+      ],
+      "max_attempts": 50
+    },
+    {
+      "name": "light armor",
+      "combatants": [
+        {
+          "name": "A",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "abstract light armor fixture",
+            "construction_label": "abstract comparison only; no catalogue identity",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "str",
+                "form": "blunt",
+                "weapon_rating": 77,
+                "requirements": {
+                  "str": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          }
+        },
+        {
+          "name": "B",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "test warhammer",
+            "construction_label": "diagnostic only; provisional minimum",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "str",
+                "form": "blunt",
+                "weapon_rating": 77,
+                "requirements": {
+                  "str": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 65,
+            "weight": 35
+          }
+        }
+      ],
+      "max_attempts": 50
+    },
+    {
+      "name": "heavy armor",
+      "combatants": [
+        {
+          "name": "A",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "abstract heavy armor fixture",
+            "construction_label": "abstract comparison only; no catalogue identity",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "str",
+                "form": "blunt",
+                "weapon_rating": 77,
+                "requirements": {
+                  "str": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          }
+        },
+        {
+          "name": "B",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "test warhammer",
+            "construction_label": "diagnostic only; provisional minimum",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "str",
+                "form": "blunt",
+                "weapon_rating": 77,
+                "requirements": {
+                  "str": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 165,
+            "weight": 85
+          }
+        }
+      ],
+      "max_attempts": 50
+    },
+    {
+      "name": "slashing AP",
+      "combatants": [
+        {
+          "name": "A",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "abstract slashing AP fixture",
+            "construction_label": "abstract comparison only; no catalogue identity",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "str",
+                "form": "slashing",
+                "weapon_rating": 77,
+                "requirements": {
+                  "str": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          }
+        },
+        {
+          "name": "B",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "test warhammer",
+            "construction_label": "diagnostic only; provisional minimum",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "str",
+                "form": "blunt",
+                "weapon_rating": 77,
+                "requirements": {
+                  "str": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          }
+        }
+      ],
+      "max_attempts": 50
+    },
+    {
+      "name": "piercing AP",
+      "combatants": [
+        {
+          "name": "A",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "abstract piercing AP fixture",
+            "construction_label": "abstract comparison only; no catalogue identity",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "str",
+                "form": "piercing",
+                "weapon_rating": 77,
+                "requirements": {
+                  "str": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          }
+        },
+        {
+          "name": "B",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "test warhammer",
+            "construction_label": "diagnostic only; provisional minimum",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "str",
+                "form": "blunt",
+                "weapon_rating": 77,
+                "requirements": {
+                  "str": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          }
+        }
+      ],
+      "max_attempts": 50
+    },
+    {
+      "name": "dex scaling",
+      "combatants": [
+        {
+          "name": "A",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "abstract dex scaling fixture",
+            "construction_label": "abstract comparison only; no catalogue identity",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "dex",
+                "form": "blunt",
+                "weapon_rating": 77,
+                "requirements": {
+                  "dex": 11,
+                  "support_str": 5
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          }
+        },
+        {
+          "name": "B",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "test warhammer",
+            "construction_label": "diagnostic only; provisional minimum",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "str",
+                "form": "blunt",
+                "weapon_rating": 77,
+                "requirements": {
+                  "str": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          }
+        }
+      ],
+      "max_attempts": 50
+    },
+    {
+      "name": "both scaling",
+      "combatants": [
+        {
+          "name": "A",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "abstract both scaling fixture",
+            "construction_label": "abstract comparison only; no catalogue identity",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "both",
+                "form": "blunt",
+                "weapon_rating": 77,
+                "requirements": {
+                  "str": 11,
+                  "dex": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          }
+        },
+        {
+          "name": "B",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "test warhammer",
+            "construction_label": "diagnostic only; provisional minimum",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "str",
+                "form": "blunt",
+                "weapon_rating": 77,
+                "requirements": {
+                  "str": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          }
+        }
+      ],
+      "max_attempts": 50
+    },
+    {
+      "name": "either scaling",
+      "combatants": [
+        {
+          "name": "A",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "abstract either scaling fixture",
+            "construction_label": "abstract comparison only; no catalogue identity",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "either",
+                "form": "blunt",
+                "weapon_rating": 77,
+                "requirements": {
+                  "str": 11,
+                  "dex": 11,
+                  "support_str": 5
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          }
+        },
+        {
+          "name": "B",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "test warhammer",
+            "construction_label": "diagnostic only; provisional minimum",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "str",
+                "form": "blunt",
+                "weapon_rating": 77,
+                "requirements": {
+                  "str": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          }
+        }
+      ],
+      "max_attempts": 50
+    },
+    {
+      "name": "attack +2",
+      "combatants": [
+        {
+          "name": "A",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "abstract attack +2 fixture",
+            "construction_label": "abstract comparison only; no catalogue identity",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "str",
+                "form": "blunt",
+                "weapon_rating": 77,
+                "requirements": {
+                  "str": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          },
+          "temporary_modifiers": {
+            "attack": 2,
+            "evasion": 0,
+            "raw_damage_bonus": 0
+          }
+        },
+        {
+          "name": "B",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "test warhammer",
+            "construction_label": "diagnostic only; provisional minimum",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "str",
+                "form": "blunt",
+                "weapon_rating": 77,
+                "requirements": {
+                  "str": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          }
+        }
+      ],
+      "max_attempts": 50
+    },
+    {
+      "name": "evasion +2",
+      "combatants": [
+        {
+          "name": "A",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "abstract evasion +2 fixture",
+            "construction_label": "abstract comparison only; no catalogue identity",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "str",
+                "form": "blunt",
+                "weapon_rating": 77,
+                "requirements": {
+                  "str": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          }
+        },
+        {
+          "name": "B",
+          "level": 100,
+          "attributes": {
+            "str": 136,
+            "dex": 36,
+            "end": 136
+          },
+          "purchased_ranks": {
+            "attack": 0,
+            "evasion": 0
+          },
+          "weapon": {
+            "name": "test warhammer",
+            "construction_label": "diagnostic only; provisional minimum",
+            "weight": 5,
+            "modes": [
+              {
+                "name": "hammer",
+                "scaling": "str",
+                "form": "blunt",
+                "weapon_rating": 77,
+                "requirements": {
+                  "str": 11
+                }
+              }
+            ]
+          },
+          "attack_mode": "hammer",
+          "armor": {
+            "rating": 115,
+            "weight": 55
+          },
+          "temporary_modifiers": {
+            "attack": 0,
+            "evasion": 2,
+            "raw_damage_bonus": 0
+          }
+        }
+      ],
+      "max_attempts": 50
+    }
+  ],
+  "trace_trials": 0
+}

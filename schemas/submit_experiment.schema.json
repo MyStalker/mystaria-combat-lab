@@ -17,7 +17,7 @@
       "type": "integer",
       "minimum": 1,
       "maximum": 2000000,
-      "description": "Number of paired attack attempts."
+      "description": "Legacy paired attempts, or sequences/encounters per matchup for versioned experiments. HP attack studies count repeated-attack sequences."
     },
     "difficulty": {
       "type": "string",
@@ -52,7 +52,9 @@
         "caster_vs_warrior_v1",
         "elemental_coefficient_study_v1",
         "spellcasting_resource_study_v1",
-        "spatial_resolution_v1"
+        "spatial_resolution_v1",
+        "hp_d20_attack_study_v1",
+        "hp_d20_duel_v1"
       ]
     },
     "configuration": {
@@ -932,6 +934,941 @@
             "energy_to_solid_policy"
           ],
           "additionalProperties": false
+        },
+        {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "schema_version": {
+                  "enum": [
+                    1
+                  ]
+                },
+                "ruleset": {
+                  "enum": [
+                    "hp-d20-1"
+                  ]
+                },
+                "matchups": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "combatants": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "level": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 100
+                            },
+                            "attributes": {
+                              "type": "object",
+                              "properties": {
+                                "str": {
+                                  "type": "number",
+                                  "minimum": -10000,
+                                  "maximum": 10000
+                                },
+                                "dex": {
+                                  "type": "number",
+                                  "minimum": -10000,
+                                  "maximum": 10000
+                                },
+                                "end": {
+                                  "type": "number",
+                                  "minimum": -10000,
+                                  "maximum": 10000
+                                }
+                              },
+                              "required": [
+                                "str",
+                                "dex",
+                                "end"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "purchased_ranks": {
+                              "type": "object",
+                              "properties": {
+                                "attack": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 10
+                                },
+                                "evasion": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 10
+                                }
+                              },
+                              "required": [
+                                "attack",
+                                "evasion"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "temporary_modifiers": {
+                              "type": "object",
+                              "properties": {
+                                "attack": {
+                                  "type": "integer",
+                                  "minimum": -100,
+                                  "maximum": 100
+                                },
+                                "evasion": {
+                                  "type": "integer",
+                                  "minimum": -100,
+                                  "maximum": 100
+                                },
+                                "raw_damage_bonus": {
+                                  "type": "number",
+                                  "minimum": -1000000,
+                                  "maximum": 1000000
+                                }
+                              },
+                              "required": [
+                                "attack",
+                                "evasion",
+                                "raw_damage_bonus"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "weapon": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 80
+                                },
+                                "construction_label": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 80
+                                },
+                                "weight": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 100000
+                                },
+                                "modes": {
+                                  "type": "array",
+                                  "items": {
+                                    "oneOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 80
+                                          },
+                                          "scaling": {
+                                            "enum": [
+                                              "str"
+                                            ]
+                                          },
+                                          "form": {
+                                            "enum": [
+                                              "slashing",
+                                              "blunt",
+                                              "piercing"
+                                            ]
+                                          },
+                                          "weapon_rating": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000
+                                          },
+                                          "requirements": {
+                                            "type": "object",
+                                            "properties": {
+                                              "str": {
+                                                "type": "number",
+                                                "minimum": 1,
+                                                "maximum": 10000
+                                              }
+                                            },
+                                            "required": [
+                                              "str"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        },
+                                        "required": [
+                                          "name",
+                                          "scaling",
+                                          "form",
+                                          "weapon_rating",
+                                          "requirements"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 80
+                                          },
+                                          "scaling": {
+                                            "enum": [
+                                              "dex"
+                                            ]
+                                          },
+                                          "form": {
+                                            "enum": [
+                                              "slashing",
+                                              "blunt",
+                                              "piercing"
+                                            ]
+                                          },
+                                          "weapon_rating": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000
+                                          },
+                                          "requirements": {
+                                            "type": "object",
+                                            "properties": {
+                                              "dex": {
+                                                "type": "number",
+                                                "minimum": 1,
+                                                "maximum": 10000
+                                              },
+                                              "support_str": {
+                                                "type": "number",
+                                                "minimum": 1,
+                                                "maximum": 10000
+                                              }
+                                            },
+                                            "required": [
+                                              "dex",
+                                              "support_str"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        },
+                                        "required": [
+                                          "name",
+                                          "scaling",
+                                          "form",
+                                          "weapon_rating",
+                                          "requirements"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 80
+                                          },
+                                          "scaling": {
+                                            "enum": [
+                                              "both"
+                                            ]
+                                          },
+                                          "form": {
+                                            "enum": [
+                                              "slashing",
+                                              "blunt",
+                                              "piercing"
+                                            ]
+                                          },
+                                          "weapon_rating": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000
+                                          },
+                                          "requirements": {
+                                            "type": "object",
+                                            "properties": {
+                                              "str": {
+                                                "type": "number",
+                                                "minimum": 1,
+                                                "maximum": 10000
+                                              },
+                                              "dex": {
+                                                "type": "number",
+                                                "minimum": 1,
+                                                "maximum": 10000
+                                              }
+                                            },
+                                            "required": [
+                                              "str",
+                                              "dex"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        },
+                                        "required": [
+                                          "name",
+                                          "scaling",
+                                          "form",
+                                          "weapon_rating",
+                                          "requirements"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 80
+                                          },
+                                          "scaling": {
+                                            "enum": [
+                                              "either"
+                                            ]
+                                          },
+                                          "form": {
+                                            "enum": [
+                                              "slashing",
+                                              "blunt",
+                                              "piercing"
+                                            ]
+                                          },
+                                          "weapon_rating": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000
+                                          },
+                                          "requirements": {
+                                            "type": "object",
+                                            "properties": {
+                                              "str": {
+                                                "type": "number",
+                                                "minimum": 1,
+                                                "maximum": 10000
+                                              },
+                                              "dex": {
+                                                "type": "number",
+                                                "minimum": 1,
+                                                "maximum": 10000
+                                              },
+                                              "support_str": {
+                                                "type": "number",
+                                                "minimum": 1,
+                                                "maximum": 10000
+                                              }
+                                            },
+                                            "required": [
+                                              "str",
+                                              "dex",
+                                              "support_str"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        },
+                                        "required": [
+                                          "name",
+                                          "scaling",
+                                          "form",
+                                          "weapon_rating",
+                                          "requirements"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    ]
+                                  },
+                                  "minItems": 1,
+                                  "maxItems": 4
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "construction_label",
+                                "weight",
+                                "modes"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "attack_mode": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "armor": {
+                              "type": "object",
+                              "properties": {
+                                "rating": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 1000000
+                                },
+                                "weight": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 100000
+                                }
+                              },
+                              "required": [
+                                "rating",
+                                "weight"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "other_equipped_items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 80
+                                  },
+                                  "weight": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 100000
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "weight"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "minItems": 0,
+                              "maxItems": 16
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "level",
+                            "attributes",
+                            "purchased_ranks",
+                            "weapon",
+                            "attack_mode",
+                            "armor"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      "max_attempts": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 1000
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "combatants",
+                      "max_attempts"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1,
+                  "maxItems": 16
+                },
+                "trace_trials": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2
+                }
+              },
+              "required": [
+                "schema_version",
+                "ruleset",
+                "matchups"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "schema_version": {
+                  "enum": [
+                    1
+                  ]
+                },
+                "ruleset": {
+                  "enum": [
+                    "hp-d20-1"
+                  ]
+                },
+                "matchups": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "combatants": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "level": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 100
+                            },
+                            "attributes": {
+                              "type": "object",
+                              "properties": {
+                                "str": {
+                                  "type": "number",
+                                  "minimum": -10000,
+                                  "maximum": 10000
+                                },
+                                "dex": {
+                                  "type": "number",
+                                  "minimum": -10000,
+                                  "maximum": 10000
+                                },
+                                "end": {
+                                  "type": "number",
+                                  "minimum": -10000,
+                                  "maximum": 10000
+                                }
+                              },
+                              "required": [
+                                "str",
+                                "dex",
+                                "end"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "purchased_ranks": {
+                              "type": "object",
+                              "properties": {
+                                "attack": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 10
+                                },
+                                "evasion": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 10
+                                }
+                              },
+                              "required": [
+                                "attack",
+                                "evasion"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "temporary_modifiers": {
+                              "type": "object",
+                              "properties": {
+                                "attack": {
+                                  "type": "integer",
+                                  "minimum": -100,
+                                  "maximum": 100
+                                },
+                                "evasion": {
+                                  "type": "integer",
+                                  "minimum": -100,
+                                  "maximum": 100
+                                },
+                                "raw_damage_bonus": {
+                                  "type": "number",
+                                  "minimum": -1000000,
+                                  "maximum": 1000000
+                                }
+                              },
+                              "required": [
+                                "attack",
+                                "evasion",
+                                "raw_damage_bonus"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "weapon": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 80
+                                },
+                                "construction_label": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 80
+                                },
+                                "weight": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 100000
+                                },
+                                "modes": {
+                                  "type": "array",
+                                  "items": {
+                                    "oneOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 80
+                                          },
+                                          "scaling": {
+                                            "enum": [
+                                              "str"
+                                            ]
+                                          },
+                                          "form": {
+                                            "enum": [
+                                              "slashing",
+                                              "blunt",
+                                              "piercing"
+                                            ]
+                                          },
+                                          "weapon_rating": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000
+                                          },
+                                          "requirements": {
+                                            "type": "object",
+                                            "properties": {
+                                              "str": {
+                                                "type": "number",
+                                                "minimum": 1,
+                                                "maximum": 10000
+                                              }
+                                            },
+                                            "required": [
+                                              "str"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        },
+                                        "required": [
+                                          "name",
+                                          "scaling",
+                                          "form",
+                                          "weapon_rating",
+                                          "requirements"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 80
+                                          },
+                                          "scaling": {
+                                            "enum": [
+                                              "dex"
+                                            ]
+                                          },
+                                          "form": {
+                                            "enum": [
+                                              "slashing",
+                                              "blunt",
+                                              "piercing"
+                                            ]
+                                          },
+                                          "weapon_rating": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000
+                                          },
+                                          "requirements": {
+                                            "type": "object",
+                                            "properties": {
+                                              "dex": {
+                                                "type": "number",
+                                                "minimum": 1,
+                                                "maximum": 10000
+                                              },
+                                              "support_str": {
+                                                "type": "number",
+                                                "minimum": 1,
+                                                "maximum": 10000
+                                              }
+                                            },
+                                            "required": [
+                                              "dex",
+                                              "support_str"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        },
+                                        "required": [
+                                          "name",
+                                          "scaling",
+                                          "form",
+                                          "weapon_rating",
+                                          "requirements"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 80
+                                          },
+                                          "scaling": {
+                                            "enum": [
+                                              "both"
+                                            ]
+                                          },
+                                          "form": {
+                                            "enum": [
+                                              "slashing",
+                                              "blunt",
+                                              "piercing"
+                                            ]
+                                          },
+                                          "weapon_rating": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000
+                                          },
+                                          "requirements": {
+                                            "type": "object",
+                                            "properties": {
+                                              "str": {
+                                                "type": "number",
+                                                "minimum": 1,
+                                                "maximum": 10000
+                                              },
+                                              "dex": {
+                                                "type": "number",
+                                                "minimum": 1,
+                                                "maximum": 10000
+                                              }
+                                            },
+                                            "required": [
+                                              "str",
+                                              "dex"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        },
+                                        "required": [
+                                          "name",
+                                          "scaling",
+                                          "form",
+                                          "weapon_rating",
+                                          "requirements"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 80
+                                          },
+                                          "scaling": {
+                                            "enum": [
+                                              "either"
+                                            ]
+                                          },
+                                          "form": {
+                                            "enum": [
+                                              "slashing",
+                                              "blunt",
+                                              "piercing"
+                                            ]
+                                          },
+                                          "weapon_rating": {
+                                            "type": "number",
+                                            "minimum": 0,
+                                            "maximum": 1000000
+                                          },
+                                          "requirements": {
+                                            "type": "object",
+                                            "properties": {
+                                              "str": {
+                                                "type": "number",
+                                                "minimum": 1,
+                                                "maximum": 10000
+                                              },
+                                              "dex": {
+                                                "type": "number",
+                                                "minimum": 1,
+                                                "maximum": 10000
+                                              },
+                                              "support_str": {
+                                                "type": "number",
+                                                "minimum": 1,
+                                                "maximum": 10000
+                                              }
+                                            },
+                                            "required": [
+                                              "str",
+                                              "dex",
+                                              "support_str"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        },
+                                        "required": [
+                                          "name",
+                                          "scaling",
+                                          "form",
+                                          "weapon_rating",
+                                          "requirements"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    ]
+                                  },
+                                  "minItems": 1,
+                                  "maxItems": 4
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "construction_label",
+                                "weight",
+                                "modes"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "attack_mode": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "armor": {
+                              "type": "object",
+                              "properties": {
+                                "rating": {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 1000000
+                                },
+                                "weight": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 100000
+                                }
+                              },
+                              "required": [
+                                "rating",
+                                "weight"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "other_equipped_items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 80
+                                  },
+                                  "weight": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 100000
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "weight"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "minItems": 0,
+                              "maxItems": 16
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "level",
+                            "attributes",
+                            "purchased_ranks",
+                            "weapon",
+                            "attack_mode",
+                            "armor"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      "max_rounds": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 1000
+                      },
+                      "swap_sides": {
+                        "type": "boolean"
+                      },
+                      "turn_order_policy": {
+                        "enum": [
+                          "seeded_coin_fixed_test",
+                          "combatant_0_first_test"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "combatants",
+                      "max_rounds",
+                      "swap_sides",
+                      "turn_order_policy"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1,
+                  "maxItems": 16
+                },
+                "trace_trials": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2
+                }
+              },
+              "required": [
+                "schema_version",
+                "ruleset",
+                "matchups"
+              ],
+              "additionalProperties": false
+            }
+          ]
         }
       ]
     }

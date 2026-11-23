@@ -1,5 +1,17 @@
 # Combat Lab changelog
 
+## 0.8.0 — HP/d20 Upgrade 1 (review)
+
+- Add isolated schema-1 `hp_d20_attack_study_v1` and `hp_d20_duel_v1`,
+  strict profiles/Weight/skill validation, fixed AP, subtractive armor, analytic
+  d20 probabilities, bounded sampled sequences/duels, paired uncertainty and provenance.
+- Require hp-d20-1 worker capability; retain all predecessor capabilities and
+  four MCP operations, queue limits, SQLite records, pacing and resource ceilings.
+- Pin the independent approved experimental Codex foundation commit b6a192a;
+  add strict exported schema, ready examples, regression and protected-worker checks.
+- Preserve the legacy wound engine and historical digests. Excluded mechanics
+  reject rather than importing legacy conversions. Source review is not deployment.
+
 ## 0.7.0 — Spatial shield foundation (review branch; not deployed)
 
 - Added opt-in deterministic `spatial_resolution_v1`: physical/magical/energy

@@ -1,9 +1,13 @@
 """Dispatch without changing the frozen original attack model or old stored inputs."""
 from .engine import simulate as attacks
 from .magic_schema import TYPES as MAGIC_TYPES
+from .hp_d20_schema import TYPES as HP_TYPES
 
 
 def _simulate(spec, checkpoint):
+    if spec.get("experiment_type") in HP_TYPES:
+        from .hp_d20_batch import simulate as hp
+        return hp(spec, checkpoint)
     if spec.get("experiment_type") == "spatial_resolution_v1":
         from .spatial_engine import simulate as spatial
         return spatial(spec, checkpoint)
@@ -66,4 +70,4 @@ def simulate(spec, checkpoint):
 
 
 def total_trials(spec):
-    return spec["trials"] * (len(spec["matchups"]) if spec.get("experiment_type") in ("warrior_duel_v1", *MAGIC_TYPES) else 1)
+    return spec["trials"] * (len(spec["matchups"]) if spec.get("experiment_type") in ("warrior_duel_v1", *MAGIC_TYPES, *HP_TYPES) else 1)

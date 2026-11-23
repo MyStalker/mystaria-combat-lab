@@ -1,5 +1,16 @@
 # Mystaria Combat Lab development
 
+## HP/d20 experimental isolation
+
+Read docs/HP_D20.md before changing hp-d20-1. Keep the approved Batch 1
+replacement prototype separate from every legacy wound/magic/spatial mode.
+Reject unsupported maneuvers and missing equipment conversions; no implicit
+material/Quality, shield, Shimmer or initiative conversion. Preserve old digests.
+HP schemas and discovery exports/examples must agree. Run the unit suite,
+scripts/validate_examples.py --smoke and scripts/validate_hp_d20.py in disposable
+state; never submit development jobs to the connected queue or restart services.
+Major engine extensions require review; publication is not deployment.
+
 ## Spatial shield foundation
 
 Read docs/SPATIAL_COMBAT.md before changing spatial-1. This opt-in deterministic
