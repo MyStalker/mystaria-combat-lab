@@ -1,3 +1,7 @@
+Upgrade 3.4 adds optional specialty equipment/mode policies, damage_identity,
+and build_generation version 3 to the existing strict training schema. See
+[Specialty weapons](../docs/SPECIALTY_WEAPONS.md). Frozen HP schemas are unchanged.
+
 Current Upgrade 3.3 / 0.12.0 adds foundational progression; see
 [complete configuration](../docs/FOUNDATIONAL_PROGRESSION.md). Requires
 `foundational-progression-1` for its new optional fields. The older interfaces below

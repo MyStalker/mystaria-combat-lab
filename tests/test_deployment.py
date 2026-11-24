@@ -65,7 +65,7 @@ class DeploymentTransportTests(unittest.TestCase):
             from combat_lab.training_batch import source_provenance
             db.execute('INSERT INTO worker VALUES (1,?)',(time.time(),))
             db.execute('INSERT INTO worker_runtime VALUES (1,?,?)',(VERSION,json.dumps(source_provenance())))
-            db.execute("INSERT INTO worker_capabilities VALUES (1,?)",('foundational-progression-1' if script_name=='deploy_training_1.ps1' else 'hp-d20-2',))
+            db.execute("INSERT INTO worker_capabilities VALUES (1,?)",('specialty-weapons-1' if script_name=='deploy_training_1.ps1' else 'hp-d20-2',))
             db.executemany('INSERT INTO jobs VALUES (?)',[(s,) for s in states])
             db.commit()
             db.close()
@@ -119,4 +119,4 @@ class DeploymentTransportTests(unittest.TestCase):
         self.assertNotEqual(result.returncode,0)
         result=self.run_case('capability',script_name='deploy_training_1.ps1')
         self.assertEqual(result.returncode,0,result.stderr)
-        self.assertEqual(json.loads(result.stdout)['worker_capability'],'foundational-progression-1')
+        self.assertEqual(json.loads(result.stdout)['worker_capability'],'specialty-weapons-1')

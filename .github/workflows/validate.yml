@@ -29,3 +29,7 @@ jobs:
       - name: Verify training reproducibility manifests
         if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
         run: python scripts/verify_training_exports.py
+
+      - name: Specialty weapon examples and historical replay
+        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
+        run: python scripts/validate_specialty_weapons.py

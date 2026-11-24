@@ -134,7 +134,14 @@ TOOLS['submit_experiment']['description'] += (
     'Monster fixtures require encounter_kind monster and optional hp_only/damage_only/combined guidelines/custom factors. '
     'See docs/FOUNDATIONAL_PROGRESSION.md, schemas/training-v1.schema.json and examples/training-3.3-*.json. '
     'Examples cover attack, duel, generated builds, all thirteen racial fixtures and attribute marginal diagnostics. '
-    'All coefficients are experimental; frozen engines and version-1 generation preserve historical digests.')
+    'All coefficients are experimental; frozen engines and version-1 generation preserve historical digests.'
+    ' Upgrade 3.4 / engine 0.13.0 requires specialty-weapons-1 for optional weapon.specialty, mode.attribute_scaling, '
+    'mode.construction_ap, parameters.damage_identity or build_generation version 3. Same schema 3 / training-1. '
+    'Identity conventional/hulking/precision has explicit independent requirements, experimental modifiers, stationary restrictions '
+    'and mandatory omitted_mechanics. No canonical specialty bonus or legacy SPD conversion is inferred. '
+    'Version 3 adds philosophy reinforced/attribute_led/training_led/hybrid/generalist, ordered equipment_candidates and '
+    'opt-in final_spending with enabled, allowed_statistics, max_purchases. See docs/SPECIALTY_WEAPONS.md and '
+    'examples/training-3.4-*.json; versions 1 and 2 retain historical behavior.')
 
 
 def validate(name, args):
@@ -227,17 +234,20 @@ def call(db, name, args):
     }
     capability = db.execute("SELECT version FROM worker_capabilities WHERE id = 1").fetchone()
     output["worker_capability"] = capability["version"] if capability and output["worker_online"] else None
-    if output['worker_online'] and output['worker_capability'] in ('flexible-specialization-1','foundational-progression-1'):
+    if output['worker_online'] and output['worker_capability'] in ('flexible-specialization-1','foundational-progression-1','specialty-weapons-1'):
         runtime=db.execute('SELECT engine_version,source_json FROM worker_runtime WHERE id=1').fetchone()
         if runtime:
             output['worker_runtime']=dict(engine_version=runtime['engine_version'],
                 source=json.loads(runtime['source_json']),capabilities=[
                     'natural_1_20','hp_training_caps','hp_training_level_scaling',
                     'independent_training_prices','generated_builds','expanded_diagnostics'])
-            if output['worker_capability']=='foundational-progression-1':
+            if output['worker_capability'] in ('foundational-progression-1','specialty-weapons-1'):
                 output['worker_runtime']['capabilities'].extend(['independent_base_stats','low_starting_attributes',
                     'racial_rebasing','level_scaled_training','weapon_progression','monster_modifiers',
                     'identity_first_builds','attribute_economy','duplicate_build_detection'])
+            if output['worker_capability']=='specialty-weapons-1':
+                output['worker_runtime']['capabilities'].extend(['specialty_weapon_policies','independent_weapon_requirements',
+                    'attribute_damage_scaling','construction_fixed_ap','complementary_builds_v3','opt_in_final_spending','equipment_rejection_diagnostics'])
     if job["error"]:
         output["error"] = job["error"]
     if name == "experiment_results" and job["result"]:

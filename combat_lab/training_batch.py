@@ -12,7 +12,7 @@ from .hp_d20_v2_batch import source_provenance as physical_source_provenance
 from .training_rules import (RULESET, damage, probabilities, resolve, new_state,
     apply_damage, apply_sleep, technique_probability, flexible)
 from .training_schema import validate, TYPES
-from . import foundation
+from . import foundation, specialty_weapons as sw
 
 ROOT=Path(__file__).resolve().parent.parent
 MANIFEST=json.loads((ROOT/'docs/training-1-canon-manifest.json').read_text(encoding='utf-8'))
@@ -233,7 +233,7 @@ def simulate(spec,checkpoint):
     paired=not study and cfg['matchups'][0]['swap_sides']
     enhanced = flexible(cfg['parameters']) or 'build_generation' in cfg or any(
         'temporary_modifiers' in f for m in cfg['matchups'] for f in m['combatants'])
-    enhanced = enhanced or foundation.required(cfg)
+    enhanced = enhanced or foundation.required(cfg) or sw.required(cfg)
     aggregates=[Aggregate(enhanced) for _ in cfg['matchups']]
     completed=0
     last=time.monotonic()
@@ -307,6 +307,8 @@ def simulate(spec,checkpoint):
             from .training_generation import generation_diagnostics
             if cfg['build_generation']['version']==2:
                 from .foundation_generation import generation_diagnostics
+            if cfg['build_generation']['version']==3:
+                from .specialty_generation import diagnostics as generation_diagnostics
             data['build_generation_diagnostics']=generation_diagnostics(cfg['build_generation'],cfg['matchups'],cfg['parameters'])
     if foundation.required(cfg):
         data['diagnostic_version']='foundational-progression-1'
@@ -321,6 +323,21 @@ def simulate(spec,checkpoint):
         if 'attribute_comparisons' in cfg:
             from .attribute_diagnostics import summarize
             data['attribute_economy_diagnostics']=summarize(cfg,matchups)
+    if sw.required(cfg):
+        data['diagnostic_version']='specialty-weapons-1'
+        data['upgrade_manifest']=json.loads((ROOT/'docs/training-3.4-canon-manifest.json').read_text(encoding='utf-8'))
+        data['duplicate_effective_builds']=foundation.duplicate_builds(cfg['matchups'])
+        data['build_optimization_provenance']=dict(generator_version=cfg.get('build_generation',{}).get('version'),
+            opponent_knowledge='none; no counter-building',final_spending='Explicit opt-in per build; receipts in generation diagnostics')
+        data['balance_preferences']=dict(generalist_average_ideal=.60,generalist_acceptable=[.75,.80],
+            intentional_counter_approximate_max=.90,status='Author preferences only; no enforced win-rate targets')
+        for m,fixture in zip(matchups,cfg['matchups']):
+            m['specialty_weapons']=[f.get('specialty_weapon',dict(identity='conventional',equipment_eligible=True)) for f in fixture['resolved']]
+            m['available_damage_routes']=[foundation.available_routes(f,fixture['resolved'][1-i],cfg['parameters']) for i,f in enumerate(fixture['combatants'])]
+            m['damage_hero_survivability']=[dict(side=i,applicable=f['hero'] and not fixture['resolved'][1-i]['hero'],
+                ordinary_hp=f['max_hp'],incoming_normal_damage=m['analytic'][1-i]['normal'],
+                survives_one_normal_hit_without_shimmer=m['analytic'][1-i]['normal']<f['max_hp'],
+                scope='Static full ordinary HP; independent of Shimmer Break/reserve and hit probability') for i,f in enumerate(fixture['resolved'])]
     return dict(**data,simulation_sha256=sha256(canonical(data).encode()).hexdigest(),
         provenance=dict(engine_version=VERSION,**source_provenance(),
             rules_status='EXPERIMENTAL; prices/effects and numerical balance are not approved canon',

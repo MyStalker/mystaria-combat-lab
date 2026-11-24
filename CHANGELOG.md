@@ -1,3 +1,12 @@
+# 0.13.0 — Upgrade 3.4 (November 23, 2026)
+
+Specialty identity policies, independent requirements/scaling/fixed-AP receipts,
+weapon/TP contribution controls, version-3 independent build philosophies, legal
+equipment candidates/budgets, detailed purchase diagnostics and opt-in support
+spending. No canonical specialty conversion or final balance values selected.
+Frozen engines and v1/v2 generators preserve their historical digests. See
+[Specialty weapons](docs/SPECIALTY_WEAPONS.md).
+
 ## 0.12.0 — Foundational progression (Upgrade 3.3)
 
 - Independent base-stat/attribute conversions, explicit low starts and once-only racial rebasing.

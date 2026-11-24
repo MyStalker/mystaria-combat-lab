@@ -1,0 +1,1740 @@
+{
+  "experiment_type": "hp_d20_duel_v1",
+  "schema_version": 3,
+  "ruleset": "training-1",
+  "parameters": {
+    "label": "3.4 improved experimental foundation; HP maximum 30",
+    "physical_attribute_coefficient": 1.0,
+    "magic_attribute_coefficient": 0.6,
+    "agile_damage_ratio": 1.0,
+    "agile_reduction_scope": "attribute_only",
+    "training_schedule": {
+      "accuracy": {
+        "cost_multiplier": 1,
+        "unit": 1,
+        "price_ladder": {
+          "bands": [
+            {
+              "first_rank": 1,
+              "last_rank": 4,
+              "tp_per_rank": 2
+            }
+          ],
+          "continuation": {
+            "kind": "quadratic_bands",
+            "ranks_per_band": 4,
+            "initial_cost": 5,
+            "linear": 5,
+            "quadratic": 2
+          }
+        }
+      },
+      "magical_accuracy": {
+        "cost_multiplier": 1,
+        "unit": 1
+      },
+      "evasion": {
+        "cost_multiplier": 1,
+        "unit": 1,
+        "price_ladder": {
+          "bands": [
+            {
+              "first_rank": 1,
+              "last_rank": 4,
+              "tp_per_rank": 2
+            },
+            {
+              "first_rank": 5,
+              "last_rank": 6,
+              "tp_per_rank": 8
+            },
+            {
+              "first_rank": 7,
+              "last_rank": 8,
+              "tp_per_rank": 14
+            },
+            {
+              "first_rank": 9,
+              "last_rank": 10,
+              "tp_per_rank": 22
+            },
+            {
+              "first_rank": 11,
+              "last_rank": 12,
+              "tp_per_rank": 32
+            },
+            {
+              "first_rank": 13,
+              "last_rank": 14,
+              "tp_per_rank": 44
+            },
+            {
+              "first_rank": 15,
+              "last_rank": 16,
+              "tp_per_rank": 58
+            },
+            {
+              "first_rank": 17,
+              "last_rank": 18,
+              "tp_per_rank": 74
+            }
+          ],
+          "continuation": {
+            "kind": "original_ladder",
+            "source_start_rank": 33,
+            "source_ranks_per_rank": 2
+          }
+        }
+      },
+      "hp": {
+        "cost_multiplier": 1,
+        "unit": 10,
+        "price_ladder": {
+          "bands": [
+            {
+              "first_rank": 1,
+              "last_rank": 4,
+              "tp_per_rank": 1
+            },
+            {
+              "first_rank": 5,
+              "last_rank": 8,
+              "tp_per_rank": 2
+            }
+          ],
+          "continuation": {
+            "kind": "original_ladder",
+            "source_start_rank": 9,
+            "source_ranks_per_rank": 1
+          }
+        }
+      },
+      "physical_damage": {
+        "cost_multiplier": 1,
+        "unit": 4,
+        "benefit": {
+          "kind": "linear_capped",
+          "initial": 4,
+          "per_level": 1,
+          "maximum": 12
+        }
+      },
+      "magical_damage": {
+        "cost_multiplier": 1,
+        "unit": 8
+      },
+      "technique": {
+        "cost_multiplier": 1,
+        "unit": 1
+      },
+      "movement": {
+        "cost_multiplier": 1,
+        "unit": 1
+      },
+      "reflex": {
+        "cost_multiplier": 1,
+        "unit": 1
+      },
+      "armor": {
+        "cost_multiplier": 1,
+        "unit": 2,
+        "benefit": {
+          "kind": "anchors",
+          "anchors": [
+            {
+              "level": 1,
+              "value": 1
+            },
+            {
+              "level": 25,
+              "value": 2
+            },
+            {
+              "level": 100,
+              "value": 3
+            }
+          ]
+        }
+      },
+      "magic_resistance": {
+        "cost_multiplier": 1,
+        "unit": 2
+      },
+      "status_resistance": {
+        "cost_multiplier": 1,
+        "unit": 40
+      }
+    },
+    "ap_policy": "frozen_hp_d20_2_construction",
+    "shimmer_overflow_policy": "carry_overflow_test",
+    "status_policy": "pure_sleep_hp_thresholds_auto_break_test",
+    "technique_policy": "proficiency_diagnostic_only",
+    "magic_policy": "linear_int_times_mp_candidate",
+    "movement_policy": "stationary_duel_derived_only",
+    "attack_roll_policy": "natural_1_20",
+    "weapon_rating_multiplier": 1.4,
+    "hp_training": {
+      "cap": {
+        "kind": "percent_untrained",
+        "percent": 150
+      },
+      "benefit": {
+        "kind": "anchors",
+        "anchors": [
+          {
+            "level": 1,
+            "value": 10
+          },
+          {
+            "level": 25,
+            "value": 30
+          }
+        ]
+      }
+    },
+    "base_stats": {
+      "ordinary_hp": 75,
+      "hp_per_end": 4,
+      "physical_accuracy": 0,
+      "magical_accuracy": 0,
+      "evasion": 0,
+      "carrying_capacity": 20,
+      "capacity_per_str": 1,
+      "capacity_per_end": 1,
+      "physical_damage": 0,
+      "magical_damage": 0,
+      "physical_accuracy_coefficients": {
+        "str": 0.05,
+        "dex": 0.05,
+        "end": 0,
+        "int": 0,
+        "skill": 0
+      },
+      "magical_accuracy_coefficients": {
+        "str": 0,
+        "dex": 0.05,
+        "end": 0,
+        "int": 0.05,
+        "skill": 0
+      },
+      "evasion_coefficients": {
+        "str": 0,
+        "dex": 0.05,
+        "end": 0.05,
+        "int": 0,
+        "skill": 0
+      }
+    },
+    "weapon_progression": {
+      "reference_rating": {
+        "kind": "anchors",
+        "anchors": [
+          {
+            "level": 1,
+            "value": 4
+          },
+          {
+            "level": 5,
+            "value": 8
+          },
+          {
+            "level": 10,
+            "value": 12
+          },
+          {
+            "level": 25,
+            "value": 26
+          },
+          {
+            "level": 50,
+            "value": 45
+          },
+          {
+            "level": 75,
+            "value": 61
+          },
+          {
+            "level": 100,
+            "value": 77
+          }
+        ]
+      },
+      "reference_multiplier": 1.4,
+      "preserve_endpoint": true,
+      "contribution": {
+        "kind": "anchors",
+        "anchors": [
+          {
+            "level": 1,
+            "value": 14
+          },
+          {
+            "level": 5,
+            "value": 24
+          },
+          {
+            "level": 10,
+            "value": 30
+          },
+          {
+            "level": 25,
+            "value": 47
+          },
+          {
+            "level": 50,
+            "value": 68
+          },
+          {
+            "level": 75,
+            "value": 86
+          },
+          {
+            "level": 100,
+            "value": 107.8
+          }
+        ]
+      }
+    },
+    "damage_identity": {
+      "weapon_multiplier": 2,
+      "training_multiplier": 1
+    }
+  },
+  "seed": 42,
+  "trials": 20,
+  "trace_trials": 1,
+  "build_generation": {
+    "version": 3,
+    "starting_base": {
+      "str": 5,
+      "dex": 5,
+      "end": 5,
+      "int": 5,
+      "skill": 5
+    },
+    "tp_budget_policy": "equal_available",
+    "matchups": [
+      {
+        "name": "L1",
+        "level": 1,
+        "population": "hero_vs_monster",
+        "left": {
+          "specializations": [
+            "damage"
+          ],
+          "primary_share": 0.5,
+          "support_fraction": 0.2,
+          "attribute_weights": {
+            "str": 0.65,
+            "dex": 0.1,
+            "end": 0.15,
+            "int": 0,
+            "skill": 0.1
+          },
+          "equipment_profile": "medium",
+          "philosophy": "attribute_led",
+          "specialty_tp_target": 0.2,
+          "equipment": {
+            "weapon": {
+              "name": "conventional str diagnostic weapon",
+              "construction_label": "no catalogue conversion",
+              "weight": 2,
+              "hands": 1,
+              "handling": "ordinary_explicit_fixture",
+              "modes": [
+                {
+                  "name": "primary",
+                  "scaling": "str",
+                  "form": "blunt",
+                  "weapon_rating": 4.0,
+                  "requirements": {
+                    "str": 1
+                  }
+                }
+              ],
+              "specialty": {
+                "identity": "conventional",
+                "status": "experimental_policy",
+                "source_label": "3.4 neutral policy control; source gap, no inferred specialty bonus",
+                "requirements": {
+                  "str": 1,
+                  "dex": 1,
+                  "support_str": 1
+                },
+                "modifiers": {
+                  "attribute_multiplier": 1,
+                  "weapon_multiplier": 1,
+                  "training_multiplier": 1,
+                  "flat_damage": 0,
+                  "attack_bonus": 0,
+                  "evasion_bonus": 0
+                },
+                "restrictions": {},
+                "omitted_mechanics": [
+                  "legacy_speed_cap",
+                  "movement",
+                  "clearance",
+                  "reach",
+                  "action_economy",
+                  "reactions",
+                  "pressure",
+                  "dual_wield",
+                  "shield_interaction",
+                  "unknown_historical_restrictions"
+                ]
+              }
+            },
+            "armor": {
+              "rating": 4,
+              "weight": 2.0,
+              "magic_resistance": 0,
+              "requirements": {
+                "str": 1,
+                "dex": 1,
+                "end": 1
+              }
+            },
+            "attack_mode": "primary",
+            "available_hands": 2,
+            "other_items": [],
+            "budget_cost": 100
+          },
+          "equipment_budget": 100,
+          "equipment_budget_label": "equal abstract construction budget; no Gem conversion",
+          "support_weights": {
+            "accuracy": 3,
+            "magical_accuracy": 0,
+            "evasion": 2,
+            "hp": 3,
+            "physical_damage": 0,
+            "magical_damage": 0,
+            "technique": 0,
+            "movement": 0,
+            "reflex": 0,
+            "armor": 0,
+            "magic_resistance": 0,
+            "status_resistance": 0
+          }
+        },
+        "right": {
+          "specializations": [
+            "generalist"
+          ],
+          "primary_share": 0.5,
+          "support_fraction": 0.2,
+          "attribute_weights": {
+            "str": 0.35,
+            "dex": 0.15,
+            "end": 0.35,
+            "int": 0,
+            "skill": 0.15
+          },
+          "equipment_profile": "medium",
+          "philosophy": "generalist",
+          "specialty_tp_target": 0.2,
+          "equipment": {
+            "weapon": {
+              "name": "conventional str diagnostic weapon",
+              "construction_label": "no catalogue conversion",
+              "weight": 2,
+              "hands": 1,
+              "handling": "ordinary_explicit_fixture",
+              "modes": [
+                {
+                  "name": "primary",
+                  "scaling": "str",
+                  "form": "blunt",
+                  "weapon_rating": 4.0,
+                  "requirements": {
+                    "str": 1
+                  }
+                }
+              ],
+              "specialty": {
+                "identity": "conventional",
+                "status": "experimental_policy",
+                "source_label": "3.4 neutral policy control; source gap, no inferred specialty bonus",
+                "requirements": {
+                  "str": 1,
+                  "dex": 1,
+                  "support_str": 1
+                },
+                "modifiers": {
+                  "attribute_multiplier": 1,
+                  "weapon_multiplier": 1,
+                  "training_multiplier": 1,
+                  "flat_damage": 0,
+                  "attack_bonus": 0,
+                  "evasion_bonus": 0
+                },
+                "restrictions": {},
+                "omitted_mechanics": [
+                  "legacy_speed_cap",
+                  "movement",
+                  "clearance",
+                  "reach",
+                  "action_economy",
+                  "reactions",
+                  "pressure",
+                  "dual_wield",
+                  "shield_interaction",
+                  "unknown_historical_restrictions"
+                ]
+              }
+            },
+            "armor": {
+              "rating": 4,
+              "weight": 2.0,
+              "magic_resistance": 0,
+              "requirements": {
+                "str": 1,
+                "dex": 1,
+                "end": 1
+              }
+            },
+            "attack_mode": "primary",
+            "available_hands": 2,
+            "other_items": [],
+            "budget_cost": 100
+          },
+          "equipment_budget": 100,
+          "equipment_budget_label": "equal abstract construction budget; no Gem conversion",
+          "support_weights": {
+            "accuracy": 1,
+            "magical_accuracy": 0,
+            "evasion": 1,
+            "hp": 1,
+            "physical_damage": 1,
+            "magical_damage": 0,
+            "technique": 0,
+            "movement": 0,
+            "reflex": 0,
+            "armor": 0,
+            "magic_resistance": 0,
+            "status_resistance": 0
+          }
+        },
+        "intentional_counter": false,
+        "limit": 60
+      },
+      {
+        "name": "L5",
+        "level": 5,
+        "population": "hero_vs_nonhero",
+        "left": {
+          "specializations": [
+            "damage"
+          ],
+          "primary_share": 0.5,
+          "support_fraction": 0.2,
+          "attribute_weights": {
+            "str": 0.65,
+            "dex": 0.1,
+            "end": 0.15,
+            "int": 0,
+            "skill": 0.1
+          },
+          "equipment_profile": "medium",
+          "philosophy": "attribute_led",
+          "specialty_tp_target": 0.2,
+          "equipment": {
+            "weapon": {
+              "name": "conventional str diagnostic weapon",
+              "construction_label": "no catalogue conversion",
+              "weight": 2,
+              "hands": 1,
+              "handling": "ordinary_explicit_fixture",
+              "modes": [
+                {
+                  "name": "primary",
+                  "scaling": "str",
+                  "form": "blunt",
+                  "weapon_rating": 8.0,
+                  "requirements": {
+                    "str": 1
+                  }
+                }
+              ],
+              "specialty": {
+                "identity": "conventional",
+                "status": "experimental_policy",
+                "source_label": "3.4 neutral policy control; source gap, no inferred specialty bonus",
+                "requirements": {
+                  "str": 1,
+                  "dex": 1,
+                  "support_str": 1
+                },
+                "modifiers": {
+                  "attribute_multiplier": 1,
+                  "weapon_multiplier": 1,
+                  "training_multiplier": 1,
+                  "flat_damage": 0,
+                  "attack_bonus": 0,
+                  "evasion_bonus": 0
+                },
+                "restrictions": {},
+                "omitted_mechanics": [
+                  "legacy_speed_cap",
+                  "movement",
+                  "clearance",
+                  "reach",
+                  "action_economy",
+                  "reactions",
+                  "pressure",
+                  "dual_wield",
+                  "shield_interaction",
+                  "unknown_historical_restrictions"
+                ]
+              }
+            },
+            "armor": {
+              "rating": 12,
+              "weight": 6.0,
+              "magic_resistance": 0,
+              "requirements": {
+                "str": 1,
+                "dex": 1,
+                "end": 1
+              }
+            },
+            "attack_mode": "primary",
+            "available_hands": 2,
+            "other_items": [],
+            "budget_cost": 100
+          },
+          "equipment_budget": 100,
+          "equipment_budget_label": "equal abstract construction budget; no Gem conversion",
+          "support_weights": {
+            "accuracy": 3,
+            "magical_accuracy": 0,
+            "evasion": 2,
+            "hp": 3,
+            "physical_damage": 0,
+            "magical_damage": 0,
+            "technique": 0,
+            "movement": 0,
+            "reflex": 0,
+            "armor": 0,
+            "magic_resistance": 0,
+            "status_resistance": 0
+          }
+        },
+        "right": {
+          "specializations": [
+            "generalist"
+          ],
+          "primary_share": 0.5,
+          "support_fraction": 0.2,
+          "attribute_weights": {
+            "str": 0.35,
+            "dex": 0.15,
+            "end": 0.35,
+            "int": 0,
+            "skill": 0.15
+          },
+          "equipment_profile": "medium",
+          "philosophy": "generalist",
+          "specialty_tp_target": 0.2,
+          "equipment": {
+            "weapon": {
+              "name": "conventional str diagnostic weapon",
+              "construction_label": "no catalogue conversion",
+              "weight": 2,
+              "hands": 1,
+              "handling": "ordinary_explicit_fixture",
+              "modes": [
+                {
+                  "name": "primary",
+                  "scaling": "str",
+                  "form": "blunt",
+                  "weapon_rating": 8.0,
+                  "requirements": {
+                    "str": 1
+                  }
+                }
+              ],
+              "specialty": {
+                "identity": "conventional",
+                "status": "experimental_policy",
+                "source_label": "3.4 neutral policy control; source gap, no inferred specialty bonus",
+                "requirements": {
+                  "str": 1,
+                  "dex": 1,
+                  "support_str": 1
+                },
+                "modifiers": {
+                  "attribute_multiplier": 1,
+                  "weapon_multiplier": 1,
+                  "training_multiplier": 1,
+                  "flat_damage": 0,
+                  "attack_bonus": 0,
+                  "evasion_bonus": 0
+                },
+                "restrictions": {},
+                "omitted_mechanics": [
+                  "legacy_speed_cap",
+                  "movement",
+                  "clearance",
+                  "reach",
+                  "action_economy",
+                  "reactions",
+                  "pressure",
+                  "dual_wield",
+                  "shield_interaction",
+                  "unknown_historical_restrictions"
+                ]
+              }
+            },
+            "armor": {
+              "rating": 12,
+              "weight": 6.0,
+              "magic_resistance": 0,
+              "requirements": {
+                "str": 1,
+                "dex": 1,
+                "end": 1
+              }
+            },
+            "attack_mode": "primary",
+            "available_hands": 2,
+            "other_items": [],
+            "budget_cost": 100
+          },
+          "equipment_budget": 100,
+          "equipment_budget_label": "equal abstract construction budget; no Gem conversion",
+          "support_weights": {
+            "accuracy": 1,
+            "magical_accuracy": 0,
+            "evasion": 1,
+            "hp": 1,
+            "physical_damage": 1,
+            "magical_damage": 0,
+            "technique": 0,
+            "movement": 0,
+            "reflex": 0,
+            "armor": 0,
+            "magic_resistance": 0,
+            "status_resistance": 0
+          }
+        },
+        "intentional_counter": false,
+        "limit": 60
+      },
+      {
+        "name": "L10",
+        "level": 10,
+        "population": "hero_vs_nonhero",
+        "left": {
+          "specializations": [
+            "damage"
+          ],
+          "primary_share": 0.5,
+          "support_fraction": 0.2,
+          "attribute_weights": {
+            "str": 0.65,
+            "dex": 0.1,
+            "end": 0.15,
+            "int": 0,
+            "skill": 0.1
+          },
+          "equipment_profile": "medium",
+          "philosophy": "attribute_led",
+          "specialty_tp_target": 0.2,
+          "equipment": {
+            "weapon": {
+              "name": "conventional str diagnostic weapon",
+              "construction_label": "no catalogue conversion",
+              "weight": 2,
+              "hands": 1,
+              "handling": "ordinary_explicit_fixture",
+              "modes": [
+                {
+                  "name": "primary",
+                  "scaling": "str",
+                  "form": "blunt",
+                  "weapon_rating": 12.0,
+                  "requirements": {
+                    "str": 1
+                  }
+                }
+              ],
+              "specialty": {
+                "identity": "conventional",
+                "status": "experimental_policy",
+                "source_label": "3.4 neutral policy control; source gap, no inferred specialty bonus",
+                "requirements": {
+                  "str": 1,
+                  "dex": 1,
+                  "support_str": 1
+                },
+                "modifiers": {
+                  "attribute_multiplier": 1,
+                  "weapon_multiplier": 1,
+                  "training_multiplier": 1,
+                  "flat_damage": 0,
+                  "attack_bonus": 0,
+                  "evasion_bonus": 0
+                },
+                "restrictions": {},
+                "omitted_mechanics": [
+                  "legacy_speed_cap",
+                  "movement",
+                  "clearance",
+                  "reach",
+                  "action_economy",
+                  "reactions",
+                  "pressure",
+                  "dual_wield",
+                  "shield_interaction",
+                  "unknown_historical_restrictions"
+                ]
+              }
+            },
+            "armor": {
+              "rating": 20,
+              "weight": 12.0,
+              "magic_resistance": 0,
+              "requirements": {
+                "str": 1,
+                "dex": 1,
+                "end": 1
+              }
+            },
+            "attack_mode": "primary",
+            "available_hands": 2,
+            "other_items": [],
+            "budget_cost": 100
+          },
+          "equipment_budget": 100,
+          "equipment_budget_label": "equal abstract construction budget; no Gem conversion",
+          "support_weights": {
+            "accuracy": 3,
+            "magical_accuracy": 0,
+            "evasion": 2,
+            "hp": 3,
+            "physical_damage": 0,
+            "magical_damage": 0,
+            "technique": 0,
+            "movement": 0,
+            "reflex": 0,
+            "armor": 0,
+            "magic_resistance": 0,
+            "status_resistance": 0
+          }
+        },
+        "right": {
+          "specializations": [
+            "generalist"
+          ],
+          "primary_share": 0.5,
+          "support_fraction": 0.2,
+          "attribute_weights": {
+            "str": 0.35,
+            "dex": 0.15,
+            "end": 0.35,
+            "int": 0,
+            "skill": 0.15
+          },
+          "equipment_profile": "medium",
+          "philosophy": "generalist",
+          "specialty_tp_target": 0.2,
+          "equipment": {
+            "weapon": {
+              "name": "conventional str diagnostic weapon",
+              "construction_label": "no catalogue conversion",
+              "weight": 2,
+              "hands": 1,
+              "handling": "ordinary_explicit_fixture",
+              "modes": [
+                {
+                  "name": "primary",
+                  "scaling": "str",
+                  "form": "blunt",
+                  "weapon_rating": 12.0,
+                  "requirements": {
+                    "str": 1
+                  }
+                }
+              ],
+              "specialty": {
+                "identity": "conventional",
+                "status": "experimental_policy",
+                "source_label": "3.4 neutral policy control; source gap, no inferred specialty bonus",
+                "requirements": {
+                  "str": 1,
+                  "dex": 1,
+                  "support_str": 1
+                },
+                "modifiers": {
+                  "attribute_multiplier": 1,
+                  "weapon_multiplier": 1,
+                  "training_multiplier": 1,
+                  "flat_damage": 0,
+                  "attack_bonus": 0,
+                  "evasion_bonus": 0
+                },
+                "restrictions": {},
+                "omitted_mechanics": [
+                  "legacy_speed_cap",
+                  "movement",
+                  "clearance",
+                  "reach",
+                  "action_economy",
+                  "reactions",
+                  "pressure",
+                  "dual_wield",
+                  "shield_interaction",
+                  "unknown_historical_restrictions"
+                ]
+              }
+            },
+            "armor": {
+              "rating": 20,
+              "weight": 12.0,
+              "magic_resistance": 0,
+              "requirements": {
+                "str": 1,
+                "dex": 1,
+                "end": 1
+              }
+            },
+            "attack_mode": "primary",
+            "available_hands": 2,
+            "other_items": [],
+            "budget_cost": 100
+          },
+          "equipment_budget": 100,
+          "equipment_budget_label": "equal abstract construction budget; no Gem conversion",
+          "support_weights": {
+            "accuracy": 1,
+            "magical_accuracy": 0,
+            "evasion": 1,
+            "hp": 1,
+            "physical_damage": 1,
+            "magical_damage": 0,
+            "technique": 0,
+            "movement": 0,
+            "reflex": 0,
+            "armor": 0,
+            "magic_resistance": 0,
+            "status_resistance": 0
+          }
+        },
+        "intentional_counter": false,
+        "limit": 60
+      },
+      {
+        "name": "L25",
+        "level": 25,
+        "population": "hero_vs_nonhero",
+        "left": {
+          "specializations": [
+            "damage"
+          ],
+          "primary_share": 0.5,
+          "support_fraction": 0.2,
+          "attribute_weights": {
+            "str": 0.65,
+            "dex": 0.1,
+            "end": 0.15,
+            "int": 0,
+            "skill": 0.1
+          },
+          "equipment_profile": "medium",
+          "philosophy": "attribute_led",
+          "specialty_tp_target": 0.2,
+          "equipment": {
+            "weapon": {
+              "name": "conventional str diagnostic weapon",
+              "construction_label": "no catalogue conversion",
+              "weight": 2,
+              "hands": 1,
+              "handling": "ordinary_explicit_fixture",
+              "modes": [
+                {
+                  "name": "primary",
+                  "scaling": "str",
+                  "form": "blunt",
+                  "weapon_rating": 26.0,
+                  "requirements": {
+                    "str": 1
+                  }
+                }
+              ],
+              "specialty": {
+                "identity": "conventional",
+                "status": "experimental_policy",
+                "source_label": "3.4 neutral policy control; source gap, no inferred specialty bonus",
+                "requirements": {
+                  "str": 1,
+                  "dex": 1,
+                  "support_str": 1
+                },
+                "modifiers": {
+                  "attribute_multiplier": 1,
+                  "weapon_multiplier": 1,
+                  "training_multiplier": 1,
+                  "flat_damage": 0,
+                  "attack_bonus": 0,
+                  "evasion_bonus": 0
+                },
+                "restrictions": {},
+                "omitted_mechanics": [
+                  "legacy_speed_cap",
+                  "movement",
+                  "clearance",
+                  "reach",
+                  "action_economy",
+                  "reactions",
+                  "pressure",
+                  "dual_wield",
+                  "shield_interaction",
+                  "unknown_historical_restrictions"
+                ]
+              }
+            },
+            "armor": {
+              "rating": 40,
+              "weight": 22.0,
+              "magic_resistance": 0,
+              "requirements": {
+                "str": 1,
+                "dex": 1,
+                "end": 1
+              }
+            },
+            "attack_mode": "primary",
+            "available_hands": 2,
+            "other_items": [],
+            "budget_cost": 100
+          },
+          "equipment_budget": 100,
+          "equipment_budget_label": "equal abstract construction budget; no Gem conversion",
+          "support_weights": {
+            "accuracy": 3,
+            "magical_accuracy": 0,
+            "evasion": 2,
+            "hp": 3,
+            "physical_damage": 0,
+            "magical_damage": 0,
+            "technique": 0,
+            "movement": 0,
+            "reflex": 0,
+            "armor": 0,
+            "magic_resistance": 0,
+            "status_resistance": 0
+          }
+        },
+        "right": {
+          "specializations": [
+            "generalist"
+          ],
+          "primary_share": 0.5,
+          "support_fraction": 0.2,
+          "attribute_weights": {
+            "str": 0.35,
+            "dex": 0.15,
+            "end": 0.35,
+            "int": 0,
+            "skill": 0.15
+          },
+          "equipment_profile": "medium",
+          "philosophy": "generalist",
+          "specialty_tp_target": 0.2,
+          "equipment": {
+            "weapon": {
+              "name": "conventional str diagnostic weapon",
+              "construction_label": "no catalogue conversion",
+              "weight": 2,
+              "hands": 1,
+              "handling": "ordinary_explicit_fixture",
+              "modes": [
+                {
+                  "name": "primary",
+                  "scaling": "str",
+                  "form": "blunt",
+                  "weapon_rating": 26.0,
+                  "requirements": {
+                    "str": 1
+                  }
+                }
+              ],
+              "specialty": {
+                "identity": "conventional",
+                "status": "experimental_policy",
+                "source_label": "3.4 neutral policy control; source gap, no inferred specialty bonus",
+                "requirements": {
+                  "str": 1,
+                  "dex": 1,
+                  "support_str": 1
+                },
+                "modifiers": {
+                  "attribute_multiplier": 1,
+                  "weapon_multiplier": 1,
+                  "training_multiplier": 1,
+                  "flat_damage": 0,
+                  "attack_bonus": 0,
+                  "evasion_bonus": 0
+                },
+                "restrictions": {},
+                "omitted_mechanics": [
+                  "legacy_speed_cap",
+                  "movement",
+                  "clearance",
+                  "reach",
+                  "action_economy",
+                  "reactions",
+                  "pressure",
+                  "dual_wield",
+                  "shield_interaction",
+                  "unknown_historical_restrictions"
+                ]
+              }
+            },
+            "armor": {
+              "rating": 40,
+              "weight": 22.0,
+              "magic_resistance": 0,
+              "requirements": {
+                "str": 1,
+                "dex": 1,
+                "end": 1
+              }
+            },
+            "attack_mode": "primary",
+            "available_hands": 2,
+            "other_items": [],
+            "budget_cost": 100
+          },
+          "equipment_budget": 100,
+          "equipment_budget_label": "equal abstract construction budget; no Gem conversion",
+          "support_weights": {
+            "accuracy": 1,
+            "magical_accuracy": 0,
+            "evasion": 1,
+            "hp": 1,
+            "physical_damage": 1,
+            "magical_damage": 0,
+            "technique": 0,
+            "movement": 0,
+            "reflex": 0,
+            "armor": 0,
+            "magic_resistance": 0,
+            "status_resistance": 0
+          }
+        },
+        "intentional_counter": false,
+        "limit": 60
+      },
+      {
+        "name": "L50",
+        "level": 50,
+        "population": "hero_vs_nonhero",
+        "left": {
+          "specializations": [
+            "damage"
+          ],
+          "primary_share": 0.5,
+          "support_fraction": 0.2,
+          "attribute_weights": {
+            "str": 0.65,
+            "dex": 0.1,
+            "end": 0.15,
+            "int": 0,
+            "skill": 0.1
+          },
+          "equipment_profile": "medium",
+          "philosophy": "attribute_led",
+          "specialty_tp_target": 0.2,
+          "equipment": {
+            "weapon": {
+              "name": "conventional str diagnostic weapon",
+              "construction_label": "no catalogue conversion",
+              "weight": 2,
+              "hands": 1,
+              "handling": "ordinary_explicit_fixture",
+              "modes": [
+                {
+                  "name": "primary",
+                  "scaling": "str",
+                  "form": "blunt",
+                  "weapon_rating": 45.0,
+                  "requirements": {
+                    "str": 1
+                  }
+                }
+              ],
+              "specialty": {
+                "identity": "conventional",
+                "status": "experimental_policy",
+                "source_label": "3.4 neutral policy control; source gap, no inferred specialty bonus",
+                "requirements": {
+                  "str": 1,
+                  "dex": 1,
+                  "support_str": 1
+                },
+                "modifiers": {
+                  "attribute_multiplier": 1,
+                  "weapon_multiplier": 1,
+                  "training_multiplier": 1,
+                  "flat_damage": 0,
+                  "attack_bonus": 0,
+                  "evasion_bonus": 0
+                },
+                "restrictions": {},
+                "omitted_mechanics": [
+                  "legacy_speed_cap",
+                  "movement",
+                  "clearance",
+                  "reach",
+                  "action_economy",
+                  "reactions",
+                  "pressure",
+                  "dual_wield",
+                  "shield_interaction",
+                  "unknown_historical_restrictions"
+                ]
+              }
+            },
+            "armor": {
+              "rating": 75,
+              "weight": 35.0,
+              "magic_resistance": 0,
+              "requirements": {
+                "str": 1,
+                "dex": 1,
+                "end": 1
+              }
+            },
+            "attack_mode": "primary",
+            "available_hands": 2,
+            "other_items": [],
+            "budget_cost": 100
+          },
+          "equipment_budget": 100,
+          "equipment_budget_label": "equal abstract construction budget; no Gem conversion",
+          "support_weights": {
+            "accuracy": 3,
+            "magical_accuracy": 0,
+            "evasion": 2,
+            "hp": 3,
+            "physical_damage": 0,
+            "magical_damage": 0,
+            "technique": 0,
+            "movement": 0,
+            "reflex": 0,
+            "armor": 0,
+            "magic_resistance": 0,
+            "status_resistance": 0
+          }
+        },
+        "right": {
+          "specializations": [
+            "generalist"
+          ],
+          "primary_share": 0.5,
+          "support_fraction": 0.2,
+          "attribute_weights": {
+            "str": 0.35,
+            "dex": 0.15,
+            "end": 0.35,
+            "int": 0,
+            "skill": 0.15
+          },
+          "equipment_profile": "medium",
+          "philosophy": "generalist",
+          "specialty_tp_target": 0.2,
+          "equipment": {
+            "weapon": {
+              "name": "conventional str diagnostic weapon",
+              "construction_label": "no catalogue conversion",
+              "weight": 2,
+              "hands": 1,
+              "handling": "ordinary_explicit_fixture",
+              "modes": [
+                {
+                  "name": "primary",
+                  "scaling": "str",
+                  "form": "blunt",
+                  "weapon_rating": 45.0,
+                  "requirements": {
+                    "str": 1
+                  }
+                }
+              ],
+              "specialty": {
+                "identity": "conventional",
+                "status": "experimental_policy",
+                "source_label": "3.4 neutral policy control; source gap, no inferred specialty bonus",
+                "requirements": {
+                  "str": 1,
+                  "dex": 1,
+                  "support_str": 1
+                },
+                "modifiers": {
+                  "attribute_multiplier": 1,
+                  "weapon_multiplier": 1,
+                  "training_multiplier": 1,
+                  "flat_damage": 0,
+                  "attack_bonus": 0,
+                  "evasion_bonus": 0
+                },
+                "restrictions": {},
+                "omitted_mechanics": [
+                  "legacy_speed_cap",
+                  "movement",
+                  "clearance",
+                  "reach",
+                  "action_economy",
+                  "reactions",
+                  "pressure",
+                  "dual_wield",
+                  "shield_interaction",
+                  "unknown_historical_restrictions"
+                ]
+              }
+            },
+            "armor": {
+              "rating": 75,
+              "weight": 35.0,
+              "magic_resistance": 0,
+              "requirements": {
+                "str": 1,
+                "dex": 1,
+                "end": 1
+              }
+            },
+            "attack_mode": "primary",
+            "available_hands": 2,
+            "other_items": [],
+            "budget_cost": 100
+          },
+          "equipment_budget": 100,
+          "equipment_budget_label": "equal abstract construction budget; no Gem conversion",
+          "support_weights": {
+            "accuracy": 1,
+            "magical_accuracy": 0,
+            "evasion": 1,
+            "hp": 1,
+            "physical_damage": 1,
+            "magical_damage": 0,
+            "technique": 0,
+            "movement": 0,
+            "reflex": 0,
+            "armor": 0,
+            "magic_resistance": 0,
+            "status_resistance": 0
+          }
+        },
+        "intentional_counter": false,
+        "limit": 60
+      },
+      {
+        "name": "L75",
+        "level": 75,
+        "population": "hero_vs_nonhero",
+        "left": {
+          "specializations": [
+            "damage"
+          ],
+          "primary_share": 0.5,
+          "support_fraction": 0.2,
+          "attribute_weights": {
+            "str": 0.65,
+            "dex": 0.1,
+            "end": 0.15,
+            "int": 0,
+            "skill": 0.1
+          },
+          "equipment_profile": "medium",
+          "philosophy": "attribute_led",
+          "specialty_tp_target": 0.2,
+          "equipment": {
+            "weapon": {
+              "name": "conventional str diagnostic weapon",
+              "construction_label": "no catalogue conversion",
+              "weight": 2,
+              "hands": 1,
+              "handling": "ordinary_explicit_fixture",
+              "modes": [
+                {
+                  "name": "primary",
+                  "scaling": "str",
+                  "form": "blunt",
+                  "weapon_rating": 61.0,
+                  "requirements": {
+                    "str": 1
+                  }
+                }
+              ],
+              "specialty": {
+                "identity": "conventional",
+                "status": "experimental_policy",
+                "source_label": "3.4 neutral policy control; source gap, no inferred specialty bonus",
+                "requirements": {
+                  "str": 1,
+                  "dex": 1,
+                  "support_str": 1
+                },
+                "modifiers": {
+                  "attribute_multiplier": 1,
+                  "weapon_multiplier": 1,
+                  "training_multiplier": 1,
+                  "flat_damage": 0,
+                  "attack_bonus": 0,
+                  "evasion_bonus": 0
+                },
+                "restrictions": {},
+                "omitted_mechanics": [
+                  "legacy_speed_cap",
+                  "movement",
+                  "clearance",
+                  "reach",
+                  "action_economy",
+                  "reactions",
+                  "pressure",
+                  "dual_wield",
+                  "shield_interaction",
+                  "unknown_historical_restrictions"
+                ]
+              }
+            },
+            "armor": {
+              "rating": 95,
+              "weight": 45.0,
+              "magic_resistance": 0,
+              "requirements": {
+                "str": 1,
+                "dex": 1,
+                "end": 1
+              }
+            },
+            "attack_mode": "primary",
+            "available_hands": 2,
+            "other_items": [],
+            "budget_cost": 100
+          },
+          "equipment_budget": 100,
+          "equipment_budget_label": "equal abstract construction budget; no Gem conversion",
+          "support_weights": {
+            "accuracy": 3,
+            "magical_accuracy": 0,
+            "evasion": 2,
+            "hp": 3,
+            "physical_damage": 0,
+            "magical_damage": 0,
+            "technique": 0,
+            "movement": 0,
+            "reflex": 0,
+            "armor": 0,
+            "magic_resistance": 0,
+            "status_resistance": 0
+          }
+        },
+        "right": {
+          "specializations": [
+            "generalist"
+          ],
+          "primary_share": 0.5,
+          "support_fraction": 0.2,
+          "attribute_weights": {
+            "str": 0.35,
+            "dex": 0.15,
+            "end": 0.35,
+            "int": 0,
+            "skill": 0.15
+          },
+          "equipment_profile": "medium",
+          "philosophy": "generalist",
+          "specialty_tp_target": 0.2,
+          "equipment": {
+            "weapon": {
+              "name": "conventional str diagnostic weapon",
+              "construction_label": "no catalogue conversion",
+              "weight": 2,
+              "hands": 1,
+              "handling": "ordinary_explicit_fixture",
+              "modes": [
+                {
+                  "name": "primary",
+                  "scaling": "str",
+                  "form": "blunt",
+                  "weapon_rating": 61.0,
+                  "requirements": {
+                    "str": 1
+                  }
+                }
+              ],
+              "specialty": {
+                "identity": "conventional",
+                "status": "experimental_policy",
+                "source_label": "3.4 neutral policy control; source gap, no inferred specialty bonus",
+                "requirements": {
+                  "str": 1,
+                  "dex": 1,
+                  "support_str": 1
+                },
+                "modifiers": {
+                  "attribute_multiplier": 1,
+                  "weapon_multiplier": 1,
+                  "training_multiplier": 1,
+                  "flat_damage": 0,
+                  "attack_bonus": 0,
+                  "evasion_bonus": 0
+                },
+                "restrictions": {},
+                "omitted_mechanics": [
+                  "legacy_speed_cap",
+                  "movement",
+                  "clearance",
+                  "reach",
+                  "action_economy",
+                  "reactions",
+                  "pressure",
+                  "dual_wield",
+                  "shield_interaction",
+                  "unknown_historical_restrictions"
+                ]
+              }
+            },
+            "armor": {
+              "rating": 95,
+              "weight": 45.0,
+              "magic_resistance": 0,
+              "requirements": {
+                "str": 1,
+                "dex": 1,
+                "end": 1
+              }
+            },
+            "attack_mode": "primary",
+            "available_hands": 2,
+            "other_items": [],
+            "budget_cost": 100
+          },
+          "equipment_budget": 100,
+          "equipment_budget_label": "equal abstract construction budget; no Gem conversion",
+          "support_weights": {
+            "accuracy": 1,
+            "magical_accuracy": 0,
+            "evasion": 1,
+            "hp": 1,
+            "physical_damage": 1,
+            "magical_damage": 0,
+            "technique": 0,
+            "movement": 0,
+            "reflex": 0,
+            "armor": 0,
+            "magic_resistance": 0,
+            "status_resistance": 0
+          }
+        },
+        "intentional_counter": false,
+        "limit": 60
+      },
+      {
+        "name": "L100",
+        "level": 100,
+        "population": "hero_vs_nonhero",
+        "left": {
+          "specializations": [
+            "damage"
+          ],
+          "primary_share": 0.5,
+          "support_fraction": 0.2,
+          "attribute_weights": {
+            "str": 0.65,
+            "dex": 0.1,
+            "end": 0.15,
+            "int": 0,
+            "skill": 0.1
+          },
+          "equipment_profile": "medium",
+          "philosophy": "attribute_led",
+          "specialty_tp_target": 0.2,
+          "equipment": {
+            "weapon": {
+              "name": "conventional str diagnostic weapon",
+              "construction_label": "no catalogue conversion",
+              "weight": 2,
+              "hands": 1,
+              "handling": "ordinary_explicit_fixture",
+              "modes": [
+                {
+                  "name": "primary",
+                  "scaling": "str",
+                  "form": "blunt",
+                  "weapon_rating": 77.0,
+                  "requirements": {
+                    "str": 1
+                  }
+                }
+              ],
+              "specialty": {
+                "identity": "conventional",
+                "status": "experimental_policy",
+                "source_label": "3.4 neutral policy control; source gap, no inferred specialty bonus",
+                "requirements": {
+                  "str": 1,
+                  "dex": 1,
+                  "support_str": 1
+                },
+                "modifiers": {
+                  "attribute_multiplier": 1,
+                  "weapon_multiplier": 1,
+                  "training_multiplier": 1,
+                  "flat_damage": 0,
+                  "attack_bonus": 0,
+                  "evasion_bonus": 0
+                },
+                "restrictions": {},
+                "omitted_mechanics": [
+                  "legacy_speed_cap",
+                  "movement",
+                  "clearance",
+                  "reach",
+                  "action_economy",
+                  "reactions",
+                  "pressure",
+                  "dual_wield",
+                  "shield_interaction",
+                  "unknown_historical_restrictions"
+                ]
+              }
+            },
+            "armor": {
+              "rating": 115,
+              "weight": 55.0,
+              "magic_resistance": 0,
+              "requirements": {
+                "str": 1,
+                "dex": 1,
+                "end": 1
+              }
+            },
+            "attack_mode": "primary",
+            "available_hands": 2,
+            "other_items": [],
+            "budget_cost": 100
+          },
+          "equipment_budget": 100,
+          "equipment_budget_label": "equal abstract construction budget; no Gem conversion",
+          "support_weights": {
+            "accuracy": 3,
+            "magical_accuracy": 0,
+            "evasion": 2,
+            "hp": 3,
+            "physical_damage": 0,
+            "magical_damage": 0,
+            "technique": 0,
+            "movement": 0,
+            "reflex": 0,
+            "armor": 0,
+            "magic_resistance": 0,
+            "status_resistance": 0
+          }
+        },
+        "right": {
+          "specializations": [
+            "generalist"
+          ],
+          "primary_share": 0.5,
+          "support_fraction": 0.2,
+          "attribute_weights": {
+            "str": 0.35,
+            "dex": 0.15,
+            "end": 0.35,
+            "int": 0,
+            "skill": 0.15
+          },
+          "equipment_profile": "medium",
+          "philosophy": "generalist",
+          "specialty_tp_target": 0.2,
+          "equipment": {
+            "weapon": {
+              "name": "conventional str diagnostic weapon",
+              "construction_label": "no catalogue conversion",
+              "weight": 2,
+              "hands": 1,
+              "handling": "ordinary_explicit_fixture",
+              "modes": [
+                {
+                  "name": "primary",
+                  "scaling": "str",
+                  "form": "blunt",
+                  "weapon_rating": 77.0,
+                  "requirements": {
+                    "str": 1
+                  }
+                }
+              ],
+              "specialty": {
+                "identity": "conventional",
+                "status": "experimental_policy",
+                "source_label": "3.4 neutral policy control; source gap, no inferred specialty bonus",
+                "requirements": {
+                  "str": 1,
+                  "dex": 1,
+                  "support_str": 1
+                },
+                "modifiers": {
+                  "attribute_multiplier": 1,
+                  "weapon_multiplier": 1,
+                  "training_multiplier": 1,
+                  "flat_damage": 0,
+                  "attack_bonus": 0,
+                  "evasion_bonus": 0
+                },
+                "restrictions": {},
+                "omitted_mechanics": [
+                  "legacy_speed_cap",
+                  "movement",
+                  "clearance",
+                  "reach",
+                  "action_economy",
+                  "reactions",
+                  "pressure",
+                  "dual_wield",
+                  "shield_interaction",
+                  "unknown_historical_restrictions"
+                ]
+              }
+            },
+            "armor": {
+              "rating": 115,
+              "weight": 55.0,
+              "magic_resistance": 0,
+              "requirements": {
+                "str": 1,
+                "dex": 1,
+                "end": 1
+              }
+            },
+            "attack_mode": "primary",
+            "available_hands": 2,
+            "other_items": [],
+            "budget_cost": 100
+          },
+          "equipment_budget": 100,
+          "equipment_budget_label": "equal abstract construction budget; no Gem conversion",
+          "support_weights": {
+            "accuracy": 1,
+            "magical_accuracy": 0,
+            "evasion": 1,
+            "hp": 1,
+            "physical_damage": 1,
+            "magical_damage": 0,
+            "technique": 0,
+            "movement": 0,
+            "reflex": 0,
+            "armor": 0,
+            "magic_resistance": 0,
+            "status_resistance": 0
+          }
+        },
+        "intentional_counter": false,
+        "limit": 60
+      }
+    ]
+  }
+}

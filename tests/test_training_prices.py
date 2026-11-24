@@ -109,7 +109,7 @@ class TrainingPriceTests(unittest.TestCase):
             a=simulate(s,lambda _:True)
             b=simulate(s,lambda _:True)
             self.assertEqual(a['simulation_sha256'],b['simulation_sha256'])
-            self.assertEqual(a['provenance']['engine_version'],'0.12.0')
+            self.assertEqual(a['provenance']['engine_version'],'0.13.0')
 
     def test_old_worker_rejects_custom_prices_before_queueing(self):
         root=Path(__file__).resolve().parent.parent

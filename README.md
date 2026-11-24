@@ -1,5 +1,15 @@
 # Mystaria Combat Lab
 
+## Specialty weapons — Upgrade 3.4 / 0.13.0
+
+Explicit conventional/Hulking/Precision policies, independent attribute/weapon/TP damage,
+lawful equipment choices and version-3 complementary build diagnostics are available
+under schema 3 / training-1, capability specialty-weapons-1. Detailed historical specialty
+rules remain a source gap; these are transparent configurable approximations.
+See [Specialty weapons](docs/SPECIALTY_WEAPONS.md), six `examples/training-3.4-*.json`
+requests and the [source manifest](docs/training-3.4-canon-manifest.json).
+Original 3.3 and older controls retain their behavior and digests.
+
 ## Foundational progression — Upgrade 3.3 / 0.12.0
 
 Independent base derived stats, low starts and explicit racial rebasing, current-level
