@@ -1,3 +1,10 @@
+## 4.0.0 connected verification complete (2026-11-24)
+
+Owner-account deployment repair installed and actual ChatGPT research invocations
+verified. Adapter/worker 4.0.0, historical record retained, unchanged submission
+schema, repeated live HP study, composable Deflection, exact TP substitution and
+independent-seed optimization confirmed. No final numerical canon adopted.
+
 ## 4.0.0 deployment helper repair (2026-11-24)
 
 - Fix installation-directory field shadowing install().

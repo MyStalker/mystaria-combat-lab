@@ -8,8 +8,9 @@ versioned checkpoints now use the existing four MCP tools and unchanged outer sc
 Start with [the reference](docs/PROGRAMMABLE_RESEARCH.md),
 [ready requests](examples/research-4/), [handoff](docs/RESEARCH_HANDOFF.md),
 and [remote deployment/recovery](docs/REMOTE_AND_DEPLOYMENT.md).
-[Development HP acceptance](docs/RESEARCH_ACCEPTANCE.md) is distinct from connected
-installation. No balance values are canonized. Historical rules and digests remain.
+[HP acceptance](docs/RESEARCH_ACCEPTANCE.md) and
+[connected verification](docs/research-4-connected-verification.json) confirm the
+installed 4.0.0 runtime and identical repeated live studies. No balance values are canonized. Historical rules and digests remain.
 
 ## MCP discovery repair — 0.13.1
 

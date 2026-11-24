@@ -1,7 +1,7 @@
 # Upgrade 4.0 validation and remaining deployment boundary
 
-Validated on Windows on November 24, 2026. This records development verification,
-not successful installation on the connected PC.
+Validated on Windows on November 24, 2026. Development checks and final connected verification are both recorded below.
+**Connected deployment is now verified on release 077addb586f2e2162244a8fbf30b1f05d2ce2101.**
 
 - Full suite: 382 tests passed, including 20 research contracts and three actual deployment-class/Git integration cases. An additional
   cross-check caught and fixed duplicate milestone application in the new builder;
@@ -37,7 +37,7 @@ not successful installation on the connected PC.
   `c2410b6b41f15d1b8ad287168e1f29925bdb84a74149febaa3501a62e33c7101`.
   See RESEARCH_ACCEPTANCE.md and the curated JSON for all eight universal ladders.
 
-## Connected checks and blocker
+## Original connected checks and blocker (resolved below)
 
 The existing connected worker and adapter were directly queried: both still report
 0.13.1, specialty-weapons-1, with the original experiment record accessible.
@@ -71,3 +71,26 @@ rollback after failed new-release health, and preservation of the running previo
 release after failed staged validation. Service/expensive-validation calls use
 explicit stand-ins; these tests do not claim live deployment. This covers the
 concrete method/path collision that the earlier abstract transaction tests missed.
+
+## Final connected completion — November 24, 2026
+
+After the owner-account helper repair/install, ordinary ChatGPT directly invoked
+research capabilities: adapter and worker 4.0.0, research-1, exact reviewed release
+077addb586f2e2162244a8fbf30b1f05d2ce2101 and tested source hash. The original
+20,000-trial saved record remained accessible. No schema refresh was required.
+
+The complete L25/L100 four-candidate HP study completed twice (24,000 encounters
+per run), with identical digest 27587c5915fc5ce05a1f0f05ce5ab5ab35df096e4e281916147d967696127cb9.
+All universal ladders exactly match the development report. Separate connected
+jobs verified diminishing END/purchased HP, training prices, conditional effects,
+all three Deflection classes and 75/50/25% mitigation retention, and optimization
+with independent validation seeds. Exact equipment substitution removed four ranks,
+refunded 14 TP, and lawfully spent the resulting budget. Ruleset export/import and
+checkpoint restore preserved identities; unsafe operations, undefined variables,
+zero divisors and cycles were rejected with paths.
+
+Persistent job/ruleset/checkpoint references and source fingerprints are in
+research-4-connected-verification.json. The user also confirmed verification in a
+separate ordinary chat and confirmed Remote pairing. No further installation or
+schema refresh is required for routine research. Host permissions still govern
+future source maintenance; no unrestricted filesystem access was granted.

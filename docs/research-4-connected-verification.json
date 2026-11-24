@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-24",
+  "status": "CONNECTED WINDOWS RUNTIME VERIFIED",
+  "engine_version": "4.0.0",
+  "adapter_version": "4.0.0",
+  "release_commit": "077addb586f2e2162244a8fbf30b1f05d2ce2101",
+  "engine_source_sha256": "003b3bf09d00c6dc2c5ba32e6da70caa9bdafe276498df2d613941af3023cb07",
+  "submission_schema_sha256": "cc8ff11e9401d868d35ca5e8669cdcd97062b47f44a4b63e6741947a7a9c9b7b",
+  "schema_refresh_required": false,
+  "historical_record_preserved": "22d2ce17-b62a-4e8b-a97b-57e27647f385",
+  "hp_study": {
+    "first": "8c4a8aab-e43b-4009-a997-8d02c1415795",
+    "repeat": "4b2971cd-144e-4673-82b4-d7f391be25fa",
+    "encounters_per_run": 24000,
+    "seed": 42,
+    "levels": [
+      25,
+      100
+    ],
+    "trials_per_matchup": 200,
+    "repeat_digest": "27587c5915fc5ce05a1f0f05ce5ab5ab35df096e4e281916147d967696127cb9",
+    "repeat_matched": true,
+    "consistency_valid": true
+  },
+  "custom_formulas_prices_events_job": "9e2de8eb-9e4a-4932-a4b8-0cbf4ec949ae",
+  "deflection": {
+    "job_id": "f46097fd-750e-40e2-9ce3-e56bf271790b",
+    "classes": [
+      "light",
+      "medium",
+      "heavy"
+    ],
+    "mitigation_retained": [
+      0.75,
+      0.5,
+      0.25
+    ],
+    "completed": true
+  },
+  "optimization": {
+    "job_id": "db5d68c8-8a28-4b22-817d-c8fec18f8bf9",
+    "completed": true,
+    "independent_validation_seeds": true,
+    "selected": {
+      "name": "candidate-2",
+      "train_score": 0.8333333333333334,
+      "train_win_rate": 0.5833333333333334,
+      "validation_score": 0.7749999999999999,
+      "validation_win_rate": 0.5499999999999999
+    }
+  },
+  "exact_equipment_substitution": {
+    "effective_target": 8,
+    "exact_tp_saved": 14,
+    "ranks_removed": 4,
+    "statistic": "accuracy"
+  },
+  "control_checkpoint": {
+    "action": "checkpoint.restore",
+    "api_version": 1,
+    "name": "upgrade4-control-ab171f39",
+    "revision": 3,
+    "ruleset_id": "aac0e7b035735c02f6e619036547b1aaa76fabdb74f0ab6801d6dfc555938638"
+  },
+  "rejected": [
+    "unsafe operation",
+    "undefined reference",
+    "zero divisor",
+    "circular dependencies"
+  ],
+  "baseline_comparison_available": true,
+  "windows_tests": 382,
+  "remote_pairing": "User confirmed paired; mobile permissions remain governed by host/workspace policy",
+  "numerical_status": "experimental; no final canon selected",
+  "extension_boundaries": [
+    "stationary pair combat",
+    "no new pathfinding/facing/group or shield geometry",
+    "legacy wound/spatial/elemental engines remain separate"
+  ]
+}

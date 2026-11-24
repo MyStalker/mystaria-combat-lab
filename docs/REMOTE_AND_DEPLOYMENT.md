@@ -96,16 +96,22 @@ small job through the existing plugin. Engine/adapter must both be 4.0.0. Repeat
 the same complete plan/seed under a fresh UUID and compare the digest. A local
 launcher or GitHub CI result is not proof of connected tool availability.
 
-## Observed blocker in the implementation session
+## Historical implementation blocker (resolved for this deployment)
 
-The source installation matches pre-upgrade main, engine 0.13.1. The current shell
+**Resolved:** the user ran the repaired owner-account helper and connected
+verification confirmed release 077addb586f2e2162244a8fbf30b1f05d2ce2101, adapter/worker
+4.0.0 and actual research jobs, without a schema refresh. Remote pairing was user
+confirmed. The restrictions below still explain why this restricted task could
+not perform the owner-account step itself.
+
+Originally, the source installation matched pre-upgrade main, engine 0.13.1. The current shell
 runs as CodexSandboxOffline, whereas the installed repository belongs to the user's
 normal account. Guarded preflight stops at Git's ownership check. Direct read of
 the live experiments.sqlite3 also returns Access Denied; native Git networking is
 blocked in this session. Writable workspace access does not cover the installation
 or live state, and sandbox escalation is unavailable under the current policy.
 
-Consequently this session can implement/test/publish through the GitHub connector,
+At that point the session could implement/test/publish through the GitHub connector,
 but cannot install or restart the existing live service. Do not route around that
 restriction using another shell, GUI command entry, ACL changes or credential
 access. Shortest remedy: run the reviewed helper once from the normal Windows

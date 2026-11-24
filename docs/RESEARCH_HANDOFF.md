@@ -15,8 +15,9 @@ and configuration:
 
 Both adapter and worker should report 4.0.0 and worker_online true. If not, complete
 the guarded local deployment in REMOTE_AND_DEPLOYMENT.md. Do not infer success from
-GitHub or descriptions. This upgrade's implementation session could not access the
-live installation/state; do not report it as connected verification.
+GitHub or descriptions. Connected verification is complete on release 077addb586f2e2162244a8fbf30b1f05d2ce2101.
+Both adapter/worker returned 4.0.0 and actual research jobs completed without a
+schema refresh. See research-4-connected-verification.json for persistent IDs.
 
 Then use the same envelope with action specification to retrieve action shapes,
 full control ruleset and standard six builds. Optional section expression/ruleset/
@@ -45,7 +46,7 @@ damage specialty bonus ratio is 0.5 in the new control, independently configurab
 
 Initial HP study compares control, flat 3.5, gentle 4/3.5/3 and moderate 4/3/2 at
 L25/L100. Its developmental tables/uncertainty are in RESEARCH_ACCEPTANCE.md and
-research-4-acceptance.json; repeat through the connected runtime after deployment.
+research-4-acceptance.json; the same ladders were confirmed by two identical connected runs.
 The study is not final balance selection and not a replay of older generator-3
 matchup percentages. Deflection is fully data-defined in examples/research-4/deflection.json.
 
@@ -64,5 +65,6 @@ inside this engine is configurable. Rules contain no arbitrary source execution.
 Remote continuation requires the PC awake/online/signed in and a paired mobile
 Remote connection. Pair via Desktop Settings → Connections → Control this Mac or
 PC → Set up/Add if needed. Use only project-scoped source/state/deployment permissions;
-no art directories or unrestricted home access. A one-time authorized local helper
-run is still required if the current task cannot reach the installed checkout.
+no art directories or unrestricted home access. The owner-account helper installation is complete. Future source deployments may
+still require an authorized local/Remote project session; ordinary programmable
+mechanics use the Lab tools without source deployment.

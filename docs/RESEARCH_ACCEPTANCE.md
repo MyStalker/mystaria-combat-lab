@@ -1,6 +1,8 @@
-# Upgrade 4.0 developmental HP acceptance study
+# Upgrade 4.0 HP acceptance study
 
-**Experimental. This verifies the development engine, not installation on the connected PC.**
+**Experimental. Connected Windows runtime verified November 24, 2026; no final numerical values adopted.**
+
+The live study completed twice through ordinary ChatGPT: `8c4a8aab-e43b-4009-a997-8d02c1415795` and `4b2971cd-144e-4673-82b4-d7f391be25fa`, identical digest `27587c5915fc5ce05a1f0f05ce5ab5ab35df096e4e281916147d967696127cb9`. All ladders match the developmental report. The live plan used the server standard roster; the developmental plan supplied its equivalent explicit roster, so their complete-input digests differ.
 
 Seed 42; 200 paired-seat encounters per matchup; 15 non-mirror pairs per level and candidate; 24,000 encounters total, repeated identically. The existing six archetype allocation shares use the new research builder and conventional equipment. Historical generator-3 percentages are not directly comparable.
 
@@ -38,4 +40,4 @@ This is an acceptance study, not a selection of final values. The candidates alt
 
 Deflection is separately defined and tested as ordinary ruleset properties in `examples/research-4/deflection.json`: light/medium/heavy evasion bonuses 1/2/3 and mitigation retention 75%, 50%, 25%. These values are example candidates only. Actual MCP stdio protected-worker verification also defines Deflection without source edits.
 
-Reproduce: `python scripts/research_acceptance_study.py`. Submit the same plan through the stable research API after deployment for connected verification.
+Reproduce: `python scripts/research_acceptance_study.py`. The connected control checkpoint and job references are recorded in `research-4-connected-verification.json`.
