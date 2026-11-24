@@ -2,7 +2,7 @@
   "status": "EXPERIMENTAL DEVELOPMENT ACCEPTANCE; live Windows installation not verified",
   "date": "2026-11-24",
   "engine_version": "4.0.0",
-  "source_sha256": "2280d43e2fbf959897b3a6a887d963411f48126905467ee6bd788f4141c45616",
+  "source_sha256": "003b3bf09d00c6dc2c5ba32e6da70caa9bdafe276498df2d613941af3023cb07",
   "seed": 42,
   "trials_per_matchup": 200,
   "levels": [
