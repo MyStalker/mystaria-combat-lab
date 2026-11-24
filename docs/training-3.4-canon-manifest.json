@@ -1,0 +1,84 @@
+{
+  "upgrade": "3.4",
+  "engine_version": "0.13.0",
+  "worker_capability": "specialty-weapons-1",
+  "engine_base_commit": "0ed2e0e76849a4841487250a10f73c637053ba2a",
+  "codex_commit": "f6ed9c8f37d7919a412832a850091287736eabb0",
+  "status": "Approved experimental capabilities; all new numerical policies remain candidates",
+  "sources": [
+    {
+      "path": "22_Combat_Endurance_and_Shimmer_Guard.md",
+      "sections": [
+        "November 23 Upgrade 3.3",
+        "November 23 full Both-stat correction",
+        "November 22 Batch 1",
+        "November 22 additive HP equipment direction"
+      ],
+      "status": "approved replacement prototype; operative wound system preserved"
+    },
+    {
+      "path": "25_Melee_Weapon_Catalogue_DRAFT.md",
+      "sections": [
+        "November 13 Heavy minimums",
+        "November 12 primary and secondary F",
+        "November 11 Sweep clearance",
+        "Primary roster"
+      ],
+      "status": "Mixed approved historical F/requirements and provisional Light/Medium gates; no F-to-WR conversion"
+    },
+    {
+      "path": "09_Equipment_and_Economy.md",
+      "status": "Operative material/Quality construction preserved; no full Weight/wealth catalogue conversion"
+    }
+  ],
+  "source_gap": "Current source names Hulking Speed caps and Precision restrictions at combat line 658; no detailed specialty rules, benefits or numeric conversion located in either current repository or archived equipment references. No new specialty rule is asserted as canon.",
+  "unsupported": [
+    "legacy SPD cap conversion",
+    "spatial movement/clearance/reach",
+    "action economy/reactions/Pressure",
+    "dual-wield/shields",
+    "complete catalogue/material/Quality/wealth conversion"
+  ],
+  "frozen": [
+    "hp-d20-1",
+    "hp-d20-2",
+    "generator-v1",
+    "generator-v2",
+    "original-3.3-reference",
+    "existing stored ratings and AP"
+  ],
+  "source_blobs": [
+    {
+      "path": "00_Mystaria_Canon_Index.md",
+      "blob_sha": "7d2233ec7692df4e4612fd24f1079bb1976a02c0"
+    },
+    {
+      "path": "09_Equipment_and_Economy.md",
+      "blob_sha": "703a8e06fac1fb906e7a46d3138835ea49607114"
+    },
+    {
+      "path": "10_Canon_Changelog.md",
+      "blob_sha": "fd468d810c484349955af2c53dae78900469dbfc"
+    },
+    {
+      "path": "22_Combat_Endurance_and_Shimmer_Guard.md",
+      "blob_sha": "003eb887ee784142ed84c2003946020c97d17356"
+    },
+    {
+      "path": "24_Modular_Equipment_Design_Options_DRAFT.md",
+      "blob_sha": "0b4c5df31dfd50434daafdfd18480f49c42777ac"
+    },
+    {
+      "path": "25_Melee_Weapon_Catalogue_DRAFT.md",
+      "blob_sha": "51406f99cfb9fb9e6ec0f5acce9ac134687b5f98"
+    },
+    {
+      "path": "27_Ranged_Weapon_Catalogue_DRAFT.md",
+      "blob_sha": "b2060eaef82a5f3689c393b108077a1a53cd0f57"
+    },
+    {
+      "path": "AGENTS.md",
+      "blob_sha": "d04aaca5ab331402bb85f9b422fcd9dea56bdf31"
+    }
+  ]
+}

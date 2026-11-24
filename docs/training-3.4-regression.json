@@ -1,0 +1,51 @@
+{
+  "engine_version": "0.13.0",
+  "worker_capability": "specialty-weapons-1",
+  "verification": "In-process Linux smoke; Windows protected-worker checks are separate; no live deployment asserted",
+  "examples": {
+    "weapons": {
+      "seed": 42,
+      "trials": 20,
+      "matchups": 3,
+      "simulation_sha256": "14870678a83443d4a9fd7900c2edf6810a7ca6821b5696c186f81b2365580f20",
+      "repeat_matched": true
+    },
+    "attack": {
+      "seed": 42,
+      "trials": 20,
+      "matchups": 1,
+      "simulation_sha256": "ef97ccf706e8cfc7b3389956b75736ec1af439a6f390d0efd29978b88f4f209c",
+      "repeat_matched": true
+    },
+    "builds": {
+      "seed": 42,
+      "trials": 20,
+      "matchups": 6,
+      "simulation_sha256": "2aa20df4937f86e72a316fcfb42e11eb3c3053322241af94bf581aec5ca911f7",
+      "repeat_matched": true
+    },
+    "progression": {
+      "seed": 42,
+      "trials": 20,
+      "matchups": 7,
+      "simulation_sha256": "7cf38783691c6bfe4c52723915b4a1fdf93e4f3dfac2f01a4805a2462ee661a6",
+      "repeat_matched": true
+    },
+    "scaling": {
+      "seed": 42,
+      "trials": 20,
+      "matchups": 4,
+      "simulation_sha256": "a3aac3aeff791f5ee4984eff71307428ca44c04d3510a5b8374b159bb4bce36d",
+      "repeat_matched": true
+    },
+    "restrictions": {
+      "seed": 42,
+      "trials": 20,
+      "matchups": 1,
+      "simulation_sha256": "a8943aa6acecd5cf9895e1f84f5fb9df11affd392d284450434917f61b63319c",
+      "repeat_matched": true
+    }
+  },
+  "historical_controls": "All Upgrade 3.2 and 3.3 example digests preserved",
+  "source_sha256": "37ffca16ebc8df78b81f8fa4ddcaaf4d6c2c5533704103660df74c24a0a2ba58"
+}

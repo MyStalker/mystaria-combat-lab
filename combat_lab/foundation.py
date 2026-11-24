@@ -149,6 +149,10 @@ def effective_identity(f):
         'mode','fixed_ap','attack','resources','effects_exact','temporary_modifiers','monster_damage_multiplier')
     data={k:f[k] for k in keys if k in f}
     data['mode']={k:v for k,v in data['mode'].items() if k!='name'}
+    if 'specialty_modifiers' in f:
+        data['specialty_modifiers']=f['specialty_modifiers']
+        # Fixed AP already participates; its provenance label is not combat power.
+        data['mode'].pop('construction_ap',None)
     return sha256(json.dumps(data,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 
 

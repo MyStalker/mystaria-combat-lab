@@ -72,8 +72,8 @@ def main():
                 raise RuntimeError(status)
             result = call("experiment_results",dict(experiment_id=args["experiment_id"]))["result"]
             assert status["completed_trials"] == spec["trials"]*len(spec.get('matchups',spec.get('build_generation',{}).get('matchups',[])))
-            assert status["worker_capability"] == "foundational-progression-1"
-            assert status['worker_runtime']['engine_version']=='0.12.0'
+            assert status["worker_capability"] == "specialty-weapons-1"
+            assert status['worker_runtime']['engine_version']=='0.13.0'
             assert status['worker_runtime']['source']['engine_source_sha256']==result['provenance']['engine_source_sha256']
             assert result["simulation_sha256"] == simulate(spec,lambda _: True)["simulation_sha256"]
             return args["experiment_id"], result
@@ -108,13 +108,13 @@ def main():
                 assert result["simulation_sha256"] == repeated["simulation_sha256"]
                 if spec['ruleset'] == 'training-1':
                     assert result['ruleset'] == 'training-1'
-                    assert result['provenance']['engine_version'] == '0.12.0'
+                    assert result['provenance']['engine_version'] == '0.13.0'
                     assert result['output_schema'] == 3
                     for matchup in result['resolved_configuration']['matchups']:
                         assert all(f['ledger']['tp_unspent'] >= 0 for f in matchup['resolved'])
                 if spec['ruleset'] == 'hp-d20-2':
                     assert result['ruleset'] == 'hp-d20-2'
-                    assert result['provenance']['engine_version'] == '0.12.0'
+                    assert result['provenance']['engine_version'] == '0.13.0'
                     assert result['provenance']['output_schema'] == 2
                     if filename == 'hp-d20-2-critical.json':
                         events=[e for m in result['matchups'] for t in m['traces'] for e in t['trace']]
@@ -147,6 +147,13 @@ def main():
             assert call("experiment_results",dict(experiment_id=legacy["experiment_id"]))["result"] == legacy_result
             print("PASS: running-job cancellation and retained legacy result; disposable state only",flush=True)
             print("Resource implementation unchanged: one worker; 4 GiB target / 6 GiB Job Object ceiling; existing pacing",flush=True)
+            from combat_lab.specialty_fixtures import examples as specialty_examples
+            for name,spec in specialty_examples().items():
+                first_id,first=run(spec)
+                second_id,second=run(spec)
+                assert first['simulation_sha256']==second['simulation_sha256'],name
+                assert first['diagnostic_version']=='specialty-weapons-1'
+                print('PASS specialty '+name+': seed-42 repeat, protected Windows worker',flush=True)
         finally:
             record = read_json(data/"worker-runtime.json")
             if record:

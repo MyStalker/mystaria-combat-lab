@@ -1,3 +1,13 @@
+# Specialty weapons Upgrade 3.4 isolation
+
+Read docs/SPECIALTY_WEAPONS.md before editing specialty policies or generator v3.
+Identity labels never infer missing historical rules. Preserve generators v1/v2,
+old examples/digests and construction-fixed AP. New output must disclose unsupported
+mechanics and optional final spending. Run full Windows regression/protected-worker
+checks and scripts/validate_specialty_weapons.py; synchronize schema and six examples.
+The current Upgrade 3.4 mission authorizes reviewed publication/merge and guarded
+local deployment, subject to protections. CI is distinct from connected verification.
+
 # Mystaria Combat Lab development
 
 ## Foundational progression Upgrade 3.3 isolation

@@ -2,7 +2,7 @@
 from decimal import Decimal, ROUND_CEILING
 from .hp_d20_v2_rules import (decimal as D, floor, qualified, fixed_ap,
     resolve as legacy_resolve, probabilities as legacy_probabilities)
-from . import foundation
+from . import foundation, specialty_weapons as sw
 
 RULESET = 'training-1'
 ATTRIBUTES = ('str', 'dex', 'end', 'int', 'skill')
@@ -12,7 +12,7 @@ STATISTICS = ('accuracy', 'magical_accuracy', 'evasion', 'hp', 'physical_damage'
 
 
 def flexible(parameters):
-    return foundation.active(parameters) or any(k in parameters for k in ('attack_roll_policy', 'hp_training', 'weapon_rating_multiplier'))
+    return 'damage_identity' in parameters or foundation.active(parameters) or any(k in parameters for k in ('attack_roll_policy', 'hp_training', 'weapon_rating_multiplier'))
 
 
 def resolve(roll, attack, evasion, confirmation=None, parameters=None):
@@ -285,6 +285,7 @@ def resolve_fighter(fighter, parameters):
                 original_starting_base=dict(fighter['progression']['starting_base']),
                 rebased_starting_base={k:str(v) for k,v in foundation.rebased_start(fighter['progression']).items()},
                 order='Subtract once from marked starting bases; add allocation/milestones/Hero bonuses; multiply; minimum effective 1')
+    sw.augment_resolved(result,gear,parameters)
     return result
 
 
@@ -312,13 +313,19 @@ def damage(attacker, defender, parameters, critical=False):
             D(attacker['attack']['rating'])+D(effects['magical_damage'])+D(base['magical_damage']))*D(attacker['attack']['mp_cost'])))
         armor, ap = defender['magic_resistance'], 0
     else:
-        value, agile = governing(attacker['mode'], attrs)
+        value, agile = sw.attribute_value(attacker['mode'], attrs, governing)
         attr = value*D(parameters['physical_attribute_coefficient'])
         ratio = D(parameters['agile_damage_ratio']) if agile else D(1)
         if parameters['agile_reduction_scope'] == 'attribute_only':
             attr *= ratio
         weapon = foundation.weapon_contribution(attacker,parameters)
-        raw_value = attr+weapon+D(effects['physical_damage'])+D(base['physical_damage'])
+        identity=parameters.get('damage_identity',{})
+        modifiers=attacker.get('specialty_modifiers',{})
+        attr*=D(modifiers.get('attribute_multiplier',1))
+        weapon*=D(identity.get('weapon_multiplier',1))*D(modifiers.get('weapon_multiplier',1))
+        purchased=D(effects['physical_damage'])*D(identity.get('training_multiplier',1))*D(modifiers.get('training_multiplier',1))
+        specialty_flat=D(modifiers.get('flat_damage',0))
+        raw_value = attr+weapon+purchased+D(base['physical_damage'])+specialty_flat
         if parameters['agile_reduction_scope'] == 'whole_output':
             raw_value *= ratio
         raw = max(0, floor(raw_value))
@@ -329,7 +336,7 @@ def damage(attacker, defender, parameters, critical=False):
     if attacker['attack']['kind'] == 'sleep_status':
         net = 0
     result=dict(raw=raw, ap=ap, armor=armor, normal=net, delivered=net*(2 if critical else 1))
-    if foundation.active(parameters) or 'monster_adjustments' in attacker:
+    if foundation.active(parameters) or 'monster_adjustments' in attacker or 'specialty_weapon' in attacker:
         if spell:
             contributions=dict(base=str(D(base['magical_damage'])),
                 attribute=str(D(attrs['int'])*D(parameters['magic_attribute_coefficient'])),
@@ -339,6 +346,9 @@ def damage(attacker, defender, parameters, critical=False):
             contributions=dict(base=str(D(base['physical_damage'])),attribute=str(attr),equipment=str(weapon),
                 stored_weapon_rating=attacker['mode']['weapon_rating'],training=effects['physical_damage'],
                 agile_ratio=str(ratio),agile_scope=parameters['agile_reduction_scope'])
+        if not spell and 'specialty_weapon' in attacker:
+            contributions.update(training=str(purchased),specialty_flat_damage=str(specialty_flat),
+                specialty_modifiers=attacker['specialty_modifiers'],damage_identity=parameters.get('damage_identity',{}))
         result['contributions']=dict(**contributions,raw_before_monster=pre_monster_raw,
             monster_multiplier=attacker.get('monster_damage_multiplier','1'),
             effective_armor=str(max(D(0),D(armor)-D(ap))),critical_multiplier=2 if critical else 1)

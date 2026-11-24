@@ -1,7 +1,11 @@
 """Strict schema 3; training-1 remains opt-in on the existing two HP tools."""
 from copy import deepcopy
 from .spatial_schema import obj, num, enum, array, check, ID, BOOL
-from .hp_d20_v2_schema import MODE
+from .hp_d20_v2_schema import MODE as HISTORICAL_MODE
+from . import specialty_weapons as sw
+MODE=deepcopy(HISTORICAL_MODE)
+for mode_schema in MODE['oneOf']:
+    mode_schema['properties'].update(attribute_scaling=sw.SCALING,construction_ap=sw.CONSTRUCTION_AP)
 from .hp_d20_schema import TYPES
 from .duel_schema import MAX_ENCOUNTERS, MAX_WORK
 from .engine import MAX_TRIALS
@@ -23,10 +27,12 @@ PROGRESSION['properties']['racial_rebase']=fs.RACIAL_REBASE
 PURCHASE = obj(dict(name=ID, category=enum('craft','ability','utility','option'), cost=num(0,10000,True)))
 WEAPON = obj(dict(name=ID, construction_label=ID, weight=num(0,100000),
     hands=enum(1,2), handling=enum('ordinary_explicit_fixture'), modes=array(MODE,1,4)))
+WEAPON['properties']['specialty']=sw.SPECIALTY
 ARMOR = obj(dict(rating=num(0,1000000,True), magic_resistance=num(0,1000000,True),
     weight=num(0,100000), requirements=obj({k:num(1,10000) for k in ('str','dex','end')})))
 GEAR = obj(dict(weapon=WEAPON, armor=ARMOR, attack_mode=ID, available_hands=num(0,2,True),
     other_items=array(obj(dict(name=ID,weight=num(0,100000))),0,16)))
+GEAR['properties']['budget_cost']=num(0,1000000000)
 ATTACK = obj(dict(kind=enum('physical','magic_damage','sleep_status'), rating=num(0,100000),
     mp_cost=num(0,100,True), medium_cost=num(0,100,True), actions=enum(1,2)))
 FIGHTER = obj(dict(name=ID, build=ID, level=num(1,100,True), hero=BOOL,
@@ -60,6 +66,7 @@ PARAMETERS = obj(dict(label=ID, physical_attribute_coefficient=num(0,2),
     magic_policy=enum('linear_int_times_mp_candidate'),
     movement_policy=enum('stationary_duel_derived_only')))
 PARAMETERS['properties'].update(
+    damage_identity=sw.DAMAGE_IDENTITY,
     base_stats=fs.BASE_STATS,weapon_progression=fs.WEAPON_PROGRESSION,
     attack_roll_policy=enum('legacy','natural_1_20'),
     weapon_rating_multiplier=num(0,10),
@@ -77,6 +84,8 @@ GENERATION = obj(dict(version=enum(1),matchups=array(obj(dict(name=ID,
     left=BUILD,right=BUILD,intentional_counter=BOOL,limit=num(1,1000,True))),1,16)))
 from .foundation_generation import generation_schema
 GENERATION=generation_schema(GENERATION,BUILD,FIGHTER,attributes)
+from .specialty_generation import extend_schema
+extend_schema(GENERATION,GEAR)
 COMMON = dict(name=ID, combatants=array(FIGHTER,2,2),
     intentional_counter=BOOL, asymmetry_label=ID)
 MATCHUPS = {
@@ -115,6 +124,7 @@ def validate(spec):
     check(checked,GENERATED_SCHEMAS[mode] if 'build_generation' in spec else SCHEMAS[mode],'training-1')
     raw, cfg=deepcopy(spec),deepcopy(spec)
     p=cfg['parameters']
+    if sw.required(cfg):sw.validate_parameters(p)
     for k,schedule in p['training_schedule'].items():
         if k in ('accuracy','magical_accuracy','evasion') and (schedule['cost_multiplier'] != 1 or schedule['unit'] != 1):
             raise ValueError('Accuracy/evasion require cost multiplier 1 and +1 per rank')
@@ -133,10 +143,13 @@ def validate(spec):
     if 'build_generation' in cfg:
         from .training_generation import generate_matchups as legacy_generate
         from .foundation_generation import generate_matchups as improved_generate
-        generate_matchups=improved_generate if cfg['build_generation']['version']==2 else legacy_generate
+        from .specialty_generation import generate_matchups as specialty_generate
+        generate_matchups={1:legacy_generate,2:improved_generate,3:specialty_generate}[cfg['build_generation']['version']]
         cfg['matchups'] = generate_matchups(cfg['build_generation'],cfg['parameters'],mode==TYPES[0])
         for m in cfg['matchups']:
+            receipts=m.pop('_generation_receipts',None)
             check(m,MATCHUPS[mode],'generated matchup')
+            if receipts is not None:m['_generation_receipts']=receipts
     if cfg['trials']*len(cfg['matchups'])>MAX_ENCOUNTERS:
         raise ValueError('Existing encounter ceiling exceeded')
     bound='max_attempts' if mode==TYPES[0] else 'max_rounds'

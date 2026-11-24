@@ -33,7 +33,7 @@ def equipment(level,profile):
         weight=interpolate([(k,v[profile][1]) for k,v in GEAR.items()]))
 
 
-def prepare(spec,level,hero,p,name,starting_base):
+def prepare(spec,level,hero,p,name,starting_base,validate_equipment=True):
     if 'explicit_fighter' in spec:
         f=deepcopy(spec['explicit_fighter'])
         if f['level']!=level or f['hero']!=hero:
@@ -55,7 +55,7 @@ def prepare(spec,level,hero,p,name,starting_base):
     f['equipment']['weapon']['modes'][0]['weapon_rating']=gear['wr']
     f['equipment']['armor'].update(rating=gear['rating'],weight=gear['weight'])
     if 'equipment' in spec:f['equipment']=deepcopy(spec['equipment'])
-    resolve_fighter(f,p)
+    if validate_equipment:resolve_fighter(f,p)
     return f
 
 
