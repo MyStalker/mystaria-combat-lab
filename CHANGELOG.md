@@ -1,3 +1,14 @@
+## 0.12.0 — Foundational progression (Upgrade 3.3)
+
+- Independent base-stat/attribute conversions, explicit low starts and once-only racial rebasing.
+- Independent current-level benefit curves, capped/uncapped HP and retained early-purchase receipts.
+- Endpoint-preserving runtime weapon progression and optional monster-only preparation modifiers.
+- Version-2 primary-first builds, separate earned/available budgets, identity/duplicate warnings.
+- Thirteen-race fixtures, legal marginal-attribute comparisons and contribution/route diagnostics.
+- Strict schemas, five small examples, protected-worker checks and guarded deployment synchronized.
+- Historical rulesets, version-1 generation, digests, catalogue/AP and private state preserved.
+- No final numerical balance values selected; see docs/FOUNDATIONAL_PROGRESSION.md.
+
 ## 0.11.0 — Flexible specialization (Upgrade 3.2)
 
 - Optional natural 1/20 attack and confirmation overrides, sharing exact analytic/sampled rules.

@@ -1,5 +1,16 @@
 # Mystaria Combat Lab
 
+## Foundational progression — Upgrade 3.3 / 0.12.0
+
+Independent base derived stats, low starts and explicit racial rebasing, current-level
+training benefit curves, front-loaded runtime weapon curves, optional introductory
+monster factors, identity-first generator version 2 and attribute-economy diagnostics
+are opt-in on schema 3 / `training-1`. Historical arithmetic and generation remain.
+See [configuration and deployment](docs/FOUNDATIONAL_PROGRESSION.md),
+[five seed-42 examples](examples/training-3.3-generated.json), and
+[validation](docs/FOUNDATIONAL_VALIDATION.md). Requires **foundational-progression-1**.
+Numbers remain experimental; publication does not install the Windows worker.
+
 ## Flexible specialization — Upgrade 3.2 / 0.11.0
 
 Schema 3 / `training-1` adds opt-in natural 1/20 overrides, ordinary-HP training

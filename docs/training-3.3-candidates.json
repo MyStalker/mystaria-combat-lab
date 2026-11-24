@@ -1,0 +1,68 @@
+{
+  "hp": {
+    "10": {
+      "kind": "anchors",
+      "anchors": [
+        {
+          "level": 1,
+          "value": 10
+        },
+        {
+          "level": 10,
+          "value": 40
+        }
+      ]
+    },
+    "25": {
+      "kind": "anchors",
+      "anchors": [
+        {
+          "level": 1,
+          "value": 10
+        },
+        {
+          "level": 25,
+          "value": 40
+        }
+      ]
+    },
+    "50": {
+      "kind": "anchors",
+      "anchors": [
+        {
+          "level": 1,
+          "value": 10
+        },
+        {
+          "level": 50,
+          "value": 40
+        }
+      ]
+    }
+  },
+  "damage": {
+    "slower": {
+      "kind": "linear_capped",
+      "initial": 4,
+      "per_level": 0.5,
+      "maximum": 24
+    },
+    "reference": {
+      "kind": "linear_capped",
+      "initial": 4,
+      "per_level": 1,
+      "maximum": 24
+    },
+    "faster": {
+      "kind": "linear_capped",
+      "initial": 4,
+      "per_level": 2,
+      "maximum": 24
+    }
+  },
+  "base_hp": [
+    50,
+    75,
+    100
+  ]
+}

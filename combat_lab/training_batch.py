@@ -12,6 +12,7 @@ from .hp_d20_v2_batch import source_provenance as physical_source_provenance
 from .training_rules import (RULESET, damage, probabilities, resolve, new_state,
     apply_damage, apply_sleep, technique_probability, flexible)
 from .training_schema import validate, TYPES
+from . import foundation
 
 ROOT=Path(__file__).resolve().parent.parent
 MANIFEST=json.loads((ROOT/'docs/training-1-canon-manifest.json').read_text(encoding='utf-8'))
@@ -232,6 +233,7 @@ def simulate(spec,checkpoint):
     paired=not study and cfg['matchups'][0]['swap_sides']
     enhanced = flexible(cfg['parameters']) or 'build_generation' in cfg or any(
         'temporary_modifiers' in f for m in cfg['matchups'] for f in m['combatants'])
+    enhanced = enhanced or foundation.required(cfg)
     aggregates=[Aggregate(enhanced) for _ in cfg['matchups']]
     completed=0
     last=time.monotonic()
@@ -264,6 +266,10 @@ def simulate(spec,checkpoint):
     if not pulse(True):
         return None
     matchups=[a.result(m,cfg['parameters'],paired,study) for a,m in zip(aggregates,cfg['matchups'])]
+    if foundation.required(cfg):
+        for m,fixture in zip(matchups,cfg['matchups']):
+            if {f.get('encounter_kind') for f in fixture['resolved']}=={'player','monster'}:
+                m['population']='hero_vs_monster' if any(f['hero'] for f in fixture['resolved']) else 'ordinary_vs_monster'
     summaries={}
     for m in matchups:
         for c in m['combatants']:
@@ -299,7 +305,22 @@ def simulate(spec,checkpoint):
             status='Flexible preferences only; Hero/ordinary advantage is intentional; no forced counter hierarchy')
         if 'build_generation' in cfg:
             from .training_generation import generation_diagnostics
+            if cfg['build_generation']['version']==2:
+                from .foundation_generation import generation_diagnostics
             data['build_generation_diagnostics']=generation_diagnostics(cfg['build_generation'],cfg['matchups'],cfg['parameters'])
+    if foundation.required(cfg):
+        data['diagnostic_version']='foundational-progression-1'
+        data['upgrade_manifest']=json.loads((ROOT/'docs/training-3.3-canon-manifest.json').read_text(encoding='utf-8'))
+        data['duplicate_effective_builds']=foundation.duplicate_builds(cfg['matchups'])
+        for m,fixture in zip(matchups,cfg['matchups']):
+            m['contribution_breakdowns']=[dict(attributes=f.get('attribute_contributions',{}),
+                training=f['effects_exact'],equipment_and_damage=damage(f,fixture['resolved'][1-i],cfg['parameters']).get('contributions',{}))
+                for i,f in enumerate(fixture['resolved'])]
+            m['available_damage_routes']=[foundation.available_routes(f,fixture['resolved'][1-i],cfg['parameters'])
+                for i,f in enumerate(fixture['combatants'])]
+        if 'attribute_comparisons' in cfg:
+            from .attribute_diagnostics import summarize
+            data['attribute_economy_diagnostics']=summarize(cfg,matchups)
     return dict(**data,simulation_sha256=sha256(canonical(data).encode()).hexdigest(),
         provenance=dict(engine_version=VERSION,**source_provenance(),
             rules_status='EXPERIMENTAL; prices/effects and numerical balance are not approved canon',

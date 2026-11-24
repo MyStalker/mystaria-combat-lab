@@ -6,6 +6,8 @@ from .hp_d20_schema import TYPES
 from .duel_schema import MAX_ENCOUNTERS, MAX_WORK
 from .engine import MAX_TRIALS
 from .training_rules import ATTRIBUTES, STATISTICS, resolve_fighter, validate_ladder
+from . import foundation, foundation_schema as fs
+from .attribute_diagnostics import COMPARISONS,validate_comparisons
 
 def attributes(low, high, integer=False):
     return obj({k:num(low,high,integer) for k in ATTRIBUTES})
@@ -17,6 +19,7 @@ PROGRESSION = obj(dict(starting_base=attributes(-1000,10000),
     multipliers=attributes(.01,10), hero_bonus=attributes(0,1000), allocated=attributes(0,10000,True),
     extra_earned_sp=num(0,10000,True), budget={'oneOf':[obj(dict(policy=enum('hero'))), NONHERO_BUDGET]},
     source_label=ID))
+PROGRESSION['properties']['racial_rebase']=fs.RACIAL_REBASE
 PURCHASE = obj(dict(name=ID, category=enum('craft','ability','utility','option'), cost=num(0,10000,True)))
 WEAPON = obj(dict(name=ID, construction_label=ID, weight=num(0,100000),
     hands=enum(1,2), handling=enum('ordinary_explicit_fixture'), modes=array(MODE,1,4)))
@@ -32,6 +35,8 @@ FIGHTER = obj(dict(name=ID, build=ID, level=num(1,100,True), hero=BOOL,
     equipment=GEAR, attack=ATTACK, resources=obj(dict(mp=num(0,100000,True),
         medium_required=BOOL,medium_units=num(0,100000,True)))))
 FIGHTER['properties']['temporary_modifiers'] = obj(dict(attack_bonus=num(-1000,1000),evasion=num(-1000,1000)))
+FIGHTER['properties'].update(encounter_kind=enum('player','npc','monster'),monster_modifiers=fs.MONSTER_MODIFIERS,
+    tp_budget_limit=num(0,100000,True),hp_purchase_history=fs.HP_PURCHASE_HISTORY)
 PRICE_LADDER = obj(dict(
     bands=array(obj(dict(first_rank=num(1,100000,True),last_rank=num(1,100000,True),
                          tp_per_rank=num(1,1000000,True))),1,32),
@@ -43,8 +48,10 @@ PRICE_LADDER = obj(dict(
                  quadratic=num(0,1000000,True)))]}))
 SCHEDULE = obj({k:obj(dict(cost_multiplier=num(.1,100),unit=num(0,100000),
     price_ladder=PRICE_LADDER),['cost_multiplier','unit']) for k in STATISTICS})
-PARAMETERS = obj(dict(label=ID, physical_attribute_coefficient=num(.01,2),
-    magic_attribute_coefficient=num(.01,2), agile_damage_ratio=enum(.5,.6,.75,1.0),
+for schedule in SCHEDULE['properties'].values():
+    schedule['properties']['benefit']=fs.BENEFIT
+PARAMETERS = obj(dict(label=ID, physical_attribute_coefficient=num(0,2),
+    magic_attribute_coefficient=num(0,2), agile_damage_ratio=enum(.5,.6,.75,1.0),
     agile_reduction_scope=enum('attribute_only','whole_output'), training_schedule=SCHEDULE,
     ap_policy=enum('frozen_hp_d20_2_construction'),
     shimmer_overflow_policy=enum('carry_overflow_test'),
@@ -53,13 +60,13 @@ PARAMETERS = obj(dict(label=ID, physical_attribute_coefficient=num(.01,2),
     magic_policy=enum('linear_int_times_mp_candidate'),
     movement_policy=enum('stationary_duel_derived_only')))
 PARAMETERS['properties'].update(
+    base_stats=fs.BASE_STATS,weapon_progression=fs.WEAPON_PROGRESSION,
     attack_roll_policy=enum('legacy','natural_1_20'),
     weapon_rating_multiplier=num(0,10),
     hp_training=obj(dict(cap={'oneOf':[
         obj(dict(kind=enum('uncapped'))),
         obj(dict(kind=enum('percent_untrained'),percent=num(0,10000)))]},
-        benefit={'oneOf':[obj(dict(kind=enum('static'))),
-            obj(dict(kind=enum('linear_level'),per_level=num(0,100000)))]})))
+        benefit=fs.BENEFIT)))
 
 # Compact reusable builders are expanded and then validated as ordinary fixtures.
 BUILD = obj(dict(specializations=array(enum('generalist','accuracy','damage','evasion','health','armor'),1,2),
@@ -68,6 +75,8 @@ BUILD = obj(dict(specializations=array(enum('generalist','accuracy','damage','ev
 GENERATION = obj(dict(version=enum(1),matchups=array(obj(dict(name=ID,
     level=num(1,100,True),population=enum('hero_vs_nonhero','nonhero_vs_nonhero','hero_vs_hero'),
     left=BUILD,right=BUILD,intentional_counter=BOOL,limit=num(1,1000,True))),1,16)))
+from .foundation_generation import generation_schema
+GENERATION=generation_schema(GENERATION,BUILD,FIGHTER,attributes)
 COMMON = dict(name=ID, combatants=array(FIGHTER,2,2),
     intentional_counter=BOOL, asymmetry_label=ID)
 MATCHUPS = {
@@ -80,6 +89,8 @@ CONFIGS = {kind:obj(dict(schema_version=enum(3),ruleset=enum('training-1'),
 GENERATED_CONFIG = obj(dict(schema_version=enum(3),ruleset=enum('training-1'),
     parameters=PARAMETERS,build_generation=GENERATION,trace_trials=num(0,2,True)),
     ['schema_version','ruleset','parameters','build_generation'])
+for config in (*CONFIGS.values(),GENERATED_CONFIG):
+    config['properties']['attribute_comparisons']=COMPARISONS
 CONFIG = {'oneOf':[*CONFIGS.values(),GENERATED_CONFIG]}
 SCHEMAS = {kind:obj(dict(experiment_type=enum(kind),seed=num(0,2**32-1,True),
     trials=num(1,MAX_TRIALS,True),**cfg['properties']),
@@ -109,8 +120,20 @@ def validate(spec):
             raise ValueError('Accuracy/evasion require cost multiplier 1 and +1 per rank')
         if 'price_ladder' in schedule:
             validate_ladder(schedule['price_ladder'])
+        if 'benefit' in schedule:
+            if k in ('accuracy','magical_accuracy','evasion'):
+                raise ValueError('Accuracy/evasion benefits remain exactly +1 per rank')
+            foundation.validate_curve(schedule['benefit'])
+    if 'hp_training' in p:
+        foundation.validate_curve(p['hp_training']['benefit'])
+        if 'benefit' in p['training_schedule']['hp']:
+            raise ValueError('Declare HP benefit only once')
+    if 'weapon_progression' in p:
+        foundation.validate_weapon(p['weapon_progression'])
     if 'build_generation' in cfg:
-        from .training_generation import generate_matchups
+        from .training_generation import generate_matchups as legacy_generate
+        from .foundation_generation import generate_matchups as improved_generate
+        generate_matchups=improved_generate if cfg['build_generation']['version']==2 else legacy_generate
         cfg['matchups'] = generate_matchups(cfg['build_generation'],cfg['parameters'],mode==TYPES[0])
         for m in cfg['matchups']:
             check(m,MATCHUPS[mode],'generated matchup')
@@ -130,10 +153,14 @@ def validate(spec):
         if m['combatants'][0]['name']==m['combatants'][1]['name']:
             raise ValueError('Distinct combatant names required')
         for f in m['combatants']:
+            policy=f['progression'].get('racial_rebase')
+            if policy and len(set(policy['applicable_attributes']))!=len(policy['applicable_attributes']):
+                raise ValueError('Duplicate racial rebase attribute; subtraction must apply once')
             if (f['classification']=='hero') != f['hero'] and f['classification']!='legend':
                 raise ValueError('Hero flag and classification disagree')
             if f['attack']['kind']=='physical' and (f['attack']['mp_cost'] or f['attack']['medium_cost']):
                 raise ValueError('Physical attacks do not spend magical resources')
         m['resolved']=[resolve_fighter(f,p) for f in m['combatants']]
     cfg.setdefault('trace_trials',0)
+    validate_comparisons(cfg)
     return raw,cfg

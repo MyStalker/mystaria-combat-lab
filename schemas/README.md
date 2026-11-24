@@ -1,3 +1,8 @@
+Current Upgrade 3.3 / 0.12.0 adds foundational progression; see
+[complete configuration](../docs/FOUNDATIONAL_PROGRESSION.md). Requires
+`foundational-progression-1` for its new optional fields. The older interfaces below
+remain supported for reproducibility.
+
 Upgrade 3.2 / 0.11.0 extends the schema-3 `training-1` exports below with optional
 `attack_roll_policy`, `hp_training`, `weapon_rating_multiplier`, fighter
 `temporary_modifiers`, and `build_generation` as an alternative to explicit matchups.
@@ -55,3 +60,10 @@ on Windows for an isolated protected-worker test of both caster experiment types
 study and duel experiment names now accept this strictly separate configuration;
 the connected worker must advertise training-1. All policies, progression,
 equipment, SP purchases and TP ranks are explicit. See `docs/TRAINING_ECONOMY.md`.
+# Upgrade 3.3
+
+Schema 3 / training-1 adds optional foundational progression fields and build
+generation version 2. The executable schema and both exports are synchronized by
+`python scripts/export_training_schema.py`; see `docs/FOUNDATIONAL_PROGRESSION.md`.
+Worker capability `foundational-progression-1` is required. Version 1 and frozen
+HP schemas remain supported; no numerical candidate is promoted to operative canon.

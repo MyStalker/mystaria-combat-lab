@@ -1,5 +1,20 @@
 # Mystaria Combat Lab development
 
+## Foundational progression Upgrade 3.3 isolation
+
+Read docs/FOUNDATIONAL_PROGRESSION.md before changing optional foundational
+features. Keep generator version 1 and all historical input/output digests frozen.
+Version 2 prioritizes actual requested identities and allows unspent TP. Racial
+tables require source/increase metadata and explicit provisional Skill; never
+infer SPD conversion. Runtime weapon curves never rewrite stored ratings or AP.
+Monster preparation factors require explicit monsters and apply once, separately
+from player progression. Benefits are current-level, prices remain independent.
+No candidate is final canon. Synchronize executable/exported schemas, five examples,
+tests and docs. Run full Windows tests, example --smoke, validate_hp_d20.py and
+verify_training_exports.py; preserve the existing guarded deployment procedure.
+The Upgrade 3.3 mission authorizes reviewed publication/merge and local deployment,
+subject to protections. Connected live verification is distinct from disposable tests.
+
 ## Training economy Upgrade 3 isolation
 
 Read docs/TRAINING_ECONOMY.md before changing training-1 (schema 3). Preserve

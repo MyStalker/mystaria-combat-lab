@@ -2,6 +2,7 @@
 from decimal import Decimal, ROUND_CEILING
 from .hp_d20_v2_rules import (decimal as D, floor, qualified, fixed_ap,
     resolve as legacy_resolve, probabilities as legacy_probabilities)
+from . import foundation
 
 RULESET = 'training-1'
 ATTRIBUTES = ('str', 'dex', 'end', 'int', 'skill')
@@ -11,7 +12,7 @@ STATISTICS = ('accuracy', 'magical_accuracy', 'evasion', 'hp', 'physical_damage'
 
 
 def flexible(parameters):
-    return any(k in parameters for k in ('attack_roll_policy', 'hp_training', 'weapon_rating_multiplier'))
+    return foundation.active(parameters) or any(k in parameters for k in ('attack_roll_policy', 'hp_training', 'weapon_rating_multiplier'))
 
 
 def resolve(roll, attack, evasion, confirmation=None, parameters=None):
@@ -43,16 +44,29 @@ def probabilities(attack, evasion, parameters=None):
 def hp_benefit(fighter, parameters, end, ranks):
     """Ordinary-HP cap only; every paid rank must improve rounded ordinary HP."""
     policy = parameters['hp_training']
-    unit = D(parameters['training_schedule']['hp']['unit'])
-    if policy['benefit']['kind'] == 'linear_level':
-        unit += D(policy['benefit']['per_level'])*(fighter['level']-1)
-    base = D(50)+4*D(end)
+    unit = foundation.training_unit('hp',fighter['level'],parameters)
+    base = foundation.untrained_hp(end,parameters)
     untrained = max(1, floor(base))
     cap = policy['cap']
     maximum = (floor(D(untrained)*D(cap['percent'])/100)
                if cap['kind'] == 'percent_untrained' else None)
     nominal = unit*ranks
     applied = min(nominal,D(maximum)) if maximum is not None else nominal
+    history=fighter.get('hp_purchase_history')
+    if history is not None:
+        if len(history)!=ranks or any(x['level']>fighter['level'] for x in history) or [x['level'] for x in history]!=sorted(x['level'] for x in history):
+            raise ValueError('HP purchase history must give each rank in chronological order through current level')
+        for rank,receipt in enumerate(history,1):
+            old_unit=foundation.training_unit('hp',receipt['level'],parameters)
+            old_hp=receipt['untrained_ordinary_hp']
+            if old_hp>untrained:
+                raise ValueError('Historical untrained HP cannot exceed current untrained HP in this monotone progression fixture')
+            old_cap=floor(D(old_hp)*D(cap['percent'])/100) if maximum is not None else None
+            def old_gain(count):
+                value=count*old_unit
+                return floor(min(value,D(old_cap)) if old_cap is not None else value)
+            if old_gain(rank)<=old_gain(rank-1):
+                raise ValueError('Historical HP rank had no benefit when purchased')
     # Rounding is exactly the existing final HP floor; cap is an integer HP allowance.
     hp = max(1, floor(base+applied))
     per_rank = []
@@ -61,13 +75,13 @@ def hp_benefit(fighter, parameters, end, ranks):
         amount = min(unit*rank,D(maximum)) if maximum is not None else unit*rank
         current = max(1,floor(base+amount))
         gain = current-previous
-        if gain <= 0:
+        if gain <= 0 and not (history is not None and history[rank-1]['level']<fighter['level']):
             raise ValueError(f'HP rank {rank} provides no ordinary HP benefit; do not spend TP on it')
         per_rank.append(gain)
         previous = current
     previous_nominal = unit*max(0,ranks-1)
     partial = bool(ranks and maximum is not None and previous_nominal < maximum < nominal)
-    return applied, dict(untrained_ordinary_hp=untrained, cap_hp=maximum,
+    diagnostic=dict(untrained_ordinary_hp=untrained, cap_hp=maximum,
         cap_excludes_shimmer=True, benefit_per_rank=float(unit),
         nominal_purchased_hp=float(nominal), effective_purchased_hp=hp-untrained,
         effective_hp_per_rank=per_rank, partially_effective_rank=ranks if partial else None,
@@ -75,6 +89,10 @@ def hp_benefit(fighter, parameters, end, ranks):
         partial_rank_effective_hp=per_rank[-1] if partial else None,
         cap_reached=maximum is not None and nominal >= maximum,
         warnings=['Final HP rank is partially effective; full rank TP price applies'] if partial else [])
+    if history is not None:
+        diagnostic['retained_earlier_ranks_without_current_benefit']=[i+1 for i,gain in enumerate(per_rank) if gain==0]
+        diagnostic['purchase_history_scope']='Explicit historical untrained-HP receipts; current benefits apply to all ranks; no refund or repurchase required'
+    return applied,diagnostic
 
 
 def rank_cost(rank, ladder=None):
@@ -152,7 +170,8 @@ def progression(fighter):
         raise ValueError('Illegal allocated attribute budget')
     if not fighter['hero'] and any(p['hero_bonus'].values()):
         raise ValueError('Non-Hero cannot silently receive Hero-specific bonuses')
-    attrs = {k: max(D(1), (D(p['starting_base'][k]) + D(allocated[k]) +
+    starting = foundation.rebased_start(p)
+    attrs = {k: max(D(1), (starting[k] + D(allocated[k]) +
                  D(budget['milestone_all']) + D(p['hero_bonus'][k])) * D(p['multipliers'][k])) for k in ATTRIBUTES}
     earned_sp = budget['base_sp'] + allocated['skill']*budget['skill_sp'] + p['extra_earned_sp']
     earned_tp = budget['base_tp'] + allocated['skill']*budget['skill_tp'] + p['extra_earned_sp']
@@ -170,18 +189,24 @@ def resolve_fighter(fighter, parameters):
     ranks = fighter['training']
     costs = {k:training_cost(ranks[k], parameters['training_schedule'][k]) for k in STATISTICS}
     spent = sum(costs.values())
-    if spent > ledger['total_tp']:
+    available = fighter.get('tp_budget_limit',ledger['total_tp'])
+    if available > ledger['total_tp']:
+        raise ValueError('Available TP cannot exceed naturally earned TP')
+    if spent > available:
         raise ValueError('Illegal TP allocation: spending exceeds earned TP')
-    exact_effects = {k:D(ranks[k])*D(parameters['training_schedule'][k]['unit']) for k in STATISTICS}
+    exact_effects = {k:D(ranks[k])*foundation.training_unit(k,fighter['level'],parameters) for k in STATISTICS}
     hp_diagnostic = None
     if 'hp_training' in parameters:
         exact_effects['hp'], hp_diagnostic = hp_benefit(fighter,parameters,a['end'],ranks['hp'])
     effects = {k:float(v) for k,v in exact_effects.items()}
     ledger.update(tp_spent=spent, tp_unspent=ledger['total_tp']-spent, tp_costs=costs,
                   purchased_ranks=dict(ranks), training_effects=effects)
+    if 'tp_budget_limit' in fighter:
+        ledger.update(available_tp=available,tp_unspent=available-spent,
+            earned_tp_withheld=ledger['total_tp']-available)
     if hp_diagnostic is not None:
         ledger['hp_training'] = hp_diagnostic
-    if flexible(parameters) or 'temporary_modifiers' in fighter:
+    if flexible(parameters) or 'temporary_modifiers' in fighter or foundation.fixture_active(fighter):
         ledger['tp_investment_shares'] = {k:v/spent if spent else 0 for k,v in costs.items()}
     gear = fighter['equipment']
     selected = next((m for m in gear['weapon']['modes'] if m['name'] == gear['attack_mode']), None)
@@ -194,7 +219,9 @@ def resolve_fighter(fighter, parameters):
     if any(D(a[k]) < D(v) for k,v in gear['armor']['requirements'].items()):
         raise ValueError('Illegal armor requirements')
     weight = floor(sum((D(x['weight']) for x in [gear['weapon'], gear['armor'], *gear['other_items']]), D(0)))
-    capacity = floor(D(a['str'])+D(a['end']))
+    base_stats = foundation.base_stats(parameters)
+    capacity = floor(D(base_stats['carrying_capacity'])+D(a['str'])*D(base_stats['capacity_per_str'])+
+        D(a['end'])*D(base_stats['capacity_per_end']))
     if weight > capacity:
         raise ValueError('Equipped Weight exceeds shared STR+END capacity')
     attack = fighter['attack']
@@ -208,7 +235,14 @@ def resolve_fighter(fighter, parameters):
     attr_accuracy = floor((D(a['str'])+D(a['dex']))/20)
     magical_accuracy = floor((D(a['int'])+D(a['dex']))/20)
     evasion = floor((D(a['dex'])+D(a['end']))/20)
-    hp = max(1, floor(D(50)+4*D(a['end'])+exact_effects['hp']))
+    if 'base_stats' in parameters:
+        attr_accuracy = foundation.derived_accuracy('physical_accuracy',a,parameters)
+        magical_accuracy = foundation.derived_accuracy('magical_accuracy',a,parameters)
+        evasion = foundation.derived_accuracy('evasion',a,parameters)
+    hp = max(1, floor(foundation.untrained_hp(a['end'],parameters)+exact_effects['hp']))
+    before_monster_hp = hp
+    monster_hp, monster_damage = foundation.monster_factors(fighter)
+    hp = max(1,floor(D(hp)*monster_hp))
     # Technique is explicitly a proficiency candidate, not the old raw-attribute score.
     technique = floor((D(a['str'])+D(a['dex']))/20)+effects['technique']
     athletics = floor(D(a['dex'])/20)+effects['movement']
@@ -232,6 +266,25 @@ def resolve_fighter(fighter, parameters):
         result['temporary_modifiers'] = modifiers
         result['attack_bonus'] += modifiers['attack_bonus']
         result['evasion'] += modifiers['evasion']
+    if foundation.active(parameters) or foundation.fixture_active(fighter):
+        result.update(encounter_kind=fighter.get('encounter_kind','player' if fighter['hero'] else 'npc'),
+            monster_damage_multiplier=str(monster_damage),
+            monster_adjustments=dict(hp_multiplier=str(monster_hp),damage_multiplier=str(monster_damage),
+                ordinary_hp_before_multiplier=before_monster_hp,
+                hp_stage='Once after ordinary HP final floor, before reserve creation',
+                damage_stage='Once after raw damage floor, before armor and critical doubling'),
+            attribute_contributions=dict(
+                hp_from_end=str(D(base_stats['hp_per_end'])*a['end']),base_hp=base_stats['ordinary_hp'],
+                physical_accuracy_before_training=attr_accuracy,magical_accuracy_before_training=magical_accuracy,
+                evasion_before_training=evasion,base_capacity=base_stats['carrying_capacity'],
+                capacity_from_str=str(D(base_stats['capacity_per_str'])*a['str']),
+                capacity_from_end=str(D(base_stats['capacity_per_end'])*a['end'])),
+            training_benefits_per_rank={k:str(foundation.training_unit(k,fighter['level'],parameters)) for k in STATISTICS})
+        if 'racial_rebase' in fighter['progression']:
+            ledger['racial_rebase']=dict(policy=dict(fighter['progression']['racial_rebase']),
+                original_starting_base=dict(fighter['progression']['starting_base']),
+                rebased_starting_base={k:str(v) for k,v in foundation.rebased_start(fighter['progression']).items()},
+                order='Subtract once from marked starting bases; add allocation/milestones/Hero bonuses; multiply; minimum effective 1')
     return result
 
 
@@ -253,9 +306,10 @@ def damage(attacker, defender, parameters, critical=False):
     spell = attacker['attack']['kind'] != 'physical'
     attrs=attacker['attributes_exact']
     effects=attacker['effects_exact']
+    base=foundation.base_stats(parameters)
     if spell:
         raw = max(0, floor((D(attrs['int'])*D(parameters['magic_attribute_coefficient'])+
-            D(attacker['attack']['rating'])+D(effects['magical_damage']))*D(attacker['attack']['mp_cost'])))
+            D(attacker['attack']['rating'])+D(effects['magical_damage'])+D(base['magical_damage']))*D(attacker['attack']['mp_cost'])))
         armor, ap = defender['magic_resistance'], 0
     else:
         value, agile = governing(attacker['mode'], attrs)
@@ -263,15 +317,32 @@ def damage(attacker, defender, parameters, critical=False):
         ratio = D(parameters['agile_damage_ratio']) if agile else D(1)
         if parameters['agile_reduction_scope'] == 'attribute_only':
             attr *= ratio
-        raw_value = attr+D(attacker['mode']['weapon_rating'])*D(parameters.get('weapon_rating_multiplier',1))+D(effects['physical_damage'])
+        weapon = foundation.weapon_contribution(attacker,parameters)
+        raw_value = attr+weapon+D(effects['physical_damage'])+D(base['physical_damage'])
         if parameters['agile_reduction_scope'] == 'whole_output':
             raw_value *= ratio
         raw = max(0, floor(raw_value))
         armor, ap = defender['armor'], attacker['fixed_ap']
+    pre_monster_raw=raw
+    raw=max(0,floor(D(raw)*D(attacker.get('monster_damage_multiplier',1))))
     net = max(0, floor(D(raw)-max(D(0), D(armor)-D(ap))))
     if attacker['attack']['kind'] == 'sleep_status':
         net = 0
-    return dict(raw=raw, ap=ap, armor=armor, normal=net, delivered=net*(2 if critical else 1))
+    result=dict(raw=raw, ap=ap, armor=armor, normal=net, delivered=net*(2 if critical else 1))
+    if foundation.active(parameters) or 'monster_adjustments' in attacker:
+        if spell:
+            contributions=dict(base=str(D(base['magical_damage'])),
+                attribute=str(D(attrs['int'])*D(parameters['magic_attribute_coefficient'])),
+                equipment=str(D(attacker['attack']['rating'])),training=effects['magical_damage'],
+                mp_multiplier=attacker['attack']['mp_cost'])
+        else:
+            contributions=dict(base=str(D(base['physical_damage'])),attribute=str(attr),equipment=str(weapon),
+                stored_weapon_rating=attacker['mode']['weapon_rating'],training=effects['physical_damage'],
+                agile_ratio=str(ratio),agile_scope=parameters['agile_reduction_scope'])
+        result['contributions']=dict(**contributions,raw_before_monster=pre_monster_raw,
+            monster_multiplier=attacker.get('monster_damage_multiplier','1'),
+            effective_armor=str(max(D(0),D(armor)-D(ap))),critical_multiplier=2 if critical else 1)
+    return result
 
 
 def new_state(fighter):
