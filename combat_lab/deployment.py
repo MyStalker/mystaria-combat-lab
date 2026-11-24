@@ -30,24 +30,28 @@ def deploy(actions):
 
 
 class LocalInstallation:
-    def __init__(self,install,expected,python,git,data=None):
-        self.install=Path(install).resolve();self.expected=expected;self.python=python;self.git=git
+    def __init__(self,install,expected,python,git,data=None,stage_root=None):
+        self.install_path=Path(install).resolve();self.expected=expected;self.python=python;self.git=git
         self.data=Path(data) if data else Path(os.environ['LOCALAPPDATA'])/'MystariaCombatLab/v1'
-        self.stage=None;self.previous=None;self.previous_branch=None;self.changed=False;self.log_path=None
+        self.stage_root=Path(stage_root).resolve() if stage_root else Path(tempfile.gettempdir()).resolve()
+        self.stage=None;self.previous=None;self.previous_branch=None;self.changed=False;self.started=False;self.log_path=None
         if len(expected)!=40 or any(c not in '0123456789abcdef' for c in expected):raise ValueError('Exact reviewed commit required')
-        if not (self.install/'combat_lab/launcher.py').is_file():raise ValueError('Existing Lab installation required')
+        if not (self.install_path/'combat_lab/launcher.py').is_file():raise ValueError('Existing Lab installation required')
 
     def log(self,message):
         if self.log_path:
             with self.log_path.open('a',encoding='utf-8') as stream:stream.write(message+'\n')
 
     def run(self,args,cwd=None,capture=False,check=True):
-        result=subprocess.run(args,cwd=cwd or self.install,text=True,capture_output=capture,
+        result=subprocess.run(args,cwd=cwd or self.install_path,text=True,capture_output=True,encoding='utf-8',errors='replace',
             creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
-        if check and result.returncode:raise RuntimeError(f'Authorized deployment command failed: {Path(args[0]).name}; '+((result.stderr or '').strip()[:700] if capture else 'see command output'))
+        if not capture:
+            if result.stdout:print(result.stdout,end='',flush=True)
+            if result.stderr:print(result.stderr,end='',file=sys.stderr,flush=True)
+        if check and result.returncode:raise RuntimeError(f'Authorized deployment command failed: {Path(args[0]).name}; '+(result.stderr or result.stdout or 'see command output').strip()[:700])
         return result.stdout.strip() if capture else result
 
-    def git_run(self,*args,**kwargs):return self.run([self.git,'-C',str(self.install),*args],**kwargs)
+    def git_run(self,*args,**kwargs):return self.run([self.git,'-C',str(self.install_path),*args],**kwargs)
     def python_run(self,*args,cwd=None):return self.run([self.python,*args],cwd=cwd)
 
     def assert_idle(self):
@@ -61,7 +65,7 @@ class LocalInstallation:
         if self.git_run('status','--porcelain','--untracked-files=normal',capture=True):raise ValueError('Reconcile local source edits; no automatic stash/reset')
         self.assert_idle()
         self.previous=self.git_run('rev-parse','HEAD',capture=True)
-        branch=self.run([self.git,'-C',str(self.install),'symbolic-ref','--quiet','--short','HEAD'],capture=True,check=False)
+        branch=self.run([self.git,'-C',str(self.install_path),'symbolic-ref','--quiet','--short','HEAD'],capture=True,check=False)
         self.previous_branch=branch or None
         self.previous_version=self.run([self.python,'-c','from combat_lab import VERSION;print(VERSION)'],capture=True)
 
@@ -72,7 +76,8 @@ class LocalInstallation:
         self.git_run('fetch','origin','main')
         if self.git_run('rev-parse','origin/main',capture=True)!=self.expected:raise ValueError('Main moved; review current release before deploying')
         self.git_run('merge-base','--is-ancestor',self.previous,self.expected)
-        self.stage=Path(tempfile.mkdtemp(prefix='mystaria-stage-')).resolve()/'release'
+        self.stage_root.mkdir(parents=True,exist_ok=True)
+        self.stage=Path(tempfile.mkdtemp(prefix='mystaria-stage-',dir=self.stage_root)).resolve()/'release'
         self.git_run('worktree','add','--detach',str(self.stage),self.expected)
         for args in (['-m','unittest','discover','-s','tests','-q'],['scripts/validate_examples.py','--smoke'],
             ['scripts/validate_hp_d20.py'],['scripts/verify_training_exports.py'],['scripts/validate_specialty_weapons.py'],['scripts/validate_research.py']):
@@ -83,11 +88,14 @@ class LocalInstallation:
     def stop(self):
         self.python_run('-m','combat_lab.launcher','stop','--console','--confirm-stop');self.log('Previous services stopped')
     def install(self):
+        self.changed=True
         self.git_run('switch','-c','deployment/research-4-'+time.strftime('%Y%m%d-%H%M%S'),self.expected)
-        self.changed=True;self.log('Source switched to reviewed release')
-    def start(self):self.python_run('-m','combat_lab.launcher','start','--console')
+        self.log('Source switched to reviewed release')
+    def start(self):
+        self.started=True
+        self.python_run('-m','combat_lab.launcher','start','--console')
     def stop_failed_release(self):
-        if self.changed:self.python_run('-m','combat_lab.launcher','stop','--console','--confirm-stop')
+        if self.started:self.python_run('-m','combat_lab.launcher','stop','--console','--confirm-stop')
     def restore(self):
         if self.changed:
             if self.previous_branch:self.git_run('switch',self.previous_branch)
@@ -116,7 +124,7 @@ class LocalInstallation:
     def cleanup(self):
         # Git removes only this dedicated worktree; no recursive shell delete/move.
         if self.stage and self.stage.exists():
-            root=Path(tempfile.gettempdir()).resolve()
+            root=self.stage_root
             if self.stage.is_relative_to(root) and self.stage.parent.name.startswith('mystaria-stage-'):
                 self.git_run('worktree','remove',str(self.stage))
 

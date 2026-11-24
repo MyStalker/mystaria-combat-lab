@@ -3,7 +3,7 @@
 Validated on Windows on November 24, 2026. This records development verification,
 not successful installation on the connected PC.
 
-- Full suite: 379 tests passed, including 20 research contracts. An additional
+- Full suite: 382 tests passed, including 20 research contracts and three actual deployment-class/Git integration cases. An additional
   cross-check caught and fixed duplicate milestone application in the new builder;
   the acceptance study was discarded and rerun after that correction.
 - Original frozen HP/wound/magic/spatial engines and generators remain unchanged.
@@ -55,3 +55,19 @@ then connected capabilities, a research tournament/Deflection and repeated diges
 verification through ordinary ChatGPT. Remote pairing is supported by current
 official documentation but must be completed/tested on the actual user devices.
 Until those actions succeed, Definition of Done is partially blocked, not complete.
+
+## Deployment helper repair after the first owner-account attempt
+
+The first actual command reported `'WindowsPath' object is not callable`. The
+installation directory field shadowed the `install()` method. Renamed it to
+`install_path`, separated source-change and service-start recovery state, and
+made subprocess output/errors visible in the invoking terminal. The unchanged
+0.13.1 live worker/history were directly confirmed healthy after that failure.
+
+Three additional tests instantiate the real LocalInstallation class and execute
+its actual preflight, staged Git worktree, source switch, restoration and cleanup
+against a disposable local bare repository. They verify successful installation,
+rollback after failed new-release health, and preservation of the running previous
+release after failed staged validation. Service/expensive-validation calls use
+explicit stand-ins; these tests do not claim live deployment. This covers the
+concrete method/path collision that the earlier abstract transaction tests missed.

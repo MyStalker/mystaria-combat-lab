@@ -1,3 +1,10 @@
+## 4.0.0 deployment helper repair (2026-11-24)
+
+- Fix installation-directory field shadowing install().
+- Separate attempted source replacement from started services during recovery.
+- Surface subprocess output and precise errors in the owner-account terminal.
+- Test the actual deployment class with real disposable Git staging and rollback.
+
 # 4.0.0 — Programmable research engine (2026-11-24)
 
 - Versioned safe JSON expressions, dependency checks/traces and bounded event effects.
