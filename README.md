@@ -1,5 +1,12 @@
 # Mystaria Combat Lab
 
+## MCP discovery repair — 0.13.1
+
+A small stable transport schema replaces deeply expanded discovery unions; strict
+versioned input validation still runs before queueing. Status reports adapter schema
+fingerprints separately from the worker. See [MCP discovery](docs/MCP_DISCOVERY.md)
+for regular-ChatGPT import checks, actual stdio inspection and remaining verification.
+
 ## Specialty weapons — Upgrade 3.4 / 0.13.0
 
 Explicit conventional/Hulking/Precision policies, independent attribute/weapon/TP damage,

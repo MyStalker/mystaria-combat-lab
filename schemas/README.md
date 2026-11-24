@@ -1,3 +1,7 @@
+As of 0.13.1, submit_experiment.schema.json is the compact MCP transport envelope.
+Full strict validation stays in versioned engine schemas and runs before queueing.
+See [discovery boundaries](../docs/MCP_DISCOVERY.md).
+
 Upgrade 3.4 adds optional specialty equipment/mode policies, damage_identity,
 and build_generation version 3 to the existing strict training schema. See
 [Specialty weapons](../docs/SPECIALTY_WEAPONS.md). Frozen HP schemas are unchanged.

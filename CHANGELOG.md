@@ -1,3 +1,11 @@
+# 0.13.1 — MCP discovery envelope and adapter diagnostics
+
+Reduce discovery schema expansion, preserve strict versioned backend validation,
+and expose responding-adapter fingerprints separately from worker runtime. Add
+actual stdio inspection and pre-queue rejection coverage. No combat, economy or
+frozen-result changes. Regular-chat verification remains a separate requirement.
+See [MCP discovery](docs/MCP_DISCOVERY.md).
+
 # 0.13.0 — Upgrade 3.4 (November 23, 2026)
 
 Specialty identity policies, independent requirements/scaling/fixed-AP receipts,

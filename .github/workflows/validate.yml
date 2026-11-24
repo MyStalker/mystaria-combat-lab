@@ -33,3 +33,7 @@ jobs:
       - name: Specialty weapon examples and historical replay
         if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
         run: python scripts/validate_specialty_weapons.py
+
+      - name: Inspect actual stdio MCP discovery
+        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
+        run: python scripts/inspect_mcp_discovery.py
