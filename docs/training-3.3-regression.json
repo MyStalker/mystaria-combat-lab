@@ -1,0 +1,37 @@
+{
+  "engine_version": "0.12.0",
+  "worker_capability": "foundational-progression-1",
+  "source_sha256": "24fde0f65dafa248a32976d969d30eefcb7823674ee016b426f52f75c3a8812a",
+  "examples": {
+    "attack": {
+      "simulation_sha256": "9d5d892b910f3c8b03f75529809400bdbdd3aa3d8d14dbf5240aee7821785fba",
+      "seed": 42,
+      "trials": 20,
+      "matchups": 1
+    },
+    "duel": {
+      "simulation_sha256": "72f8147e37bacad6c7c02ec8b57364ca91bbbbfe97e4f84281c42cc094f41631",
+      "seed": 42,
+      "trials": 20,
+      "matchups": 1
+    },
+    "generated": {
+      "simulation_sha256": "76ebd0b191bdbe36f29d4a08080ccbf6fdd2a091e9a4fc0f8ceb8793dfb2411e",
+      "seed": 42,
+      "trials": 20,
+      "matchups": 3
+    },
+    "races": {
+      "simulation_sha256": "9d50868b3bbb5b0cafabe3b927646b46636928e628865e689da24aa8e46c630f",
+      "seed": 42,
+      "trials": 20,
+      "matchups": 13
+    },
+    "attributes": {
+      "simulation_sha256": "0fd9fcf7db2e89ea87cc1d1dbb40cfa5be3401b9a00b72281c766acfd66deb0c",
+      "seed": 42,
+      "trials": 20,
+      "matchups": 16
+    }
+  }
+}

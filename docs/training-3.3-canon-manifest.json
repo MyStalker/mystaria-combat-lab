@@ -1,0 +1,17 @@
+{
+  "status": "Approved experimental directions; numeric candidates not operative canon",
+  "upgrade": "3.3",
+  "codex_approval_commit": "f6ed9c8f37d7919a412832a850091287736eabb0",
+  "engine_base_commit": "b8fcd83c3db10131cea994761761d90e8533c193",
+  "codex_commit": "6b2034f701f9ff3bbddf7b0410f42b4a56e2510a",
+  "codex_blobs": {
+    "00_Mystaria_Canon_Index.md": "3ae727e22dea0561547bd7aab0946a9fe3b7a497",
+    "01_World_and_Shimmer.md": "c4d5c684e9d238300079302b6b8dc5b56a48e977",
+    "02_Races.md": "6cd1413b40be78952408120aad58e7e88db9e770",
+    "07_Centaurs_and_Smithcraft.md": "6d3240a79cdfe9d6bb9aa0bea5d2a32b0f70f5b2",
+    "09_Equipment_and_Economy.md": "c2f88cb8ee90f69e334b3ae7ee5762892944050f",
+    "10_Canon_Changelog.md": "d50036e2fc318bec5fa873dd3b8c138195ca0f41",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "88535f995750e3fe33c2319c7ec8c48da031f2a8",
+    "AGENTS.md": "d04aaca5ab331402bb85f9b422fcd9dea56bdf31"
+  }
+}

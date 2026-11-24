@@ -1,0 +1,294 @@
+[
+  {
+    "race": "Moontouched",
+    "current_authoritative_including_increase": {
+      "str": 11,
+      "dex": 17,
+      "end": 12,
+      "int": 15,
+      "spd": 20
+    },
+    "physical_int_multipliers": {},
+    "spd_multiplier": 1.25,
+    "experimental_rebased_base": {
+      "str": 1,
+      "dex": 7,
+      "end": 2,
+      "int": 5,
+      "spd": 10
+    },
+    "skill": "UNRESOLVED: caller must explicitly supply provisional base and multiplier"
+  },
+  {
+    "race": "Bloomkin",
+    "current_authoritative_including_increase": {
+      "str": 12,
+      "dex": 18,
+      "end": 11,
+      "int": 20,
+      "spd": 16
+    },
+    "physical_int_multipliers": {
+      "str": 0.75,
+      "dex": 1.25
+    },
+    "spd_multiplier": 1,
+    "experimental_rebased_base": {
+      "str": 2,
+      "dex": 8,
+      "end": 1,
+      "int": 10,
+      "spd": 6
+    },
+    "skill": "UNRESOLVED: caller must explicitly supply provisional base and multiplier"
+  },
+  {
+    "race": "Thornguard",
+    "current_authoritative_including_increase": {
+      "str": 18,
+      "dex": 14,
+      "end": 20,
+      "int": 13,
+      "spd": 15
+    },
+    "physical_int_multipliers": {
+      "str": 1.25
+    },
+    "spd_multiplier": 1,
+    "experimental_rebased_base": {
+      "str": 8,
+      "dex": 4,
+      "end": 10,
+      "int": 3,
+      "spd": 5
+    },
+    "skill": "UNRESOLVED: caller must explicitly supply provisional base and multiplier"
+  },
+  {
+    "race": "Tidekin",
+    "current_authoritative_including_increase": {
+      "str": 15,
+      "dex": 19,
+      "end": 16,
+      "int": 15,
+      "spd": 18
+    },
+    "physical_int_multipliers": {
+      "dex": 1.25
+    },
+    "spd_multiplier": 1,
+    "experimental_rebased_base": {
+      "str": 5,
+      "dex": 9,
+      "end": 6,
+      "int": 5,
+      "spd": 8
+    },
+    "skill": "UNRESOLVED: caller must explicitly supply provisional base and multiplier"
+  },
+  {
+    "race": "Duskpaws",
+    "current_authoritative_including_increase": {
+      "str": 13,
+      "dex": 20,
+      "end": 14,
+      "int": 17,
+      "spd": 17
+    },
+    "physical_int_multipliers": {
+      "int": 1.25
+    },
+    "spd_multiplier": 1,
+    "experimental_rebased_base": {
+      "str": 3,
+      "dex": 10,
+      "end": 4,
+      "int": 7,
+      "spd": 7
+    },
+    "skill": "UNRESOLVED: caller must explicitly supply provisional base and multiplier"
+  },
+  {
+    "race": "Naga",
+    "current_authoritative_including_increase": {
+      "str": 17,
+      "dex": 16,
+      "end": 18,
+      "int": 17,
+      "spd": 16
+    },
+    "physical_int_multipliers": {
+      "end": 1.25
+    },
+    "spd_multiplier": 1,
+    "experimental_rebased_base": {
+      "str": 7,
+      "dex": 6,
+      "end": 8,
+      "int": 7,
+      "spd": 6
+    },
+    "skill": "UNRESOLVED: caller must explicitly supply provisional base and multiplier"
+  },
+  {
+    "race": "Vren",
+    "current_authoritative_including_increase": {
+      "str": 18,
+      "dex": 18,
+      "end": 18,
+      "int": 15,
+      "spd": 19
+    },
+    "physical_int_multipliers": {
+      "str": 1.25
+    },
+    "spd_multiplier": 1.25,
+    "experimental_rebased_base": {
+      "str": 8,
+      "dex": 8,
+      "end": 8,
+      "int": 5,
+      "spd": 9
+    },
+    "skill": "UNRESOLVED: caller must explicitly supply provisional base and multiplier"
+  },
+  {
+    "race": "Corvyn",
+    "current_authoritative_including_increase": {
+      "str": 13,
+      "dex": 16,
+      "end": 13,
+      "int": 18,
+      "spd": 17
+    },
+    "physical_int_multipliers": {
+      "str": 0.75,
+      "int": 1.25
+    },
+    "spd_multiplier": 1,
+    "experimental_rebased_base": {
+      "str": 3,
+      "dex": 6,
+      "end": 3,
+      "int": 8,
+      "spd": 7
+    },
+    "skill": "UNRESOLVED: caller must explicitly supply provisional base and multiplier"
+  },
+  {
+    "race": "Drider",
+    "current_authoritative_including_increase": {
+      "str": 18,
+      "dex": 18,
+      "end": 16,
+      "int": 15,
+      "spd": 15
+    },
+    "physical_int_multipliers": {
+      "str": 1.1,
+      "dex": 1.1,
+      "end": 1.1,
+      "int": 1.1
+    },
+    "spd_multiplier": 1.1,
+    "experimental_rebased_base": {
+      "str": 8,
+      "dex": 8,
+      "end": 6,
+      "int": 5,
+      "spd": 5
+    },
+    "skill": "UNRESOLVED: caller must explicitly supply provisional base and multiplier"
+  },
+  {
+    "race": "Untouched Serpentari",
+    "current_authoritative_including_increase": {
+      "str": 17,
+      "dex": 16,
+      "end": 17,
+      "int": 19,
+      "spd": 16
+    },
+    "physical_int_multipliers": {
+      "int": 1.25
+    },
+    "spd_multiplier": 1,
+    "experimental_rebased_base": {
+      "str": 7,
+      "dex": 6,
+      "end": 7,
+      "int": 9,
+      "spd": 6
+    },
+    "skill": "UNRESOLVED: caller must explicitly supply provisional base and multiplier"
+  },
+  {
+    "race": "Kobold",
+    "current_authoritative_including_increase": {
+      "str": 12,
+      "dex": 18,
+      "end": 13,
+      "int": 20,
+      "spd": 17
+    },
+    "physical_int_multipliers": {
+      "str": 0.75,
+      "dex": 1.25,
+      "int": 1.25
+    },
+    "spd_multiplier": 1,
+    "experimental_rebased_base": {
+      "str": 2,
+      "dex": 8,
+      "end": 3,
+      "int": 10,
+      "spd": 7
+    },
+    "skill": "UNRESOLVED: caller must explicitly supply provisional base and multiplier"
+  },
+  {
+    "race": "Kharak",
+    "current_authoritative_including_increase": {
+      "str": 22,
+      "dex": 15,
+      "end": 20,
+      "int": 17,
+      "spd": 14
+    },
+    "physical_int_multipliers": {
+      "str": 1.25,
+      "int": 1.25
+    },
+    "spd_multiplier": 1,
+    "experimental_rebased_base": {
+      "str": 12,
+      "dex": 5,
+      "end": 10,
+      "int": 7,
+      "spd": 4
+    },
+    "skill": "UNRESOLVED: caller must explicitly supply provisional base and multiplier"
+  },
+  {
+    "race": "Centaur",
+    "current_authoritative_including_increase": {
+      "str": 21,
+      "dex": 13,
+      "end": 18,
+      "int": 16,
+      "spd": 20
+    },
+    "physical_int_multipliers": {
+      "str": 1.25
+    },
+    "spd_multiplier": 1.25,
+    "experimental_rebased_base": {
+      "str": 11,
+      "dex": 3,
+      "end": 8,
+      "int": 6,
+      "spd": 10
+    },
+    "skill": "UNRESOLVED: caller must explicitly supply provisional base and multiplier"
+  }
+]

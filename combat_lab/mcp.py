@@ -123,6 +123,20 @@ TOOLS['submit_experiment']['description'] += (
     'Omitted policies preserve historical reproduction; no final HP cap or scaling is selected.')
 
 
+TOOLS['submit_experiment']['description'] += (
+    ' Upgrade 3.3 / engine 0.12.0 requires foundational-progression-1 for optional base_stats, '
+    'weapon_progression, per-stat benefit curves, racial_rebase, monster_modifiers, hp_purchase_history, '
+    'tp_budget_limit, attribute_comparisons or build_generation version 2. Schema remains 3 / training-1. '
+    'Version 2 requires starting_base (neutral 5 each), tp_budget_policy natural_skill/equal_available, '
+    'and matchups; it buys the primary specialty first and reports identities, leftovers and duplicates. '
+    'Per-build starting attributes, explicit allocation, equipment and manual fighters are supported. '
+    'Benefit kinds static/linear_level/linear_capped/anchors/bands are independent of prices. '
+    'Monster fixtures require encounter_kind monster and optional hp_only/damage_only/combined guidelines/custom factors. '
+    'See docs/FOUNDATIONAL_PROGRESSION.md, schemas/training-v1.schema.json and examples/training-3.3-*.json. '
+    'Examples cover attack, duel, generated builds, all thirteen racial fixtures and attribute marginal diagnostics. '
+    'All coefficients are experimental; frozen engines and version-1 generation preserve historical digests.')
+
+
 def validate(name, args):
     if name == "submit_experiment" and isinstance(args, dict):
         mode = args.get("experiment_type", "attack_comparison_v1")
@@ -140,7 +154,7 @@ def validate(name, args):
                 raise ValueError("configuration must be an HP/d20 object")
             allowed = {"schema_version", "ruleset", "matchups", "trace_trials"}
             if args['configuration'].get('ruleset') == 'training-1':
-                allowed.update(('parameters','build_generation'))
+                allowed.update(('parameters','build_generation','attribute_comparisons'))
             if set(args["configuration"]) - allowed:
                 raise ValueError("Unknown HP/d20 configuration fields; unsupported mechanics are not approximated")
             validate_hp({"experiment_type": mode, "seed": args["seed"], "trials": args["trials"], **args["configuration"]})
@@ -213,13 +227,17 @@ def call(db, name, args):
     }
     capability = db.execute("SELECT version FROM worker_capabilities WHERE id = 1").fetchone()
     output["worker_capability"] = capability["version"] if capability and output["worker_online"] else None
-    if output['worker_online'] and output['worker_capability']=='flexible-specialization-1':
+    if output['worker_online'] and output['worker_capability'] in ('flexible-specialization-1','foundational-progression-1'):
         runtime=db.execute('SELECT engine_version,source_json FROM worker_runtime WHERE id=1').fetchone()
         if runtime:
             output['worker_runtime']=dict(engine_version=runtime['engine_version'],
                 source=json.loads(runtime['source_json']),capabilities=[
                     'natural_1_20','hp_training_caps','hp_training_level_scaling',
                     'independent_training_prices','generated_builds','expanded_diagnostics'])
+            if output['worker_capability']=='foundational-progression-1':
+                output['worker_runtime']['capabilities'].extend(['independent_base_stats','low_starting_attributes',
+                    'racial_rebasing','level_scaled_training','weapon_progression','monster_modifiers',
+                    'identity_first_builds','attribute_economy','duplicate_build_detection'])
     if job["error"]:
         output["error"] = job["error"]
     if name == "experiment_results" and job["result"]:

@@ -58,7 +58,7 @@ try {
     $taskPublished=Invoke-TaskGit rev-parse origin/main
     if ($taskPublished -ne $ExpectedMainCommit) { throw 'Main moved since review. Review the newer release before installing.' }
     $taskVersion=Invoke-TaskGit show 'origin/main:combat_lab/__init__.py'
-    if ($taskVersion -notmatch '0\.11\.0') { throw 'Remote main is not Upgrade 3.2.' }
+    if ($taskVersion -notmatch '0\.12\.0') { throw 'Remote main is not Upgrade 3.3.' }
     $taskPrevious=Invoke-TaskGit rev-parse HEAD
     & $GitPath -C $taskInstallation merge-base --is-ancestor HEAD origin/main
     if ($LASTEXITCODE -ne 0) { throw 'Installed history diverges. No source replaced; reconcile without losing local branches.' }
@@ -82,9 +82,9 @@ with sqlite3.connect(p.as_uri()+'?mode=ro',uri=True) as db:
     runtime=db.execute('SELECT engine_version,source_json FROM worker_runtime WHERE id=1').fetchone()
     beat=db.execute('SELECT heartbeat FROM worker WHERE id=1').fetchone()
 import time
-assert row and row[0]=='flexible-specialization-1','Running worker is not flexible-specialization-1'
+assert row and row[0]=='foundational-progression-1','Running worker is not foundational-progression-1'
 assert beat and 0 <= time.time()-beat[0] < 10,'Worker heartbeat is stale'
-assert runtime and runtime[0]==VERSION=='0.11.0','Running engine version mismatch'
+assert runtime and runtime[0]==VERSION=='0.12.0','Running engine version mismatch'
 installed_source=source_provenance()
 running_source=json.loads(runtime[1])
 assert running_source['engine_source_sha256']==installed_source['engine_source_sha256'],'Running source mismatch'
@@ -92,7 +92,7 @@ assert running_source['source_commit']==installed_source['source_commit'],'Runni
 print(json.dumps(dict(engine_version=runtime[0],worker_capability=row[0],source=running_source),indent=2))
 '@
     Write-Output "Installed $taskPublished. Previous HEAD preserved: $taskPrevious."
-    Write-Output 'Refresh the EXISTING Combat Lab plugin. Ask ChatGPT to run all three Upgrade 3.2 seed-42 examples twice and compare digests. Deployment is not independently verified until those connected runs succeed.'
+    Write-Output 'Refresh the EXISTING Combat Lab plugin. Ask ChatGPT to run all representative Upgrade 3.3 seed-42 examples twice and compare digests. Deployment is not independently verified until those connected runs succeed.'
 } finally {
     Pop-Location
 }
