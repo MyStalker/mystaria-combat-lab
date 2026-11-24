@@ -37,3 +37,7 @@ jobs:
       - name: Inspect actual stdio MCP discovery
         if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
         run: python scripts/inspect_mcp_discovery.py
+
+      - name: Programmable research protected-worker acceptance
+        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
+        run: python scripts/validate_research.py

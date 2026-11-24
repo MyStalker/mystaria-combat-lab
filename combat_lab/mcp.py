@@ -70,7 +70,11 @@ _submit_schema['properties']=dict(FIELDS,experiment_type={
 _submit_schema['required']=['experiment_id','seed','trials']
 TOOLS['submit_experiment']['description']=(
     'Submit a seeded Combat Lab experiment through the existing protected worker. '
-    'Current adapter 0.13.1 supports Upgrade 3.4 / specialty-weapons-1. '
+    'Adapter 4.0.0 supports programmable research-1 and preserves Upgrade 3.4. '
+    'For research commands use experiment_type hp_d20_duel_v1, seed 0, trials 1 and configuration '
+    '{schema_version:4,ruleset:research-1,request:{api_version:1,action:capabilities,payload:{}}}. '
+    'Use action specification next for complete schemas, operations and examples; action job.submit queues bounded research. '
+    'The existing outer discovery schema remains unchanged; no refresh for formula/equipment/event changes. '
     'Use hp_d20_attack_study_v1 or hp_d20_duel_v1 with configuration schema_version 3, ruleset training-1, '
     'explicit parameters and either matchups or build_generation. Generator version 3 supports conventional, '
     'Hulking and Precision experimental policies, independent STR/DEX/support requirements, fixed construction AP, '
@@ -155,6 +159,9 @@ def validate(name, args):
 def call(db, name, args):
     if not isinstance(name, str) or name not in TOOLS:
         raise ValueError("Unknown tool")
+    if name == "submit_experiment" and isinstance(args,dict) and isinstance(args.get("configuration"),dict) and args["configuration"].get("ruleset")=="research-1":
+        from .research_api import handle
+        return handle(db,args)
     experiment_id = validate(name, args)
     if name == "submit_experiment":
         if args.get("experiment_type") in ("warrior_duel_v1", *MAGIC_TYPES, SPATIAL_TYPE, *HP_TYPES):
@@ -177,20 +184,22 @@ def call(db, name, args):
     }
     capability = db.execute("SELECT version FROM worker_capabilities WHERE id = 1").fetchone()
     output["worker_capability"] = capability["version"] if capability and output["worker_online"] else None
-    if output['worker_online'] and output['worker_capability'] in ('flexible-specialization-1','foundational-progression-1','specialty-weapons-1'):
+    if output['worker_online'] and output['worker_capability'] in ('flexible-specialization-1','foundational-progression-1','specialty-weapons-1','research-1'):
         runtime=db.execute('SELECT engine_version,source_json FROM worker_runtime WHERE id=1').fetchone()
         if runtime:
             output['worker_runtime']=dict(engine_version=runtime['engine_version'],
                 source=json.loads(runtime['source_json']),capabilities=[
                     'natural_1_20','hp_training_caps','hp_training_level_scaling',
                     'independent_training_prices','generated_builds','expanded_diagnostics'])
-            if output['worker_capability'] in ('foundational-progression-1','specialty-weapons-1'):
+            if output['worker_capability'] in ('foundational-progression-1','specialty-weapons-1','research-1'):
                 output['worker_runtime']['capabilities'].extend(['independent_base_stats','low_starting_attributes',
                     'racial_rebasing','level_scaled_training','weapon_progression','monster_modifiers',
                     'identity_first_builds','attribute_economy','duplicate_build_detection'])
-            if output['worker_capability']=='specialty-weapons-1':
+            if output['worker_capability'] in ('specialty-weapons-1','research-1'):
                 output['worker_runtime']['capabilities'].extend(['specialty_weapon_policies','independent_weapon_requirements',
                     'attribute_damage_scaling','construction_fixed_ap','complementary_builds_v3','opt_in_final_spending','equipment_rejection_diagnostics'])
+    if output.get('worker_capability')=='research-1' and 'worker_runtime' in output:
+        output['worker_runtime']['capabilities'].extend(['programmable_formulas','event_hooks','equipment_properties','exact_tp_substitution','tournaments','sweeps','optimization','checkpoints','resumable_research'])
     if job["error"]:
         output["error"] = job["error"]
     if name == "experiment_results" and job["result"]:

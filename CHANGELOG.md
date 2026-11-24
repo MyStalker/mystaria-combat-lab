@@ -1,3 +1,13 @@
+# 4.0.0 — Programmable research engine (2026-11-24)
+
+- Versioned safe JSON expressions, dependency checks/traces and bounded event effects.
+- Composable gear/Deflection, lawful construction, exact equipment TP substitution.
+- Bounded optimization, tournaments/sweeps, universal ladders and immutable checkpoints.
+- Persistent resumable batches and stable four-tool schema without routine rediscovery.
+- Staged local deployment/recovery and current official remote-access instructions.
+- Historical engines and 3.4 controls preserved; no final numerical canon.
+- Development/protected-worker verification is distinct from connected local installation.
+
 # 0.13.1 — MCP discovery envelope and adapter diagnostics
 
 Reduce discovery schema expansion, preserve strict versioned backend validation,

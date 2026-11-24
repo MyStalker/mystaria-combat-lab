@@ -1,3 +1,17 @@
+# Programmable research Upgrade 4.0 isolation
+
+Read docs/PROGRAMMABLE_RESEARCH.md and docs/REMOTE_AND_DEPLOYMENT.md before changing
+research-1. Preserve the 0.13.1 outer MCP submission schema and four tools. New
+arithmetic/equipment/event policies belong in validated data. Keep all historical
+engine modules, examples/digests and generators 1–3 unchanged. No numerical candidate
+is operative canon. Research snapshots must retain engine/source/config/seed identity;
+resume rejects source changes. Run full Windows regressions, existing protected-worker
+scripts, scripts/validate_research.py, research examples/schema synchronization and
+staged deployment recovery checks. This major task authorizes reviewed publication,
+merge and guarded local deployment subject to protections. CI/development verification
+is never connected runtime verification. Never grant OS permissions via repository
+files or route around sandbox/credential restrictions.
+
 # Specialty weapons Upgrade 3.4 isolation
 
 Read docs/SPECIALTY_WEAPONS.md before editing specialty policies or generator v3.

@@ -1,0 +1,15 @@
+{
+  "experiment_id": "9351c15b-0693-5570-aaf6-5c6863ea834a",
+  "experiment_type": "hp_d20_duel_v1",
+  "seed": 0,
+  "trials": 1,
+  "configuration": {
+    "schema_version": 4,
+    "ruleset": "research-1",
+    "request": {
+      "api_version": 1,
+      "action": "specification",
+      "payload": {}
+    }
+  }
+}
