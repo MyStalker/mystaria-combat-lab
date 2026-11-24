@@ -5,6 +5,9 @@ from .hp_d20_schema import TYPES as HP_TYPES
 
 
 def _simulate(spec, checkpoint):
+    if spec.get("experiment_type")=="research_job_v1":
+        from .research_jobs import simulate as research
+        return research(spec,checkpoint)
     if spec.get("experiment_type") in HP_TYPES:
         if spec.get('ruleset') == 'training-1':
             from .training_batch import simulate as hp

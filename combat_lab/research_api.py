@@ -1,0 +1,231 @@
+"""Stable research command API carried through the existing discovery envelope."""
+from copy import deepcopy
+import json
+import time
+from uuid import UUID
+from . import VERSION,store
+from .engine import canonical
+from .expressions import ARITY,LANGUAGE,MAX_DEPTH,MAX_NODES,MAX_STEPS,fail
+from .research_rules import default_ruleset,validate_ruleset,shape,number
+from .research_builds import construct,standard_build
+from .research_jobs import digest,patch,expand_plan,TYPE
+
+API_VERSION=1
+ACTIONS=('capabilities','specification','expression.operations','ruleset.validate','ruleset.create','ruleset.clone',
+    'ruleset.patch','ruleset.get','ruleset.compare','ruleset.export','ruleset.import','ruleset.history',
+    'checkpoint.set','checkpoint.get','checkpoint.history','checkpoint.restore','build.construct',
+    'job.submit','job.status','job.cancel','job.resume','job.results','job.compare')
+
+
+def initialize(db):
+    db.executescript('''
+        CREATE TABLE IF NOT EXISTS research_rulesets (hash TEXT PRIMARY KEY, config TEXT NOT NULL, parent TEXT, created REAL NOT NULL);
+        CREATE TABLE IF NOT EXISTS research_commands (id TEXT PRIMARY KEY, request TEXT NOT NULL, response TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS research_checkpoints (name TEXT NOT NULL, revision INTEGER NOT NULL, hash TEXT NOT NULL, tags TEXT NOT NULL, PRIMARY KEY(name,revision));
+        CREATE TABLE IF NOT EXISTS research_batches (job_id TEXT NOT NULL, task INTEGER NOT NULL, aggregate TEXT NOT NULL, PRIMARY KEY(job_id,task));
+    ''')
+
+
+def put(db,r,parent=None):
+    validate_ruleset(r);h=digest(r)
+    db.execute('INSERT OR IGNORE INTO research_rulesets VALUES (?,?,?,?)',(h,canonical(r),parent,time.time()))
+    return h
+
+
+def get(db,h):
+    row=db.execute('SELECT config FROM research_rulesets WHERE hash=?',(h,)).fetchone()
+    if row is None:fail('$.ruleset_id','existing immutable content hash')
+    return json.loads(row[0])
+
+
+def snapshot(db,payload):
+    if ('ruleset' in payload)==('ruleset_id' in payload):fail('$','exactly one ruleset or ruleset_id')
+    return get(db,payload['ruleset_id']) if 'ruleset_id' in payload else deepcopy(payload['ruleset'])
+
+
+def specification():
+    return dict(api_version=1,transport=dict(tool='submit_experiment',experiment_type='hp_d20_duel_v1',
+        seed=0,trials=1,configuration=dict(schema_version=4,ruleset='research-1',request=dict(api_version=1,action='capabilities',payload={}))),
+        actions={
+            'capabilities':{},'specification':{},'expression.operations':{},
+            'ruleset.validate':{'ruleset':'complete ruleset OR ruleset_id'},
+            'ruleset.create':{'ruleset':'optional full config; omitted creates default experimental control'},
+            'ruleset.clone':{'ruleset_id':'source hash','name':'new name'},
+            'ruleset.patch':{'ruleset_id':'source hash','changes':[{'op':'set','path':['formulas','natural_hp'],'value':{'op':'add','args':[75,{'op':'mul','args':[3.5,{'ref':'attr.end'}]}]}}]},
+            'ruleset.get':{'ruleset_id':'hash'},'ruleset.export':{'ruleset_id':'hash'},'ruleset.import':{'config_json':'JSON ruleset string'},
+            'ruleset.compare':{'left':'hash','right':'hash'},'ruleset.history':{'offset':0,'limit':20},
+            'checkpoint.set':{'name':'name','ruleset_id':'hash','expected_revision':0,'tags':['label']},
+            'checkpoint.get':{'name':'name'},'checkpoint.history':{'name':'name'},
+            'checkpoint.restore':{'name':'name','revision':1,'expected_revision':2},
+            'build.construct':{'ruleset_id':'hash OR ruleset','build':'see standard_builds','level':25},
+            'job.submit':{'plan':'see plan','ruleset_id':'optional substitute for plan.ruleset'},
+            'job.status':{'job_id':'UUID'},'job.cancel':{'job_id':'UUID'},'job.resume':{'job_id':'UUID'},
+            'job.results':{'job_id':'UUID','view':'summary | matchups | builds | full','offset':0,'limit':10},
+            'job.compare':{'job_id':'UUID','baseline_id':'completed baseline UUID'}},
+        default_ruleset=default_ruleset(),standard_builds=[standard_build(a) for a in ('damage','accuracy','evasion','health','armor','generalist')],
+        plan=dict(kind='tournament',ruleset='complete ruleset (or outer ruleset_id)',levels=[25,100],trials=200,seed=42,max_rounds=100,max_encounters=100000,
+            optional_fields=['builds','variants:[{label,changes}]','sweep:[{path,values}]','aggregate_levels','max_work','trace_trials',
+                'objectives:[{metric,archetype?,min?,max?,target?,weight}]',
+                'optimization:{base,candidates?,sample?:[{path,values}],max_candidates,allow_single_opponent?}','validation_seed']),
+        documentation='docs/PROGRAMMABLE_RESEARCH.md',limits=dict(max_message_bytes=262144,max_variants=32,max_builds=16,max_levels=16,max_encounters=2000000),
+        no_discovery_refresh='This API is nested in the 0.13.1 extensible configuration envelope; adding formulas/properties/triggers does not change discovery.')
+
+
+def handle(db,args):
+    shape(args,('experiment_id','experiment_type','seed','trials','configuration'),('experiment_id','experiment_type','seed','trials','configuration'))
+    command_id=str(UUID(args['experiment_id']))
+    number(args['seed'],0,2**32-1,'$.seed',True);number(args['trials'],1,2000000,'$.trials',True)
+    if args['experiment_type']!='hp_d20_duel_v1':fail('$.experiment_type','hp_d20_duel_v1 research transport')
+    cfg=args['configuration'];shape(cfg,('schema_version','ruleset','request'),('schema_version','ruleset','request'),'$.configuration')
+    if cfg['schema_version']!=4 or cfg['ruleset']!='research-1':fail('$.configuration','schema_version 4/ruleset research-1')
+    req=cfg['request'];shape(req,('api_version','action','payload'),('api_version','action','payload'),'$.request')
+    if req['api_version']!=1 or req['action'] not in ACTIONS:fail('$.request','api_version 1 and action '+str(ACTIONS))
+    if len(canonical(args).encode())>262144:fail('$','request <=262144 bytes')
+    initialize(db);action=req['action'];p=req['payload']
+    read_only=action in ('capabilities','specification','expression.operations','ruleset.validate','ruleset.get','ruleset.compare','ruleset.export','ruleset.history',
+        'checkpoint.get','checkpoint.history','build.construct','job.status','job.results','job.compare')
+    if not read_only:
+        prior=db.execute('SELECT request,response FROM research_commands WHERE id=?',(command_id,)).fetchone()
+        if prior:
+            if prior[0]!=canonical(req):fail('$.experiment_id','new UUID for a different command')
+            return json.loads(prior[1])
+    with db:
+        if not read_only:db.execute('BEGIN IMMEDIATE')
+        result=dispatch(db,action,p,command_id)
+        result=dict(result,api_version=1,action=action)
+        if not read_only:db.execute('INSERT INTO research_commands VALUES (?,?,?)',(command_id,canonical(req),canonical(result)))
+    return result
+
+
+def dispatch(db,action,p,command_id):
+    if action in ('capabilities','specification','expression.operations'):
+        shape(p,('section',) if action=='specification' else ())
+        if action=='specification':
+            if 'section' in p:
+                from .research_schema import schema
+                return dict(schema=schema(p['section']))
+            return specification()
+        if action=='expression.operations':return dict(language=LANGUAGE,operations={k:list(v) for k,v in ARITY.items()},
+            special_operations=['marginal:{value,bands:[[end,rate],...,[null,rate]]}','curve:{value,points:[[x,y],...]}','lookup:{value,points,default}'],
+            max_depth=MAX_DEPTH,max_nodes=MAX_NODES,max_steps=MAX_STEPS,rounding='round: ties-to-even; floor,ceil,trunc explicit')
+        worker=db.execute('SELECT engine_version FROM worker_runtime WHERE id=1').fetchone()
+        return dict(adapter_version=VERSION,engine='research-1',worker_online=store.online(db),worker_version=worker[0] if worker else None,
+            actions=list(ACTIONS),status='experimental',discovery_refresh_required=False,source_execution=False)
+    if action=='ruleset.create':
+        shape(p,('ruleset',));r=deepcopy(p.get('ruleset',default_ruleset()));return dict(ruleset_id=put(db,r),ruleset=r)
+    if action in ('ruleset.validate','build.construct'):
+        shape(p,('ruleset','ruleset_id','build','level') if action=='build.construct' else ('ruleset','ruleset_id'),('build','level') if action=='build.construct' else ())
+        r=snapshot(db,p);report=validate_ruleset(r)
+        if action=='ruleset.validate':return report
+        number(p['level'],1,100,'$.level',True);return dict(build=construct(p['build'],p['level'],r))
+    if action in ('ruleset.clone','ruleset.patch'):
+        shape(p,('ruleset_id','name') if action=='ruleset.clone' else ('ruleset_id','changes'),('ruleset_id','name') if action=='ruleset.clone' else ('ruleset_id','changes'))
+        r=get(db,p['ruleset_id'])
+        if action=='ruleset.clone':r['name']=p['name']
+        else:r=patch(r,p['changes'])
+        return dict(ruleset_id=put(db,r,p['ruleset_id']),parent=p['ruleset_id'],ruleset=r)
+    if action in ('ruleset.get','ruleset.export'):
+        shape(p,('ruleset_id',),('ruleset_id',));r=get(db,p['ruleset_id'])
+        return dict(ruleset_id=p['ruleset_id'],**({'ruleset':r} if action=='ruleset.get' else {'config_json':canonical(r)}))
+    if action=='ruleset.import':
+        shape(p,('config_json',),('config_json',))
+        if not isinstance(p['config_json'],str) or len(p['config_json'])>200000:fail('$.config_json','bounded JSON string')
+        try:r=json.loads(p['config_json'])
+        except (ValueError,RecursionError):fail('$.config_json','valid JSON')
+        return dict(ruleset_id=put(db,r))
+    if action=='ruleset.compare':
+        shape(p,('left','right'),('left','right'));a,b=get(db,p['left']),get(db,p['right'])
+        changes=[]
+        def walk(x,y,path):
+            if isinstance(x,dict) and isinstance(y,dict):
+                for k in sorted(set(x)|set(y)):
+                    if k not in x:changes.append(dict(path=path+[k],before=None,after=y[k]))
+                    elif k not in y:changes.append(dict(path=path+[k],before=x[k],after=None))
+                    else:walk(x[k],y[k],path+[k])
+            elif x!=y:changes.append(dict(path=path,before=x,after=y))
+        walk(a,b,[]);return dict(changes=changes)
+    if action=='ruleset.history':
+        shape(p,('offset','limit'));limit=p.get('limit',20);offset=p.get('offset',0)
+        number(limit,1,100,'$.limit',True);number(offset,0,1000000,'$.offset',True)
+        rows=db.execute('SELECT hash,parent,created FROM research_rulesets ORDER BY created,hash LIMIT ? OFFSET ?',(limit,offset)).fetchall()
+        return dict(history=[dict(x) for x in rows])
+    if action.startswith('checkpoint.'):
+        allowed={'checkpoint.set':('name','ruleset_id','expected_revision','tags'),'checkpoint.restore':('name','revision','expected_revision'),
+            'checkpoint.get':('name',),'checkpoint.history':('name',)}[action];shape(p,allowed,allowed)
+        from .research_rules import text
+        text(p['name'],'$.name')
+        rows=db.execute('SELECT revision,hash,tags FROM research_checkpoints WHERE name=? ORDER BY revision',(p['name'],)).fetchall()
+        if action=='checkpoint.history':return dict(history=[dict(x) for x in rows])
+        if action=='checkpoint.get':
+            if not rows:fail('$.name','existing checkpoint')
+            return dict(checkpoint=dict(rows[-1]))
+        current=rows[-1]['revision'] if rows else 0
+        if p['expected_revision']!=current:fail('$.expected_revision',f'current revision {current}; re-read before writing')
+        if action=='checkpoint.restore':
+            old=next((x for x in rows if x['revision']==p['revision']),None)
+            if old is None:fail('$.revision','existing historical revision')
+            h,tags=old['hash'],old['tags']
+        else:
+            get(db,p['ruleset_id']);h=p['ruleset_id']
+            if not isinstance(p['tags'],list) or len(p['tags'])>16 or any(not isinstance(x,str) or len(x)>80 for x in p['tags']):fail('$.tags','<=16 short strings')
+            tags=canonical(p['tags'])
+        db.execute('INSERT INTO research_checkpoints VALUES (?,?,?,?)',(p['name'],current+1,h,tags))
+        return dict(name=p['name'],revision=current+1,ruleset_id=h)
+    if action=='job.submit':
+        shape(p,('plan','ruleset_id'),('plan',));plan=deepcopy(p['plan'])
+        if 'ruleset_id' in p:
+            if 'ruleset' in plan:fail('$.plan','only ruleset_id or plan.ruleset')
+            plan['ruleset']=get(db,p['ruleset_id'])
+        variants,tasks,_,total=expand_plan(plan)
+        for v in variants:put(db,v['ruleset'])
+        cap=db.execute('SELECT version FROM worker_capabilities WHERE id=1').fetchone()
+        if not store.online(db) or not cap or cap[0]!='research-1':fail('$.worker','online research-1 worker; install/restart validated Upgrade 4.0')
+        existing=db.execute('SELECT id FROM jobs WHERE id=?',(command_id,)).fetchone()
+        if existing:fail('$.experiment_id','unused UUID')
+        counts=db.execute("SELECT count(*),sum(state IN ('queued','running')) FROM jobs").fetchone()
+        if counts[0]>=store.MAX_RECORDS or (counts[1] or 0)>=store.MAX_PENDING:fail('$.queue','available bounded queue/storage capacity')
+        from .training_batch import source_provenance
+        spec=dict(experiment_type=TYPE,engine_version=VERSION,engine_source_sha256=source_provenance()['engine_source_sha256'],plan=plan,seed=plan['seed'],trials=total)
+        db.execute("INSERT INTO jobs (id,spec,state) VALUES (?,?,'queued')",(command_id,canonical(spec)))
+        return dict(job_id=command_id,state='queued',planned_encounters=total,planned_batches=(total+15)//16)
+    if action in ('job.status','job.cancel','job.resume','job.results','job.compare'):
+        allowed=('job_id','view','offset','limit') if action=='job.results' else ('job_id','baseline_id') if action=='job.compare' else ('job_id',)
+        shape(p,allowed,('job_id','baseline_id') if action=='job.compare' else ('job_id',));str(UUID(p['job_id']))
+        job=db.execute('SELECT * FROM jobs WHERE id=?',(p['job_id'],)).fetchone()
+        if not job:fail('$.job_id','existing experiment UUID')
+        if action in ('job.cancel','job.resume'):
+            if json.loads(job['spec']).get('experiment_type')!=TYPE:fail('$.job_id','research job')
+            if action=='job.cancel':db.execute("UPDATE jobs SET state='cancelled' WHERE id=? AND state IN ('queued','running')",(p['job_id'],))
+            else:
+                counts=db.execute("SELECT count(*) FROM jobs WHERE state IN ('queued','running')").fetchone()[0]
+                if counts>=store.MAX_PENDING:fail('$.queue','available queue capacity')
+                if job['state'] not in ('cancelled','failed'):fail('$.job.state','cancelled/failed for resume')
+                from .training_batch import source_provenance
+                if json.loads(job['spec'])['engine_version']!=VERSION or json.loads(job['spec']).get('engine_source_sha256')!=source_provenance()['engine_source_sha256']:fail('$.engine_version','same version for resume; replay snapshot as new job after engine upgrades')
+                db.execute("UPDATE jobs SET state='queued',error=NULL WHERE id=?",(p['job_id'],))
+            job=db.execute('SELECT * FROM jobs WHERE id=?',(p['job_id'],)).fetchone()
+        output=dict(job_id=p['job_id'],state=job['state'],completed_encounters=job['progress'],worker_online=store.online(db),error=job['error'])
+        if action in ('job.status','job.cancel','job.resume'):return output
+        if not job['result']:return output
+        result=json.loads(job['result'])
+        if action=='job.compare':
+            baseline=db.execute('SELECT result,spec FROM jobs WHERE id=?',(p['baseline_id'],)).fetchone()
+            if not baseline or not baseline['result']:fail('$.baseline_id','completed baseline')
+            base=json.loads(baseline['result']);deltas=[]
+            # Explicitly disclose policy differences instead of treating unlike rosters as a matched comparison.
+            for g in result['ladders']:
+                bg=next((x for x in base['ladders'] if x['level']==g['level'] and x['phase']==g['phase'] and x['variant']=='baseline'),None)
+                if bg is None:continue
+                for b in g['ladder']:
+                    old=next((x for x in bg['ladder'] if x['name']==b['name']),None)
+                    if old:deltas.append(dict(variant=g['variant'],level=g['level'],name=b['name'],delta_pp=100*(b['universal_win_rate']-old['universal_win_rate'])))
+            return dict(deltas=deltas,matched_roster=base['plan'].get('builds')==result['plan'].get('builds'),matched_seed=base['plan']['seed']==result['plan']['seed'],
+                uncertainty='No paired delta interval asserted across separate jobs; inspect per-job intervals')
+        view=p.get('view','summary');limit=p.get('limit',10);offset=p.get('offset',0)
+        number(limit,1,100,'$.limit',True);number(offset,0,1000000,'$.offset',True)
+        if view=='summary':return dict(**output,simulation_sha256=result['simulation_sha256'],ladders=result['ladders'],
+            recommendations=result.get('recommendations',[]),consistency_valid=all(x['totals_valid'] for x in result['consistency_checks']),optimization=result['optimization'],objective_scores=result['objective_scores'],limitations=result['limitations'])
+        if view in ('builds','matchups'):return dict(**output,items=result[view][offset:offset+limit],total=len(result[view]))
+        if view=='full':return dict(**output,result=result)
+        fail('$.view','summary/builds/matchups/full')
+    fail('$.action','documented action')

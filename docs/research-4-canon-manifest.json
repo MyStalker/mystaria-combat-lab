@@ -1,0 +1,18 @@
+{
+  "status": "approved experimental architecture; numerical candidates not operative canon",
+  "date": "2026-11-24",
+  "lab_base_commit": "dbb00a30cbcf6b54befb77f01a5a4be9e8388ae6",
+  "canon_review_commit": "65cf72e519e5fca652e10af929fcc1f4c7087805",
+  "source_blobs": {
+    "00_Mystaria_Canon_Index.md": "8a60937e51b9739da0905ffdfe12688d4a095254",
+    "10_Canon_Changelog.md": "df9caae1e8aa0b18313cf1c65ae5d6cc4c15e567",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "a69d43b5318c9b7c4af1a45abd2e257e9a44098d"
+  },
+  "preserved": [
+    "all historical engines and generator versions 1/2/3",
+    "existing records",
+    "3.4 specialties",
+    "stable outer MCP submission schema"
+  ],
+  "authorization": "User Upgrade 4.0 mission authorizes reviewed publication/merge and guarded local deployment subject to protections and available permissions"
+}

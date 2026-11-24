@@ -1,0 +1,751 @@
+{
+  "experiment_id": "a570de69-860f-582f-ae93-f7273c5b2d84",
+  "experiment_type": "hp_d20_duel_v1",
+  "seed": 0,
+  "trials": 1,
+  "configuration": {
+    "schema_version": 4,
+    "ruleset": "research-1",
+    "request": {
+      "api_version": 1,
+      "action": "job.submit",
+      "payload": {
+        "plan": {
+          "kind": "optimize",
+          "ruleset": {
+            "engine": "research-1",
+            "config_version": 1,
+            "name": "3.4-corrected-control",
+            "status": "experimental",
+            "specialty_damage_ratios": {
+              "conventional": 1,
+              "hulking": 1,
+              "precision": 0.5
+            },
+            "base_parameters": {
+              "label": "3.4 improved experimental foundation; HP maximum 30",
+              "physical_attribute_coefficient": 1.0,
+              "magic_attribute_coefficient": 0.6,
+              "agile_damage_ratio": 0.5,
+              "agile_reduction_scope": "attribute_only",
+              "training_schedule": {
+                "accuracy": {
+                  "cost_multiplier": 1,
+                  "unit": 1,
+                  "price_ladder": {
+                    "bands": [
+                      {
+                        "first_rank": 1,
+                        "last_rank": 4,
+                        "tp_per_rank": 2
+                      }
+                    ],
+                    "continuation": {
+                      "kind": "quadratic_bands",
+                      "ranks_per_band": 4,
+                      "initial_cost": 5,
+                      "linear": 5,
+                      "quadratic": 2
+                    }
+                  }
+                },
+                "magical_accuracy": {
+                  "cost_multiplier": 1,
+                  "unit": 1
+                },
+                "evasion": {
+                  "cost_multiplier": 1,
+                  "unit": 1,
+                  "price_ladder": {
+                    "bands": [
+                      {
+                        "first_rank": 1,
+                        "last_rank": 4,
+                        "tp_per_rank": 2
+                      },
+                      {
+                        "first_rank": 5,
+                        "last_rank": 6,
+                        "tp_per_rank": 8
+                      },
+                      {
+                        "first_rank": 7,
+                        "last_rank": 8,
+                        "tp_per_rank": 14
+                      },
+                      {
+                        "first_rank": 9,
+                        "last_rank": 10,
+                        "tp_per_rank": 22
+                      },
+                      {
+                        "first_rank": 11,
+                        "last_rank": 12,
+                        "tp_per_rank": 32
+                      },
+                      {
+                        "first_rank": 13,
+                        "last_rank": 14,
+                        "tp_per_rank": 44
+                      },
+                      {
+                        "first_rank": 15,
+                        "last_rank": 16,
+                        "tp_per_rank": 58
+                      },
+                      {
+                        "first_rank": 17,
+                        "last_rank": 18,
+                        "tp_per_rank": 74
+                      }
+                    ],
+                    "continuation": {
+                      "kind": "original_ladder",
+                      "source_start_rank": 33,
+                      "source_ranks_per_rank": 2
+                    }
+                  }
+                },
+                "hp": {
+                  "cost_multiplier": 1,
+                  "unit": 10,
+                  "price_ladder": {
+                    "bands": [
+                      {
+                        "first_rank": 1,
+                        "last_rank": 4,
+                        "tp_per_rank": 1
+                      },
+                      {
+                        "first_rank": 5,
+                        "last_rank": 8,
+                        "tp_per_rank": 2
+                      }
+                    ],
+                    "continuation": {
+                      "kind": "original_ladder",
+                      "source_start_rank": 9,
+                      "source_ranks_per_rank": 1
+                    }
+                  }
+                },
+                "physical_damage": {
+                  "cost_multiplier": 1,
+                  "unit": 4,
+                  "benefit": {
+                    "kind": "linear_capped",
+                    "initial": 4,
+                    "per_level": 1,
+                    "maximum": 12
+                  }
+                },
+                "magical_damage": {
+                  "cost_multiplier": 1,
+                  "unit": 8
+                },
+                "technique": {
+                  "cost_multiplier": 1,
+                  "unit": 1
+                },
+                "movement": {
+                  "cost_multiplier": 1,
+                  "unit": 1
+                },
+                "reflex": {
+                  "cost_multiplier": 1,
+                  "unit": 1
+                },
+                "armor": {
+                  "cost_multiplier": 1,
+                  "unit": 2,
+                  "benefit": {
+                    "kind": "anchors",
+                    "anchors": [
+                      {
+                        "level": 1,
+                        "value": 1
+                      },
+                      {
+                        "level": 25,
+                        "value": 2
+                      },
+                      {
+                        "level": 100,
+                        "value": 3
+                      }
+                    ]
+                  }
+                },
+                "magic_resistance": {
+                  "cost_multiplier": 1,
+                  "unit": 2
+                },
+                "status_resistance": {
+                  "cost_multiplier": 1,
+                  "unit": 40
+                }
+              },
+              "ap_policy": "frozen_hp_d20_2_construction",
+              "shimmer_overflow_policy": "carry_overflow_test",
+              "status_policy": "pure_sleep_hp_thresholds_auto_break_test",
+              "technique_policy": "proficiency_diagnostic_only",
+              "magic_policy": "linear_int_times_mp_candidate",
+              "movement_policy": "stationary_duel_derived_only",
+              "attack_roll_policy": "natural_1_20",
+              "weapon_rating_multiplier": 1.4,
+              "hp_training": {
+                "cap": {
+                  "kind": "percent_untrained",
+                  "percent": 150
+                },
+                "benefit": {
+                  "kind": "anchors",
+                  "anchors": [
+                    {
+                      "level": 1,
+                      "value": 10
+                    },
+                    {
+                      "level": 25,
+                      "value": 30
+                    }
+                  ]
+                }
+              },
+              "base_stats": {
+                "ordinary_hp": 75,
+                "hp_per_end": 4,
+                "physical_accuracy": 0,
+                "magical_accuracy": 0,
+                "evasion": 0,
+                "carrying_capacity": 20,
+                "capacity_per_str": 1,
+                "capacity_per_end": 1,
+                "physical_damage": 0,
+                "magical_damage": 0,
+                "physical_accuracy_coefficients": {
+                  "str": 0.05,
+                  "dex": 0.05,
+                  "end": 0,
+                  "int": 0,
+                  "skill": 0
+                },
+                "magical_accuracy_coefficients": {
+                  "str": 0,
+                  "dex": 0.05,
+                  "end": 0,
+                  "int": 0.05,
+                  "skill": 0
+                },
+                "evasion_coefficients": {
+                  "str": 0,
+                  "dex": 0.05,
+                  "end": 0.05,
+                  "int": 0,
+                  "skill": 0
+                }
+              },
+              "weapon_progression": {
+                "reference_rating": {
+                  "kind": "anchors",
+                  "anchors": [
+                    {
+                      "level": 1,
+                      "value": 4
+                    },
+                    {
+                      "level": 5,
+                      "value": 8
+                    },
+                    {
+                      "level": 10,
+                      "value": 12
+                    },
+                    {
+                      "level": 25,
+                      "value": 26
+                    },
+                    {
+                      "level": 50,
+                      "value": 45
+                    },
+                    {
+                      "level": 75,
+                      "value": 61
+                    },
+                    {
+                      "level": 100,
+                      "value": 77
+                    }
+                  ]
+                },
+                "reference_multiplier": 1.4,
+                "preserve_endpoint": true,
+                "contribution": {
+                  "kind": "anchors",
+                  "anchors": [
+                    {
+                      "level": 1,
+                      "value": 14
+                    },
+                    {
+                      "level": 5,
+                      "value": 24
+                    },
+                    {
+                      "level": 10,
+                      "value": 30
+                    },
+                    {
+                      "level": 25,
+                      "value": 47
+                    },
+                    {
+                      "level": 50,
+                      "value": 68
+                    },
+                    {
+                      "level": 75,
+                      "value": 86
+                    },
+                    {
+                      "level": 100,
+                      "value": 107.8
+                    }
+                  ]
+                }
+              },
+              "damage_identity": {
+                "weapon_multiplier": 2,
+                "training_multiplier": 1
+              }
+            },
+            "formulas": {
+              "natural_hp": {
+                "op": "add",
+                "args": [
+                  75,
+                  {
+                    "op": "mul",
+                    "args": [
+                      4,
+                      {
+                        "ref": "attr.end"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "hp_nominal": {
+                "op": "mul",
+                "args": [
+                  {
+                    "ref": "rank.hp"
+                  },
+                  {
+                    "ref": "unit.hp"
+                  }
+                ]
+              },
+              "hp_allowance": {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "mul",
+                    "args": [
+                      1.5,
+                      {
+                        "ref": "formula.natural_hp"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "hp_purchased": {
+                "op": "min",
+                "args": [
+                  {
+                    "ref": "formula.hp_nominal"
+                  },
+                  {
+                    "ref": "formula.hp_allowance"
+                  }
+                ]
+              },
+              "max_hp": {
+                "op": "max",
+                "args": [
+                  1,
+                  {
+                    "op": "floor",
+                    "args": [
+                      {
+                        "op": "add",
+                        "args": [
+                          {
+                            "ref": "formula.natural_hp"
+                          },
+                          {
+                            "ref": "formula.hp_purchased"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "max_reserve": {
+                "op": "if",
+                "args": [
+                  {
+                    "ref": "hero"
+                  },
+                  {
+                    "ref": "formula.max_hp"
+                  },
+                  0
+                ]
+              },
+              "mp": {
+                "ref": "legacy.mp"
+              },
+              "physical_accuracy": {
+                "op": "add",
+                "args": [
+                  {
+                    "ref": "legacy.physical_accuracy"
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "ref": "rank.accuracy"
+                      },
+                      {
+                        "ref": "unit.accuracy"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "magical_accuracy": {
+                "op": "add",
+                "args": [
+                  {
+                    "ref": "legacy.magical_accuracy"
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "ref": "rank.magical_accuracy"
+                      },
+                      {
+                        "ref": "unit.magical_accuracy"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "evasion": {
+                "op": "add",
+                "args": [
+                  {
+                    "ref": "legacy.evasion"
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "ref": "rank.evasion"
+                      },
+                      {
+                        "ref": "unit.evasion"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "physical_raw": {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "ref": "legacy.physical_raw"
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "ref": "rank.physical_damage"
+                          },
+                          {
+                            "ref": "unit.physical_damage"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "magical_raw": {
+                "op": "floor",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "ref": "legacy.magical_raw"
+                      },
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "ref": "rank.magical_damage"
+                          },
+                          {
+                            "ref": "unit.magical_damage"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "armor": {
+                "op": "add",
+                "args": [
+                  {
+                    "ref": "legacy.armor"
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "ref": "rank.armor"
+                      },
+                      {
+                        "ref": "unit.armor"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "magic_resistance": {
+                "op": "add",
+                "args": [
+                  {
+                    "ref": "legacy.magic_resistance"
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "ref": "rank.magic_resistance"
+                      },
+                      {
+                        "ref": "unit.magic_resistance"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "resistance": 0,
+              "fixed_ap": {
+                "ref": "legacy.fixed_ap"
+              },
+              "capacity": {
+                "ref": "legacy.capacity"
+              },
+              "actions": 1,
+              "movement": {
+                "ref": "legacy.movement"
+              },
+              "reflex": {
+                "op": "add",
+                "args": [
+                  {
+                    "ref": "legacy.reflex"
+                  },
+                  {
+                    "op": "mul",
+                    "args": [
+                      {
+                        "ref": "rank.reflex"
+                      },
+                      {
+                        "ref": "unit.reflex"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "attribute_formulas": {},
+            "price_formulas": {},
+            "properties": {},
+            "triggers": [],
+            "status_names": [],
+            "combat": {
+              "natural_miss": 1,
+              "natural_hit": 20,
+              "critical_threat": 20,
+              "confirm": true,
+              "critical_multiplier": 2,
+              "defense_base": 10,
+              "damage_floor": 0,
+              "damage_ceiling": 1000000000.0,
+              "break_ratio": 1.02
+            },
+            "progression": {
+              "attribute_budget": {
+                "op": "mul",
+                "args": [
+                  2,
+                  {
+                    "op": "sub",
+                    "args": [
+                      {
+                        "ref": "level"
+                      },
+                      1
+                    ]
+                  }
+                ]
+              },
+              "tp_budget": {
+                "ref": "legacy.tp_budget"
+              },
+              "sp_budget": {
+                "ref": "legacy.sp_budget"
+              }
+            }
+          },
+          "levels": [
+            25
+          ],
+          "trials": 10,
+          "seed": 42,
+          "max_rounds": 100,
+          "max_encounters": 10000,
+          "optimization": {
+            "base": {
+              "name": "damage",
+              "archetype": "damage",
+              "classification": "representative",
+              "hero": true,
+              "attribute_weights": {
+                "str": 0.65,
+                "dex": 0.1,
+                "end": 0.15,
+                "int": 0,
+                "skill": 0.1
+              },
+              "training_weights": {
+                "physical_damage": 0.2,
+                "accuracy": 0.3,
+                "evasion": 0.2,
+                "hp": 0.3
+              },
+              "equipment_profile": "medium",
+              "properties": [],
+              "ranks": {},
+              "min_ranks": {},
+              "max_ranks": {},
+              "final_spending": [
+                "accuracy",
+                "physical_damage",
+                "hp",
+                "evasion",
+                "armor"
+              ],
+              "substitute": [],
+              "equipment_budget": 1000000000.0
+            },
+            "max_candidates": 3,
+            "candidates": [
+              {
+                "name": "damage",
+                "archetype": "damage",
+                "classification": "representative",
+                "hero": true,
+                "attribute_weights": {
+                  "str": 0.4,
+                  "dex": 0.15,
+                  "end": 0.3,
+                  "int": 0,
+                  "skill": 0.15
+                },
+                "training_weights": {
+                  "physical_damage": 0.2,
+                  "accuracy": 0.3,
+                  "evasion": 0.2,
+                  "hp": 0.3
+                },
+                "equipment_profile": "medium",
+                "properties": [],
+                "ranks": {},
+                "min_ranks": {},
+                "max_ranks": {},
+                "final_spending": [
+                  "accuracy",
+                  "physical_damage",
+                  "hp",
+                  "evasion",
+                  "armor"
+                ],
+                "substitute": [],
+                "equipment_budget": 1000000000.0
+              },
+              {
+                "name": "generalist",
+                "archetype": "generalist",
+                "classification": "representative",
+                "hero": true,
+                "attribute_weights": {
+                  "str": 0.35,
+                  "dex": 0.15,
+                  "end": 0.35,
+                  "int": 0,
+                  "skill": 0.15
+                },
+                "training_weights": {
+                  "accuracy": 0.25,
+                  "physical_damage": 0.25,
+                  "hp": 0.25,
+                  "evasion": 0.25
+                },
+                "equipment_profile": "medium",
+                "properties": [],
+                "ranks": {},
+                "min_ranks": {},
+                "max_ranks": {},
+                "final_spending": [
+                  "accuracy",
+                  "physical_damage",
+                  "hp",
+                  "evasion",
+                  "armor"
+                ],
+                "substitute": [],
+                "equipment_budget": 1000000000.0
+              }
+            ]
+          },
+          "objectives": [
+            {
+              "metric": "win_rate",
+              "weight": 1
+            },
+            {
+              "metric": "robustness",
+              "weight": 0.5
+            }
+          ]
+        }
+      }
+    }
+  }
+}

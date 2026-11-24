@@ -1,0 +1,4081 @@
+{
+  "status": "EXPERIMENTAL DEVELOPMENT ACCEPTANCE; live Windows installation not verified",
+  "date": "2026-11-24",
+  "engine_version": "4.0.0",
+  "source_sha256": "2280d43e2fbf959897b3a6a887d963411f48126905467ee6bd788f4141c45616",
+  "seed": 42,
+  "trials_per_matchup": 200,
+  "levels": [
+    25,
+    100
+  ],
+  "completed_encounters": 24000,
+  "repeat_matched": true,
+  "simulation_sha256": "c2410b6b41f15d1b8ad287168e1f29925bdb84a74149febaa3501a62e33c7101",
+  "ruleset_ids": [
+    "aac0e7b035735c02f6e619036547b1aaa76fabdb74f0ab6801d6dfc555938638",
+    "d56834fd9b56002cf8a4c195d2ec3d49156d3e816fc11223c6b48f93dc7cb736",
+    "703d83d77c29656a7dcf6931192ed112ef589a8f590080fcae5ad29fea156ee0",
+    "ea937b50e6e0f7af2f4a2d559c87d660aa2c55eac81bbfeac8dfd8213e7c39f1"
+  ],
+  "ladders": [
+    {
+      "variant": "baseline",
+      "level": 25,
+      "phase": "study",
+      "complete_round_robin": true,
+      "ladder": [
+        {
+          "name": "accuracy",
+          "archetype": "accuracy",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.745,
+              "ci95": [
+                0.6957639021495005,
+                0.7942360978504995
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.695,
+              "ci95": [
+                0.6469605840117447,
+                0.7430394159882552
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.545,
+              "ci95": [
+                0.5007443567514985,
+                0.5892556432485015
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.87,
+              "ci95": [
+                0.8267980816368493,
+                0.9132019183631507
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.671,
+          "ci95": [
+            0.6469881686114273,
+            0.6950118313885726
+          ],
+          "average_rounds": 5.96,
+          "damage_per_attempt": 123.89533876277942,
+          "important_counters": [
+            {
+              "name": "armor",
+              "win_rate": 0.87,
+              "ci95": [
+                0.8267980816368493,
+                0.9132019183631507
+              ]
+            },
+            {
+              "name": "damage",
+              "win_rate": 0.745,
+              "ci95": [
+                0.6957639021495005,
+                0.7942360978504995
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.695,
+              "ci95": [
+                0.6469605840117447,
+                0.7430394159882552
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        },
+        {
+          "name": "generalist",
+          "archetype": "generalist",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.695,
+              "ci95": [
+                0.6469605840117447,
+                0.7430394159882552
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.665,
+              "ci95": [
+                0.6186878578748427,
+                0.7113121421251574
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.54,
+              "ci95": [
+                0.49666356573780596,
+                0.5833364342621941
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.75,
+              "ci95": [
+                0.6969604907601215,
+                0.8030395092398785
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.63,
+          "ci95": [
+            0.6053180015942395,
+            0.6546819984057605
+          ],
+          "average_rounds": 6.685,
+          "damage_per_attempt": 105.72897340754484,
+          "important_counters": [
+            {
+              "name": "armor",
+              "win_rate": 0.75,
+              "ci95": [
+                0.6969604907601215,
+                0.8030395092398785
+              ]
+            },
+            {
+              "name": "damage",
+              "win_rate": 0.695,
+              "ci95": [
+                0.6469605840117447,
+                0.7430394159882552
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.665,
+              "ci95": [
+                0.6186878578748427,
+                0.7113121421251574
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        },
+        {
+          "name": "health",
+          "archetype": "health",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.475,
+              "ci95": [
+                0.4323517579767109,
+                0.5176482420232891
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.455,
+              "ci95": [
+                0.4107443567514985,
+                0.4992556432485015
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.6,
+              "ci95": [
+                0.5517490221754355,
+                0.6482509778245644
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.875,
+              "ci95": [
+                0.8323517579767109,
+                0.9176482420232891
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.46,
+              "ci95": [
+                0.41666356573780594,
+                0.5033364342621941
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.5730000000000001,
+          "ci95": [
+            0.5458683875001453,
+            0.6001316124998546
+          ],
+          "average_rounds": 6.744,
+          "damage_per_attempt": 102.84118190212374,
+          "important_counters": [
+            {
+              "name": "armor",
+              "win_rate": 0.875,
+              "ci95": [
+                0.8323517579767109,
+                0.9176482420232891
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.6,
+              "ci95": [
+                0.5517490221754355,
+                0.6482509778245644
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.455,
+              "ci95": [
+                0.4107443567514985,
+                0.4992556432485015
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        },
+        {
+          "name": "evasion",
+          "archetype": "evasion",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.505,
+              "ci95": [
+                0.4952001800773,
+                0.5147998199227
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.305,
+              "ci95": [
+                0.25696058401174476,
+                0.3530394159882552
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.4,
+              "ci95": [
+                0.3517490221754355,
+                0.4482509778245645
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.585,
+              "ci95": [
+                0.5309549558680017,
+                0.6390450441319983
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.335,
+              "ci95": [
+                0.28868785787484275,
+                0.3813121421251573
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.426,
+          "ci95": [
+            0.4005257988859941,
+            0.4514742011140059
+          ],
+          "average_rounds": 6.634,
+          "damage_per_attempt": 102.4852500394384,
+          "important_counters": [
+            {
+              "name": "accuracy",
+              "win_rate": 0.305,
+              "ci95": [
+                0.25696058401174476,
+                0.3530394159882552
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.335,
+              "ci95": [
+                0.28868785787484275,
+                0.3813121421251573
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.4,
+              "ci95": [
+                0.3517490221754355,
+                0.4482509778245645
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        },
+        {
+          "name": "damage",
+          "archetype": "damage",
+          "opponents": [
+            {
+              "name": "accuracy",
+              "win_rate": 0.255,
+              "ci95": [
+                0.2057639021495005,
+                0.3042360978504995
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.495,
+              "ci95": [
+                0.4852001800773,
+                0.5047998199227
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.525,
+              "ci95": [
+                0.4823517579767109,
+                0.5676482420232891
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.455,
+              "ci95": [
+                0.39256048785535863,
+                0.5174395121446413
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.305,
+              "ci95": [
+                0.25696058401174476,
+                0.3530394159882552
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.40700000000000003,
+          "ci95": [
+            0.38068146150011806,
+            0.433318538499882
+          ],
+          "average_rounds": 5.718,
+          "damage_per_attempt": 120.75943483918944,
+          "important_counters": [
+            {
+              "name": "accuracy",
+              "win_rate": 0.255,
+              "ci95": [
+                0.2057639021495005,
+                0.3042360978504995
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.305,
+              "ci95": [
+                0.25696058401174476,
+                0.3530394159882552
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.455,
+              "ci95": [
+                0.39256048785535863,
+                0.5174395121446413
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        },
+        {
+          "name": "armor",
+          "archetype": "armor",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.545,
+              "ci95": [
+                0.48256048785535866,
+                0.6074395121446414
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.13,
+              "ci95": [
+                0.08679808163684932,
+                0.1732019183631507
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.415,
+              "ci95": [
+                0.36095495586800175,
+                0.4690450441319982
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.125,
+              "ci95": [
+                0.0823517579767109,
+                0.1676482420232891
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.25,
+              "ci95": [
+                0.19696049076012148,
+                0.30303950923987855
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.29300000000000004,
+          "ci95": [
+            0.2587389742314205,
+            0.32726102576857946
+          ],
+          "average_rounds": 5.939,
+          "damage_per_attempt": 107.50836180543068,
+          "important_counters": [
+            {
+              "name": "health",
+              "win_rate": 0.125,
+              "ci95": [
+                0.0823517579767109,
+                0.1676482420232891
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.13,
+              "ci95": [
+                0.08679808163684932,
+                0.1732019183631507
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.25,
+              "ci95": [
+                0.19696049076012148,
+                0.30303950923987855
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        }
+      ],
+      "uncertainty": "95% descriptive interval on paired-seed means averaged across opponents; shared seeds preserved"
+    },
+    {
+      "variant": "baseline",
+      "level": 100,
+      "phase": "study",
+      "complete_round_robin": true,
+      "ladder": [
+        {
+          "name": "health",
+          "archetype": "health",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.74,
+              "ci95": [
+                0.6907934645045226,
+                0.7892065354954774
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.58,
+              "ci95": [
+                0.5412988254192831,
+                0.6187011745807168
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.575,
+              "ci95": [
+                0.5240595952638192,
+                0.6259404047361807
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.815,
+              "ci95": [
+                0.7674476882657414,
+                0.8625523117342585
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.525,
+              "ci95": [
+                0.4780223596678007,
+                0.5719776403321993
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.647,
+          "ci95": [
+            0.6218577369677454,
+            0.6721422630322547
+          ],
+          "average_rounds": 5.915,
+          "damage_per_attempt": 245.08563876651982,
+          "important_counters": [
+            {
+              "name": "armor",
+              "win_rate": 0.815,
+              "ci95": [
+                0.7674476882657414,
+                0.8625523117342585
+              ]
+            },
+            {
+              "name": "damage",
+              "win_rate": 0.74,
+              "ci95": [
+                0.6907934645045226,
+                0.7892065354954774
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.58,
+              "ci95": [
+                0.5412988254192831,
+                0.6187011745807168
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        },
+        {
+          "name": "generalist",
+          "archetype": "generalist",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.89,
+              "ci95": [
+                0.8492000961320492,
+                0.9307999038679509
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.485,
+              "ci95": [
+                0.4681985411526416,
+                0.5018014588473584
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.56,
+              "ci95": [
+                0.5020988266105226,
+                0.6179011733894775
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.475,
+              "ci95": [
+                0.42802235966780067,
+                0.5219776403321993
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.635,
+              "ci95": [
+                0.5831535815207359,
+                0.6868464184792641
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.609,
+          "ci95": [
+            0.592263331484556,
+            0.625736668515444
+          ],
+          "average_rounds": 5.406,
+          "damage_per_attempt": 278.36936236391915,
+          "important_counters": [
+            {
+              "name": "damage",
+              "win_rate": 0.89,
+              "ci95": [
+                0.8492000961320492,
+                0.9307999038679509
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.635,
+              "ci95": [
+                0.5831535815207359,
+                0.6868464184792641
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.56,
+              "ci95": [
+                0.5020988266105226,
+                0.6179011733894775
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        },
+        {
+          "name": "armor",
+          "archetype": "armor",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.955,
+              "ci95": [
+                0.9268134158006803,
+                0.9831865841993196
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.445,
+              "ci95": [
+                0.3894676871047,
+                0.5005323128953
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.605,
+              "ci95": [
+                0.5422505355304823,
+                0.6677494644695177
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.185,
+              "ci95": [
+                0.1374476882657415,
+                0.2325523117342585
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.365,
+              "ci95": [
+                0.3131535815207359,
+                0.41684641847926407
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.5109999999999999,
+          "ci95": [
+            0.47949552297736087,
+            0.5425044770226392
+          ],
+          "average_rounds": 5.569,
+          "damage_per_attempt": 265.7254417632529,
+          "important_counters": [
+            {
+              "name": "damage",
+              "win_rate": 0.955,
+              "ci95": [
+                0.9268134158006803,
+                0.9831865841993196
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.185,
+              "ci95": [
+                0.1374476882657415,
+                0.2325523117342585
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.365,
+              "ci95": [
+                0.3131535815207359,
+                0.41684641847926407
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        },
+        {
+          "name": "accuracy",
+          "archetype": "accuracy",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.555,
+              "ci95": [
+                0.5241828945838987,
+                0.5858171054161014
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.425,
+              "ci95": [
+                0.3703836015633551,
+                0.4796163984366449
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.42,
+              "ci95": [
+                0.38129882541928317,
+                0.4587011745807168
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.555,
+              "ci95": [
+                0.4994676871047,
+                0.6105323128953001
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.515,
+              "ci95": [
+                0.4981985411526416,
+                0.5318014588473584
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.49400000000000005,
+          "ci95": [
+            0.4782856804879682,
+            0.5097143195120317
+          ],
+          "average_rounds": 5.131,
+          "damage_per_attempt": 298.40020725388604,
+          "important_counters": [
+            {
+              "name": "health",
+              "win_rate": 0.42,
+              "ci95": [
+                0.38129882541928317,
+                0.4587011745807168
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.425,
+              "ci95": [
+                0.3703836015633551,
+                0.4796163984366449
+              ]
+            },
+            {
+              "name": "damage",
+              "win_rate": 0.555,
+              "ci95": [
+                0.5241828945838987,
+                0.5858171054161014
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        },
+        {
+          "name": "evasion",
+          "archetype": "evasion",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.425,
+              "ci95": [
+                0.37405959526381916,
+                0.4759404047361808
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.575,
+              "ci95": [
+                0.5203836015633551,
+                0.6296163984366449
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.425,
+              "ci95": [
+                0.37405959526381916,
+                0.4759404047361808
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.395,
+              "ci95": [
+                0.33225053553048234,
+                0.4577494644695177
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.44,
+              "ci95": [
+                0.38209882661052263,
+                0.49790117338947737
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.45199999999999996,
+          "ci95": [
+            0.4144716148700254,
+            0.48952838512997465
+          ],
+          "average_rounds": 5.31,
+          "damage_per_attempt": 285.13700509604075,
+          "important_counters": [
+            {
+              "name": "armor",
+              "win_rate": 0.395,
+              "ci95": [
+                0.33225053553048234,
+                0.4577494644695177
+              ]
+            },
+            {
+              "name": "damage",
+              "win_rate": 0.425,
+              "ci95": [
+                0.37405959526381916,
+                0.4759404047361808
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.425,
+              "ci95": [
+                0.37405959526381916,
+                0.4759404047361808
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        },
+        {
+          "name": "damage",
+          "archetype": "damage",
+          "opponents": [
+            {
+              "name": "accuracy",
+              "win_rate": 0.445,
+              "ci95": [
+                0.4141828945838986,
+                0.4758171054161014
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.575,
+              "ci95": [
+                0.5240595952638192,
+                0.6259404047361807
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.26,
+              "ci95": [
+                0.21079346450452258,
+                0.30920653549547744
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.045,
+              "ci95": [
+                0.016813415800680416,
+                0.07318658419931959
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.11,
+              "ci95": [
+                0.06920009613204917,
+                0.15079990386795084
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.28700000000000003,
+          "ci95": [
+            0.2685938698827341,
+            0.30540613011726586
+          ],
+          "average_rounds": 4.187,
+          "damage_per_attempt": 350.5674307036247,
+          "important_counters": [
+            {
+              "name": "armor",
+              "win_rate": 0.045,
+              "ci95": [
+                0.016813415800680416,
+                0.07318658419931959
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.11,
+              "ci95": [
+                0.06920009613204917,
+                0.15079990386795084
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.26,
+              "ci95": [
+                0.21079346450452258,
+                0.30920653549547744
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        }
+      ],
+      "uncertainty": "95% descriptive interval on paired-seed means averaged across opponents; shared seeds preserved"
+    },
+    {
+      "variant": "flat-3.5",
+      "level": 25,
+      "phase": "study",
+      "complete_round_robin": true,
+      "ladder": [
+        {
+          "name": "accuracy",
+          "archetype": "accuracy",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.745,
+              "ci95": [
+                0.6957639021495005,
+                0.7942360978504995
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.7,
+              "ci95": [
+                0.6517490221754355,
+                0.7482509778245644
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.69,
+              "ci95": [
+                0.6421933688151829,
+                0.737806631184817
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.87,
+              "ci95": [
+                0.8267980816368493,
+                0.9132019183631507
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.701,
+          "ci95": [
+            0.6723871294662697,
+            0.7296128705337303
+          ],
+          "average_rounds": 5.529,
+          "damage_per_attempt": 126.00354874859917,
+          "important_counters": [
+            {
+              "name": "armor",
+              "win_rate": 0.87,
+              "ci95": [
+                0.8267980816368493,
+                0.9132019183631507
+              ]
+            },
+            {
+              "name": "damage",
+              "win_rate": 0.745,
+              "ci95": [
+                0.6957639021495005,
+                0.7942360978504995
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.7,
+              "ci95": [
+                0.6517490221754355,
+                0.7482509778245644
+              ]
+            }
+          ],
+          "delta_pp": 2.9999999999999916
+        },
+        {
+          "name": "generalist",
+          "archetype": "generalist",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.695,
+              "ci95": [
+                0.6469605840117447,
+                0.7430394159882552
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.665,
+              "ci95": [
+                0.6186878578748427,
+                0.7113121421251574
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.54,
+              "ci95": [
+                0.49666356573780596,
+                0.5833364342621941
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.75,
+              "ci95": [
+                0.6969604907601215,
+                0.8030395092398785
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.63,
+          "ci95": [
+            0.6053180015942395,
+            0.6546819984057605
+          ],
+          "average_rounds": 6.685,
+          "damage_per_attempt": 101.57127396413111,
+          "important_counters": [
+            {
+              "name": "armor",
+              "win_rate": 0.75,
+              "ci95": [
+                0.6969604907601215,
+                0.8030395092398785
+              ]
+            },
+            {
+              "name": "damage",
+              "win_rate": 0.695,
+              "ci95": [
+                0.6469605840117447,
+                0.7430394159882552
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.665,
+              "ci95": [
+                0.6186878578748427,
+                0.7113121421251574
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        },
+        {
+          "name": "health",
+          "archetype": "health",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.72,
+              "ci95": [
+                0.6691644404403813,
+                0.7708355595596187
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.31,
+              "ci95": [
+                0.2621933688151829,
+                0.3578066311848171
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.455,
+              "ci95": [
+                0.4107443567514985,
+                0.4992556432485015
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.71,
+              "ci95": [
+                0.6613884868169894,
+                0.7586115131830106
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.46,
+              "ci95": [
+                0.41666356573780594,
+                0.5033364342621941
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.5309999999999999,
+          "ci95": [
+            0.5080795158059291,
+            0.5539204841940709
+          ],
+          "average_rounds": 6.259,
+          "damage_per_attempt": 101.7425659873037,
+          "important_counters": [
+            {
+              "name": "damage",
+              "win_rate": 0.72,
+              "ci95": [
+                0.6691644404403813,
+                0.7708355595596187
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.71,
+              "ci95": [
+                0.6613884868169894,
+                0.7586115131830106
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.31,
+              "ci95": [
+                0.2621933688151829,
+                0.3578066311848171
+              ]
+            }
+          ],
+          "delta_pp": -4.200000000000015
+        },
+        {
+          "name": "evasion",
+          "archetype": "evasion",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.505,
+              "ci95": [
+                0.4952001800773,
+                0.5147998199227
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.3,
+              "ci95": [
+                0.2517490221754355,
+                0.3482509778245645
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.545,
+              "ci95": [
+                0.5007443567514985,
+                0.5892556432485015
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.49,
+              "ci95": [
+                0.4343194029611711,
+                0.5456805970388289
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.335,
+              "ci95": [
+                0.28868785787484275,
+                0.3813121421251573
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.43499999999999994,
+          "ci95": [
+            0.411630216154562,
+            0.458369783845438
+          ],
+          "average_rounds": 5.997,
+          "damage_per_attempt": 105.21312050517453,
+          "important_counters": [
+            {
+              "name": "accuracy",
+              "win_rate": 0.3,
+              "ci95": [
+                0.2517490221754355,
+                0.3482509778245645
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.335,
+              "ci95": [
+                0.28868785787484275,
+                0.3813121421251573
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.545,
+              "ci95": [
+                0.5007443567514985,
+                0.5892556432485015
+              ]
+            }
+          ],
+          "delta_pp": 0.8999999999999952
+        },
+        {
+          "name": "damage",
+          "archetype": "damage",
+          "opponents": [
+            {
+              "name": "accuracy",
+              "win_rate": 0.255,
+              "ci95": [
+                0.2057639021495005,
+                0.3042360978504995
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.495,
+              "ci95": [
+                0.4852001800773,
+                0.5047998199227
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.28,
+              "ci95": [
+                0.2291644404403813,
+                0.33083555955961874
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.455,
+              "ci95": [
+                0.39256048785535863,
+                0.5174395121446413
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.305,
+              "ci95": [
+                0.25696058401174476,
+                0.3530394159882552
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.358,
+          "ci95": [
+            0.32695645429388553,
+            0.38904354570611444
+          ],
+          "average_rounds": 5.554,
+          "damage_per_attempt": 118.12059333461761,
+          "important_counters": [
+            {
+              "name": "accuracy",
+              "win_rate": 0.255,
+              "ci95": [
+                0.2057639021495005,
+                0.3042360978504995
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.28,
+              "ci95": [
+                0.2291644404403813,
+                0.33083555955961874
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.305,
+              "ci95": [
+                0.25696058401174476,
+                0.3530394159882552
+              ]
+            }
+          ],
+          "delta_pp": -4.900000000000004
+        },
+        {
+          "name": "armor",
+          "archetype": "armor",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.545,
+              "ci95": [
+                0.48256048785535866,
+                0.6074395121446414
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.13,
+              "ci95": [
+                0.08679808163684932,
+                0.1732019183631507
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.51,
+              "ci95": [
+                0.4543194029611711,
+                0.5656805970388289
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.29,
+              "ci95": [
+                0.24138848681698938,
+                0.3386115131830106
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.25,
+              "ci95": [
+                0.19696049076012148,
+                0.30303950923987855
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.34500000000000003,
+          "ci95": [
+            0.31049970731718557,
+            0.3795002926828144
+          ],
+          "average_rounds": 5.626,
+          "damage_per_attempt": 107.4506641366224,
+          "important_counters": [
+            {
+              "name": "accuracy",
+              "win_rate": 0.13,
+              "ci95": [
+                0.08679808163684932,
+                0.1732019183631507
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.25,
+              "ci95": [
+                0.19696049076012148,
+                0.30303950923987855
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.29,
+              "ci95": [
+                0.24138848681698938,
+                0.3386115131830106
+              ]
+            }
+          ],
+          "delta_pp": 5.199999999999999
+        }
+      ],
+      "uncertainty": "95% descriptive interval on paired-seed means averaged across opponents; shared seeds preserved"
+    },
+    {
+      "variant": "flat-3.5",
+      "level": 100,
+      "phase": "study",
+      "complete_round_robin": true,
+      "ladder": [
+        {
+          "name": "generalist",
+          "archetype": "generalist",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.89,
+              "ci95": [
+                0.8492000961320492,
+                0.9307999038679509
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.485,
+              "ci95": [
+                0.4681985411526416,
+                0.5018014588473584
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.56,
+              "ci95": [
+                0.5020988266105226,
+                0.6179011733894775
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.615,
+              "ci95": [
+                0.5735514083427931,
+                0.6564485916572069
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.635,
+              "ci95": [
+                0.5831535815207359,
+                0.6868464184792641
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.637,
+          "ci95": [
+            0.6175683701083989,
+            0.6564316298916011
+          ],
+          "average_rounds": 5.27,
+          "damage_per_attempt": 273.2549292969528,
+          "important_counters": [
+            {
+              "name": "damage",
+              "win_rate": 0.89,
+              "ci95": [
+                0.8492000961320492,
+                0.9307999038679509
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.635,
+              "ci95": [
+                0.5831535815207359,
+                0.6868464184792641
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.615,
+              "ci95": [
+                0.5735514083427931,
+                0.6564485916572069
+              ]
+            }
+          ],
+          "delta_pp": 2.8000000000000025
+        },
+        {
+          "name": "armor",
+          "archetype": "armor",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.785,
+              "ci95": [
+                0.7362390505186432,
+                0.8337609494813568
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.745,
+              "ci95": [
+                0.6919696362915697,
+                0.7980303637084303
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.605,
+              "ci95": [
+                0.5422505355304823,
+                0.6677494644695177
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.425,
+              "ci95": [
+                0.37600090038649997,
+                0.4739990996135
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.365,
+              "ci95": [
+                0.3131535815207359,
+                0.41684641847926407
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.585,
+          "ci95": [
+            0.5503874196559987,
+            0.6196125803440012
+          ],
+          "average_rounds": 5.332,
+          "damage_per_attempt": 262.6539450266957,
+          "important_counters": [
+            {
+              "name": "damage",
+              "win_rate": 0.785,
+              "ci95": [
+                0.7362390505186432,
+                0.8337609494813568
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.745,
+              "ci95": [
+                0.6919696362915697,
+                0.7980303637084303
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.365,
+              "ci95": [
+                0.3131535815207359,
+                0.41684641847926407
+              ]
+            }
+          ],
+          "delta_pp": 7.400000000000007
+        },
+        {
+          "name": "health",
+          "archetype": "health",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.74,
+              "ci95": [
+                0.6907934645045226,
+                0.7892065354954774
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.35,
+              "ci95": [
+                0.3048653431009131,
+                0.39513465689908683
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.41,
+              "ci95": [
+                0.3536268316013608,
+                0.4663731683986391
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.575,
+              "ci95": [
+                0.5260009003864999,
+                0.6239990996135
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.385,
+              "ci95": [
+                0.343551408342793,
+                0.426448591657207
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.492,
+          "ci95": [
+            0.4731718114332353,
+            0.5108281885667648
+          ],
+          "average_rounds": 5.477,
+          "damage_per_attempt": 239.59016712009327,
+          "important_counters": [
+            {
+              "name": "damage",
+              "win_rate": 0.74,
+              "ci95": [
+                0.6907934645045226,
+                0.7892065354954774
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.35,
+              "ci95": [
+                0.3048653431009131,
+                0.39513465689908683
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.385,
+              "ci95": [
+                0.343551408342793,
+                0.426448591657207
+              ]
+            }
+          ],
+          "delta_pp": -15.500000000000004
+        },
+        {
+          "name": "evasion",
+          "archetype": "evasion",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.425,
+              "ci95": [
+                0.37405959526381916,
+                0.4759404047361808
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.575,
+              "ci95": [
+                0.5203836015633551,
+                0.6296163984366449
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.59,
+              "ci95": [
+                0.5336268316013608,
+                0.6463731683986391
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.395,
+              "ci95": [
+                0.33225053553048234,
+                0.4577494644695177
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.44,
+              "ci95": [
+                0.38209882661052263,
+                0.49790117338947737
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.485,
+          "ci95": [
+            0.4467653495419016,
+            0.5232346504580984
+          ],
+          "average_rounds": 5.205,
+          "damage_per_attempt": 280.54293130990413,
+          "important_counters": [
+            {
+              "name": "armor",
+              "win_rate": 0.395,
+              "ci95": [
+                0.33225053553048234,
+                0.4577494644695177
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.59,
+              "ci95": [
+                0.5336268316013608,
+                0.6463731683986391
+              ]
+            },
+            {
+              "name": "damage",
+              "win_rate": 0.425,
+              "ci95": [
+                0.37405959526381916,
+                0.4759404047361808
+              ]
+            }
+          ],
+          "delta_pp": 3.300000000000003
+        },
+        {
+          "name": "accuracy",
+          "archetype": "accuracy",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.555,
+              "ci95": [
+                0.5241828945838987,
+                0.5858171054161014
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.425,
+              "ci95": [
+                0.3703836015633551,
+                0.4796163984366449
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.65,
+              "ci95": [
+                0.6048653431009132,
+                0.6951346568990868
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.255,
+              "ci95": [
+                0.20196963629156975,
+                0.3080303637084303
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.515,
+              "ci95": [
+                0.4981985411526416,
+                0.5318014588473584
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.48,
+          "ci95": [
+            0.4642412966319294,
+            0.49575870336807054
+          ],
+          "average_rounds": 4.853,
+          "damage_per_attempt": 296.64664466446646,
+          "important_counters": [
+            {
+              "name": "armor",
+              "win_rate": 0.255,
+              "ci95": [
+                0.20196963629156975,
+                0.3080303637084303
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.65,
+              "ci95": [
+                0.6048653431009132,
+                0.6951346568990868
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.425,
+              "ci95": [
+                0.3703836015633551,
+                0.4796163984366449
+              ]
+            }
+          ],
+          "delta_pp": -1.4000000000000068
+        },
+        {
+          "name": "damage",
+          "archetype": "damage",
+          "opponents": [
+            {
+              "name": "accuracy",
+              "win_rate": 0.445,
+              "ci95": [
+                0.4141828945838986,
+                0.4758171054161014
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.575,
+              "ci95": [
+                0.5240595952638192,
+                0.6259404047361807
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.26,
+              "ci95": [
+                0.21079346450452258,
+                0.30920653549547744
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.215,
+              "ci95": [
+                0.16623905051864318,
+                0.2637609494813568
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.11,
+              "ci95": [
+                0.06920009613204917,
+                0.15079990386795084
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.321,
+          "ci95": [
+            0.29866252436078883,
+            0.3433374756392112
+          ],
+          "average_rounds": 4.171,
+          "damage_per_attempt": 344.92492652952177,
+          "important_counters": [
+            {
+              "name": "generalist",
+              "win_rate": 0.11,
+              "ci95": [
+                0.06920009613204917,
+                0.15079990386795084
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.215,
+              "ci95": [
+                0.16623905051864318,
+                0.2637609494813568
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.26,
+              "ci95": [
+                0.21079346450452258,
+                0.30920653549547744
+              ]
+            }
+          ],
+          "delta_pp": 3.3999999999999977
+        }
+      ],
+      "uncertainty": "95% descriptive interval on paired-seed means averaged across opponents; shared seeds preserved"
+    },
+    {
+      "variant": "gentle",
+      "level": 25,
+      "phase": "study",
+      "complete_round_robin": true,
+      "ladder": [
+        {
+          "name": "accuracy",
+          "archetype": "accuracy",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.745,
+              "ci95": [
+                0.6957639021495005,
+                0.7942360978504995
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.695,
+              "ci95": [
+                0.6469605840117447,
+                0.7430394159882552
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.545,
+              "ci95": [
+                0.5007443567514985,
+                0.5892556432485015
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.87,
+              "ci95": [
+                0.8267980816368493,
+                0.9132019183631507
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.671,
+          "ci95": [
+            0.6469881686114273,
+            0.6950118313885726
+          ],
+          "average_rounds": 5.96,
+          "damage_per_attempt": 123.89533876277942,
+          "important_counters": [
+            {
+              "name": "armor",
+              "win_rate": 0.87,
+              "ci95": [
+                0.8267980816368493,
+                0.9132019183631507
+              ]
+            },
+            {
+              "name": "damage",
+              "win_rate": 0.745,
+              "ci95": [
+                0.6957639021495005,
+                0.7942360978504995
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.695,
+              "ci95": [
+                0.6469605840117447,
+                0.7430394159882552
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        },
+        {
+          "name": "generalist",
+          "archetype": "generalist",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.695,
+              "ci95": [
+                0.6469605840117447,
+                0.7430394159882552
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.665,
+              "ci95": [
+                0.6186878578748427,
+                0.7113121421251574
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.54,
+              "ci95": [
+                0.49666356573780596,
+                0.5833364342621941
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.75,
+              "ci95": [
+                0.6969604907601215,
+                0.8030395092398785
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.63,
+          "ci95": [
+            0.6053180015942395,
+            0.6546819984057605
+          ],
+          "average_rounds": 6.685,
+          "damage_per_attempt": 105.72897340754484,
+          "important_counters": [
+            {
+              "name": "armor",
+              "win_rate": 0.75,
+              "ci95": [
+                0.6969604907601215,
+                0.8030395092398785
+              ]
+            },
+            {
+              "name": "damage",
+              "win_rate": 0.695,
+              "ci95": [
+                0.6469605840117447,
+                0.7430394159882552
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.665,
+              "ci95": [
+                0.6186878578748427,
+                0.7113121421251574
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        },
+        {
+          "name": "health",
+          "archetype": "health",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.475,
+              "ci95": [
+                0.4323517579767109,
+                0.5176482420232891
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.455,
+              "ci95": [
+                0.4107443567514985,
+                0.4992556432485015
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.6,
+              "ci95": [
+                0.5517490221754355,
+                0.6482509778245644
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.875,
+              "ci95": [
+                0.8323517579767109,
+                0.9176482420232891
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.46,
+              "ci95": [
+                0.41666356573780594,
+                0.5033364342621941
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.5730000000000001,
+          "ci95": [
+            0.5458683875001453,
+            0.6001316124998546
+          ],
+          "average_rounds": 6.744,
+          "damage_per_attempt": 102.84118190212374,
+          "important_counters": [
+            {
+              "name": "armor",
+              "win_rate": 0.875,
+              "ci95": [
+                0.8323517579767109,
+                0.9176482420232891
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.6,
+              "ci95": [
+                0.5517490221754355,
+                0.6482509778245644
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.455,
+              "ci95": [
+                0.4107443567514985,
+                0.4992556432485015
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        },
+        {
+          "name": "evasion",
+          "archetype": "evasion",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.505,
+              "ci95": [
+                0.4952001800773,
+                0.5147998199227
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.305,
+              "ci95": [
+                0.25696058401174476,
+                0.3530394159882552
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.4,
+              "ci95": [
+                0.3517490221754355,
+                0.4482509778245645
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.585,
+              "ci95": [
+                0.5309549558680017,
+                0.6390450441319983
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.335,
+              "ci95": [
+                0.28868785787484275,
+                0.3813121421251573
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.426,
+          "ci95": [
+            0.4005257988859941,
+            0.4514742011140059
+          ],
+          "average_rounds": 6.634,
+          "damage_per_attempt": 102.4852500394384,
+          "important_counters": [
+            {
+              "name": "accuracy",
+              "win_rate": 0.305,
+              "ci95": [
+                0.25696058401174476,
+                0.3530394159882552
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.335,
+              "ci95": [
+                0.28868785787484275,
+                0.3813121421251573
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.4,
+              "ci95": [
+                0.3517490221754355,
+                0.4482509778245645
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        },
+        {
+          "name": "damage",
+          "archetype": "damage",
+          "opponents": [
+            {
+              "name": "accuracy",
+              "win_rate": 0.255,
+              "ci95": [
+                0.2057639021495005,
+                0.3042360978504995
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.495,
+              "ci95": [
+                0.4852001800773,
+                0.5047998199227
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.525,
+              "ci95": [
+                0.4823517579767109,
+                0.5676482420232891
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.455,
+              "ci95": [
+                0.39256048785535863,
+                0.5174395121446413
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.305,
+              "ci95": [
+                0.25696058401174476,
+                0.3530394159882552
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.40700000000000003,
+          "ci95": [
+            0.38068146150011806,
+            0.433318538499882
+          ],
+          "average_rounds": 5.718,
+          "damage_per_attempt": 120.75943483918944,
+          "important_counters": [
+            {
+              "name": "accuracy",
+              "win_rate": 0.255,
+              "ci95": [
+                0.2057639021495005,
+                0.3042360978504995
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.305,
+              "ci95": [
+                0.25696058401174476,
+                0.3530394159882552
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.455,
+              "ci95": [
+                0.39256048785535863,
+                0.5174395121446413
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        },
+        {
+          "name": "armor",
+          "archetype": "armor",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.545,
+              "ci95": [
+                0.48256048785535866,
+                0.6074395121446414
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.13,
+              "ci95": [
+                0.08679808163684932,
+                0.1732019183631507
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.415,
+              "ci95": [
+                0.36095495586800175,
+                0.4690450441319982
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.125,
+              "ci95": [
+                0.0823517579767109,
+                0.1676482420232891
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.25,
+              "ci95": [
+                0.19696049076012148,
+                0.30303950923987855
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.29300000000000004,
+          "ci95": [
+            0.2587389742314205,
+            0.32726102576857946
+          ],
+          "average_rounds": 5.939,
+          "damage_per_attempt": 107.50836180543068,
+          "important_counters": [
+            {
+              "name": "health",
+              "win_rate": 0.125,
+              "ci95": [
+                0.0823517579767109,
+                0.1676482420232891
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.13,
+              "ci95": [
+                0.08679808163684932,
+                0.1732019183631507
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.25,
+              "ci95": [
+                0.19696049076012148,
+                0.30303950923987855
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        }
+      ],
+      "uncertainty": "95% descriptive interval on paired-seed means averaged across opponents; shared seeds preserved"
+    },
+    {
+      "variant": "gentle",
+      "level": 100,
+      "phase": "study",
+      "complete_round_robin": true,
+      "ladder": [
+        {
+          "name": "generalist",
+          "archetype": "generalist",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.89,
+              "ci95": [
+                0.8492000961320492,
+                0.9307999038679509
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.485,
+              "ci95": [
+                0.4681985411526416,
+                0.5018014588473584
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.56,
+              "ci95": [
+                0.5020988266105226,
+                0.6179011733894775
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.615,
+              "ci95": [
+                0.5735514083427931,
+                0.6564485916572069
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.635,
+              "ci95": [
+                0.5831535815207359,
+                0.6868464184792641
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.637,
+          "ci95": [
+            0.6175683701083989,
+            0.6564316298916011
+          ],
+          "average_rounds": 5.27,
+          "damage_per_attempt": 279.6197968532165,
+          "important_counters": [
+            {
+              "name": "damage",
+              "win_rate": 0.89,
+              "ci95": [
+                0.8492000961320492,
+                0.9307999038679509
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.635,
+              "ci95": [
+                0.5831535815207359,
+                0.6868464184792641
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.615,
+              "ci95": [
+                0.5735514083427931,
+                0.6564485916572069
+              ]
+            }
+          ],
+          "delta_pp": 2.8000000000000025
+        },
+        {
+          "name": "armor",
+          "archetype": "armor",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.785,
+              "ci95": [
+                0.7362390505186432,
+                0.8337609494813568
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.745,
+              "ci95": [
+                0.6919696362915697,
+                0.7980303637084303
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.605,
+              "ci95": [
+                0.5422505355304823,
+                0.6677494644695177
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.425,
+              "ci95": [
+                0.37600090038649997,
+                0.4739990996135
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.365,
+              "ci95": [
+                0.3131535815207359,
+                0.41684641847926407
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.585,
+          "ci95": [
+            0.5503874196559987,
+            0.6196125803440012
+          ],
+          "average_rounds": 5.332,
+          "damage_per_attempt": 271.37848526794545,
+          "important_counters": [
+            {
+              "name": "damage",
+              "win_rate": 0.785,
+              "ci95": [
+                0.7362390505186432,
+                0.8337609494813568
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.745,
+              "ci95": [
+                0.6919696362915697,
+                0.7980303637084303
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.365,
+              "ci95": [
+                0.3131535815207359,
+                0.41684641847926407
+              ]
+            }
+          ],
+          "delta_pp": 7.400000000000007
+        },
+        {
+          "name": "health",
+          "archetype": "health",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.74,
+              "ci95": [
+                0.6907934645045226,
+                0.7892065354954774
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.35,
+              "ci95": [
+                0.3048653431009131,
+                0.39513465689908683
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.41,
+              "ci95": [
+                0.3536268316013608,
+                0.4663731683986391
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.575,
+              "ci95": [
+                0.5260009003864999,
+                0.6239990996135
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.385,
+              "ci95": [
+                0.343551408342793,
+                0.426448591657207
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.492,
+          "ci95": [
+            0.4731718114332353,
+            0.5108281885667648
+          ],
+          "average_rounds": 5.477,
+          "damage_per_attempt": 244.99436455499418,
+          "important_counters": [
+            {
+              "name": "damage",
+              "win_rate": 0.74,
+              "ci95": [
+                0.6907934645045226,
+                0.7892065354954774
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.35,
+              "ci95": [
+                0.3048653431009131,
+                0.39513465689908683
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.385,
+              "ci95": [
+                0.343551408342793,
+                0.426448591657207
+              ]
+            }
+          ],
+          "delta_pp": -15.500000000000004
+        },
+        {
+          "name": "evasion",
+          "archetype": "evasion",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.425,
+              "ci95": [
+                0.37405959526381916,
+                0.4759404047361808
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.575,
+              "ci95": [
+                0.5203836015633551,
+                0.6296163984366449
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.59,
+              "ci95": [
+                0.5336268316013608,
+                0.6463731683986391
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.395,
+              "ci95": [
+                0.33225053553048234,
+                0.4577494644695177
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.44,
+              "ci95": [
+                0.38209882661052263,
+                0.49790117338947737
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.485,
+          "ci95": [
+            0.4467653495419016,
+            0.5232346504580984
+          ],
+          "average_rounds": 5.205,
+          "damage_per_attempt": 285.0201677316294,
+          "important_counters": [
+            {
+              "name": "armor",
+              "win_rate": 0.395,
+              "ci95": [
+                0.33225053553048234,
+                0.4577494644695177
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.59,
+              "ci95": [
+                0.5336268316013608,
+                0.6463731683986391
+              ]
+            },
+            {
+              "name": "damage",
+              "win_rate": 0.425,
+              "ci95": [
+                0.37405959526381916,
+                0.4759404047361808
+              ]
+            }
+          ],
+          "delta_pp": 3.300000000000003
+        },
+        {
+          "name": "accuracy",
+          "archetype": "accuracy",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.555,
+              "ci95": [
+                0.5241828945838987,
+                0.5858171054161014
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.425,
+              "ci95": [
+                0.3703836015633551,
+                0.4796163984366449
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.65,
+              "ci95": [
+                0.6048653431009132,
+                0.6951346568990868
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.255,
+              "ci95": [
+                0.20196963629156975,
+                0.3080303637084303
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.515,
+              "ci95": [
+                0.4981985411526416,
+                0.5318014588473584
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.48,
+          "ci95": [
+            0.4642412966319294,
+            0.49575870336807054
+          ],
+          "average_rounds": 4.853,
+          "damage_per_attempt": 301.6356435643564,
+          "important_counters": [
+            {
+              "name": "armor",
+              "win_rate": 0.255,
+              "ci95": [
+                0.20196963629156975,
+                0.3080303637084303
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.65,
+              "ci95": [
+                0.6048653431009132,
+                0.6951346568990868
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.425,
+              "ci95": [
+                0.3703836015633551,
+                0.4796163984366449
+              ]
+            }
+          ],
+          "delta_pp": -1.4000000000000068
+        },
+        {
+          "name": "damage",
+          "archetype": "damage",
+          "opponents": [
+            {
+              "name": "accuracy",
+              "win_rate": 0.445,
+              "ci95": [
+                0.4141828945838986,
+                0.4758171054161014
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.575,
+              "ci95": [
+                0.5240595952638192,
+                0.6259404047361807
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.26,
+              "ci95": [
+                0.21079346450452258,
+                0.30920653549547744
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.215,
+              "ci95": [
+                0.16623905051864318,
+                0.2637609494813568
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.11,
+              "ci95": [
+                0.06920009613204917,
+                0.15079990386795084
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.321,
+          "ci95": [
+            0.29866252436078883,
+            0.3433374756392112
+          ],
+          "average_rounds": 4.171,
+          "damage_per_attempt": 348.2845311247662,
+          "important_counters": [
+            {
+              "name": "generalist",
+              "win_rate": 0.11,
+              "ci95": [
+                0.06920009613204917,
+                0.15079990386795084
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.215,
+              "ci95": [
+                0.16623905051864318,
+                0.2637609494813568
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.26,
+              "ci95": [
+                0.21079346450452258,
+                0.30920653549547744
+              ]
+            }
+          ],
+          "delta_pp": 3.3999999999999977
+        }
+      ],
+      "uncertainty": "95% descriptive interval on paired-seed means averaged across opponents; shared seeds preserved"
+    },
+    {
+      "variant": "moderate",
+      "level": 25,
+      "phase": "study",
+      "complete_round_robin": true,
+      "ladder": [
+        {
+          "name": "accuracy",
+          "archetype": "accuracy",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.745,
+              "ci95": [
+                0.6957639021495005,
+                0.7942360978504995
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.695,
+              "ci95": [
+                0.6469605840117447,
+                0.7430394159882552
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.545,
+              "ci95": [
+                0.5007443567514985,
+                0.5892556432485015
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.87,
+              "ci95": [
+                0.8267980816368493,
+                0.9132019183631507
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.671,
+          "ci95": [
+            0.6469881686114273,
+            0.6950118313885726
+          ],
+          "average_rounds": 5.96,
+          "damage_per_attempt": 123.89533876277942,
+          "important_counters": [
+            {
+              "name": "armor",
+              "win_rate": 0.87,
+              "ci95": [
+                0.8267980816368493,
+                0.9132019183631507
+              ]
+            },
+            {
+              "name": "damage",
+              "win_rate": 0.745,
+              "ci95": [
+                0.6957639021495005,
+                0.7942360978504995
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.695,
+              "ci95": [
+                0.6469605840117447,
+                0.7430394159882552
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        },
+        {
+          "name": "generalist",
+          "archetype": "generalist",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.695,
+              "ci95": [
+                0.6469605840117447,
+                0.7430394159882552
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.5,
+              "ci95": [
+                0.5,
+                0.5
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.665,
+              "ci95": [
+                0.6186878578748427,
+                0.7113121421251574
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.54,
+              "ci95": [
+                0.49666356573780596,
+                0.5833364342621941
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.75,
+              "ci95": [
+                0.6969604907601215,
+                0.8030395092398785
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.63,
+          "ci95": [
+            0.6053180015942395,
+            0.6546819984057605
+          ],
+          "average_rounds": 6.685,
+          "damage_per_attempt": 105.72897340754484,
+          "important_counters": [
+            {
+              "name": "armor",
+              "win_rate": 0.75,
+              "ci95": [
+                0.6969604907601215,
+                0.8030395092398785
+              ]
+            },
+            {
+              "name": "damage",
+              "win_rate": 0.695,
+              "ci95": [
+                0.6469605840117447,
+                0.7430394159882552
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.665,
+              "ci95": [
+                0.6186878578748427,
+                0.7113121421251574
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        },
+        {
+          "name": "health",
+          "archetype": "health",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.475,
+              "ci95": [
+                0.4323517579767109,
+                0.5176482420232891
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.455,
+              "ci95": [
+                0.4107443567514985,
+                0.4992556432485015
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.6,
+              "ci95": [
+                0.5517490221754355,
+                0.6482509778245644
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.875,
+              "ci95": [
+                0.8323517579767109,
+                0.9176482420232891
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.46,
+              "ci95": [
+                0.41666356573780594,
+                0.5033364342621941
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.5730000000000001,
+          "ci95": [
+            0.5458683875001453,
+            0.6001316124998546
+          ],
+          "average_rounds": 6.744,
+          "damage_per_attempt": 102.84118190212374,
+          "important_counters": [
+            {
+              "name": "armor",
+              "win_rate": 0.875,
+              "ci95": [
+                0.8323517579767109,
+                0.9176482420232891
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.6,
+              "ci95": [
+                0.5517490221754355,
+                0.6482509778245644
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.455,
+              "ci95": [
+                0.4107443567514985,
+                0.4992556432485015
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        },
+        {
+          "name": "evasion",
+          "archetype": "evasion",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.505,
+              "ci95": [
+                0.4952001800773,
+                0.5147998199227
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.305,
+              "ci95": [
+                0.25696058401174476,
+                0.3530394159882552
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.4,
+              "ci95": [
+                0.3517490221754355,
+                0.4482509778245645
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.585,
+              "ci95": [
+                0.5309549558680017,
+                0.6390450441319983
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.335,
+              "ci95": [
+                0.28868785787484275,
+                0.3813121421251573
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.426,
+          "ci95": [
+            0.4005257988859941,
+            0.4514742011140059
+          ],
+          "average_rounds": 6.634,
+          "damage_per_attempt": 102.4852500394384,
+          "important_counters": [
+            {
+              "name": "accuracy",
+              "win_rate": 0.305,
+              "ci95": [
+                0.25696058401174476,
+                0.3530394159882552
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.335,
+              "ci95": [
+                0.28868785787484275,
+                0.3813121421251573
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.4,
+              "ci95": [
+                0.3517490221754355,
+                0.4482509778245645
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        },
+        {
+          "name": "damage",
+          "archetype": "damage",
+          "opponents": [
+            {
+              "name": "accuracy",
+              "win_rate": 0.255,
+              "ci95": [
+                0.2057639021495005,
+                0.3042360978504995
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.495,
+              "ci95": [
+                0.4852001800773,
+                0.5047998199227
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.525,
+              "ci95": [
+                0.4823517579767109,
+                0.5676482420232891
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.455,
+              "ci95": [
+                0.39256048785535863,
+                0.5174395121446413
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.305,
+              "ci95": [
+                0.25696058401174476,
+                0.3530394159882552
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.40700000000000003,
+          "ci95": [
+            0.38068146150011806,
+            0.433318538499882
+          ],
+          "average_rounds": 5.718,
+          "damage_per_attempt": 120.75943483918944,
+          "important_counters": [
+            {
+              "name": "accuracy",
+              "win_rate": 0.255,
+              "ci95": [
+                0.2057639021495005,
+                0.3042360978504995
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.305,
+              "ci95": [
+                0.25696058401174476,
+                0.3530394159882552
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.455,
+              "ci95": [
+                0.39256048785535863,
+                0.5174395121446413
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        },
+        {
+          "name": "armor",
+          "archetype": "armor",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.545,
+              "ci95": [
+                0.48256048785535866,
+                0.6074395121446414
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.13,
+              "ci95": [
+                0.08679808163684932,
+                0.1732019183631507
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.415,
+              "ci95": [
+                0.36095495586800175,
+                0.4690450441319982
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.125,
+              "ci95": [
+                0.0823517579767109,
+                0.1676482420232891
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.25,
+              "ci95": [
+                0.19696049076012148,
+                0.30303950923987855
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.29300000000000004,
+          "ci95": [
+            0.2587389742314205,
+            0.32726102576857946
+          ],
+          "average_rounds": 5.939,
+          "damage_per_attempt": 107.50836180543068,
+          "important_counters": [
+            {
+              "name": "health",
+              "win_rate": 0.125,
+              "ci95": [
+                0.0823517579767109,
+                0.1676482420232891
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.13,
+              "ci95": [
+                0.08679808163684932,
+                0.1732019183631507
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.25,
+              "ci95": [
+                0.19696049076012148,
+                0.30303950923987855
+              ]
+            }
+          ],
+          "delta_pp": 0.0
+        }
+      ],
+      "uncertainty": "95% descriptive interval on paired-seed means averaged across opponents; shared seeds preserved"
+    },
+    {
+      "variant": "moderate",
+      "level": 100,
+      "phase": "study",
+      "complete_round_robin": true,
+      "ladder": [
+        {
+          "name": "generalist",
+          "archetype": "generalist",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.89,
+              "ci95": [
+                0.8492000961320492,
+                0.9307999038679509
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.485,
+              "ci95": [
+                0.4681985411526416,
+                0.5018014588473584
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.56,
+              "ci95": [
+                0.5020988266105226,
+                0.6179011733894775
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.615,
+              "ci95": [
+                0.5735514083427931,
+                0.6564485916572069
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.635,
+              "ci95": [
+                0.5831535815207359,
+                0.6868464184792641
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.637,
+          "ci95": [
+            0.6175683701083989,
+            0.6564316298916011
+          ],
+          "average_rounds": 5.27,
+          "damage_per_attempt": 273.54869547898824,
+          "important_counters": [
+            {
+              "name": "damage",
+              "win_rate": 0.89,
+              "ci95": [
+                0.8492000961320492,
+                0.9307999038679509
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.635,
+              "ci95": [
+                0.5831535815207359,
+                0.6868464184792641
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.615,
+              "ci95": [
+                0.5735514083427931,
+                0.6564485916572069
+              ]
+            }
+          ],
+          "delta_pp": 2.8000000000000025
+        },
+        {
+          "name": "armor",
+          "archetype": "armor",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.785,
+              "ci95": [
+                0.7362390505186432,
+                0.8337609494813568
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.5,
+              "ci95": [
+                0.44428456992865006,
+                0.5557154300713499
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.605,
+              "ci95": [
+                0.5422505355304823,
+                0.6677494644695177
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.425,
+              "ci95": [
+                0.37600090038649997,
+                0.4739990996135
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.365,
+              "ci95": [
+                0.3131535815207359,
+                0.41684641847926407
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.536,
+          "ci95": [
+            0.5008153640314903,
+            0.5711846359685098
+          ],
+          "average_rounds": 5.266,
+          "damage_per_attempt": 267.326477112321,
+          "important_counters": [
+            {
+              "name": "damage",
+              "win_rate": 0.785,
+              "ci95": [
+                0.7362390505186432,
+                0.8337609494813568
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.365,
+              "ci95": [
+                0.3131535815207359,
+                0.41684641847926407
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.605,
+              "ci95": [
+                0.5422505355304823,
+                0.6677494644695177
+              ]
+            }
+          ],
+          "delta_pp": 2.5000000000000133
+        },
+        {
+          "name": "accuracy",
+          "archetype": "accuracy",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.555,
+              "ci95": [
+                0.5241828945838987,
+                0.5858171054161014
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.425,
+              "ci95": [
+                0.3703836015633551,
+                0.4796163984366449
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.65,
+              "ci95": [
+                0.6048653431009132,
+                0.6951346568990868
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.5,
+              "ci95": [
+                0.44428456992865006,
+                0.5557154300713499
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.515,
+              "ci95": [
+                0.4981985411526416,
+                0.5318014588473584
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.529,
+          "ci95": [
+            0.5144458434892616,
+            0.5435541565107385
+          ],
+          "average_rounds": 4.787,
+          "damage_per_attempt": 298.8965747330961,
+          "important_counters": [
+            {
+              "name": "health",
+              "win_rate": 0.65,
+              "ci95": [
+                0.6048653431009132,
+                0.6951346568990868
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.425,
+              "ci95": [
+                0.3703836015633551,
+                0.4796163984366449
+              ]
+            },
+            {
+              "name": "damage",
+              "win_rate": 0.555,
+              "ci95": [
+                0.5241828945838987,
+                0.5858171054161014
+              ]
+            }
+          ],
+          "delta_pp": 3.4999999999999973
+        },
+        {
+          "name": "health",
+          "archetype": "health",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.74,
+              "ci95": [
+                0.6907934645045226,
+                0.7892065354954774
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.35,
+              "ci95": [
+                0.3048653431009131,
+                0.39513465689908683
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.41,
+              "ci95": [
+                0.3536268316013608,
+                0.4663731683986391
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.575,
+              "ci95": [
+                0.5260009003864999,
+                0.6239990996135
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.385,
+              "ci95": [
+                0.343551408342793,
+                0.426448591657207
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.492,
+          "ci95": [
+            0.4731718114332353,
+            0.5108281885667648
+          ],
+          "average_rounds": 5.477,
+          "damage_per_attempt": 241.64263505635444,
+          "important_counters": [
+            {
+              "name": "damage",
+              "win_rate": 0.74,
+              "ci95": [
+                0.6907934645045226,
+                0.7892065354954774
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.35,
+              "ci95": [
+                0.3048653431009131,
+                0.39513465689908683
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.385,
+              "ci95": [
+                0.343551408342793,
+                0.426448591657207
+              ]
+            }
+          ],
+          "delta_pp": -15.500000000000004
+        },
+        {
+          "name": "evasion",
+          "archetype": "evasion",
+          "opponents": [
+            {
+              "name": "damage",
+              "win_rate": 0.425,
+              "ci95": [
+                0.37405959526381916,
+                0.4759404047361808
+              ]
+            },
+            {
+              "name": "accuracy",
+              "win_rate": 0.575,
+              "ci95": [
+                0.5203836015633551,
+                0.6296163984366449
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.59,
+              "ci95": [
+                0.5336268316013608,
+                0.6463731683986391
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.395,
+              "ci95": [
+                0.33225053553048234,
+                0.4577494644695177
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.44,
+              "ci95": [
+                0.38209882661052263,
+                0.49790117338947737
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.485,
+          "ci95": [
+            0.4467653495419016,
+            0.5232346504580984
+          ],
+          "average_rounds": 5.205,
+          "damage_per_attempt": 279.5313498402556,
+          "important_counters": [
+            {
+              "name": "armor",
+              "win_rate": 0.395,
+              "ci95": [
+                0.33225053553048234,
+                0.4577494644695177
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.59,
+              "ci95": [
+                0.5336268316013608,
+                0.6463731683986391
+              ]
+            },
+            {
+              "name": "damage",
+              "win_rate": 0.425,
+              "ci95": [
+                0.37405959526381916,
+                0.4759404047361808
+              ]
+            }
+          ],
+          "delta_pp": 3.300000000000003
+        },
+        {
+          "name": "damage",
+          "archetype": "damage",
+          "opponents": [
+            {
+              "name": "accuracy",
+              "win_rate": 0.445,
+              "ci95": [
+                0.4141828945838986,
+                0.4758171054161014
+              ]
+            },
+            {
+              "name": "evasion",
+              "win_rate": 0.575,
+              "ci95": [
+                0.5240595952638192,
+                0.6259404047361807
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.26,
+              "ci95": [
+                0.21079346450452258,
+                0.30920653549547744
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.215,
+              "ci95": [
+                0.16623905051864318,
+                0.2637609494813568
+              ]
+            },
+            {
+              "name": "generalist",
+              "win_rate": 0.11,
+              "ci95": [
+                0.06920009613204917,
+                0.15079990386795084
+              ]
+            }
+          ],
+          "sample_size": 1000,
+          "draws": 0,
+          "timeouts": 0,
+          "universal_win_rate": 0.321,
+          "ci95": [
+            0.29866252436078883,
+            0.3433374756392112
+          ],
+          "average_rounds": 4.171,
+          "damage_per_attempt": 344.5482233502538,
+          "important_counters": [
+            {
+              "name": "generalist",
+              "win_rate": 0.11,
+              "ci95": [
+                0.06920009613204917,
+                0.15079990386795084
+              ]
+            },
+            {
+              "name": "armor",
+              "win_rate": 0.215,
+              "ci95": [
+                0.16623905051864318,
+                0.2637609494813568
+              ]
+            },
+            {
+              "name": "health",
+              "win_rate": 0.26,
+              "ci95": [
+                0.21079346450452258,
+                0.30920653549547744
+              ]
+            }
+          ],
+          "delta_pp": 3.3999999999999977
+        }
+      ],
+      "uncertainty": "95% descriptive interval on paired-seed means averaged across opponents; shared seeds preserved"
+    }
+  ],
+  "consistency_valid": true,
+  "policy": "Six existing archetype attribute/TP shares, research-1 generator; conventional equipment, +30 maximum HP/rank current-level curve, 150% natural HP cap. Not a historical generator-3 replay."
+}

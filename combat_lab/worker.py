@@ -21,7 +21,7 @@ def runtime_source():
 
 def heartbeat(db):
     db.execute("INSERT OR REPLACE INTO worker VALUES (1, ?)", (time.time(),))
-    db.execute("INSERT OR REPLACE INTO worker_capabilities VALUES (1, 'specialty-weapons-1')")
+    db.execute("INSERT OR REPLACE INTO worker_capabilities VALUES (1, 'research-1')")
 
     db.execute('INSERT OR REPLACE INTO worker_runtime VALUES (1,?,?)',(VERSION,runtime_source()))
 
@@ -30,6 +30,13 @@ def run(db, control):
     with db:
         db.execute("UPDATE jobs SET state = 'failed', error = 'Worker interrupted' "
                    "WHERE state = 'running'")
+    from .research_api import initialize
+    initialize(db)
+    with db:
+        for row in db.execute("SELECT id,spec FROM jobs WHERE state='failed' AND error='Worker interrupted'").fetchall():
+            spec=json.loads(row['spec'])
+            if spec.get('experiment_type')=='research_job_v1' and spec.get('engine_version')==VERSION:
+                db.execute("UPDATE jobs SET state='queued',error=NULL WHERE id=?",(row['id'],))
     while not control.stopped():
         job = None
         with db:
@@ -76,7 +83,22 @@ def execute(db, job, control):
             time.sleep(0.25)
 
     try:
-        result = simulate(json.loads(job["spec"]), checkpoint)
+        spec=json.loads(job["spec"])
+        if spec.get("experiment_type")=="research_job_v1":
+            from .research_api import initialize
+            from .research_jobs import simulate as research_simulate
+            initialize(db)
+            if spec.get('engine_version')!=VERSION or spec.get('engine_source_sha256')!=json.loads(runtime_source())['engine_source_sha256']:
+                raise ValueError('Research resume requires the recorded engine version; replay snapshot as a new job')
+            def load_batch(index):
+                row=db.execute('SELECT aggregate FROM research_batches WHERE job_id=? AND task=?',(job_id,index)).fetchone()
+                return json.loads(row[0]) if row else None
+            def save_batch(index,aggregate):
+                with db:
+                    db.execute('INSERT OR REPLACE INTO research_batches VALUES (?,?,?)',(job_id,index,canonical(aggregate)))
+            result=research_simulate(spec,checkpoint,load_batch,save_batch)
+        else:
+            result = simulate(spec, checkpoint)
         if result is not None:
             if "performance" in result:
                 result["performance"]["worker_memory"] = windows.memory_usage()

@@ -13,7 +13,7 @@ from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from combat_lab import store, windows
+from combat_lab import store, windows, VERSION
 from combat_lab.experiments import simulate
 from combat_lab.lifecycle import read_json, write_json
 from scripts.validate_examples import arguments
@@ -72,8 +72,8 @@ def main():
                 raise RuntimeError(status)
             result = call("experiment_results",dict(experiment_id=args["experiment_id"]))["result"]
             assert status["completed_trials"] == spec["trials"]*len(spec.get('matchups',spec.get('build_generation',{}).get('matchups',[])))
-            assert status["worker_capability"] == "specialty-weapons-1"
-            assert status['worker_runtime']['engine_version']=='0.13.1'
+            assert status["worker_capability"] == "research-1"
+            assert status['worker_runtime']['engine_version']==VERSION
             assert status['worker_runtime']['source']['engine_source_sha256']==result['provenance']['engine_source_sha256']
             assert result["simulation_sha256"] == simulate(spec,lambda _: True)["simulation_sha256"]
             return args["experiment_id"], result
@@ -108,13 +108,13 @@ def main():
                 assert result["simulation_sha256"] == repeated["simulation_sha256"]
                 if spec['ruleset'] == 'training-1':
                     assert result['ruleset'] == 'training-1'
-                    assert result['provenance']['engine_version'] == '0.13.1'
+                    assert result['provenance']['engine_version'] == VERSION
                     assert result['output_schema'] == 3
                     for matchup in result['resolved_configuration']['matchups']:
                         assert all(f['ledger']['tp_unspent'] >= 0 for f in matchup['resolved'])
                 if spec['ruleset'] == 'hp-d20-2':
                     assert result['ruleset'] == 'hp-d20-2'
-                    assert result['provenance']['engine_version'] == '0.13.1'
+                    assert result['provenance']['engine_version'] == VERSION
                     assert result['provenance']['output_schema'] == 2
                     if filename == 'hp-d20-2-critical.json':
                         events=[e for m in result['matchups'] for t in m['traces'] for e in t['trace']]

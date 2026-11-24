@@ -39,7 +39,9 @@ print(json.dumps({'quoted': "SELECT 'running', 'queued'", 'path': 'C:/a path/v1'
 } elseif ($env:DEPLOYMENT_CASE -in @('capability','provenance')) {
     $taskPattern=if ($env:DEPLOYMENT_CASE -eq 'capability') { 'worker_capabilities' } else { 'installed_source' }
     $taskCall=$taskAst.Find({param($node) $node -is [System.Management.Automation.Language.CommandAst] -and $node.GetCommandName() -eq 'Invoke-TaskPythonSource' -and $node.Extent.Text -match $taskPattern},$true)
-    Invoke-TaskPythonSource $taskCall.CommandElements[1].Value
+    $taskCode=$taskCall.CommandElements[1].Value
+    if ($env:DEPLOYMENT_SCRIPT -match 'deploy_training_1.ps1') { $taskCode=$taskCode.Replace('from combat_lab import VERSION', 'VERSION = '+[char]39+'0.13.1'+[char]39) }
+    Invoke-TaskPythonSource $taskCode
 }
 '''
 
@@ -64,7 +66,7 @@ class DeploymentTransportTests(unittest.TestCase):
             from combat_lab import VERSION
             from combat_lab.training_batch import source_provenance
             db.execute('INSERT INTO worker VALUES (1,?)',(time.time(),))
-            db.execute('INSERT INTO worker_runtime VALUES (1,?,?)',(VERSION,json.dumps(source_provenance())))
+            db.execute('INSERT INTO worker_runtime VALUES (1,?,?)',('0.13.1' if script_name=='deploy_training_1.ps1' else VERSION,json.dumps(source_provenance())))
             db.execute("INSERT INTO worker_capabilities VALUES (1,?)",('specialty-weapons-1' if script_name=='deploy_training_1.ps1' else 'hp-d20-2',))
             db.executemany('INSERT INTO jobs VALUES (?)',[(s,) for s in states])
             db.commit()
