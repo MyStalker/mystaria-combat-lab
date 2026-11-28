@@ -82,6 +82,11 @@ class LocalInstallation:
         for args in (['-m','unittest','discover','-s','tests','-q'],['scripts/validate_examples.py','--smoke'],
             ['scripts/validate_hp_d20.py'],['scripts/verify_training_exports.py'],['scripts/validate_specialty_weapons.py'],['scripts/validate_research.py']):
             self.python_run(*args,cwd=self.stage)
+        # Additive milestone checks apply only to a checkout containing them.
+        # Earlier reviewed releases and rollback sources retain their old gates.
+        for script in ('validate_engineering.py','validate_character.py','validate_powered.py'):
+            if (self.stage/'scripts'/script).is_file():
+                self.python_run('scripts/'+script,cwd=self.stage)
         self.python_run('-c','from combat_lab import VERSION; assert VERSION=="4.0.0"',cwd=self.stage)
         self.log('Stage validated before stopping installed services')
 
@@ -116,6 +121,8 @@ class LocalInstallation:
         local=json.loads(self.run([self.python,'-c','import json;from combat_lab.training_batch import source_provenance;print(json.dumps(source_provenance()))'],capture=True))
         if running['source_commit']!=commit or local['source_commit']!=commit or running['engine_source_sha256']!=local['engine_source_sha256']:raise RuntimeError('Runtime source mismatch')
         if version=='4.0.0' and (not cap or cap[0]!='research-1'):raise RuntimeError('Research worker capability missing')
+        if (self.install_path/'combat_lab/powered_jobs.py').is_file() and 'powered-1' not in running.get('extensions',[]):
+            raise RuntimeError('Powered worker extension missing')
         self.python_run('-c','from combat_lab.mcp import TOOLS; from combat_lab.engine import canonical;assert len(TOOLS)==4 and len(canonical(TOOLS).encode())<32768')
         self.log('Runtime/adapter verified: '+version+' '+commit)
     def verify(self):self.verify_runtime('4.0.0',self.expected)

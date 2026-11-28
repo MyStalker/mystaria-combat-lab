@@ -1,3 +1,12 @@
+## 4.1-M3a — Powered combat foundation (review branch, 2026-11-28)
+
+- Bind current characters to real component/assembly burden, rated profiles, physical target-memory controllers and independent supplies.
+- Resolve safe programmable powered attacks with atomic miss costs, Hex, genuine fallback designs, current Guard and shared Quick/Full/offense budgets.
+- Provide explicit conditional Vibro/Laser/Plasma/accelerator/Overcharge/Capacitor fixtures; preserve unsupported geometry, waste routing and full catalogue qualification boundaries.
+- Add bounded paired-seed worker studies, representative traces, saved-batch cancellation/resume and paged results through the unchanged four MCP tools.
+- Add 36 focused tests, three schemas, two examples and actual disposable Windows worker acceptance; extend guarded stage checks conditionally.
+- Preserve historical engines/digests/results and current infrastructure. Full research matrices, remaining 4.1 milestones and installed deployment remain pending.
+
 ## 4.1-M2 — Current characters and commitment checks (review branch, 2026-11-27)
 
 - Separate current HP/d20 constructor: revised HP/Skill progression, 13 racial profiles, separate budgets and universal Accuracy/Agility/derived Poise.
