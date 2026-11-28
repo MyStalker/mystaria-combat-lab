@@ -102,7 +102,9 @@ policy explicitly rejects overflowing operations atomically. Canon overflow may
 escape into the environment and expose nearby entities; this milestone has no
 exposure/Hexed/environmental routing and does not claim that rejection is that
 canonical behavior. Expired capacitor charge is likewise unsupported until an
-expiry-waste policy can account for it. No environmental waste is silently erased.
+expiry-waste policy can account for it. Capacitor-to-capacitor charging is rejected
+until charge-age routing exists, preventing transfers from extending a one-minute
+buffer indefinitely. No environmental waste is silently erased.
 
 ## Worker, checkpoints and local protections
 

@@ -287,6 +287,18 @@ class CapacitorTests(unittest.TestCase):
         r=q.resolve(attack('expired',11,roll=1))
         self.assertFalse(r['committed']);self.assertEqual(q.charges['capacitor'],1)
         self.assertEqual(q.network.snapshot()[2]['total'],2)
+        # A transfer must not turn a one-minute buffer into indefinite storage.
+        s=scene();add_cap(s)
+        c=deepcopy(s['engineering']['components'][-1]);c['id']='second_cap'
+        s['engineering']['components'].append(c)
+        p=deepcopy(s['engineering']['pools'][-1]);p['id']='second_cap'
+        s['engineering']['pools'].append(p);s['engineering']['entities'][0]['pool_ids'].append('second_cap')
+        s['pool_components'].append(dict(pool='second_cap',component='second_cap'))
+        for key in ('component_ids','composite_component_ids'):s['engineering']['assemblies'][0][key].append('second_cap')
+        s['characters'][0]['build']['equipment'][0]['burden']+=.75
+        q=Session(s);q.resolve(charge(amount=1));e=charge('rollover',2,1)
+        e.update(source='capacitor',target='second_cap')
+        with self.assertRaisesRegex(ValueError,'must not refresh expiry'):q.resolve(e)
 
     def test_fully_used_capacitor_can_start_a_new_charge_cycle(self):
         s=scene();add_cap(s);s['weapons'][0]['draws']=[dict(pool='capacitor',color='red',share=1)]

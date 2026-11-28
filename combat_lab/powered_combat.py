@@ -350,6 +350,8 @@ class Session:
                 fail('$.events.charge','accessible compatible resource pools')
         if self.pools[source]['kind']=='personal_mana':
             fail('$.events.charge','personal charging/Channel Limit transfer interface deferred; use actual external supply')
+        if self.pools[source]['kind']=='capacitor':
+            fail('$.events.charge','capacitor-to-capacitor charge-age routing deferred; transfer must not refresh expiry')
         if state['charged'] or state['actions_remaining']<1 or self.stale(source,self.round) or self.stale(target,self.round):
             return dict(id=event['id'],committed=False,reason='charge action/one-charge-per-turn/stale capacitor restriction')
         empty=not sum(self.network.amounts[target].values())
