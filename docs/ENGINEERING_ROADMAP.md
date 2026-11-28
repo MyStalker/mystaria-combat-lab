@@ -1,6 +1,7 @@
 # Engineering, spatial combat and tactical reasoning: implementation audit
 
-Status: architecture proposal and **4.1 milestone 1**, for review. This is not a
+Status: architecture with M1 in PR #14 and **4.1 milestone 2** on its own stacked
+review branch; see [M2](CHARACTER_M2.md). This is not a
 4.1 release or a change to Mystaria canon. No installation, queue, tunnel,
 authentication, launcher, worker limits or Codex files are changed.
 
@@ -103,8 +104,8 @@ catalogue-qualified build. Unsupported mechanics are not silently approximated.
 
 | Stage | Deliverable | Validation / exit gate |
 |---|---|---|
-| **4.1-M1 (this PR)** | Numerical component graph, requirement receipts, shared burden, entity/pool identities, atomic color-aware ledger, QV arithmetic fixture, discoverable schemas/examples | Deterministic negative/positive tests, transport digest unchanged, no live-state migration, Linux regression comparison and Windows CI |
-| 4.1-M2 | Current character constructor, Accuracy/Agility/Poise, Quick/Full action legality, derived-stat attribute provenance and cybernetic ceilings | TP/SP purchase receipts, race exceptions, qualification-only bonus tests, all historical digests |
+| **4.1-M1 (PR #14)** | Numerical component graph, requirement receipts, shared burden, entity/pool identities, atomic color-aware ledger, QV arithmetic fixture, discoverable schemas/examples | Completed numerical milestone; Windows CI passed; remains unmerged/undeployed |
+| **4.1-M2 (this branch)** | Current character constructor, Accuracy/Agility/Poise, Quick/Full commitment/check diagnostics, derived-stat attribute provenance and enhancement ceilings | TP/SP purchase receipts, race exceptions, qualification-only bonus tests, all historical digests; fuel/effects remain M3 |
 | 4.1-M3 | Real technology manifests, resource-network binding, target memory and powered action hooks | First-hit/miss/exhaustion traces; corrected Vibro matrix; Laser/Plasma/firearm/Overcharge/Capacitor controls |
 | 4.1-M4 | Structure/Frame/mechanical statistics, controller allocation and transitions, initial implant catalogue | Legal machine assembly receipts, QV fuel fixture, pilot/machine HP separation, no doubled training/reserves/actions |
 | 4.1-M5 | Stationary N-entity scheduler, team objectives, persistent encounter sequences and component optimizer | Asymmetric battles, removal, friendly effects, shared fuel identity, restart/resume equivalence, bounded missions |
