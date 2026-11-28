@@ -1,5 +1,14 @@
 # Mystaria Combat Lab
 
+## Engineering expansion — 4.1 milestone 1 review
+
+The [repository audit and phased architecture](docs/ENGINEERING_ROADMAP.md) maps
+the 4.1 engineering, 4.2 spatial and 4.3 optional tactical upgrades. The first
+[numerical milestone](docs/ENGINEERING_M1.md) adds component receipts, shared
+Weight/Handling accounting, multiple entity/controller identities and atomic
+color-aware resources through the existing envelope. This review branch is not
+a 4.1 combat release or a Windows deployment. Historical engines remain unchanged.
+
 ## Programmable research — Upgrade 4.0
 
 Experimental formulas, event effects, composable equipment/Deflection, exact TP

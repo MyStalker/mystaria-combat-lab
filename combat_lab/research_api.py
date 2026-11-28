@@ -14,7 +14,8 @@ API_VERSION=1
 ACTIONS=('capabilities','specification','expression.operations','ruleset.validate','ruleset.create','ruleset.clone',
     'ruleset.patch','ruleset.get','ruleset.compare','ruleset.export','ruleset.import','ruleset.history',
     'checkpoint.set','checkpoint.get','checkpoint.history','checkpoint.restore','build.construct',
-    'job.submit','job.status','job.cancel','job.resume','job.results','job.compare')
+    'job.submit','job.status','job.cancel','job.resume','job.results','job.compare',
+    'engineering.specification','engineering.evaluate')
 
 
 def initialize(db):
@@ -48,6 +49,8 @@ def specification():
         seed=0,trials=1,configuration=dict(schema_version=4,ruleset='research-1',request=dict(api_version=1,action='capabilities',payload={}))),
         actions={
             'capabilities':{},'specification':{},'expression.operations':{},
+            'engineering.specification':{},
+            'engineering.evaluate':{'payload':'engineering-1 config_version 1, mode numerical; discover engineering.specification'},
             'ruleset.validate':{'ruleset':'complete ruleset OR ruleset_id'},
             'ruleset.create':{'ruleset':'optional full config; omitted creates default experimental control'},
             'ruleset.clone':{'ruleset_id':'source hash','name':'new name'},
@@ -83,7 +86,8 @@ def handle(db,args):
     if len(canonical(args).encode())>262144:fail('$','request <=262144 bytes')
     initialize(db);action=req['action'];p=req['payload']
     read_only=action in ('capabilities','specification','expression.operations','ruleset.validate','ruleset.get','ruleset.compare','ruleset.export','ruleset.history',
-        'checkpoint.get','checkpoint.history','build.construct','job.status','job.results','job.compare')
+        'checkpoint.get','checkpoint.history','build.construct','job.status','job.results','job.compare',
+        'engineering.specification','engineering.evaluate')
     if not read_only:
         prior=db.execute('SELECT request,response FROM research_commands WHERE id=?',(command_id,)).fetchone()
         if prior:
@@ -98,6 +102,15 @@ def handle(db,args):
 
 
 def dispatch(db,action,p,command_id):
+    if action=='engineering.specification':
+        shape(p,())
+        from .engineering_schema import schema,ENGINE,VERSION as MILESTONE,LIMITS
+        from .engineering import UNSUPPORTED
+        return dict(engine=ENGINE,milestone=MILESTONE,schema=schema(),limits=dict(LIMITS),
+            modes=['numerical'],queued=False,unsupported=list(UNSUPPORTED),documentation='docs/ENGINEERING_M1.md')
+    if action=='engineering.evaluate':
+        from .engineering import evaluate
+        return evaluate(p)
     if action in ('capabilities','specification','expression.operations'):
         shape(p,('section',) if action=='specification' else ())
         if action=='specification':

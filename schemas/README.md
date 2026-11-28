@@ -75,3 +75,9 @@ generation version 2. The executable schema and both exports are synchronized by
 `python scripts/export_training_schema.py`; see `docs/FOUNDATIONAL_PROGRESSION.md`.
 Worker capability `foundational-progression-1` is required. Version 1 and frozen
 HP schemas remain supported; no numerical candidate is promoted to operative canon.
+
+## Engineering numerical milestone
+
+`engineering-v1.schema.json` describes the opt-in `engineering.evaluate` payload
+inside the unchanged research envelope. Discover it with `engineering.specification`.
+See `docs/ENGINEERING_M1.md`; this is a numerical review milestone, not a combat release.
