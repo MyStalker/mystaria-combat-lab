@@ -1,0 +1,164 @@
+# Engineering, spatial combat and tactical reasoning: implementation audit
+
+Status: architecture proposal and **4.1 milestone 1**, for review. This is not a
+4.1 release or a change to Mystaria canon. No installation, queue, tunnel,
+authentication, launcher, worker limits or Codex files are changed.
+
+## Retrieved authority and reproducible baseline
+
+Development main: `b1111f0c859e2e84c301a7bf191bea8743647c51` (4.0.0).
+Codex main: `22584ced0dc6f4e4fa142e907a50cba2254e05f3`.
+See `engineering-canon-manifest.json` for the retrieved source blobs.
+The subject references take precedence over archived `docs/canon*`.
+The author's current task requires review before deployment and no automatic
+merge, superseding earlier deployment authorizations in repository instructions.
+
+Git native authentication is unavailable in this Linux workspace. Source files
+were retrieved through the connected GitHub API and verified against Git blob
+hashes; a local import commit is not the upstream commit. The original binary
+history bundle is not downloaded or regenerated. Publication uses the upstream
+base tree and parent, preserving that bundle and all untouched history.
+
+Baseline: 371 tests, six skips, two errors, both caused by Windows launcher
+imports (`ctypes.WinDLL`) on Linux. These errors predate this milestone. Windows
+CI and the protected-worker acceptance remain mandatory release gates.
+
+## Existing systems and dependency map
+
+| Existing subsystem | Reuse | Gap / boundary |
+|---|---|---|
+| `mcp.py`, `mcp_discovery.py` | Four tools, compact 0.13.1 envelope, nested strict validation | Discover new payload schemas, never enlarge outer tool definitions |
+| `research_api.py`, `store.py` | Immutable rulesets, command replay, checkpoints, bounded SQLite queue | Versioned encounter and expedition snapshots; additive tables only if necessary |
+| `expressions.py` | Bounded safe AST, dependency graph, event-addressed RNG | Add scoped entity/component/resource references through validators, no code callbacks |
+| `research_rules.py`, `research_builds.py` | Formula graph, property modifiers, purchase receipts, substitution | Current training, Poise, unified equipment burden, separate attribute provenance |
+| `research_combat.py` | Stationary hit/critical/damage/guard hook order | Hardcoded `1-actor`, two seats, single MP/medium, no assemblies or target memory; freeze this engine |
+| `research_jobs.py` | Paired seeds, bounded expansion, optimizer, batch checkpoints, reporting | Team outcomes, component search, sequence state, separate complexity budgets |
+| `training_*`, `foundation_*`, `specialty_*` | Historical generators, progression curves, fixtures, construction diagnostics | Separate historical training and eligibility; never silently migrate old requests |
+| `spatial.py`, `spatial_engine.py`, `spatial_schema.py` | Geometry, obstruction, barriers, interception and scripted delivery concepts | Wound-based scripted spatial delivery is not a current HP group engine; reuse geometry only after adapter tests |
+| `elemental_*`, `spellcasting.py`, `targeting*` | Catalogue of event/status/resource/targeting semantics | Historical formulas differ; port explicit approved behavior, not whole legacy state |
+| `duel_random.py`, `duel_batch.py` | Addressed seeded rolls, moments, intervals | Stable entity IDs and team/seat pairing conventions need a new sampler version |
+| `worker.py`, `windows.py`, `lifecycle.py` | Single below-normal worker, pacing, cancellation, memory, idle handling | New work estimates must fit existing ceilings; no new concurrency |
+| `deployment.py`, `deploy_research_4.ps1` | Stage, test, preserve branches, stop/start, verify, rollback | Future release needs explicit version/capability health checks and authorization |
+| Tests / digest manifests / CI | Historical exact outputs, failure injection, disposable deployment | Add new fixtures without regenerating existing expectations |
+
+Dependency order:
+
+1. Versioned entity IDs, ownership and resource references; numerical receipts.
+2. Component graphs and shared resource transactions.
+3. Current character/mechanical construction and enhancement provenance.
+4. Common action legality, effect resolution and stationary multi-entity scheduler.
+5. Persistent encounter state and bounded sequence checkpoints.
+6. Spatial adapter, geometry, movement, visibility and area delivery.
+7. Observation-limited policy evaluation and mission events.
+
+## Shared interfaces designed before 4.1
+
+These are implementation contracts, not a promise that every field executes in
+milestone 1. Unavailable modes and unsupported fields must reject.
+
+| Contract | Responsibility | Owner / invariants |
+|---|---|---|
+| EntityDefinition / EntityState | Stable ID, team, biological/mechanical/hybrid kind, independent HP, attributes, conditions, assembly and pool references | No inferred Hero reserves, levels, SP/TP or pilot attributes |
+| ControllerBinding | Self, occupied, remote, autonomous, hybrid or Prismind; controller ID, controlled function, training source, linkage | Explicit allocation; no duplicate proficiency or actions; transitions preserve guard state |
+| AssemblyDefinition / ConstructionReceipt | Unique component inventory plus module references, connections, requirements, output and burden | Shared inventory counted once; raw stock separated from finished Weight; legality scope reported |
+| ResourceNetwork / Transaction | Independent pools, colors, shared capacities, discharge/recharge, transfer and waste | Validate complete transaction on a copy; commit all or nothing; no transfer-generated Hex |
+| ActionSpec / LegalAction / Resolution | Actor, targets, commitment, permissions, costs, geometry predicate, deterministic effects | Same resolver in all combat modes; pay attack costs before roll, including misses |
+| EncounterState / TurnBudget | Entity map, teams, initiative, per-actor actions and offensive commitment, persistent effects | No `1-actor`; controller ownership alone grants no extra actions |
+| Effect / TargetMemory | Stable source/target IDs, stacking key, duration, event phase | Vibro memory belongs to device/target pair, AP baseline immutable |
+| SpatialState / Geometry | Position, occupied footprint, reach, visibility, collision, environment | Stationary adapter explicitly returns geometry unavailable; never invent coverage |
+| Observation / DecisionPolicy | Permitted knowledge, memory, legal candidates, selected action and diagnostics | Policy receives observation, not omniscient encounter state; simulator AI is not racial INT |
+| Objective / TeamOutcome | Defeat, capture, protect, escape and extraction predicates | Distinct win/loss/draw/timeout; removed entities cannot act |
+| SequenceState / MissionEvent | Combat, travel, hazards, repair, refueling, servicing and recovery | Explicit recovery only, resource identity survives encounters |
+| WorkBudget / TraceBudget | Map, entities, turns, AST/search/pathfinding/candidate work, trace bytes, encounters | Reject worst-case excess before queue; bounded cancellation points |
+
+Version these independently from the frozen `research-1` duel. New research actions
+can travel inside schema 4's existing envelope. Mode I numerical operations run
+in the adapter as existing `build.construct` does; queued Monte Carlo, spatial
+and tactical work stays on the protected Windows worker. The first milestone
+does not change the worker dispatcher or persistence schema.
+
+## Canon classification and gaps
+
+| Topic | Approved behavior | Still configurable / unsupported |
+|---|---|---|
+| Character checks | Universal Accuracy; Agility for defense/reflex/initiative; Poise uses Strength-only bonus plus Accuracy proficiency | Exact Strength conversion and final training prices; individual escape/maintenance reconciliation |
+| Attack commitment | Two actions, one offensive attack; Quick −2 and half personal CL, Full no penalty/full CL | Non-Craft CL formula and rounding exceptions must be sourced; no extra attacks through control |
+| HP / progression | Latest owning Combat rules and racial exceptions supersede historical prototypes | Reconcile full current natural/purchased HP, SP/TP curves in 4.1-M2, not via alias-only relabeling |
+| Equipment | Finished W is Weight OR DEX Handling; retain genuine recoil/structure/magic requirements | Catalogue conversion gaps, Mastercraft eligibility base Quality, material-specific exceptions |
+| Construction | Structure and Frame separate; actual shared members once; materials/tempering/Mastercraft distinct | Load aggregation, peak duty cycles, complete recipes, composite optional-component rules and rounding |
+| Vibro | First qualifying contact attunes; target memory; later baseline AP ×2, not exponential | Correct complete manifests, powered miss costs, memory capacity; 1.5/1.75 variants experimental |
+| Other weapons | Working catalogue profiles and family-specific effects | Geometry-dependent Sweep/auto/rupture/grenades are 4.2; no stationary fictional geometry |
+| Fuel / Integration | QV illustrative 18 hardware MP, 12 autonomy; active piloting ×0.5 plus Integration; 90-MP Codex | Full assembly legality, requirement curves, cost rounding, actual travel speed and recipes |
+| Cybernetics | QI–V +3/6/10/14/18; VI +22 extension; shared 15-source enhancement ceiling; no augmented-Skill SP/TP | Anatomy, displacement/rejection thresholds, active profiles and medical costs |
+| Shimmer | Pilot and machine distinct; approved linkage controls reserve sharing | Full transition/targeting reconciliation before linked-machine combat; unlinked machines never inherit Hero reserves |
+| Economy | Approved appraisal/manufacturing framework; catalogue contains draft prices | Experimental budgets are labeled abstract units, never automatic silver/Gem conversion |
+| Tactical policies | Legal actions and permitted information are mandatory | Planning depth has no canonical Prismind/racial intelligence equivalence |
+
+Numerical receipt `provenance` is caller-declared source classification, not an
+engine certificate of canon. No generic validator can certify all setting rules
+from arbitrary ratings. Reports distinguish mathematical feasibility from a fully
+catalogue-qualified build. Unsupported mechanics are not silently approximated.
+
+## Independently reviewable milestones
+
+| Stage | Deliverable | Validation / exit gate |
+|---|---|---|
+| **4.1-M1 (this PR)** | Numerical component graph, requirement receipts, shared burden, entity/pool identities, atomic color-aware ledger, QV arithmetic fixture, discoverable schemas/examples | Deterministic negative/positive tests, transport digest unchanged, no live-state migration, Linux regression comparison and Windows CI |
+| 4.1-M2 | Current character constructor, Accuracy/Agility/Poise, Quick/Full action legality, derived-stat attribute provenance and cybernetic ceilings | TP/SP purchase receipts, race exceptions, qualification-only bonus tests, all historical digests |
+| 4.1-M3 | Real technology manifests, resource-network binding, target memory and powered action hooks | First-hit/miss/exhaustion traces; corrected Vibro matrix; Laser/Plasma/firearm/Overcharge/Capacitor controls |
+| 4.1-M4 | Structure/Frame/mechanical statistics, controller allocation and transitions, initial implant catalogue | Legal machine assembly receipts, QV fuel fixture, pilot/machine HP separation, no doubled training/reserves/actions |
+| 4.1-M5 | Stationary N-entity scheduler, team objectives, persistent encounter sequences and component optimizer | Asymmetric battles, removal, friendly effects, shared fuel identity, restart/resume equivalence, bounded missions |
+| **4.1 release review** | Completed M1–M5, updated nested schemas, all six stationary research families | Full Windows protected suite and recovery gates; author review then authorized deployment and real connected smoke |
+| 4.2-M1 | Bounded map, footprints, pathfinding, range, elevation and visibility | Deterministic obstruction/reach/flight/movement fixtures; operation budgets |
+| 4.2-M2 | Area shapes, terrain durability, shields/barriers, displacement/collision, spatial group turns | Deduplicate targets by entity ID; friendly fire, multi-tile footprint, smoke endpoint and cutoff tests |
+| 4.2-M3 | Reusable scenario authoring, objectives and seeded spatial studies | Open/corridor/urban/fort/escort/retreat fixtures; cross-mode equivalent-scenario comparisons |
+| **4.2 release review** | Integrated spatial engine using common resolver | Historical and 4.1 replay, checkpoint migration, limits, reviewed deployment and connected smoke |
+| 4.3-M1 | Observation/sensors/communication and scripted/reactive policies | Hidden-data noninterference and legal-candidate tests |
+| 4.3-M2 | Utility, bounded lookahead/adversarial/team policies and diagnostics | Equivalent seeds, action/search/memory/time ceilings; quality/cost reporting |
+| 4.3-M3 | Travel/exploration/hazards/servicing/objectives/return mission sequences | Persistent failure/recovery/refuel/repair fixtures and mission practicality reports |
+| **4.3 release review** | Optional reasoning and mission engine | Cross-policy studies, leakage tests, protected limits, reviewed deployment and connected smoke |
+
+Each row is a separate reviewable change, not one cumulative unreviewable PR.
+Completion of M1 does not authorize deployment or imply completion of 4.1.
+
+## Required experiment ladder
+
+1. **A Vibro:** pin and inspect `af207adc-cc40-4fce-8f72-5a9b70cf4102` (retrieved:
+   completed 6,000 trials). New data must include real manifest burden/fuel/traces.
+   At levels 5/25/50/75/100 compare conventional, Honed, Hulking, Lightweight,
+   Standard and Reinforced Vibro across unarmored/light/Boughsteel/Adamantite/END/
+   Agility controls; AP ×1.5/1.75 explicitly experimental beside ×2.
+2. **B powered:** deterministic Sunder/percentage-HP/Overcharge/capacitor/miss
+   payment checks first, then equal-build controls; multi-target fire waits for 4.2.
+3. **C mecha:** QV illustrative arithmetic first; legal assemblies, autonomous vs
+   occupied/remote/hybrid, Integration tiers, squads, consecutive battles and fuel.
+4. **D implants:** unaugmented/enchanted/implant/mixed, actual vs qualification
+   attributes, passive/powered costs, ceiling and no augmented-Skill progression.
+5. **E groups:** asymmetric teams, shared controller/pools, defeat/removal,
+   friendly effects and no duplicated reserves or offensive actions.
+6. **F spatial:** range, pathfinding, obstruction, cover, geometry, collision,
+   destructibility, displacement and one application per multi-cell entity.
+7. **G tactics:** equal seeded encounters by policy, hidden-information limits,
+   diagnostic sample traces and computational expense.
+
+## Reproducibility, persistence and rollout
+
+Keep historical inputs, output-schema meanings, generators and digests frozen.
+New jobs snapshot engine/module/schema/sampler/source/config/seed and declared
+experimental policies. Use additive state versions; never rewrite old results.
+Checkpoint compatibility requires exact source/config identity; changed source
+means a new experiment UUID from the immutable snapshot. Sequence checkpoints
+include pool IDs, control mode, guard broken/depleted state, target memories,
+conditions and deterministic RNG addresses, not a reconstructed full refill.
+
+Before every release: full Windows unit suite, example `--smoke`, HP/d20,
+training exports, specialty replay, discovery inspection, research protected-worker
+acceptance, new milestone checks, repository scan, source-drift/resume rejection,
+cancellation and stage/start/health rollback injection. Bound entities/maps/turns/
+pathfinding/search/candidates/traces/work before queueing. Preserve existing
+resource ceilings and single worker; advanced modes use smaller batches.
+
+After review and explicit deployment authorization, use the existing guarded
+installation transaction against an exact reviewed commit. Verify actual installed
+Windows source, worker/adapter capability, existing connection and a repeated small
+seeded connected experiment. GitHub/CI success alone never establishes deployment.

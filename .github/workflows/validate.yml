@@ -41,3 +41,7 @@ jobs:
       - name: Programmable research protected-worker acceptance
         if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
         run: python scripts/validate_research.py
+
+      - name: Engineering numerical milestone and export synchronization
+        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
+        run: python scripts/validate_engineering.py

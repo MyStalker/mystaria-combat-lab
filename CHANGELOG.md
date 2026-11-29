@@ -1,3 +1,12 @@
+## 4.1-M1 — Numerical engineering foundation (review branch, 2026-11-27)
+
+- Pin current upstream source/canon and document the architecture, gaps and phased 4.1–4.3 plan.
+- Add bounded numerical component graphs, sourced requirement receipts, shared inventory and Weight/Handling accounting.
+- Add entity/team/controller identities and atomic multicolor resource transactions with separate transfer, consumption, waste, refueling and servicing totals.
+- Reproduce illustrative QV fuel/day arithmetic through deterministic resource fixtures.
+- Expose opt-in nested numerical actions, schemas/examples and portable tests without changing the four-tool transport.
+- No character/mecha combat, cybernetic legality, spatial/tactical execution, canon change or local installation is claimed. Release remains 4.0.0.
+
 ## 4.0.0 connected verification complete (2026-11-24)
 
 Owner-account deployment repair installed and actual ChatGPT research invocations

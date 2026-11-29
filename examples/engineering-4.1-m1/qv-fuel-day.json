@@ -1,0 +1,511 @@
+{
+  "experiment_id": "00000000-0000-4000-8100-000000000002",
+  "experiment_type": "hp_d20_duel_v1",
+  "seed": 0,
+  "trials": 1,
+  "configuration": {
+    "schema_version": 4,
+    "ruleset": "research-1",
+    "request": {
+      "api_version": 1,
+      "action": "engineering.evaluate",
+      "payload": {
+        "config_version": 1,
+        "mode": "numerical",
+        "entities": [
+          {
+            "id": "pilot",
+            "team": "allies",
+            "kind": "biological",
+            "hero": true,
+            "controller": {
+              "mode": "self",
+              "entity": "pilot"
+            },
+            "pool_ids": [
+              "codex"
+            ]
+          }
+        ],
+        "components": [],
+        "assemblies": [],
+        "pools": [
+          {
+            "id": "codex",
+            "owner": "pilot",
+            "kind": "codex",
+            "unit": "MP",
+            "capacity": 90,
+            "discharge": 36,
+            "recharge": 45,
+            "colors": [
+              "red"
+            ],
+            "contents": [
+              {
+                "color": "red",
+                "amount": 90
+              }
+            ],
+            "provenance": {
+              "status": "working_candidate",
+              "source": "Orbcraft November 26 QV fuel benchmark"
+            }
+          }
+        ],
+        "transactions": [
+          {
+            "id": "travel_interval0",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 0,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 3,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "travel_interval1",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 1,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 3,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "travel_interval2",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 2,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 3,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "travel_interval3",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 3,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 3,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "travel_interval4",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 4,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 3,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "travel_interval5",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 5,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 3,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "travel_interval6",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 6,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 3,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "travel_interval7",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 7,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 3,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "travel_interval8",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 8,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 3,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "travel_interval9",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 9,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 3,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "travel_interval10",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 10,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 3,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "travel_interval11",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 11,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 3,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "travel_interval12",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 12,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 3,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "travel_interval13",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 13,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 3,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "travel_interval14",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 14,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 3,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "travel_interval15",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 15,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 3,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "first_battle_round0",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 16,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 9,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "first_battle_round1",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 17,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 9,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "first_battle_round2",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 18,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 9,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "first_battle_round3",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 19,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 9,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "refuel0",
+            "actor": "pilot",
+            "reason": "real supplied fuel",
+            "step": 20,
+            "operations": [
+              {
+                "kind": "refuel",
+                "pool": "codex",
+                "color": "red",
+                "amount": 45,
+                "supply_label": "carried_fuel"
+              }
+            ]
+          },
+          {
+            "id": "refuel1",
+            "actor": "pilot",
+            "reason": "real supplied fuel",
+            "step": 21,
+            "operations": [
+              {
+                "kind": "refuel",
+                "pool": "codex",
+                "color": "red",
+                "amount": 21,
+                "supply_label": "carried_fuel"
+              }
+            ]
+          },
+          {
+            "id": "later_battle_round0",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 22,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 9,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "later_battle_round1",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 23,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 9,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "later_battle_round2",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 24,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 9,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "later_battle_round3",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 25,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 9,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "later_battle_round4",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 26,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 9,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "later_battle_round5",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 27,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 9,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "later_battle_round6",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 28,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 9,
+                "waste": []
+              }
+            ]
+          },
+          {
+            "id": "later_battle_round7",
+            "actor": "pilot",
+            "reason": "illustrative fuel only",
+            "step": 29,
+            "operations": [
+              {
+                "kind": "consume",
+                "pool": "codex",
+                "color": "red",
+                "amount": 9,
+                "waste": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

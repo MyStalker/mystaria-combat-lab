@@ -1,0 +1,66 @@
+{
+  "development_repository": "MyStalker/mystaria-combat-lab",
+  "development_base_commit": "b1111f0c859e2e84c301a7bf191bea8743647c51",
+  "canon_repository": "MyStalker/mystaria-codex",
+  "canon_commit": "22584ced0dc6f4e4fa142e907a50cba2254e05f3",
+  "classification": "retrieved authority; source classification does not canonize numerical fixtures",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "blob_sha": "7dcb793ca60bed9a693b2c6fe54dbe5ff4a2b8d0"
+    },
+    {
+      "path": "00_Mystaria_Canon_Index.md",
+      "blob_sha": "e60139450d527936c4f8ebe1750dfe324e9b3838"
+    },
+    {
+      "path": "10_Canon_Changelog.md",
+      "blob_sha": "12b0ba9d8a4434565a446f595df570534ccc0d52"
+    },
+    {
+      "path": "01_World_and_Shimmer.md",
+      "blob_sha": "ff6928ae35061ec44dfe6a7d31174fb138f50bb6"
+    },
+    {
+      "path": "02_Races.md",
+      "blob_sha": "22b348d1c0a7a0b7cff2448a71784b5e7ef458ec"
+    },
+    {
+      "path": "07_Centaurs_and_Smithcraft.md",
+      "blob_sha": "e29380814b01df962d782d38c01716178ed75f53"
+    },
+    {
+      "path": "09_Equipment_and_Economy.md",
+      "blob_sha": "a6dc44aacd4d0a3df1b650c7085daaab94c23dbc"
+    },
+    {
+      "path": "22_Combat_Endurance_and_Shimmer_Guard.md",
+      "blob_sha": "a7348d09cf657889022326af84d614a83a52663c"
+    },
+    {
+      "path": "25_Melee_Weapon_Catalogue_DRAFT.md",
+      "blob_sha": "c46eaa672631348d034a992bc598de5f3155845b"
+    },
+    {
+      "path": "27_Ranged_Weapon_Catalogue_DRAFT.md",
+      "blob_sha": "90a797ffe3b433f3ee76880723c06d83460732de"
+    },
+    {
+      "path": "29_Physical_Shield_Profiles.md",
+      "blob_sha": "fef95a427ad34fc1cf2e1dbf333aff0ff9a977e2"
+    },
+    {
+      "path": "35_Magical_Media_and_Contests.md",
+      "blob_sha": "f3a5f2a4e405d1632d8b09c1d4b4e53446dd86ee"
+    },
+    {
+      "path": "40_Kobold_Technology_and_Orbcraft.md",
+      "blob_sha": "24f6d37ca8080a39f96c1725501c36ca538a6ef9"
+    },
+    {
+      "path": "41_Manufacturing_Price_Calibration_DRAFT.md",
+      "blob_sha": "db1c7c7e8f4fde5934cb4dd3ff7c6c73fd274b74"
+    }
+  ],
+  "historical_vibro_experiment": "af207adc-cc40-4fce-8f72-5a9b70cf4102"
+}

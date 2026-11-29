@@ -1,0 +1,132 @@
+{
+  "experiment_id": "00000000-0000-4000-8100-000000000001",
+  "experiment_type": "hp_d20_duel_v1",
+  "seed": 0,
+  "trials": 1,
+  "configuration": {
+    "schema_version": 4,
+    "ruleset": "research-1",
+    "request": {
+      "api_version": 1,
+      "action": "engineering.evaluate",
+      "payload": {
+        "config_version": 1,
+        "mode": "numerical",
+        "entities": [
+          {
+            "id": "pilot",
+            "team": "allies",
+            "kind": "biological",
+            "hero": true,
+            "controller": {
+              "mode": "self",
+              "entity": "pilot"
+            },
+            "pool_ids": []
+          }
+        ],
+        "components": [
+          {
+            "id": "blade",
+            "material": "Boughsteel",
+            "quality": 1,
+            "size": "handheld",
+            "classification": "diagnostic_component",
+            "finished_weight": 5,
+            "stock_consumed": 15,
+            "abstract_cost": 50,
+            "ratings": [],
+            "provenance": {
+              "status": "experimental",
+              "source": "numerical interface fixture; not a catalogue build"
+            }
+          },
+          {
+            "id": "controller",
+            "material": "Boughsteel",
+            "quality": 3,
+            "size": "handheld",
+            "classification": "diagnostic_component",
+            "finished_weight": 1,
+            "stock_consumed": 3,
+            "abstract_cost": 10,
+            "ratings": [],
+            "provenance": {
+              "status": "experimental",
+              "source": "numerical interface fixture; not a catalogue build"
+            }
+          }
+        ],
+        "assemblies": [
+          {
+            "id": "diagnostic_weapon",
+            "owner": "pilot",
+            "governing": "handling",
+            "component_ids": [
+              "blade",
+              "controller"
+            ],
+            "composite_component_ids": [
+              "blade",
+              "controller"
+            ],
+            "modules": [
+              {
+                "id": "drive",
+                "component_ids": [
+                  "blade",
+                  "controller"
+                ],
+                "children": [
+                  "sensor"
+                ]
+              },
+              {
+                "id": "sensor",
+                "component_ids": [
+                  "controller"
+                ],
+                "children": []
+              }
+            ],
+            "connections": [
+              {
+                "source": "drive",
+                "target": "sensor",
+                "kind": "data"
+              }
+            ],
+            "context": [
+              {
+                "name": "dex",
+                "value": 6
+              }
+            ],
+            "requirements": [
+              {
+                "name": "dex_handling",
+                "provenance": {
+                  "status": "experimental",
+                  "source": "numerical interface fixture; not a catalogue build"
+                },
+                "expression": {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "ref": "owner.dex"
+                    },
+                    {
+                      "ref": "assembly.finished_weight"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "pools": [],
+        "transactions": []
+      }
+    }
+  }
+}
