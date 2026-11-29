@@ -1,30 +1,45 @@
 # Mystaria Combat Lab
 
-## Powered combat — 4.1 milestone 3a review
+## M1–M3a connected installation verified
+
+The completed engineering, current-character and powered-combat foundation
+milestones were merged through PRs #14–#16 and verified on the installed Windows
+worker at commit `fc018e79036a966ead692796c94a7136c6559e1c`. See the
+[connected verification record](docs/engineering-connected-verification.json).
+Two actual 24-encounter powered studies repeated identically; real construction,
+character, first-contact, miss-fuel and exhaustion/fallback checks passed through
+the existing MCP connection. The historical 6,000-encounter Vibro record remains
+available. These are installation checks, not completed balance research.
+
+Version labels remain `4.0.0` / `research-1`; discover the new nested actions and
+the worker's `source.extensions:["powered-1"]`. The full 4.1 expansion, machinery,
+scheduled teams/sequences, 4.2 spatial combat and 4.3 tactics remain future work.
+
+## Powered combat — 4.1 milestone 3a
 
 [M3a](docs/POWERED_M3.md) connects real component burden, atomic operating fuel,
 target-specific attunement and current attack commitment to one expression-driven
 damage kernel. It adds bounded paired worker studies and explicit Vibro, Laser,
-Plasma, accelerator, Overcharge and Capacitor fixtures. This separate stacked
-milestone is conditional research infrastructure, not full 4.1 or an installed
-upgrade. Discover `powered.specification` in the existing four-tool envelope.
+Plasma, accelerator, Overcharge and Capacitor fixtures. This completed milestone
+is conditional research infrastructure; full 4.1 remains incomplete.
+Discover `powered.specification` in the existing four-tool envelope.
 
-## Current characters — 4.1 milestone 2 review
+## Current characters — 4.1 milestone 2
 
 [M2](docs/CHARACTER_M2.md) adds a separate current HP/d20 numerical constructor,
 universal Accuracy/Agility, derived Poise, sourced racial/progression and enhancement
-receipts, and shared Quick/Full commitment checks. This stacked review branch
-depends on M1 and does not change the historical research duel or installed worker.
+receipts, and shared Quick/Full commitment checks. This layer depends on M1 and
+preserves the historical research duel.
 Discover `character.specification` through the existing research envelope.
 
-## Engineering expansion — 4.1 milestone 1 review
+## Engineering expansion — 4.1 milestone 1
 
 The [repository audit and phased architecture](docs/ENGINEERING_ROADMAP.md) maps
 the 4.1 engineering, 4.2 spatial and 4.3 optional tactical upgrades. The first
 [numerical milestone](docs/ENGINEERING_M1.md) adds component receipts, shared
 Weight/Handling accounting, multiple entity/controller identities and atomic
-color-aware resources through the existing envelope. This review branch is not
-a 4.1 combat release or a Windows deployment. Historical engines remain unchanged.
+color-aware resources through the existing envelope. Historical engines remain
+unchanged; this numerical layer alone is not the full 4.1 combat release.
 
 ## Programmable research — Upgrade 4.0
 

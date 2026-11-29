@@ -1,9 +1,10 @@
 # 4.1-M2: current character construction and commitment diagnostics
 
-Review milestone `character-1`, config version 1, on `character-4.1-m2`, based on
-the unmerged M1 branch `engineering-4.1-foundation`. The two PRs remain separately
-reviewable. No merge, deployment, live queue job, saved-sheet conversion or new
-canon is performed. The installed release remains 4.0.0.
+Completed milestone `character-1`, config version 1, originally reviewed on
+`character-4.1-m2` above M1. PRs #14–#16 are now merged and the installed source
+is independently [connected-verified](engineering-connected-verification.json).
+No saved-sheet conversion or new canon is performed. The installed release label
+remains 4.0.0.
 
 ## Scope and discovery
 

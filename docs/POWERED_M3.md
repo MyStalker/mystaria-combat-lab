@@ -1,7 +1,8 @@
 # 4.1-M3a: executable powered combat foundation
 
-Review branch `powered-4.1-m3` stacks on M2 (`character-4.1-m2`), which in turn
-stacks on M1. All three milestones remain independently reviewable and unmerged.
+Originally reviewed as `powered-4.1-m3` above M2 and M1. PRs #14–#16 are now
+merged and installed source `fc018e79036a966ead692796c94a7136c6559e1c` is
+[connected-verified](engineering-connected-verification.json).
 The release identifier stays 4.0.0; new execution is opt-in `powered-1`, config
 version 1. This is the first M3 submilestone, not a completed 4.1 release.
 
@@ -142,6 +143,6 @@ Other technology families/statuses/special ammunition remain future M3 work;
 machine/control/cybernetic catalogue legality is M4, stationary teams/sequences
 and optimization M5, geometry 4.2 and optional tactical reasoning 4.3.
 
-Do not merge or deploy this milestone automatically. Eventual author-approved
-installation must verify the exact installed Windows source and existing actual
-MCP connection with small connected experiments after all release gates pass.
+The owner approved merging and guarded installation of completed M1–M3a after
+review. Actual connected checks are recorded separately from development tests.
+Future milestones still require their own release gates and deployment review.

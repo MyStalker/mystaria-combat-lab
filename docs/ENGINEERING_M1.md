@@ -1,6 +1,8 @@
 # 4.1 milestone 1: numerical engineering foundation
 
-Review branch only. Engine release remains 4.0.0; this opt-in numerical extension
+Merged in PR #14 and installed with M2/M3a; see
+[connected verification](engineering-connected-verification.json).
+Engine release remains 4.0.0; this opt-in numerical extension
 identifies itself as `engineering-1`, milestone `4.1-M1`, config version 1.
 It does not change the historical `research-1` ruleset or provide 4.1 combat.
 See [the audit and roadmap](ENGINEERING_ROADMAP.md) for the complete dependency map,

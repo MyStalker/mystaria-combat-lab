@@ -1,3 +1,11 @@
+## M1–M3a connected Windows verification (2026-11-28)
+
+- Owner approved merging PRs #14–#16; installed worker now reports reviewed source `fc018e79036a966ead692796c94a7136c6559e1c` and the exact expected source hash.
+- Actual MCP construction/current-character/powered actions execute; worker advertises `powered-1` while compatible version labels remain 4.0.0/research-1.
+- Two actual 24-encounter worker studies repeat exactly; receipts/traces, first-contact AP, real 8.25 Handling, miss costs, fuel exhaustion and compatible physical fallback verified.
+- Historical 6,000-encounter Vibro record retained. Main Windows suite passed all 481 tests; this small connected screen is not the full balance matrix or complete 4.1 release.
+- Record sanitized source/configuration/job/digest evidence in `docs/engineering-connected-verification.json`; documentation only, no additional installation required.
+
 ## 4.1-M3a — Powered combat foundation (review branch, 2026-11-28)
 
 - Bind current characters to real component/assembly burden, rated profiles, physical target-memory controllers and independent supplies.

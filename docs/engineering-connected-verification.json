@@ -1,0 +1,129 @@
+{
+  "date_local": "2026-11-28",
+  "timezone": "America/Chicago",
+  "status": "CONNECTED WINDOWS M1–M3a VERIFIED",
+  "scope": "Actual installed Windows worker and existing ChatGPT MCP connection; completed foundation milestones only",
+  "installed_commit": "fc018e79036a966ead692796c94a7136c6559e1c",
+  "engine_source_sha256": "f28e3f858a35efa2b6b50afefd49cd40f274ae14113d0bfdc5cdfb257d282434",
+  "adapter_version": "4.0.0",
+  "worker_version": "4.0.0",
+  "worker_capability": "research-1",
+  "worker_extensions": [
+    "powered-1"
+  ],
+  "merged_prs": [
+    14,
+    15,
+    16
+  ],
+  "windows_ci": {
+    "run_id": 46225007514,
+    "tests_passed": 481,
+    "conclusion": "success"
+  },
+  "new_executable_actions": [
+    "engineering.specification",
+    "engineering.evaluate",
+    "character.specification",
+    "character.construct",
+    "actions.evaluate",
+    "powered.specification",
+    "powered.resolve",
+    "powered.job.submit"
+  ],
+  "transport": {
+    "four_tools_preserved": true,
+    "tools_list_sha256": "245ffef0efb54cfe537f63204b3a50b4650da49ba8cccf07a7ab9d7011e00724",
+    "submission_schema_sha256": "cc8ff11e9401d868d35ca5e8669cdcd97062b47f44a4b63e6741947a7a9c9b7b",
+    "refresh_required": false
+  },
+  "numerical_checks": {
+    "engineering": {
+      "engine": "engineering-1",
+      "configuration_sha256": "e18e6fc69585372ec6fcc7c93d6155b615cc1ebd5a464fa4376ceb0bd46d86e7",
+      "feasible": true
+    },
+    "character": {
+      "engine": "character-1",
+      "configuration_sha256": "be3dd87892c882f920a5df559fcaaa173c4c4e767034abac3b22df216a380fbf",
+      "receipt_returned": true,
+      "catalogue_legality_certified": false
+    }
+  },
+  "powered_trace": {
+    "configuration_sha256": "63d4b33084f5c9e2a05cb302994c5320bdf7afeb55954b5441c081533bc76378",
+    "finished_weapon_burden": 8.25,
+    "effective_ap": [
+      28,
+      56,
+      56,
+      56
+    ],
+    "hit": [
+      true,
+      true,
+      false,
+      true
+    ],
+    "remaining_codex_mp": 6.5,
+    "stored_hex": 1
+  },
+  "exhaustion": {
+    "attempts": 31,
+    "powered_misses": 30,
+    "mp_spent": 7.5,
+    "remaining_mp": 0,
+    "stored_hex": 7.5,
+    "physical_fallback_attacks": 1,
+    "fuel_failures": 1
+  },
+  "worker_studies": {
+    "first_job_id": "b5d0641c-67bf-44fd-9174-2e4ba5420a66",
+    "repeat_job_id": "02903361-324d-4d28-b069-0ae9eabfdf8c",
+    "seed": 20261128,
+    "trials_per_case": 4,
+    "cases": 6,
+    "encounters_per_job": 24,
+    "paired_seeds": true,
+    "all_case_totals_valid": true,
+    "simulation_sha256": "0142ebcf85761d811326a3f548d010cd8cd2696ceea85b1b292db6d3b3a6d54a",
+    "repeat_equal": true,
+    "receipts_page_read": true,
+    "traces_page_read": true,
+    "first_performance": {
+      "conservative_work": 1688640,
+      "construction_steps": 606,
+      "cpu_seconds": 0.109375,
+      "elapsed_seconds": 0.2478318000003128,
+      "worker_memory": {
+        "peak_working_set_bytes": 33853440,
+        "private_commit_bytes": 21647360,
+        "process_peak_commit_bytes": 23265280
+      }
+    },
+    "repeat_performance": {
+      "conservative_work": 1688640,
+      "construction_steps": 606,
+      "cpu_seconds": 0.109375,
+      "elapsed_seconds": 0.9154055999997581,
+      "worker_memory": {
+        "peak_working_set_bytes": 35074048,
+        "private_commit_bytes": 22474752,
+        "process_peak_commit_bytes": 24350720
+      }
+    }
+  },
+  "historical_check": {
+    "experiment_id": "af207adc-cc40-4fce-8f72-5a9b70cf4102",
+    "state": "completed",
+    "completed_trials": 6000
+  },
+  "boundaries": [
+    "Validation studies are small conditional integration controls, not balance conclusions or the complete Vibro level/opponent matrix.",
+    "Current source/capability and actual powered execution are verified; changing version labels was not used as proof.",
+    "Machines, controller allocation, complete cybernetic catalogue legality, scheduled groups, persistent missions, spatial combat and tactical planning remain future milestones.",
+    "No plugin/tunnel/credential recreation or local resource-limit change was performed.",
+    "The supplied installer screenshot showed staging tests; its final local exit message has not been supplied. Runtime cutover is independently verified through actual connected actions and two completed powered jobs.",
+    "This documentation-only record does not require an installed source update."
+  ]
+}
