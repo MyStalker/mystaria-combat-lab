@@ -39,7 +39,10 @@ class RealDeploymentClassTests(unittest.TestCase):
         self.git('config','url.'+self.remote.as_uri()+'.insteadOf','https://github.com/MyStalker/mystaria-combat-lab.git')
         self.git('push','origin','main')
         (self.install/'combat_lab/__init__.py').write_text('VERSION = "4.0.0"\n')
-        self.git('add','--','combat_lab/__init__.py');self.git('commit','-m','reviewed release')
+        (self.install/'scripts').mkdir()
+        for script in ('validate_engineering.py','validate_character.py','validate_powered.py'):
+            (self.install/'scripts'/script).write_text('# Disposable validator stand-in\n')
+        self.git('add','--','combat_lab/__init__.py','scripts');self.git('commit','-m','reviewed release')
         self.new=self.git('rev-parse','HEAD');self.git('push','origin','main')
         self.git('switch','-c','installed-control',self.old)
         with closing(sqlite3.connect(self.data/'experiments.sqlite3')) as db:
@@ -51,7 +54,7 @@ class RealDeploymentClassTests(unittest.TestCase):
     def actions(self,fail=None):
         class ProbeInstallation(LocalInstallation):
             def __init__(self,*args,**kwargs):
-                super().__init__(*args,**kwargs);self.running='0.13.1';self.events=[]
+                super().__init__(*args,**kwargs);self.running='0.13.1';self.events=[];self.validations=[]
             def git_run(self,*args,**kwargs):
                 # Fixture-only discovery bypasses URL rewriting; production still checks resolved origin.
                 if args==('remote','get-url','origin'):
@@ -62,6 +65,7 @@ class RealDeploymentClassTests(unittest.TestCase):
             def python_run(self,*args,cwd=None):
                 if cwd is not None:
                     self.events.append('validate_stage')
+                    self.validations.append(args)
                     if fail=='stage':raise RuntimeError('injected stage failure')
                     assert (Path(cwd)/'.git').is_file()
                     assert '4.0.0' in (Path(cwd)/'combat_lab/__init__.py').read_text()
@@ -85,6 +89,8 @@ class RealDeploymentClassTests(unittest.TestCase):
         self.assertTrue(deploy(actions)['installed'])
         self.assertEqual(self.git('rev-parse','HEAD'),self.new)
         self.assertEqual(actions.running,'4.0.0')
+        for script in ('validate_engineering.py','validate_character.py','validate_powered.py'):
+            self.assertIn(('scripts/'+script,),actions.validations)
         actions.cleanup();self.assertFalse(actions.stage.exists())
 
     def test_real_class_rolls_back_source_and_services_after_failed_health(self):

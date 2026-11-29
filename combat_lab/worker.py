@@ -16,7 +16,7 @@ from .lifecycle import WorkerControl
 
 @lru_cache(maxsize=1)
 def runtime_source():
-    return canonical(source_provenance())
+    return canonical(dict(source_provenance(),extensions=['powered-1']))
 
 
 def heartbeat(db):
@@ -36,6 +36,8 @@ def run(db, control):
         for row in db.execute("SELECT id,spec FROM jobs WHERE state='failed' AND error='Worker interrupted'").fetchall():
             spec=json.loads(row['spec'])
             if spec.get('experiment_type')=='research_job_v1' and spec.get('engine_version')==VERSION:
+                db.execute("UPDATE jobs SET state='queued',error=NULL WHERE id=?",(row['id'],))
+            elif spec.get('experiment_type')=='powered_job_v1' and spec.get('engine_version')==VERSION and spec.get('engine_source_sha256')==json.loads(runtime_source())['engine_source_sha256']:
                 db.execute("UPDATE jobs SET state='queued',error=NULL WHERE id=?",(row['id'],))
     while not control.stopped():
         job = None
@@ -84,9 +86,11 @@ def execute(db, job, control):
 
     try:
         spec=json.loads(job["spec"])
-        if spec.get("experiment_type")=="research_job_v1":
+        if spec.get("experiment_type") in ("research_job_v1","powered_job_v1"):
             from .research_api import initialize
             from .research_jobs import simulate as research_simulate
+            if spec.get('experiment_type')=='powered_job_v1':
+                from .powered_jobs import simulate as research_simulate
             initialize(db)
             if spec.get('engine_version')!=VERSION or spec.get('engine_source_sha256')!=json.loads(runtime_source())['engine_source_sha256']:
                 raise ValueError('Research resume requires the recorded engine version; replay snapshot as a new job')

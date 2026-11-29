@@ -1,5 +1,14 @@
 # Mystaria Combat Lab
 
+## Powered combat — 4.1 milestone 3a review
+
+[M3a](docs/POWERED_M3.md) connects real component burden, atomic operating fuel,
+target-specific attunement and current attack commitment to one expression-driven
+damage kernel. It adds bounded paired worker studies and explicit Vibro, Laser,
+Plasma, accelerator, Overcharge and Capacitor fixtures. This separate stacked
+milestone is conditional research infrastructure, not full 4.1 or an installed
+upgrade. Discover `powered.specification` in the existing four-tool envelope.
+
 ## Current characters — 4.1 milestone 2 review
 
 [M2](docs/CHARACTER_M2.md) adds a separate current HP/d20 numerical constructor,

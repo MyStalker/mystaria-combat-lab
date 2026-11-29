@@ -16,7 +16,8 @@ ACTIONS=('capabilities','specification','expression.operations','ruleset.validat
     'checkpoint.set','checkpoint.get','checkpoint.history','checkpoint.restore','build.construct',
     'job.submit','job.status','job.cancel','job.resume','job.results','job.compare',
     'engineering.specification','engineering.evaluate',
-    'character.specification','character.construct','actions.evaluate')
+    'character.specification','character.construct','actions.evaluate',
+    'powered.specification','powered.resolve','powered.job.submit')
 
 
 def initialize(db):
@@ -55,6 +56,9 @@ def specification():
             'character.specification':{'section':'optional construct/actions'},
             'character.construct':{'payload':'character-1 numerical constructor; discover character.specification'},
             'actions.evaluate':{'payload':'numerical commitment/check sequence; no fuel/effect resolution'},
+            'powered.specification':{'section':'optional scene/script/plan'},
+            'powered.resolve':{'payload':'scripted powered-1 construction/resource/damage trace'},
+            'powered.job.submit':{'plan':'bounded paired-duel powered-1 study; requires matching installed extension'},
             'ruleset.validate':{'ruleset':'complete ruleset OR ruleset_id'},
             'ruleset.create':{'ruleset':'optional full config; omitted creates default experimental control'},
             'ruleset.clone':{'ruleset_id':'source hash','name':'new name'},
@@ -92,7 +96,8 @@ def handle(db,args):
     read_only=action in ('capabilities','specification','expression.operations','ruleset.validate','ruleset.get','ruleset.compare','ruleset.export','ruleset.history',
         'checkpoint.get','checkpoint.history','build.construct','job.status','job.results','job.compare',
         'engineering.specification','engineering.evaluate',
-        'character.specification','character.construct','actions.evaluate')
+        'character.specification','character.construct','actions.evaluate',
+        'powered.specification','powered.resolve')
     if not read_only:
         prior=db.execute('SELECT request,response FROM research_commands WHERE id=?',(command_id,)).fetchone()
         if prior:
@@ -107,6 +112,18 @@ def handle(db,args):
 
 
 def dispatch(db,action,p,command_id):
+    if action=='powered.specification':
+        shape(p,('section',))
+        from .powered_schema import schema as powered_schema,ENGINE as POWERED_ENGINE,MILESTONE as POWERED_MILESTONE,LIMITS as POWERED_LIMITS
+        from .powered_combat import UNSUPPORTED as POWERED_UNSUPPORTED
+        return dict(engine=POWERED_ENGINE,milestone=POWERED_MILESTONE,schema=powered_schema(p.get('section','script')),
+            limits=dict(POWERED_LIMITS),unsupported=list(POWERED_UNSUPPORTED),documentation='docs/POWERED_M3.md')
+    if action=='powered.resolve':
+        from .powered_combat import resolve_script
+        return resolve_script(p)
+    if action=='powered.job.submit':
+        from .powered_jobs import submit as powered_submit
+        return powered_submit(db,p,command_id)
     if action=='character.specification':
         shape(p,('section',))
         from .character_schema import schema as character_schema,ENGINE as CHARACTER_ENGINE,MILESTONE
@@ -222,7 +239,7 @@ def dispatch(db,action,p,command_id):
         job=db.execute('SELECT * FROM jobs WHERE id=?',(p['job_id'],)).fetchone()
         if not job:fail('$.job_id','existing experiment UUID')
         if action in ('job.cancel','job.resume'):
-            if json.loads(job['spec']).get('experiment_type')!=TYPE:fail('$.job_id','research job')
+            if json.loads(job['spec']).get('experiment_type') not in (TYPE,'powered_job_v1'):fail('$.job_id','research or powered job')
             if action=='job.cancel':db.execute("UPDATE jobs SET state='cancelled' WHERE id=? AND state IN ('queued','running')",(p['job_id'],))
             else:
                 counts=db.execute("SELECT count(*) FROM jobs WHERE state IN ('queued','running')").fetchone()[0]
@@ -230,12 +247,19 @@ def dispatch(db,action,p,command_id):
                 if job['state'] not in ('cancelled','failed'):fail('$.job.state','cancelled/failed for resume')
                 from .training_batch import source_provenance
                 if json.loads(job['spec'])['engine_version']!=VERSION or json.loads(job['spec']).get('engine_source_sha256')!=source_provenance()['engine_source_sha256']:fail('$.engine_version','same version for resume; replay snapshot as new job after engine upgrades')
+                if json.loads(job['spec']).get('experiment_type')=='powered_job_v1':
+                    from .powered_jobs import require_worker
+                    require_worker(db)
                 db.execute("UPDATE jobs SET state='queued',error=NULL WHERE id=?",(p['job_id'],))
             job=db.execute('SELECT * FROM jobs WHERE id=?',(p['job_id'],)).fetchone()
         output=dict(job_id=p['job_id'],state=job['state'],completed_encounters=job['progress'],worker_online=store.online(db),error=job['error'])
         if action in ('job.status','job.cancel','job.resume'):return output
         if not job['result']:return output
         result=json.loads(job['result'])
+        if json.loads(job['spec']).get('experiment_type')=='powered_job_v1':
+            if action=='job.compare':fail('$.action','powered studies report within-case paired intervals; separate job.compare is not supported')
+            from .powered_jobs import results as powered_results
+            return powered_results(output,result,p)
         if action=='job.compare':
             baseline=db.execute('SELECT result,spec FROM jobs WHERE id=?',(p['baseline_id'],)).fetchone()
             if not baseline or not baseline['result']:fail('$.baseline_id','completed baseline')

@@ -49,3 +49,7 @@ jobs:
       - name: Current character and commitment numerical milestone
         if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
         run: python scripts/validate_character.py
+
+      - name: Powered construction, resource resolution and protected-worker studies
+        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
+        run: python scripts/validate_powered.py
