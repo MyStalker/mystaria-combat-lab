@@ -81,3 +81,10 @@ HP schemas remain supported; no numerical candidate is promoted to operative can
 `engineering-v1.schema.json` describes the opt-in `engineering.evaluate` payload
 inside the unchanged research envelope. Discover it with `engineering.specification`.
 See `docs/ENGINEERING_M1.md`; this is a numerical review milestone, not a combat release.
+
+## Current character numerical milestone
+
+`character-v1-construct.schema.json` and `character-v1-actions.schema.json` describe
+the opt-in M2 constructor and commitment/check sequences. Discover both through
+`character.specification` (section `construct` or `actions`). See
+`docs/CHARACTER_M2.md`; no fuel/effect resolution or historical schema is replaced.

@@ -1,5 +1,13 @@
 # Mystaria Combat Lab
 
+## Current characters — 4.1 milestone 2 review
+
+[M2](docs/CHARACTER_M2.md) adds a separate current HP/d20 numerical constructor,
+universal Accuracy/Agility, derived Poise, sourced racial/progression and enhancement
+receipts, and shared Quick/Full commitment checks. This stacked review branch
+depends on M1 and does not change the historical research duel or installed worker.
+Discover `character.specification` through the existing research envelope.
+
 ## Engineering expansion — 4.1 milestone 1 review
 
 The [repository audit and phased architecture](docs/ENGINEERING_ROADMAP.md) maps

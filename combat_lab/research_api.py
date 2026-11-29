@@ -15,7 +15,8 @@ ACTIONS=('capabilities','specification','expression.operations','ruleset.validat
     'ruleset.patch','ruleset.get','ruleset.compare','ruleset.export','ruleset.import','ruleset.history',
     'checkpoint.set','checkpoint.get','checkpoint.history','checkpoint.restore','build.construct',
     'job.submit','job.status','job.cancel','job.resume','job.results','job.compare',
-    'engineering.specification','engineering.evaluate')
+    'engineering.specification','engineering.evaluate',
+    'character.specification','character.construct','actions.evaluate')
 
 
 def initialize(db):
@@ -51,6 +52,9 @@ def specification():
             'capabilities':{},'specification':{},'expression.operations':{},
             'engineering.specification':{},
             'engineering.evaluate':{'payload':'engineering-1 config_version 1, mode numerical; discover engineering.specification'},
+            'character.specification':{'section':'optional construct/actions'},
+            'character.construct':{'payload':'character-1 numerical constructor; discover character.specification'},
+            'actions.evaluate':{'payload':'numerical commitment/check sequence; no fuel/effect resolution'},
             'ruleset.validate':{'ruleset':'complete ruleset OR ruleset_id'},
             'ruleset.create':{'ruleset':'optional full config; omitted creates default experimental control'},
             'ruleset.clone':{'ruleset_id':'source hash','name':'new name'},
@@ -87,7 +91,8 @@ def handle(db,args):
     initialize(db);action=req['action'];p=req['payload']
     read_only=action in ('capabilities','specification','expression.operations','ruleset.validate','ruleset.get','ruleset.compare','ruleset.export','ruleset.history',
         'checkpoint.get','checkpoint.history','build.construct','job.status','job.results','job.compare',
-        'engineering.specification','engineering.evaluate')
+        'engineering.specification','engineering.evaluate',
+        'character.specification','character.construct','actions.evaluate')
     if not read_only:
         prior=db.execute('SELECT request,response FROM research_commands WHERE id=?',(command_id,)).fetchone()
         if prior:
@@ -102,6 +107,16 @@ def handle(db,args):
 
 
 def dispatch(db,action,p,command_id):
+    if action=='character.specification':
+        shape(p,('section',))
+        from .character_schema import schema as character_schema,ENGINE as CHARACTER_ENGINE,MILESTONE
+        from .character_rules import default_policy,RACES,UNSUPPORTED as CHARACTER_UNSUPPORTED,LIMITS as CHARACTER_LIMITS
+        return dict(engine=CHARACTER_ENGINE,milestone=MILESTONE,schema=character_schema(p.get('section','construct')),
+            races=deepcopy(RACES),default_experimental_policy=default_policy(),limits=dict(CHARACTER_LIMITS),
+            unsupported=list(CHARACTER_UNSUPPORTED),documentation='docs/CHARACTER_M2.md')
+    if action in ('character.construct','actions.evaluate'):
+        from .character_rules import report
+        return report(p,action)
     if action=='engineering.specification':
         shape(p,())
         from .engineering_schema import schema,ENGINE,VERSION as MILESTONE,LIMITS

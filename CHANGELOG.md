@@ -1,3 +1,11 @@
+## 4.1-M2 — Current characters and commitment checks (review branch, 2026-11-27)
+
+- Separate current HP/d20 constructor: revised HP/Skill progression, 13 racial profiles, separate budgets and universal Accuracy/Agility/derived Poise.
+- Preserve natural, enchanted, cybernetic and qualification-only attributes; enforce the shared enhancement-source ceiling and approved Mana Capacity ladder/racial exceptions.
+- Add reusable deterministic Quick/Full, personal channel, one-offense, permission, maneuver and critical-confirmation diagnostics.
+- Export opt-in schemas/examples through the existing four-tool envelope; numerical checks do not spend fuel or apply combat effects.
+- Keep unresolved prices, benefits, Poise conversion, allowance interpretation and damage profiles explicitly experimental. No canon change, historical migration, merge or installation.
+
 ## 4.1-M1 — Numerical engineering foundation (review branch, 2026-11-27)
 
 - Pin current upstream source/canon and document the architecture, gaps and phased 4.1–4.3 plan.

@@ -45,3 +45,7 @@ jobs:
       - name: Engineering numerical milestone and export synchronization
         if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
         run: python scripts/validate_engineering.py
+
+      - name: Current character and commitment numerical milestone
+        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
+        run: python scripts/validate_character.py

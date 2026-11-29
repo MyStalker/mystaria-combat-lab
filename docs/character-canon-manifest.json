@@ -1,0 +1,78 @@
+{
+  "development_repository": "MyStalker/mystaria-combat-lab",
+  "main_commit": "b1111f0c859e2e84c301a7bf191bea8743647c51",
+  "m1_dependency_commit": "5f3cc7380e55387ddfa51b9efd89a5e824b49dd5",
+  "canon_repository": "MyStalker/mystaria-codex",
+  "canon_commit": "4379a4d86f7837f02fd61eec6b5fb975fbb0e524",
+  "classification": "current source authority; unresolved numerical policies remain explicit experimental data",
+  "files": [
+    {
+      "path": "00_Mystaria_Canon_Index.md",
+      "blob_sha": "3e9c24247620d7740c2cd7db7933c06cf442ae04"
+    },
+    {
+      "path": "10_Canon_Changelog.md",
+      "blob_sha": "e9e6522ed41879b8280285dbf458574327df5918"
+    },
+    {
+      "path": "22_Combat_Endurance_and_Shimmer_Guard.md",
+      "blob_sha": "a7348d09cf657889022326af84d614a83a52663c"
+    },
+    {
+      "path": "02_Races.md",
+      "blob_sha": "22b348d1c0a7a0b7cff2448a71784b5e7ef458ec"
+    },
+    {
+      "path": "09_Equipment_and_Economy.md",
+      "blob_sha": "2a7330ba9a93c7eec075f3d4c4bc5fdb09f18c3e"
+    },
+    {
+      "path": "35_Magical_Media_and_Contests.md",
+      "blob_sha": "f3a5f2a4e405d1632d8b09c1d4b4e53446dd86ee"
+    },
+    {
+      "path": "40_Kobold_Technology_and_Orbcraft.md",
+      "blob_sha": "24f6d37ca8080a39f96c1725501c36ca538a6ef9"
+    },
+    {
+      "path": "07_Centaurs_and_Smithcraft.md",
+      "blob_sha": "dde75503dac9c6b23c4363cb0e3ce3145ff5a633"
+    },
+    {
+      "path": "AGENTS.md",
+      "blob_sha": "7dcb793ca60bed9a693b2c6fe54dbe5ff4a2b8d0"
+    },
+    {
+      "path": "public/players/character.md",
+      "blob_sha": "230de7af9abaa8dc6178a6a0ba4f3995a6ef94f9"
+    },
+    {
+      "path": "public/players/combat.md",
+      "blob_sha": "d868c114a8358a91dd98d7e82704afa3e2dd97ea"
+    },
+    {
+      "path": "public/players/training.md",
+      "blob_sha": "35ad894d15b4c7cd3e68c5b01a33fed9fb3161f2"
+    },
+    {
+      "path": "public/players/health.md",
+      "blob_sha": "dad0c52643ed7cc0220805ffd8a946da1c5ed959"
+    },
+    {
+      "path": "01_World_and_Shimmer.md",
+      "blob_sha": "b402c9dd3e81483fa787c0240657b40694fb59a4"
+    },
+    {
+      "path": "25_Melee_Weapon_Catalogue_DRAFT.md",
+      "blob_sha": "c46eaa672631348d034a992bc598de5f3155845b"
+    },
+    {
+      "path": "27_Ranged_Weapon_Catalogue_DRAFT.md",
+      "blob_sha": "90a797ffe3b433f3ee76880723c06d83460732de"
+    },
+    {
+      "path": "29_Physical_Shield_Profiles.md",
+      "blob_sha": "fef95a427ad34fc1cf2e1dbf333aff0ff9a977e2"
+    }
+  ]
+}
