@@ -19,7 +19,7 @@ ACTIONS=('capabilities','specification','expression.operations','ruleset.validat
     'character.specification','character.construct','actions.evaluate',
     'powered.specification','powered.resolve','powered.job.submit',
     'technology.specification','technology.construct','technology.matrix',
-    'machine.specification','machine.evaluate','machine.structure_check')
+    'machine.specification','machine.evaluate','machine.structure_check','runtime.status')
 
 
 def initialize(db):
@@ -67,6 +67,7 @@ def specification():
             'machine.specification':{},
             'machine.evaluate':{'payload':'mixed-material numerical machine recipe; discover machine.specification'},
             'machine.structure_check':{'construction':'machine recipe','kind':'sustained/burst','roll':'flat d20','override':False,'rounding':'floor_test/ceil_test'},
+            'runtime.status':{},
             'ruleset.validate':{'ruleset':'complete ruleset OR ruleset_id'},
             'ruleset.create':{'ruleset':'optional full config; omitted creates default experimental control'},
             'ruleset.clone':{'ruleset_id':'source hash','name':'new name'},
@@ -107,7 +108,7 @@ def handle(db,args):
         'character.specification','character.construct','actions.evaluate',
         'powered.specification','powered.resolve',
         'technology.specification','technology.construct','technology.matrix',
-        'machine.specification','machine.evaluate','machine.structure_check')
+        'machine.specification','machine.evaluate','machine.structure_check','runtime.status')
     if not read_only:
         prior=db.execute('SELECT request,response FROM research_commands WHERE id=?',(command_id,)).fetchone()
         if prior:
@@ -122,6 +123,10 @@ def handle(db,args):
 
 
 def dispatch(db,action,p,command_id):
+    if action=='runtime.status':
+        shape(p,())
+        from .runtime_diagnostics import report
+        return report(db)
     if action=='machine.specification':
         shape(p,())
         from .machine_construction import schema,ENGINE,LIMITS,UNSUPPORTED,SOURCE

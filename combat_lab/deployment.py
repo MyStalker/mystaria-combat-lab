@@ -84,7 +84,7 @@ class LocalInstallation:
             self.python_run(*args,cwd=self.stage)
         # Additive milestone checks apply only to a checkout containing them.
         # Earlier reviewed releases and rollback sources retain their old gates.
-        for script in ('validate_engineering.py','validate_character.py','validate_powered.py','validate_technology.py','validate_machines.py'):
+        for script in ('validate_engineering.py','validate_character.py','validate_powered.py','validate_technology.py','validate_machines.py','validate_runtime.py'):
             if (self.stage/'scripts'/script).is_file():
                 self.python_run('scripts/'+script,cwd=self.stage)
         self.python_run('-c','from combat_lab import VERSION; assert VERSION=="4.0.0"',cwd=self.stage)
@@ -123,6 +123,10 @@ class LocalInstallation:
         if version=='4.0.0' and (not cap or cap[0]!='research-1'):raise RuntimeError('Research worker capability missing')
         if (self.install_path/'combat_lab/powered_jobs.py').is_file() and 'powered-1' not in running.get('extensions',[]):
             raise RuntimeError('Powered worker extension missing')
+        if (self.install_path/'combat_lab/runtime_diagnostics.py').is_file():
+            expected=json.loads(self.run([self.python,'-c','import json;from combat_lab.runtime_diagnostics import process_identity;print(json.dumps(process_identity()))'],capture=True))
+            from .runtime_diagnostics import validate_evidence
+            validate_evidence(running.get('runtime'),expected)
         self.python_run('-c','from combat_lab.mcp import TOOLS; from combat_lab.engine import canonical;assert len(TOOLS)==4 and len(canonical(TOOLS).encode())<32768')
         self.log('Runtime/adapter verified: '+version+' '+commit)
     def verify(self):self.verify_runtime('4.0.0',self.expected)

@@ -61,3 +61,7 @@ jobs:
       - name: Machine material, Load and control numerical receipts
         if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
         run: python scripts/validate_machines.py
+
+      - name: Read-only runtime identity and queue diagnostics
+        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
+        run: python scripts/validate_runtime.py

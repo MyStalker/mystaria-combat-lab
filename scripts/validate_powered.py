@@ -51,6 +51,16 @@ def protected():
                 if action('capabilities')['worker_online']:break
                 time.sleep(.1)
             transport=digest(rpc('tools/list',{}));assert len(rpc('tools/list',{})['tools'])==4
+            runtime=action('runtime.status')
+            assert runtime['queue']['idle'] and runtime['adapter_worker_source_equal']
+            actual=runtime['worker']['runtime'];assert actual['pid']==worker.pid
+            assert Path(actual['python_executable']).resolve()==Path(sys.executable).resolve()
+            assert Path(actual['source_directory']).resolve()==ROOT.resolve()
+            protection=actual['observed_protection']
+            assert protection['verified'] and protection['below_normal'],protection
+            assert protection['active_process_limit_enabled'] and protection['active_process_limit']==1,protection
+            assert protection['memory_ceiling_enabled'] and protection['job_memory_ceiling_bytes']==6*1024**3,protection
+            assert protection['application_memory_target_bytes']==4*1024**3,protection
             trace=action('powered.resolve',script())
             assert [e['effective_ap'] for e in trace['trace']]==[28,56,56,56]
             p=plan(4)
