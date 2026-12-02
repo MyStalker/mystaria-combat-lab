@@ -1,9 +1,10 @@
 # Engineering, spatial combat and tactical reasoning: implementation audit
 
-Status: architecture with M1 in PR #14 and **4.1 milestone 2** on its own stacked
-review branch; see [M2](CHARACTER_M2.md). This is not a
-4.1 release or a change to Mystaria canon. No installation, queue, tunnel,
-authentication, launcher, worker limits or Codex files are changed.
+Current status: M1–M3a are merged and connected-verified on the installed worker.
+M3b adds the [source-pinned compiler and full Vibro matrix](TECHNOLOGY_M3B.md) on
+its own review branch. The original audit baseline below is historical. Full 4.1,
+4.2 spatial and 4.3 tactical work remain staged; no new canon or local resource
+limit is established by implementation.
 
 ## Retrieved authority and reproducible baseline
 

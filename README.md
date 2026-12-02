@@ -1,5 +1,13 @@
 # Mystaria Combat Lab
 
+## Technology study compiler — M3b review
+
+[M3b](docs/TECHNOLOGY_M3B.md) adds source-pinned weapon/armor profiles, real budget
+and qualification planning, and the complete 390-case Vibro matrix. It compiles
+standard bounded `powered-1` plans that the installed M3a worker can execute;
+the new compiler API itself requires a later reviewed installation. All unresolved
+rounding, progression, prices and structural demands remain explicit controls.
+
 ## M1–M3a connected installation verified
 
 The completed engineering, current-character and powered-combat foundation

@@ -1,3 +1,12 @@
+## 4.1-M3b — Technology catalogue and full matrix compiler (review, 2026-11-29)
+
+- Bind sourced shape/material/Quality profiles to actual engineering, training and governing Weight/Handling receipts.
+- Preserve independent STR/Honed/Hulking identities, construction-fixed inherent/AP, physical target memory, real hardware and fuel, explicit structural demand and unknown recipe boundaries.
+- Add budget-preserving qualification/training planning and optional actual Handling reinvestment.
+- Compile all five required levels, six opponents, six construction families and AP alternatives, plus a conventional war-pick control: 390 cases in bounded compatible powered plans.
+- Add three read-only nested actions, fifteen deterministic/integration tests, two schemas/examples and actual stdio verification; preserve existing worker limits and historical transports/digests.
+- Source update is a separate review milestone, not an automatic merge or installed upgrade; complete 4.1 and the later spatial/tactical stages remain pending.
+
 ## M1–M3a connected Windows verification (2026-11-28)
 
 - Owner approved merging PRs #14–#16; installed worker now reports reviewed source `fc018e79036a966ead692796c94a7136c6559e1c` and the exact expected source hash.
