@@ -57,3 +57,7 @@ jobs:
       - name: Source-pinned technology profiles and complete matrix compiler
         if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
         run: python scripts/validate_technology.py
+
+      - name: Machine material, Load and control numerical receipts
+        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
+        run: python scripts/validate_machines.py

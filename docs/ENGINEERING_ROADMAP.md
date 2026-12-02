@@ -1,6 +1,10 @@
 # Engineering, spatial combat and tactical reasoning: implementation audit
 
 Current status: M1–M3a are merged and connected-verified on the installed worker.
+Recovered M3b compiler code is under review in PR #18. A separate
+[M4 numerical construction substage](MACHINE_CONSTRUCTION.md) implements sourced
+Structure/Frame, material, plating, propulsion and controller-cost receipts;
+it does not complete machine combat, cybernetics or the M4 release gate.
 M3b adds the [source-pinned compiler and full Vibro matrix](TECHNOLOGY_M3B.md) on
 its own review branch. The original audit baseline below is historical. Full 4.1,
 4.2 spatial and 4.3 tactical work remain staged; no new canon or local resource

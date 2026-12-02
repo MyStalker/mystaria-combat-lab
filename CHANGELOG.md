@@ -1,3 +1,11 @@
+## 4.1-M4 numerical construction substage (review, 2026-12-01)
+
+- Add sourced mixed-material Structure/Frame and independent plating receipts, including eligible VI profiles.
+- Calculate vehicle manipulation, propulsion, overload brackets, Integration and autonomous computation independently; reject missing material/size profiles.
+- Preserve unique inventory and task-specific mechanics; expose explicit peak-demand/rounding controls and unsupported legality.
+- Add strict schema, three executable stdio requests and eleven focused tests; no installed service or database changes.
+- M4 combat/controller/Shimmer/cybernetic integration and M5–4.3 remain unfinished.
+
 ## 4.1-M3b — Technology catalogue and full matrix compiler (review, 2026-11-29)
 
 - Bind sourced shape/material/Quality profiles to actual engineering, training and governing Weight/Handling receipts.
