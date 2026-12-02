@@ -5,6 +5,7 @@ tested balance or complete manufacture legality. Unknown profiles reject.
 """
 from copy import deepcopy
 from math import floor, ceil
+from fractions import Fraction
 from hashlib import sha256
 
 from .engine import canonical
@@ -84,7 +85,9 @@ def part_profile(p):
             designs={'standard':(1,1),'reinforced':(1.5,2),'fortress':(2.5,4)}
             require(design in designs,'one approved Frame design')
             dh,dw=designs[design]
-            out.update(weight=.5*base_weight*f*w*dw, hp=floor(FRAME_HP[q]*HP_SIZE[size]*h*dh))
+            hp_size=Fraction(1,6) if size=='handheld' else Fraction(str(HP_SIZE[size]))
+            hp=floor(FRAME_HP[q]*hp_size*Fraction(str(h))*Fraction(str(dh)))
+            out.update(weight=.5*base_weight*f*w*dw, hp=hp)
     elif family=='plating':
         require(material in PLATING and 1<=q<=6,'sourced plating material/Quality; Junk unresolved')
         require(design in ('light','medium','heavy'),'one plating class')

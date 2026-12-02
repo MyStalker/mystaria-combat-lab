@@ -15,7 +15,10 @@ Current authority is Codex `34b95fb1f219d1a4feb18ea4de9810a943b23896`, especiall
 | `machine.structure_check` | `construction`, `kind`, `roll`, `override`, `rounding` | Flat Structure Check diagnostic; no hidden state mutation or resource payment |
 
 Structure, Frame, plating, manipulation and propulsion remain separate. Structure
-and Frame material and Quality are independent. The source's actual reference
+and Frame material and Quality are independent.
+Frame HP uses exact rational size/material/design multiplication and floors once;
+in particular the handheld one-sixth factor cannot round an exact 50 HP down to 49.
+The source's actual reference
 tables are used; there is no universal material strength formula. Boughsteel,
 Springsteel, Adamantite and Reprise Bronze have sourced Structure/Frame profiles;
 Nullporcelain supplies its sourced plating ER. Trufula, Glassweave, Skyvein and
