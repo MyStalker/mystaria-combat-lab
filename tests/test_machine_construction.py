@@ -81,6 +81,14 @@ class MachineConstructionTests(unittest.TestCase):
             r=evaluate(p)
             self.assertEqual((r['armor'],r['energy_resistance'],r['weight']),(ar,er,40+weight))
 
+    def test_handheld_frame_floors_exact_rational_product_once(self):
+        p=example();p['components'][1].update(quality=2,size='handheld',design='reinforced')
+        self.assertEqual(evaluate(p)['max_hp'],50)
+        p['components'][1]['material']='Adamantite'
+        self.assertEqual(evaluate(p)['max_hp'],100)
+        p['components'][1].update(material='Reprise Bronze',design='standard')
+        self.assertEqual(evaluate(p)['max_hp'],25)
+
     def test_peak_demand_replaces_sustained_rather_than_adding(self):
         p=example();p['components'].append(dict(p['components'][0],id='actuator',family='actuator',variant='combat'))
         p['components'].append(dict(p['components'][0],id='articulation',family='articulation'))
