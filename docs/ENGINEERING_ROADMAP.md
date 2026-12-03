@@ -1,6 +1,11 @@
 # Engineering, spatial combat and tactical reasoning: implementation audit
 
 Current status: M1–M3a are merged and connected-verified on the installed worker.
+The [rebuilt M3b effects substage](TECHNOLOGY_COMBAT.md) adds actual stationary
+Sonic/Disruptor/selected ammunition and bounded worker studies on a separate
+review unit. It supersedes the December 2 unavailable-source checkpoint as a
+new implementation, not a recovered copy. It does not complete the catalogue,
+machine combat, group, spatial or tactical milestones.
 Recovered M3b compiler code is under review in PR #18. A separate
 [M4 numerical construction substage](MACHINE_CONSTRUCTION.md) implements sourced
 Structure/Frame, material, plating, propulsion and controller-cost receipts;

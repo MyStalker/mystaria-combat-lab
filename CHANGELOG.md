@@ -1,3 +1,12 @@
+## Sourced M3b powered-effects substage (review, 2026-12-03)
+
+- Rebuild the unavailable December 2 effects source from current canon as an isolated technology-combat-1 extension.
+- Add current-HP Burning/Freeze/Binding/Sonic state, actual eligible Disruptor field targets, selected paid ammunition and counted utility counters.
+- Commit complete attack transactions atomically, including miss costs, stock, waste, actions and combined INT-only personal channel.
+- Add bounded paired worker studies, source-checked resume and paged results without changing the outer four-tool transport or historical engines.
+- Synchronize three schemas, four examples, focused tests, native protected-worker validation and conditional deployment gates.
+- Keep unresolved timing/contest/channel/stock policies explicit. No installed release, new canon, large balance study or completed M4–4.3 claim.
+
 ## Runtime evidence and deployment protection gates (review, 2026-12-01)
 
 - Add read-only runtime.status with actual adapter/worker process paths and complete queue counts.

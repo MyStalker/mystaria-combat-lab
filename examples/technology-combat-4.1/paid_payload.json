@@ -1,0 +1,1965 @@
+{
+  "experiment_id": "00000000-0000-4000-8700-000000000002",
+  "experiment_type": "hp_d20_duel_v1",
+  "seed": 0,
+  "trials": 1,
+  "configuration": {
+    "schema_version": 4,
+    "ruleset": "research-1",
+    "request": {
+      "api_version": 1,
+      "action": "technology.combat.resolve",
+      "payload": {
+        "config_version": 1,
+        "scene": {
+          "config_version": 1,
+          "kernel": {
+            "config_version": 1,
+            "mode": "stationary",
+            "characters": [
+              {
+                "config_version": 1,
+                "mode": "numerical",
+                "policy": {
+                  "config_version": 1,
+                  "status": "experimental",
+                  "poise_strength_bonus": {
+                    "op": "floor",
+                    "args": [
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "ref": "attr.str"
+                          },
+                          20
+                        ]
+                      }
+                    ]
+                  },
+                  "hp_allowance_basis": "natural_only",
+                  "training": {
+                    "accuracy": {
+                      "price": {
+                        "op": "add",
+                        "args": [
+                          2,
+                          {
+                            "op": "floor",
+                            "args": [
+                              {
+                                "op": "div",
+                                "args": [
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "ref": "rank"
+                                      },
+                                      1
+                                    ]
+                                  },
+                                  4
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "benefit": 1,
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "explicit M2 research control; not finalized training canon"
+                      }
+                    },
+                    "agility": {
+                      "price": {
+                        "op": "add",
+                        "args": [
+                          2,
+                          {
+                            "op": "floor",
+                            "args": [
+                              {
+                                "op": "div",
+                                "args": [
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "ref": "rank"
+                                      },
+                                      1
+                                    ]
+                                  },
+                                  4
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "benefit": 1,
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "explicit M2 research control; not finalized training canon"
+                      }
+                    },
+                    "hp": {
+                      "price": {
+                        "op": "add",
+                        "args": [
+                          2,
+                          {
+                            "op": "floor",
+                            "args": [
+                              {
+                                "op": "div",
+                                "args": [
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "ref": "rank"
+                                      },
+                                      1
+                                    ]
+                                  },
+                                  4
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "benefit": {
+                        "op": "curve",
+                        "value": {
+                          "ref": "level"
+                        },
+                        "points": [
+                          [
+                            1,
+                            10
+                          ],
+                          [
+                            25,
+                            30
+                          ],
+                          [
+                            100,
+                            30
+                          ]
+                        ]
+                      },
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "explicit M2 research control; not finalized training canon"
+                      }
+                    },
+                    "physical_damage": {
+                      "price": {
+                        "op": "add",
+                        "args": [
+                          2,
+                          {
+                            "op": "floor",
+                            "args": [
+                              {
+                                "op": "div",
+                                "args": [
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "ref": "rank"
+                                      },
+                                      1
+                                    ]
+                                  },
+                                  4
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "benefit": 12,
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "explicit M2 research control; not finalized training canon"
+                      }
+                    },
+                    "magical_damage": {
+                      "price": {
+                        "op": "add",
+                        "args": [
+                          2,
+                          {
+                            "op": "floor",
+                            "args": [
+                              {
+                                "op": "div",
+                                "args": [
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "ref": "rank"
+                                      },
+                                      1
+                                    ]
+                                  },
+                                  4
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "benefit": 8,
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "explicit M2 research control; not finalized training canon"
+                      }
+                    },
+                    "armor": {
+                      "price": {
+                        "op": "add",
+                        "args": [
+                          2,
+                          {
+                            "op": "floor",
+                            "args": [
+                              {
+                                "op": "div",
+                                "args": [
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "ref": "rank"
+                                      },
+                                      1
+                                    ]
+                                  },
+                                  4
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "benefit": 1,
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "explicit M2 research control; not finalized training canon"
+                      }
+                    },
+                    "energy_resistance": {
+                      "price": {
+                        "op": "add",
+                        "args": [
+                          2,
+                          {
+                            "op": "floor",
+                            "args": [
+                              {
+                                "op": "div",
+                                "args": [
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "ref": "rank"
+                                      },
+                                      1
+                                    ]
+                                  },
+                                  4
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "benefit": 1,
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "explicit M2 research control; not finalized training canon"
+                      }
+                    },
+                    "movement": {
+                      "price": {
+                        "op": "add",
+                        "args": [
+                          2,
+                          {
+                            "op": "floor",
+                            "args": [
+                              {
+                                "op": "div",
+                                "args": [
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "ref": "rank"
+                                      },
+                                      1
+                                    ]
+                                  },
+                                  4
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "benefit": 1,
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "explicit M2 research control; not finalized training canon"
+                      }
+                    },
+                    "status_resistance": {
+                      "price": {
+                        "op": "add",
+                        "args": [
+                          2,
+                          {
+                            "op": "floor",
+                            "args": [
+                              {
+                                "op": "div",
+                                "args": [
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "ref": "rank"
+                                      },
+                                      1
+                                    ]
+                                  },
+                                  4
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "benefit": 1,
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "explicit M2 research control; not finalized training canon"
+                      }
+                    }
+                  },
+                  "provenance": {
+                    "status": "experimental",
+                    "source": "explicit M2 research control; not finalized training canon"
+                  }
+                },
+                "build": {
+                  "id": "hero",
+                  "name": "hero",
+                  "hero": true,
+                  "level": 5,
+                  "race": "untouched_serpentari",
+                  "allocated": {
+                    "str": 0,
+                    "dex": 5,
+                    "end": 3,
+                    "int": 0,
+                    "skill": 2
+                  },
+                  "grants": {
+                    "attribute_points": 0,
+                    "sp": 0,
+                    "tp": 0,
+                    "provenance": {
+                      "status": "experimental",
+                      "source": "M2 diagnostic fixture; no catalogue or learned-ability certification"
+                    }
+                  },
+                  "enhancements": [],
+                  "equipment": [
+                    {
+                      "id": "weapon",
+                      "governing": "handling",
+                      "burden": 9.0,
+                      "armor": 0,
+                      "energy_resistance": 0,
+                      "accuracy_bonus": 0,
+                      "agility_bonus": 0,
+                      "defense_bonus": 0,
+                      "requirements": [],
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "M2 diagnostic fixture; no catalogue or learned-ability certification"
+                      }
+                    },
+                    {
+                      "id": "armor",
+                      "governing": "weight",
+                      "burden": 8,
+                      "armor": 20,
+                      "energy_resistance": 0,
+                      "accuracy_bonus": 0,
+                      "agility_bonus": 0,
+                      "defense_bonus": 0,
+                      "requirements": [],
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "M2 diagnostic fixture; no catalogue or learned-ability certification"
+                      }
+                    }
+                  ],
+                  "sp_purchases": [],
+                  "ranks": {
+                    "accuracy": 1,
+                    "physical_damage": 1,
+                    "hp": 1
+                  },
+                  "permissions": [
+                    {
+                      "id": "physical_means",
+                      "kind": "physical",
+                      "source": "innate",
+                      "source_id": "declared_body",
+                      "effects": [
+                        "damage",
+                        "physical_control",
+                        "feint",
+                        "utility"
+                      ],
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "M2 diagnostic fixture; no catalogue or learned-ability certification"
+                      }
+                    }
+                  ],
+                  "profiles": [
+                    {
+                      "id": "main",
+                      "kind": "physical",
+                      "accuracy_basis": "physical_accuracy",
+                      "accuracy_bonus": 0,
+                      "inherent_damage": 50,
+                      "attribute_damage": 0,
+                      "fixed_ap": 28,
+                      "permission_ids": [
+                        "physical_means"
+                      ],
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "M2 diagnostic fixture; no catalogue or learned-ability certification"
+                      }
+                    },
+                    {
+                      "id": "body",
+                      "kind": "physical",
+                      "accuracy_basis": "physical_accuracy",
+                      "accuracy_bonus": 0,
+                      "inherent_damage": 50,
+                      "attribute_damage": 0,
+                      "fixed_ap": 28,
+                      "permission_ids": [
+                        "physical_means"
+                      ],
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "M2 diagnostic fixture; no catalogue or learned-ability certification"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "config_version": 1,
+                "mode": "numerical",
+                "policy": {
+                  "config_version": 1,
+                  "status": "experimental",
+                  "poise_strength_bonus": {
+                    "op": "floor",
+                    "args": [
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "ref": "attr.str"
+                          },
+                          20
+                        ]
+                      }
+                    ]
+                  },
+                  "hp_allowance_basis": "natural_only",
+                  "training": {
+                    "accuracy": {
+                      "price": {
+                        "op": "add",
+                        "args": [
+                          2,
+                          {
+                            "op": "floor",
+                            "args": [
+                              {
+                                "op": "div",
+                                "args": [
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "ref": "rank"
+                                      },
+                                      1
+                                    ]
+                                  },
+                                  4
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "benefit": 1,
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "explicit M2 research control; not finalized training canon"
+                      }
+                    },
+                    "agility": {
+                      "price": {
+                        "op": "add",
+                        "args": [
+                          2,
+                          {
+                            "op": "floor",
+                            "args": [
+                              {
+                                "op": "div",
+                                "args": [
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "ref": "rank"
+                                      },
+                                      1
+                                    ]
+                                  },
+                                  4
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "benefit": 1,
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "explicit M2 research control; not finalized training canon"
+                      }
+                    },
+                    "hp": {
+                      "price": {
+                        "op": "add",
+                        "args": [
+                          2,
+                          {
+                            "op": "floor",
+                            "args": [
+                              {
+                                "op": "div",
+                                "args": [
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "ref": "rank"
+                                      },
+                                      1
+                                    ]
+                                  },
+                                  4
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "benefit": {
+                        "op": "curve",
+                        "value": {
+                          "ref": "level"
+                        },
+                        "points": [
+                          [
+                            1,
+                            10
+                          ],
+                          [
+                            25,
+                            30
+                          ],
+                          [
+                            100,
+                            30
+                          ]
+                        ]
+                      },
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "explicit M2 research control; not finalized training canon"
+                      }
+                    },
+                    "physical_damage": {
+                      "price": {
+                        "op": "add",
+                        "args": [
+                          2,
+                          {
+                            "op": "floor",
+                            "args": [
+                              {
+                                "op": "div",
+                                "args": [
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "ref": "rank"
+                                      },
+                                      1
+                                    ]
+                                  },
+                                  4
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "benefit": 12,
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "explicit M2 research control; not finalized training canon"
+                      }
+                    },
+                    "magical_damage": {
+                      "price": {
+                        "op": "add",
+                        "args": [
+                          2,
+                          {
+                            "op": "floor",
+                            "args": [
+                              {
+                                "op": "div",
+                                "args": [
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "ref": "rank"
+                                      },
+                                      1
+                                    ]
+                                  },
+                                  4
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "benefit": 8,
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "explicit M2 research control; not finalized training canon"
+                      }
+                    },
+                    "armor": {
+                      "price": {
+                        "op": "add",
+                        "args": [
+                          2,
+                          {
+                            "op": "floor",
+                            "args": [
+                              {
+                                "op": "div",
+                                "args": [
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "ref": "rank"
+                                      },
+                                      1
+                                    ]
+                                  },
+                                  4
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "benefit": 1,
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "explicit M2 research control; not finalized training canon"
+                      }
+                    },
+                    "energy_resistance": {
+                      "price": {
+                        "op": "add",
+                        "args": [
+                          2,
+                          {
+                            "op": "floor",
+                            "args": [
+                              {
+                                "op": "div",
+                                "args": [
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "ref": "rank"
+                                      },
+                                      1
+                                    ]
+                                  },
+                                  4
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "benefit": 1,
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "explicit M2 research control; not finalized training canon"
+                      }
+                    },
+                    "movement": {
+                      "price": {
+                        "op": "add",
+                        "args": [
+                          2,
+                          {
+                            "op": "floor",
+                            "args": [
+                              {
+                                "op": "div",
+                                "args": [
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "ref": "rank"
+                                      },
+                                      1
+                                    ]
+                                  },
+                                  4
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "benefit": 1,
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "explicit M2 research control; not finalized training canon"
+                      }
+                    },
+                    "status_resistance": {
+                      "price": {
+                        "op": "add",
+                        "args": [
+                          2,
+                          {
+                            "op": "floor",
+                            "args": [
+                              {
+                                "op": "div",
+                                "args": [
+                                  {
+                                    "op": "sub",
+                                    "args": [
+                                      {
+                                        "ref": "rank"
+                                      },
+                                      1
+                                    ]
+                                  },
+                                  4
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "benefit": 1,
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "explicit M2 research control; not finalized training canon"
+                      }
+                    }
+                  },
+                  "provenance": {
+                    "status": "experimental",
+                    "source": "explicit M2 research control; not finalized training canon"
+                  }
+                },
+                "build": {
+                  "id": "target",
+                  "name": "target",
+                  "hero": true,
+                  "level": 5,
+                  "race": "untouched_serpentari",
+                  "allocated": {
+                    "str": 0,
+                    "dex": 5,
+                    "end": 3,
+                    "int": 0,
+                    "skill": 2
+                  },
+                  "grants": {
+                    "attribute_points": 0,
+                    "sp": 0,
+                    "tp": 0,
+                    "provenance": {
+                      "status": "experimental",
+                      "source": "M2 diagnostic fixture; no catalogue or learned-ability certification"
+                    }
+                  },
+                  "enhancements": [],
+                  "equipment": [
+                    {
+                      "id": "weapon",
+                      "governing": "handling",
+                      "burden": 4,
+                      "armor": 0,
+                      "energy_resistance": 0,
+                      "accuracy_bonus": 0,
+                      "agility_bonus": 0,
+                      "defense_bonus": 0,
+                      "requirements": [],
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "M2 diagnostic fixture; no catalogue or learned-ability certification"
+                      }
+                    },
+                    {
+                      "id": "armor",
+                      "governing": "weight",
+                      "burden": 8,
+                      "armor": 60,
+                      "energy_resistance": 0,
+                      "accuracy_bonus": 0,
+                      "agility_bonus": 0,
+                      "defense_bonus": 0,
+                      "requirements": [],
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "M2 diagnostic fixture; no catalogue or learned-ability certification"
+                      }
+                    }
+                  ],
+                  "sp_purchases": [],
+                  "ranks": {
+                    "accuracy": 1,
+                    "physical_damage": 1,
+                    "hp": 1
+                  },
+                  "permissions": [
+                    {
+                      "id": "physical_means",
+                      "kind": "physical",
+                      "source": "innate",
+                      "source_id": "declared_body",
+                      "effects": [
+                        "damage",
+                        "physical_control",
+                        "feint",
+                        "utility"
+                      ],
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "M2 diagnostic fixture; no catalogue or learned-ability certification"
+                      }
+                    }
+                  ],
+                  "profiles": [
+                    {
+                      "id": "main",
+                      "kind": "physical",
+                      "accuracy_basis": "physical_accuracy",
+                      "accuracy_bonus": 0,
+                      "inherent_damage": 35,
+                      "attribute_damage": {
+                        "op": "mul",
+                        "args": [
+                          0.5,
+                          {
+                            "op": "add",
+                            "args": [
+                              10,
+                              {
+                                "op": "marginal",
+                                "value": {
+                                  "ref": "attr.dex"
+                                },
+                                "bands": [
+                                  [
+                                    50,
+                                    1
+                                  ],
+                                  [
+                                    100,
+                                    1.5
+                                  ],
+                                  [
+                                    null,
+                                    2
+                                  ]
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "fixed_ap": 10,
+                      "permission_ids": [
+                        "physical_means"
+                      ],
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "M2 diagnostic fixture; no catalogue or learned-ability certification"
+                      }
+                    },
+                    {
+                      "id": "body",
+                      "kind": "physical",
+                      "accuracy_basis": "physical_accuracy",
+                      "accuracy_bonus": 0,
+                      "inherent_damage": 35,
+                      "attribute_damage": {
+                        "op": "mul",
+                        "args": [
+                          0.5,
+                          {
+                            "op": "add",
+                            "args": [
+                              10,
+                              {
+                                "op": "marginal",
+                                "value": {
+                                  "ref": "attr.dex"
+                                },
+                                "bands": [
+                                  [
+                                    50,
+                                    1
+                                  ],
+                                  [
+                                    100,
+                                    1.5
+                                  ],
+                                  [
+                                    null,
+                                    2
+                                  ]
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "fixed_ap": 10,
+                      "permission_ids": [
+                        "physical_means"
+                      ],
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "M2 diagnostic fixture; no catalogue or learned-ability certification"
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "engineering": {
+              "config_version": 1,
+              "mode": "numerical",
+              "entities": [
+                {
+                  "id": "hero",
+                  "team": "hero",
+                  "kind": "biological",
+                  "hero": true,
+                  "controller": {
+                    "mode": "self",
+                    "entity": "hero"
+                  },
+                  "pool_ids": [
+                    "hero_codex",
+                    "hero_hex",
+                    "cartridges"
+                  ]
+                },
+                {
+                  "id": "target",
+                  "team": "target",
+                  "kind": "biological",
+                  "hero": true,
+                  "controller": {
+                    "mode": "self",
+                    "entity": "target"
+                  },
+                  "pool_ids": []
+                }
+              ],
+              "components": [
+                {
+                  "id": "hero_body",
+                  "material": "Boughsteel",
+                  "quality": 1,
+                  "size": "handheld",
+                  "classification": "weapon_body",
+                  "finished_weight": 6,
+                  "stock_consumed": 6,
+                  "abstract_cost": 1,
+                  "ratings": [
+                    {
+                      "name": "inherent_damage",
+                      "value": 50
+                    },
+                    {
+                      "name": "reference_ap",
+                      "value": 28
+                    },
+                    {
+                      "name": "internal_support_test",
+                      "value": 4
+                    }
+                  ],
+                  "provenance": {
+                    "status": "experimental",
+                    "source": "M3 integration fixture: qualification/armor/stock/rate choices"
+                  }
+                },
+                {
+                  "id": "hero_drive",
+                  "material": "Boughsteel",
+                  "quality": 1,
+                  "size": "handheld",
+                  "classification": "field_modulator",
+                  "finished_weight": 0.75,
+                  "stock_consumed": 0.75,
+                  "abstract_cost": 1,
+                  "ratings": [
+                    {
+                      "name": "memory_capacity",
+                      "value": 1
+                    },
+                    {
+                      "name": "output_limit_test",
+                      "value": 200
+                    },
+                    {
+                      "name": "inherent_damage",
+                      "value": 50
+                    },
+                    {
+                      "name": "reference_ap",
+                      "value": 28
+                    }
+                  ],
+                  "provenance": {
+                    "status": "experimental",
+                    "source": "M3 integration fixture: qualification/armor/stock/rate choices"
+                  }
+                },
+                {
+                  "id": "hero_codex",
+                  "material": "Glassweave",
+                  "quality": 1,
+                  "size": "handheld",
+                  "classification": "codex",
+                  "finished_weight": 0.5,
+                  "stock_consumed": 0.5,
+                  "abstract_cost": 1,
+                  "ratings": [
+                    {
+                      "name": "capacity",
+                      "value": 40
+                    },
+                    {
+                      "name": "discharge",
+                      "value": 40
+                    },
+                    {
+                      "name": "recharge",
+                      "value": 40
+                    }
+                  ],
+                  "provenance": {
+                    "status": "experimental",
+                    "source": "M3 integration fixture: qualification/armor/stock/rate choices"
+                  }
+                },
+                {
+                  "id": "hero_hex",
+                  "material": "Glassweave",
+                  "quality": 1,
+                  "size": "handheld",
+                  "classification": "hex_cell",
+                  "finished_weight": 0.5,
+                  "stock_consumed": 0.5,
+                  "abstract_cost": 1,
+                  "ratings": [
+                    {
+                      "name": "capacity",
+                      "value": 80
+                    },
+                    {
+                      "name": "discharge",
+                      "value": 80
+                    },
+                    {
+                      "name": "recharge",
+                      "value": 80
+                    }
+                  ],
+                  "provenance": {
+                    "status": "experimental",
+                    "source": "M3 integration fixture: qualification/armor/stock/rate choices"
+                  }
+                },
+                {
+                  "id": "hero_filter",
+                  "material": "Nullporcelain",
+                  "quality": 1,
+                  "size": "handheld",
+                  "classification": "filter",
+                  "finished_weight": 0.25,
+                  "stock_consumed": 0.25,
+                  "abstract_cost": 1,
+                  "ratings": [],
+                  "provenance": {
+                    "status": "experimental",
+                    "source": "M3 integration fixture: qualification/armor/stock/rate choices"
+                  }
+                },
+                {
+                  "id": "hero_sensor",
+                  "material": "Boughsteel",
+                  "quality": 1,
+                  "size": "handheld",
+                  "classification": "projectile_delivery",
+                  "finished_weight": 0.25,
+                  "stock_consumed": 0.25,
+                  "abstract_cost": 1,
+                  "ratings": [],
+                  "provenance": {
+                    "status": "experimental",
+                    "source": "M3 integration fixture: qualification/armor/stock/rate choices"
+                  }
+                },
+                {
+                  "id": "hero_armor",
+                  "material": "Boughsteel",
+                  "quality": 1,
+                  "size": "handheld",
+                  "classification": "armor",
+                  "finished_weight": 8,
+                  "stock_consumed": 8,
+                  "abstract_cost": 1,
+                  "ratings": [],
+                  "provenance": {
+                    "status": "experimental",
+                    "source": "M3 integration fixture: qualification/armor/stock/rate choices"
+                  }
+                },
+                {
+                  "id": "target_body",
+                  "material": "Boughsteel",
+                  "quality": 1,
+                  "size": "handheld",
+                  "classification": "weapon_body",
+                  "finished_weight": 4,
+                  "stock_consumed": 4,
+                  "abstract_cost": 1,
+                  "ratings": [
+                    {
+                      "name": "inherent_damage",
+                      "value": 35
+                    },
+                    {
+                      "name": "reference_ap",
+                      "value": 10
+                    }
+                  ],
+                  "provenance": {
+                    "status": "experimental",
+                    "source": "M3 integration fixture: qualification/armor/stock/rate choices"
+                  }
+                },
+                {
+                  "id": "target_armor",
+                  "material": "Boughsteel",
+                  "quality": 1,
+                  "size": "handheld",
+                  "classification": "armor",
+                  "finished_weight": 8,
+                  "stock_consumed": 8,
+                  "abstract_cost": 1,
+                  "ratings": [],
+                  "provenance": {
+                    "status": "experimental",
+                    "source": "M3 integration fixture: qualification/armor/stock/rate choices"
+                  }
+                },
+                {
+                  "id": "hero_core",
+                  "material": "Boughsteel",
+                  "quality": 1,
+                  "size": "handheld",
+                  "classification": "matter_core",
+                  "finished_weight": 0.25,
+                  "stock_consumed": 0.25,
+                  "abstract_cost": 1,
+                  "ratings": [],
+                  "provenance": {
+                    "status": "experimental",
+                    "source": "M3 integration fixture: qualification/armor/stock/rate choices"
+                  }
+                },
+                {
+                  "id": "hero_ignition",
+                  "material": "Boughsteel",
+                  "quality": 1,
+                  "size": "handheld",
+                  "classification": "ignition_chamber",
+                  "finished_weight": 0.25,
+                  "stock_consumed": 0.25,
+                  "abstract_cost": 1,
+                  "ratings": [],
+                  "provenance": {
+                    "status": "experimental",
+                    "source": "M3 integration fixture: qualification/armor/stock/rate choices"
+                  }
+                },
+                {
+                  "id": "cartridges",
+                  "material": "Boughsteel",
+                  "quality": 1,
+                  "size": "handheld",
+                  "classification": "consumable",
+                  "finished_weight": 0.25,
+                  "stock_consumed": 0.25,
+                  "abstract_cost": 1,
+                  "ratings": [
+                    {
+                      "name": "capacity",
+                      "value": 12
+                    },
+                    {
+                      "name": "discharge",
+                      "value": 12
+                    },
+                    {
+                      "name": "recharge",
+                      "value": 12
+                    },
+                    {
+                      "name": "payload_power",
+                      "value": 50
+                    }
+                  ],
+                  "provenance": {
+                    "status": "experimental",
+                    "source": "M3 integration fixture: qualification/armor/stock/rate choices"
+                  }
+                }
+              ],
+              "assemblies": [
+                {
+                  "id": "hero_assembly",
+                  "owner": "hero",
+                  "governing": "handling",
+                  "component_ids": [
+                    "hero_body",
+                    "hero_drive",
+                    "hero_codex",
+                    "hero_hex",
+                    "hero_filter",
+                    "hero_sensor",
+                    "hero_core",
+                    "hero_ignition",
+                    "cartridges"
+                  ],
+                  "composite_component_ids": [
+                    "hero_body",
+                    "hero_drive",
+                    "hero_codex",
+                    "hero_hex",
+                    "hero_filter",
+                    "hero_sensor",
+                    "hero_core",
+                    "hero_ignition",
+                    "cartridges"
+                  ],
+                  "modules": [],
+                  "connections": [],
+                  "context": [],
+                  "requirements": [
+                    {
+                      "name": "declared_internal_hardware_support",
+                      "provenance": {
+                        "status": "experimental",
+                        "source": "M3 integration fixture: qualification/armor/stock/rate choices"
+                      },
+                      "expression": {
+                        "op": "ge",
+                        "args": [
+                          {
+                            "ref": "component.hero_body.rating.internal_support_test"
+                          },
+                          {
+                            "op": "sub",
+                            "args": [
+                              {
+                                "ref": "assembly.finished_weight"
+                              },
+                              {
+                                "ref": "component.hero_body.finished_weight"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "hero_armor_assembly",
+                  "owner": "hero",
+                  "governing": "weight",
+                  "component_ids": [
+                    "hero_armor"
+                  ],
+                  "composite_component_ids": [
+                    "hero_armor"
+                  ],
+                  "modules": [],
+                  "connections": [],
+                  "context": [],
+                  "requirements": []
+                },
+                {
+                  "id": "target_assembly",
+                  "owner": "target",
+                  "governing": "handling",
+                  "component_ids": [
+                    "target_body"
+                  ],
+                  "composite_component_ids": [
+                    "target_body"
+                  ],
+                  "modules": [],
+                  "connections": [],
+                  "context": [],
+                  "requirements": []
+                },
+                {
+                  "id": "target_armor_assembly",
+                  "owner": "target",
+                  "governing": "weight",
+                  "component_ids": [
+                    "target_armor"
+                  ],
+                  "composite_component_ids": [
+                    "target_armor"
+                  ],
+                  "modules": [],
+                  "connections": [],
+                  "context": [],
+                  "requirements": []
+                }
+              ],
+              "pools": [
+                {
+                  "id": "hero_codex",
+                  "owner": "hero",
+                  "kind": "codex",
+                  "unit": "MP",
+                  "capacity": 40,
+                  "discharge": 40,
+                  "recharge": 40,
+                  "colors": [
+                    "red"
+                  ],
+                  "contents": [
+                    {
+                      "color": "red",
+                      "amount": 40
+                    }
+                  ],
+                  "provenance": {
+                    "status": "working_candidate",
+                    "source": "Orbcraft Nov27 QI handheld component/weapon references"
+                  }
+                },
+                {
+                  "id": "hero_hex",
+                  "owner": "hero",
+                  "kind": "hex_cell",
+                  "unit": "Hex",
+                  "capacity": 80,
+                  "discharge": 80,
+                  "recharge": 80,
+                  "colors": [
+                    "neutral"
+                  ],
+                  "contents": [],
+                  "provenance": {
+                    "status": "experimental",
+                    "source": "M3 integration fixture: qualification/armor/stock/rate choices"
+                  }
+                },
+                {
+                  "id": "cartridges",
+                  "owner": "hero",
+                  "kind": "consumable",
+                  "unit": "count",
+                  "capacity": 12,
+                  "discharge": 12,
+                  "recharge": 12,
+                  "colors": [
+                    "neutral"
+                  ],
+                  "contents": [
+                    {
+                      "color": "neutral",
+                      "amount": 12
+                    }
+                  ],
+                  "provenance": {
+                    "status": "experimental",
+                    "source": "M3 integration fixture: qualification/armor/stock/rate choices"
+                  }
+                }
+              ],
+              "transactions": []
+            },
+            "loadouts": [
+              {
+                "actor": "hero",
+                "equipment": "weapon",
+                "assemblies": [
+                  "hero_assembly"
+                ]
+              },
+              {
+                "actor": "hero",
+                "equipment": "armor",
+                "assemblies": [
+                  "hero_armor_assembly"
+                ]
+              },
+              {
+                "actor": "target",
+                "equipment": "weapon",
+                "assemblies": [
+                  "target_assembly"
+                ]
+              },
+              {
+                "actor": "target",
+                "equipment": "armor",
+                "assemblies": [
+                  "target_armor_assembly"
+                ]
+              }
+            ],
+            "pool_components": [
+              {
+                "pool": "hero_codex",
+                "component": "hero_codex"
+              },
+              {
+                "pool": "hero_hex",
+                "component": "hero_hex"
+              },
+              {
+                "pool": "cartridges",
+                "component": "cartridges"
+              }
+            ],
+            "weapons": [
+              {
+                "id": "hero_weapon",
+                "actor": "hero",
+                "profile": "main",
+                "equipment": "weapon",
+                "assembly": "hero_assembly",
+                "inherent_component": "hero_drive",
+                "support": [],
+                "required_classes": [
+                  "weapon_body",
+                  "codex",
+                  "hex_cell",
+                  "filter",
+                  "field_modulator",
+                  "projectile_delivery",
+                  "matter_core",
+                  "ignition_chamber"
+                ],
+                "parameters": [],
+                "tariff": {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "op": "lookup",
+                      "value": {
+                        "ref": "event.fire_mode"
+                      },
+                      "points": [
+                        [
+                          0,
+                          1
+                        ],
+                        [
+                          1,
+                          3
+                        ],
+                        [
+                          2,
+                          5
+                        ]
+                      ],
+                      "default": 1
+                    },
+                    {
+                      "op": "lookup",
+                      "value": {
+                        "ref": "event.overcharge"
+                      },
+                      "points": [
+                        [
+                          0,
+                          0.25
+                        ],
+                        [
+                          1,
+                          2
+                        ],
+                        [
+                          2,
+                          4
+                        ],
+                        [
+                          3,
+                          8
+                        ]
+                      ],
+                      "default": 0.25
+                    }
+                  ]
+                },
+                "draws": [
+                  {
+                    "pool": "hero_codex",
+                    "color": "red",
+                    "share": 1
+                  }
+                ],
+                "waste_pool": "hero_hex",
+                "waste_color": "neutral",
+                "hex_per_mp": 1,
+                "accepted_colors": [
+                  "red"
+                ],
+                "operating_requirements": {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "ref": "event.fire_mode"
+                            },
+                            0
+                          ]
+                        },
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "ref": "event.actions"
+                            },
+                            2
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "op": "le",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "ref": "profile.inherent"
+                            },
+                            {
+                              "op": "lookup",
+                              "value": {
+                                "ref": "event.overcharge"
+                              },
+                              "points": [
+                                [
+                                  0,
+                                  1
+                                ],
+                                [
+                                  1,
+                                  1.25
+                                ],
+                                [
+                                  2,
+                                  1.5
+                                ],
+                                [
+                                  3,
+                                  2
+                                ]
+                              ],
+                              "default": 1
+                            }
+                          ]
+                        },
+                        {
+                          "ref": "component.hero_drive.rating.output_limit_test"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "accuracy_bonus": {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "ref": "event.fire_mode"
+                        },
+                        1
+                      ]
+                    },
+                    2,
+                    0
+                  ]
+                },
+                "ap": {
+                  "ref": "profile.ap"
+                },
+                "raw": {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "ref": "profile.inherent"
+                        },
+                        {
+                          "op": "lookup",
+                          "value": {
+                            "ref": "event.overcharge"
+                          },
+                          "points": [
+                            [
+                              0,
+                              1
+                            ],
+                            [
+                              1,
+                              1.25
+                            ],
+                            [
+                              2,
+                              1.5
+                            ],
+                            [
+                              3,
+                              2
+                            ]
+                          ],
+                          "default": 1
+                        },
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "ref": "event.fire_mode"
+                                },
+                                2
+                              ]
+                            },
+                            1.25,
+                            1
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "ref": "profile.training"
+                    }
+                  ]
+                },
+                "damage": {
+                  "op": "max",
+                  "args": [
+                    0,
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "ref": "event.raw"
+                        },
+                        {
+                          "op": "max",
+                          "args": [
+                            0,
+                            {
+                              "op": "sub",
+                              "args": [
+                                {
+                                  "ref": "target.armor"
+                                },
+                                {
+                                  "ref": "event.ap"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "after_hit": [],
+                "memory_component": null,
+                "memory_limit": 0,
+                "replacement": "oldest",
+                "unpowered_profile": null,
+                "insufficient": "reject"
+              },
+              {
+                "id": "target_weapon",
+                "actor": "target",
+                "profile": "main",
+                "equipment": "weapon",
+                "assembly": "target_assembly",
+                "inherent_component": "target_body",
+                "support": [],
+                "required_classes": [
+                  "weapon_body"
+                ],
+                "parameters": [],
+                "tariff": 0,
+                "draws": [],
+                "waste_pool": null,
+                "waste_color": "neutral",
+                "hex_per_mp": 1,
+                "accepted_colors": [
+                  "red"
+                ],
+                "operating_requirements": {
+                  "op": "and",
+                  "args": [
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "ref": "event.overcharge"
+                        },
+                        0
+                      ]
+                    },
+                    {
+                      "op": "eq",
+                      "args": [
+                        {
+                          "ref": "event.fire_mode"
+                        },
+                        0
+                      ]
+                    }
+                  ]
+                },
+                "accuracy_bonus": 0,
+                "ap": {
+                  "ref": "profile.ap"
+                },
+                "raw": {
+                  "ref": "profile.raw"
+                },
+                "damage": {
+                  "op": "max",
+                  "args": [
+                    0,
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "ref": "event.raw"
+                        },
+                        {
+                          "op": "max",
+                          "args": [
+                            0,
+                            {
+                              "op": "sub",
+                              "args": [
+                                {
+                                  "ref": "target.armor"
+                                },
+                                {
+                                  "ref": "event.ap"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "after_hit": [],
+                "memory_component": null,
+                "memory_limit": 0,
+                "replacement": "oldest",
+                "unpowered_profile": "body",
+                "insufficient": "reject"
+              }
+            ],
+            "policy": {
+              "seconds_per_round": 6,
+              "guard_overflow": "carry_test",
+              "capacitor_expiry": "reject_stale",
+              "containment_overflow": "reject_transaction_test",
+              "resource_clock": "shared_round_test"
+            }
+          },
+          "technology": [
+            {
+              "weapon": "hero_weapon",
+              "mode": "direct",
+              "power_component": "hero_drive",
+              "power": 0,
+              "native_enhancement": false,
+              "required_parts": [
+                "arm"
+              ]
+            },
+            {
+              "weapon": "target_weapon",
+              "mode": "direct",
+              "power_component": "target_body",
+              "power": 0,
+              "native_enhancement": false,
+              "required_parts": [
+                "arm"
+              ]
+            }
+          ],
+          "pool_roles": [
+            {
+              "pool": "hero_codex",
+              "role": "hardware"
+            },
+            {
+              "pool": "hero_hex",
+              "role": "hardware"
+            },
+            {
+              "pool": "cartridges",
+              "role": "hardware"
+            }
+          ],
+          "fields": [],
+          "utilities": [],
+          "policy": {
+            "hybrid_threshold": "pre_hit_test",
+            "active_expiry": "retain_active_buildup_test",
+            "burning_upgrade": "retain_test",
+            "turn_clock": "scheduled_turns_including_stun_test",
+            "field_critical": "ordinary_test",
+            "field_contest": "roll_plus_power_test",
+            "field_suppression": "until_next_round_test",
+            "channel_per_int": 0.1,
+            "trapped": "reject_attack_test",
+            "ammo_waste": "one_hex_per_mp_test"
+          }
+        },
+        "events": [
+          {
+            "kind": "turn_start",
+            "id": "hero_1_start",
+            "round": 1,
+            "actor": "hero"
+          },
+          {
+            "kind": "attack",
+            "id": "hit",
+            "round": 1,
+            "actor": "hero",
+            "target": "target",
+            "weapon": "hero_weapon",
+            "actions": 2,
+            "power": "powered",
+            "overcharge": 0,
+            "firing_mode": "single",
+            "full_channel_limit": 0,
+            "minimum_one_mp_eligible": false,
+            "roll": 1,
+            "confirmation": 1,
+            "ammunition": {
+              "kind": "inferno",
+              "investment": 2,
+              "funding": "hero_codex",
+              "color": "red",
+              "stock": "cartridges"
+            }
+          },
+          {
+            "kind": "turn_end",
+            "id": "hero_1_end",
+            "round": 1,
+            "actor": "hero"
+          }
+        ]
+      }
+    }
+  }
+}
