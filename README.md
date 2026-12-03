@@ -1,5 +1,19 @@
 # Mystaria Combat Lab
 
+## Connected deployment verified — December 3, 2026
+
+The approved PR #18–#23 source is merged and installed at
+`212e925d010d3dbacaa0fd3dd55a97ceb3acbeb7`. The connected adapter and worker
+match the tested engine hash and retain the existing process/memory protections.
+Two four-trial, two-round `body-interface-1` checks with seed `20261203` completed
+with identical simulation digests. The queue returned to idle and the historical
+6,000-trial record remains available. See the [connected verification record](docs/engineering-2026-12-03-connected-verification.json).
+
+Earlier review-stage/not-installed statements below describe pre-merge snapshots;
+this entry supersedes their deployment status. Full medical/chronic qualification,
+other shared statuses, groups, spatial HP combat and tactics remain unfinished.
+
+
 The [body-interface substage](docs/BODY_INTERFACE.md) generates sourced
 implant enhancements from actual inventory, pays native utility MP/Hex without
 a mech discount, and routes occupied-shell versus direct-pilot Sleep. These are

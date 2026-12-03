@@ -1,0 +1,56 @@
+{
+  "verification": "actual connected MCP engineering smoke; not a balance study",
+  "date": "2026-12-03",
+  "installed_source_commit": "212e925d010d3dbacaa0fd3dd55a97ceb3acbeb7",
+  "engine_source_sha256": "86e191de9ccb60fd324b3d843acf02a496a97ed25a26b76fafc2703b762d9805",
+  "adapter_version": "4.0.0",
+  "worker_version": "4.0.0",
+  "transport_ruleset": "research-1",
+  "worker_extensions": [
+    "powered-1",
+    "technology-combat-1",
+    "machine-combat-1",
+    "body-interface-1"
+  ],
+  "adapter_worker_source_equal": true,
+  "observed_native_protection": {
+    "active_process_limit": 1,
+    "active_process_limit_enabled": true,
+    "application_memory_target_bytes": 4294967296,
+    "application_memory_target_scope": "configured admission/pacing threshold; distinct from observed OS Job Object ceiling",
+    "below_normal": true,
+    "job_limit_flags": 520,
+    "job_memory_ceiling_bytes": 6442450944,
+    "memory_ceiling_enabled": true,
+    "priority_class": 16384,
+    "verified": true
+  },
+  "smoke": {
+    "engine": "body-interface-1",
+    "seed": 20261203,
+    "trials_per_run": 4,
+    "max_rounds": 2,
+    "total_encounters": 8,
+    "job_ids": [
+      "d3a82020-0b3b-4b56-b5e1-9b4c8fa0560b",
+      "9e476c76-62f3-41b5-9a87-ed856e8340e8"
+    ],
+    "completed_encounters": [
+      4,
+      4
+    ],
+    "simulation_sha256": "3bd91ae3363b8ea764a06ae3587453bf78e7832ae68ed90dcbea27f10d65e84f",
+    "repeat_equal": true,
+    "interpretation": "Two-round timeouts are intentional; no win-rate or balance conclusion"
+  },
+  "history_probe": {
+    "job_id": "af207adc-cc40-4fce-8f72-5a9b70cf4102",
+    "state": "completed",
+    "completed_trials": 6000
+  },
+  "queue_idle_after_smoke": true,
+  "completed_records_before_smoke": 462,
+  "completed_records_after_smoke": 464,
+  "scope": "PRs 18-23 merged and installed. Full M4 medical/chronic qualification, other shared statuses, groups, spatial HP combat and tactics remain unfinished.",
+  "receipt_publication": "Documentation-only follow-up after verifying the installed commit above; no claim that this later documentation commit was installed."
+}
