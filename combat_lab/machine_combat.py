@@ -547,6 +547,7 @@ class Session:
 
     def support(self,e):
         mid=e['machine'];h=self.machines[mid]['hardening'];actor=e['actor']
+        if not e['qualified']:return dict(committed=False,reason='lawful Hardening support qualification not confirmed')
         if h is None or h['supporter']!=actor:fail('$.support','actual bound supporting caster')
         s=self.machine_states[mid]
         if not s['hardened'] or not s['anchor_hp'] or s['support_round']==self.round:return dict(committed=False,reason='Anchor absent, broken or already sustained')
@@ -560,6 +561,7 @@ class Session:
 
     def recharge(self,e):
         mid=e['machine'];m=self.machines[mid];actor=e['actor'];state=self.budget(actor);src=e['source'];dst=e['target']
+        if not e['access_confirmed']:return dict(committed=False,reason='actual recharge access/compatible connection not confirmed')
         if m['operator']!=actor or dst not in {c['pool'] for c in m['codexes']} or src not in self.pools or src==dst or self.roles[src]=='enchantment_native_only':
             fail('$.recharge','actual operator and distinct eligible source/Codex; no enchantment laundering')
         if self.pools[src]['unit']!='MP' or self.pools[src]['kind']=='capacitor' or state['actions_remaining']<1:return dict(committed=False,reason='actual recharge action/source unavailable')

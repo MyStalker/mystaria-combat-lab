@@ -3362,6 +3362,9 @@
                 "type": "number",
                 "minimum": 1e-06,
                 "maximum": 10000000.0
+              },
+              "access_confirmed": {
+                "type": "boolean"
               }
             },
             "required": [
@@ -3373,7 +3376,8 @@
               "source",
               "target",
               "color",
-              "amount"
+              "amount",
+              "access_confirmed"
             ],
             "additionalProperties": false
           },
@@ -3404,6 +3408,9 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 80
+              },
+              "qualified": {
+                "type": "boolean"
               }
             },
             "required": [
@@ -3411,7 +3418,8 @@
               "id",
               "round",
               "actor",
-              "machine"
+              "machine",
+              "qualified"
             ],
             "additionalProperties": false
           }

@@ -82,7 +82,7 @@ def encounter(template,data,seed,trial,max_rounds,trace,pulse):
             if not all(alive):winner=alive.index(True) if any(alive) else None;reason='defeat';break
         # A defeated actor may still have an opened upkeep turn; close its clock
         # without granting actions, then stop before any next-round preparation.
-        for actor in list(s.open):turn(actor,round_number,True,suffix='_cleanup')
+        for actor in sorted(s.open):turn(actor,round_number,True,suffix='_cleanup')
         if reason=='defeat':break
         if not committed and not any(s.disabled(e) for e in ids if e in s.machines):reason='no_legal_attack';break
     return dict(winner=winner,reason=reason,rounds=round_number,metrics=[s.metrics[e] for e in ids],state=s.snapshot() if trace else None,

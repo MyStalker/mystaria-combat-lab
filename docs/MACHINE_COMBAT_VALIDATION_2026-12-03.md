@@ -10,7 +10,7 @@ engineering, group, spatial and tactical upgrade is not complete or installed.**
 | Simulator main | `943641e37d539c4fb39a88615289af37c6c65e51` |
 | Previous effects review head | `1f0e0e7ddb4ddb7f8578f58aeca99d5ed25f64f3` |
 | Current Codex main | `c6b9a2032c4098a9393603ca92812d527730976a` |
-| New executed engine SHA256 | `9806fe87fb8d75822ed0271d03ed95ee3b599f5e5d32960a2821ba6b5407ab74` |
+| New executed engine SHA256 | `ce6861df4b7adb8efb366ce7a04ca7d0a9cd1190ee13af99ff7296eaa299955a` |
 | Actual disposable repeated-study digest | `3688f68634be316917cebfb07011cfb76eb624933e53f79528968126347f7672` |
 
 The latest Canon Index, Changelog, Orbcraft and combat subjects, repository
@@ -46,7 +46,7 @@ personal progression or a second Hero reserve.
 
 | Check | Result |
 |---|---|
-| New focused suite | 53 structural/control tests plus nine study/API/recovery tests pass: 62 new tests |
+| New focused suite | 54 structural/control tests plus nine study/API/recovery tests pass: 63 new tests |
 | Existing numerical machine suite | All 12 tests pass, including unchanged sourced Frame arithmetic |
 | Actual disposable Windows worker | Five scripts and seeded studies execute; real PID, executable, source, below-normal priority, single-process Job Object, 6-GiB ceiling and 4-GiB application target verified |
 | Reproduction/recovery | Same plan repeats exactly; cancellation/resume matches fresh run; paged receipts and history survive adapter restart |
@@ -55,13 +55,18 @@ personal progression or a second Hero reserve.
 | Historical/protected validators | Existing example smoke, HP/d20, training exports, specialty, discovery, research, engineering, character, powered, compiler, numerical machine and runtime checks pass |
 | Prior technology-effects validator | All 57 focused tests plus actual protected-worker repeat, cancellation/resume and restart/history pass against the frozen final source. |
 | Export synchronization | Three new schema contracts and six complete request examples generated and checked by the native validator |
-| Independent schemas/unrestricted full suite | New CI gate must pass on the exact published executable; no local external-validator result is invented |
+| Independent schemas/unrestricted full suite | Initial published source passed every Windows CI gate in run `47157730075`; the final access/qualification boundary fix awaits its exact-source CI run. No local external-validator result is invented. |
 
 The small paired fixture has seed `20261203`, four trials and one conditional
 QV case under `research-1` / `machine-combat-1`, engine version `4.0.0`. The
 separate 32-trial bounded cancellation fixture is engineering verification,
 not a balance study. Confidence intervals and the declared preparation policy
 are included in actual stored results; no win-rate conclusion is asserted here.
+
+The final review makes cleanup ordering deterministic and requires explicit
+physical recharge access and lawful supporting-spell qualification. False
+access/qualification leaves the complete combat state unchanged; controller
+permission alone is insufficient.
 
 ## Explicit limitations and next work
 

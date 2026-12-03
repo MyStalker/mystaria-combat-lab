@@ -53,6 +53,12 @@ This fuel/output combination is conditional research, not a finalized Prismind
 operating rule. It grants neither the tier's intellectual INT equivalent nor
 personal magic, mana, progression points or an extra caged-mind turn.
 
+Recharge separately requires confirmed physical access or an actual compatible
+power connection; remote-control authority alone never grants fuel delivery.
+Conditional Hardening support also requires confirmation of its unmodeled lawful
+Craft/material/range qualification. These are explicit stationary facts, not
+geometry or spell-eligibility certificates produced by the engine.
+
 Whole-particle escape/exposure rounding and medical Hex consequences are not
 claimed by the fractional ledger fixture. Occupied-shell/direct-pilot status
 sharing, generic spells/martial spells, full active weapon families, shields,

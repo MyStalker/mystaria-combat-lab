@@ -63,8 +63,8 @@ TRANSITION=obj(dict(kind=enum('control'),id=NAME,round=CLOCK,actor=NAME,machine=
     mode=enum('occupied','remote','autonomous','prismind','standby'),
     occupied=BOOL,access_confirmed=BOOL))
 RECHARGE=obj(dict(kind=enum('recharge'),id=NAME,round=CLOCK,actor=NAME,machine=NAME,
-    source=NAME,target=NAME,color=enum(*COLORS),amount=dict(type='number',minimum=.000001,maximum=1e7)))
-SUPPORT=obj(dict(kind=enum('support'),id=NAME,round=CLOCK,actor=NAME,machine=NAME))
+    source=NAME,target=NAME,color=enum(*COLORS),amount=dict(type='number',minimum=.000001,maximum=1e7),access_confirmed=BOOL))
+SUPPORT=obj(dict(kind=enum('support'),id=NAME,round=CLOCK,actor=NAME,machine=NAME,qualified=BOOL))
 EVENT={'oneOf':[TURN,OPERATE,ATTACK,TRANSITION,RECHARGE,SUPPORT]}
 SCRIPT=obj(dict(config_version=enum(1),scene=SCENE,events=arr(EVENT,256)))
 STRATEGY=obj(dict(actor=NAME,body=NAME,weapon=NAME,actions=enum(1,2),override=BOOL))

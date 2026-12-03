@@ -310,7 +310,7 @@ class HardeningAndRechargeTests(unittest.TestCase):
     def test_failed_structure_check_removes_hardening_then_stops_without_cascade(self):
         data=scene(hardening=True);data['machines'][0]['recipe']['cargo_weight']=200
         s=Session(data);start(s)
-        s.resolve(dict(kind='support',id='support',round=1,actor='pilot',machine='mech'))
+        s.resolve(dict(kind='support',id='support',round=1,actor='pilot',machine='mech',qualified=True))
         r=s.resolve(operate(override=True,sustained_roll=9))
         self.assertTrue(r['committed']);self.assertFalse(r['allowed']);self.assertFalse(s.machine_states['mech']['hardened'])
         self.assertEqual(s.vitals['mech']['hp'],278);self.assertEqual(s.structural_receipt('mech')['capacities']['sustained'],192)
@@ -322,7 +322,7 @@ class HardeningAndRechargeTests(unittest.TestCase):
 
     def test_actual_personal_support_spends_mana_and_channel(self):
         s=Session(scene(hardening=True));start(s);before=s.network.snapshot()[-1]['total']
-        r=s.resolve(dict(kind='support',id='support',round=1,actor='pilot',machine='mech'))
+        r=s.resolve(dict(kind='support',id='support',round=1,actor='pilot',machine='mech',qualified=True))
         self.assertTrue(r['committed']);self.assertEqual(s.network.snapshot()[-1]['total'],before-1)
         self.assertEqual(s.budget('pilot')['personal_channel_used'],1);self.assertTrue(s.resolve(operate())['allowed'])
 
@@ -339,9 +339,18 @@ class HardeningAndRechargeTests(unittest.TestCase):
     def test_rapid_recharge_transfers_and_releases_only_existing_hex(self):
         data=scene();set_codex(data,contents=[dict(color='red',amount=70)])
         next(p for p in data['engineering']['pools'] if p['id']=='mech_hex')['contents']=[dict(color='neutral',amount=7)]
-        s=Session(data);start(s);r=s.resolve(dict(kind='recharge',id='refuel',round=1,actor='pilot',machine='mech',source='personal',target='mech_codex',color='red',amount=5))
+        s=Session(data);start(s);r=s.resolve(dict(kind='recharge',id='refuel',round=1,actor='pilot',machine='mech',source='personal',target='mech_codex',color='red',amount=5,access_confirmed=True))
         self.assertTrue(r['committed']);self.assertEqual(r['released_existing_hex'],7);self.assertEqual(r['new_transfer_hex'],0)
         self.assertEqual(s.network.snapshot()[0]['total'],75);self.assertEqual(s.network.snapshot()[1]['total'],0);self.assertEqual(s.budget('pilot')['actions_remaining'],1)
+
+    def test_control_permission_does_not_grant_refuel_access_or_support_qualification(self):
+        data=scene('remote');set_codex(data,contents=[dict(color='red',amount=70)])
+        s=Session(data);start(s);before=canonical(s.snapshot())
+        r=s.resolve(dict(kind='recharge',id='no_remote_fuel',round=1,actor='pilot',machine='mech',source='personal',target='mech_codex',color='red',amount=5,access_confirmed=False))
+        self.assertFalse(r['committed']);self.assertEqual(canonical(s.snapshot()),before)
+        s=Session(scene(hardening=True));start(s);before=canonical(s.snapshot())
+        self.assertFalse(s.resolve(dict(kind='support',id='unqualified',round=1,actor='pilot',machine='mech',qualified=False))['committed'])
+        self.assertEqual(canonical(s.snapshot()),before)
 
 
 if __name__=='__main__':unittest.main()
