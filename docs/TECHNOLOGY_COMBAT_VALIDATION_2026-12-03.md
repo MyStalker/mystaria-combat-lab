@@ -26,7 +26,9 @@ engineering/spatial/tactical upgrade, merged release or installed deployment**.
 See [the interface and limitations](TECHNOLOGY_COMBAT.md). Five isolated engine
 modules add current-HP status state, transactional technology scripts, real
 construction-bound fixtures, strict schemas and bounded paired worker studies.
-Three nested adapter actions and one worker job type use the existing outer
+Expired pending buildup is cleared before new contact, even before the victim turn.
+Saved job and batch configuration fingerprints independently reject mismatched
+resume state. Three nested adapter actions and one worker job type use the existing outer
 transport, queue, batch table, source checks and recovery semantics.
 
 Costs include native operation and payload spending on misses. Late failure
@@ -38,17 +40,17 @@ provenance are checked. Missing effects remain explicit rejection paths.
 
 | Check | Observed result |
 |---|---|
-| Focused status/effects/study suite | 55 passing tests, including legal level 1/5/25/50/75/100 builds without free grants |
+| Focused status/effects/study suite | 57 passing tests, including legal level 1/5/25/50/75/100 builds without free grants |
 | Actual disposable Windows extension | Executed; paired repeats, cancellation/resume, paged receipts and result retention after adapter restart pass |
 | Native runtime protections | Actual worker PID, Python executable, source directory, below-normal priority, one-process limit, 6-GiB Job Object ceiling and 4-GiB application target verified |
-| New repeated small-study digest | `236aca3096a045c9f5c2645ec177577ff4ab7543d9dbeb838bcada568e5570f1` |
-| Executed engine source SHA256 | `45cf6afd778ab35da3ecd222984f0c05c93f899a33962bdfa06e6dddffcfab88` |
+| New repeated small-study digest | `525c80688c1f1fb034dcf0ee7c4e26f5d78a6381ddfdb1b2e77b72bdc044ed90` |
+| Executed engine source SHA256 | `6f884e8a96a8d5eec2c54a8d1be7830451bdf981ee063882a997a8ca7b7dbc53` |
 | Historical JSON/example smoke | 53 files validated; two actual 20-trial disposable caster checks pass |
 | Training export preservation | 252 fixtures/ledgers and exact seeded repeats pass |
 | Existing required validators | HP/d20, specialty, research, engineering, character, powered, technology compiler, machine and runtime validators all pass |
 | Outer stdio discovery | Unchanged four tools; tools SHA256 `245ffef0efb54cfe537f63204b3a50b4650da49ba8cccf07a7ab9d7011e00724`; submission schema SHA256 `cc8ff11e9401d868d35ca5e8669cdcd97062b47f44a4b63e6741947a7a9c9b7b` |
 | Restricted local full suite | Three pre-existing disposable Git push/setup failures, also reproduced before this change; remaining tests passed. No test is disabled to conceal this restriction. |
-| Independent schemas and unrestricted full Windows gate | Added to GitHub CI; final remote result must be checked on the exact published commit |
+| Independent schemas and unrestricted full Windows gate | Added to GitHub CI; initial published Windows CI passed (run 47142009851); boundary-corrected commit still requires its exact remote result |
 
 The repeated digest identifies a tiny engineering fixture, not balance evidence.
 The installed source remains different. Worker tests use temporary local state;

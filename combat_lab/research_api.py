@@ -305,7 +305,8 @@ def dispatch(db,action,p,command_id):
                     from .powered_jobs import require_worker
                     require_worker(db)
                 if json.loads(job['spec']).get('experiment_type')=='technology_job_v1':
-                    from .technology_combat_jobs import require_worker
+                    from .technology_combat_jobs import require_worker,validate_snapshot
+                    validate_snapshot(json.loads(job['spec']))
                     require_worker(db)
                 db.execute("UPDATE jobs SET state='queued',error=NULL WHERE id=?",(p['job_id'],))
             job=db.execute('SELECT * FROM jobs WHERE id=?',(p['job_id'],)).fetchone()

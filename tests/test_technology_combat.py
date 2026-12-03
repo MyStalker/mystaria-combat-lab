@@ -41,6 +41,12 @@ class StatusTests(unittest.TestCase):
         s=Statuses(policy());s.add('freeze',50,Fraction(100),1);s.start(3)
         self.assertIn('freeze',s.entries);s.start(4);self.assertNotIn('freeze',s.entries)
 
+    def test_new_contact_before_victim_turn_cannot_revive_expired_buildup(self):
+        s=Statuses(policy());s.add('freeze',60,Fraction(100),1)
+        s.add('freeze',60,Fraction(100),4)
+        self.assertEqual(s.entries['freeze']['buildup'],60)
+        self.assertEqual(s.severity('freeze'),0)
+
     def test_new_contact_refreshes_pending_window(self):
         s=Statuses(policy());s.add('freeze',25,Fraction(100),1);s.add('freeze',25,Fraction(100),3)
         s.start(4);self.assertEqual(s.entries['freeze']['buildup'],50)

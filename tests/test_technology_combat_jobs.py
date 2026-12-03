@@ -11,7 +11,7 @@ import unittest
 from combat_lab import VERSION,mcp,store
 from combat_lab.engine import canonical
 from combat_lab.technology_combat_fixtures import plan,script
-from combat_lab.technology_combat_jobs import prepare,simulate
+from combat_lab.technology_combat_jobs import prepare,simulate,digest
 from combat_lab.training_batch import source_provenance
 
 
@@ -44,7 +44,7 @@ class TechnologyStudyTests(unittest.TestCase):
 
     def test_invalid_partial_checkpoint_rejects(self):
         p=plan();from combat_lab.powered_jobs import empty
-        a=empty();a['completed']=1
+        a=empty();a['completed']=1;a['configuration_sha256']=digest(p)
         with self.assertRaisesRegex(ValueError,'complete batch'):simulate(dict(plan=p),lambda _:True,lambda _:a)
 
     def test_strict_work_case_group_and_paired_bounds(self):
@@ -90,6 +90,15 @@ class TechnologyStudyTests(unittest.TestCase):
             spec=json.loads(db.execute('SELECT spec FROM jobs WHERE id=?',(job,)).fetchone()[0])
             spec['engine_source_sha256']='0'*64;db.execute('UPDATE jobs SET spec=? WHERE id=?',(canonical(spec),job));db.commit()
             with self.assertRaisesRegex(ValueError,'same version'):mcp.call(db,'submit_experiment',request('job.resume',dict(job_id=job)))
+            self.assertEqual(db.execute('SELECT state FROM jobs WHERE id=?',(job,)).fetchone()[0],'cancelled')
+
+    def test_configuration_drift_rejects_resume_without_mutating_cancelled_job(self):
+        with TemporaryDirectory() as tmp,closing(store.connect(Path(tmp))) as db:
+            online(db);r=mcp.call(db,'submit_experiment',request('technology.combat.job.submit',dict(plan=plan())))
+            job=r['job_id'];mcp.call(db,'submit_experiment',request('job.cancel',dict(job_id=job)))
+            spec=json.loads(db.execute('SELECT spec FROM jobs WHERE id=?',(job,)).fetchone()[0])
+            spec['plan']['seed']+=1;db.execute('UPDATE jobs SET spec=? WHERE id=?',(canonical(spec),job));db.commit()
+            with self.assertRaisesRegex(ValueError,'same immutable'):mcp.call(db,'submit_experiment',request('job.resume',dict(job_id=job)))
             self.assertEqual(db.execute('SELECT state FROM jobs WHERE id=?',(job,)).fetchone()[0],'cancelled')
 
     def test_results_are_paged_under_new_engine_and_do_not_modify_old_rows(self):

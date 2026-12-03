@@ -37,6 +37,10 @@ class Statuses:
         if not amount:
             return dict(applied=0, immune=False, severity=self.severity(name))
         old = self.entries.get(name)
+        if old and not old['severity'] and round_number-old['refreshed']>=3:
+            # A new attacker contact may precede the victim's start-turn event.
+            # It must not revive an already expired accumulation window.
+            del self.entries[name]
         entry = self.entries.setdefault(name, dict(buildup=0, severity=0,
             refreshed=round_number, part=part, next_tick=None))
         if name == 'binding' and entry['part'] is None:

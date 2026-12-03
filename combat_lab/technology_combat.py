@@ -142,6 +142,7 @@ class Session:
         # Clock/identity use is not a resource transaction. Rejected commands cannot
         # be retried under the same ID to gain a second roll.
         self.used.add(event['id'])
+        self.round=event['round']
         staged = deepcopy(self)
         result = staged._resolve(deepcopy(event))
         if result['committed']:

@@ -92,6 +92,7 @@ def duel(template,data,seed,trial,max_rounds,trace,pulse):
 
 
 def simulate(spec,checkpoint,load=None,save=None):
+    if spec.get('experiment_type')==TYPE:validate_snapshot(spec)
     started=time.monotonic();cpu=time.process_time();plan=spec['plan'];prepared,work=prepare(plan)
     rows=[];completed=0;last=[time.monotonic()]
     def pulse():
@@ -99,7 +100,10 @@ def simulate(spec,checkpoint,load=None,save=None):
             last[0]=time.monotonic();return checkpoint(completed)
         return True
     for index,case in enumerate(prepared):
-        a=deepcopy(load(index)) if load else None;a=a or empty();count=a['completed']
+        a=deepcopy(load(index)) if load else None
+        if a is not None and a.get('configuration_sha256')!=digest(plan):
+            fail('$.checkpoint','matching immutable plan configuration')
+        a=a or empty();a['configuration_sha256']=digest(plan);count=a['completed']
         if type(count) is not int or not 0<=count<=plan['trials'] or count%16 and count!=plan['trials']:
             fail('$.checkpoint','intact complete batch under identical source/config')
         completed+=count
@@ -135,6 +139,11 @@ def require_worker(db):
         fail('$.worker','installed technology-combat-1 extension; publication is not deployment')
 
 
+def validate_snapshot(spec):
+    if spec.get('configuration_sha256')!=digest(spec['plan']):
+        fail('$.configuration_sha256','same immutable technology configuration for resume/replay')
+
+
 def submit(db,p,command_id):
     from .research_rules import shape
     shape(p,('plan',),('plan',));prepare(p['plan']);require_worker(db)
@@ -144,7 +153,7 @@ def submit(db,p,command_id):
     from .training_batch import source_provenance
     total=p['plan']['trials']*len(p['plan']['cases'])
     spec=dict(experiment_type=TYPE,engine_version=VERSION,engine_source_sha256=source_provenance()['engine_source_sha256'],
-              plan=deepcopy(p['plan']),seed=p['plan']['seed'],trials=total)
+              plan=deepcopy(p['plan']),configuration_sha256=digest(p['plan']),seed=p['plan']['seed'],trials=total)
     db.execute("INSERT INTO jobs (id,spec,state) VALUES (?,?,'queued')",(command_id,canonical(spec)))
     return dict(job_id=command_id,state='queued',planned_encounters=total,planned_batches=ceil(p['plan']['trials']/16)*len(p['plan']['cases']))
 
