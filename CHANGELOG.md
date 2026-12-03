@@ -1,3 +1,11 @@
+## Runtime evidence and deployment protection gates (review, 2026-12-01)
+
+- Add read-only runtime.status with actual adapter/worker process paths and complete queue counts.
+- Observe Windows Job Object memory/process ceilings and priority rather than inferring them from version labels.
+- Guard new releases against executable/source/protection mismatch while retaining old rollback verification.
+- Add five portable tests and actual disposable Windows-worker protection assertions to the existing validator.
+- No service-control endpoint, limit change, queue mutation or credential access is added.
+
 ## 4.1-M4 numerical construction substage (review, 2026-12-01)
 
 - Add sourced mixed-material Structure/Frame and independent plating receipts, including eligible VI profiles.

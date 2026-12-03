@@ -16,7 +16,8 @@ from .lifecycle import WorkerControl
 
 @lru_cache(maxsize=1)
 def runtime_source():
-    return canonical(dict(source_provenance(),extensions=['powered-1']))
+    from .runtime_diagnostics import worker_identity
+    return canonical(dict(source_provenance(),extensions=['powered-1'],runtime=worker_identity(windows.protection_report)))
 
 
 def heartbeat(db):

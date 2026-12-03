@@ -1,5 +1,9 @@
 # Mystaria Combat Lab
 
+[Read-only runtime diagnostics](docs/RUNTIME_DIAGNOSTICS.md) expose actual
+executable/source identity, queue counts and observed worker protections after a
+reviewed upgrade; older workers' missing runtime evidence remains explicitly unknown.
+
 The review-stage [machine construction substage](docs/MACHINE_CONSTRUCTION.md)
 adds source-qualified numerical Structure/Frame, mixed materials, plating,
 locomotion, Integration and flat Structure Check diagnostics. These read-only

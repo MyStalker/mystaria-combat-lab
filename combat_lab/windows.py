@@ -52,6 +52,10 @@ kernel.SetPriorityClass.argtypes = [w.HANDLE, w.DWORD]
 kernel.CloseHandle.argtypes = [w.HANDLE]
 kernel.GlobalMemoryStatusEx.argtypes = [ctypes.POINTER(MemoryStatus)]
 kernel.K32GetProcessMemoryInfo.argtypes = [w.HANDLE, ctypes.POINTER(ProcessMemory), w.DWORD]
+kernel.GetPriorityClass.argtypes = [w.HANDLE]
+kernel.GetPriorityClass.restype = w.DWORD
+kernel.QueryInformationJobObject.argtypes = [w.HANDLE, ctypes.c_int, w.LPVOID, w.DWORD, ctypes.POINTER(w.DWORD)]
+kernel.QueryInformationJobObject.restype = w.BOOL
 
 
 def checked(result):
@@ -74,6 +78,20 @@ def configure_worker():
         checked(kernel.AssignProcessToJobObject(job, process))
     finally:
         kernel.CloseHandle(job)
+
+
+def protection_report():
+    """Observe this process's actual Job Object and priority without changing it."""
+    limits=ExtendedLimits();returned=w.DWORD()
+    checked(kernel.QueryInformationJobObject(None,9,ctypes.byref(limits),ctypes.sizeof(limits),ctypes.byref(returned)))
+    priority=checked(kernel.GetPriorityClass(kernel.GetCurrentProcess()))
+    return dict(verified=True,priority_class=priority,below_normal=priority==0x4000,
+        job_limit_flags=limits.basic.flags,job_memory_ceiling_bytes=limits.job_memory,
+        memory_ceiling_enabled=bool(limits.basic.flags & 0x200),
+        active_process_limit=limits.basic.active_processes,
+        active_process_limit_enabled=bool(limits.basic.flags & 0x8),
+        application_memory_target_bytes=MEMORY_TARGET,
+        application_memory_target_scope='configured admission/pacing threshold; distinct from observed OS Job Object ceiling')
 
 
 def memory_available():
