@@ -1,5 +1,11 @@
 # Mystaria Combat Lab
 
+The review-stage [machine construction substage](docs/MACHINE_CONSTRUCTION.md)
+adds source-qualified numerical Structure/Frame, mixed materials, plating,
+locomotion, Integration and flat Structure Check diagnostics. These read-only
+receipts do not yet implement machine combat, linked Shimmer or cybernetic
+installation, and do not certify incomplete construction recipes.
+
 ## Technology study compiler — M3b review
 
 [M3b](docs/TECHNOLOGY_M3B.md) adds source-pinned weapon/armor profiles, real budget

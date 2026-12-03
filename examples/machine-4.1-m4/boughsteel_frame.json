@@ -1,0 +1,66 @@
+{
+  "experiment_id": "00000000-0000-4000-8500-000000000001",
+  "experiment_type": "hp_d20_duel_v1",
+  "seed": 0,
+  "trials": 1,
+  "configuration": {
+    "schema_version": 4,
+    "ruleset": "research-1",
+    "request": {
+      "api_version": 1,
+      "action": "machine.evaluate",
+      "payload": {
+        "config_version": 1,
+        "components": [
+          {
+            "id": "chassis",
+            "family": "structure",
+            "quality": 5,
+            "material": "Boughsteel",
+            "size": "vehicle",
+            "design": "standard",
+            "variant": "general",
+            "task": "general",
+            "weight": 0,
+            "sustained": 0,
+            "burst": 0,
+            "mp": 0,
+            "abstract_cost": 0
+          },
+          {
+            "id": "body",
+            "family": "frame",
+            "quality": 5,
+            "material": "Boughsteel",
+            "size": "vehicle",
+            "design": "standard",
+            "variant": "general",
+            "task": "general",
+            "weight": 0,
+            "sustained": 0,
+            "burst": 0,
+            "mp": 0,
+            "abstract_cost": 0
+          }
+        ],
+        "cargo_weight": 0,
+        "fabrication_rank": 5,
+        "mastercraft": {
+          "orbcraft": 0,
+          "anvilcant": 0
+        },
+        "control": {
+          "mode": "occupied",
+          "capability": 100,
+          "requirement": 100,
+          "active_integration": true,
+          "active_piloting": true,
+          "independent_combat": false,
+          "computation_quality": 5
+        },
+        "demand_policy": "sum_declared_peak_test",
+        "hardening": 1
+      }
+    }
+  }
+}
