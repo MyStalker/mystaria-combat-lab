@@ -1,0 +1,40 @@
+{
+  "reference_repository": "MyStalker/mystaria-codex",
+  "reference_branch": "main",
+  "reference_commit": "c6b9a2032c4098a9393603ca92812d527730976a",
+  "retrieved_date": "2026-12-03",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "0c7ce0c777c8c67da6e59d7213f7d19b934fce8c",
+    "05_Jestercraft.md": "71f2068a39ba8f01067083e9d9dcbd5d58ee89f5",
+    "10_Canon_Changelog.md": "f4b4b177d76627463bd53ee0f23ab7c3a84c65b7",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "c8dfa6b6aae5bd045ce7fc0bf487dece35c85a06",
+    "35_Magical_Media_and_Contests.md": "f3a5f2a4e405d1632d8b09c1d4b4e53446dd86ee",
+    "40_Kobold_Technology_and_Orbcraft.md": "24f6d37ca8080a39f96c1725501c36ca538a6ef9",
+    "AGENTS.md": "7dcb793ca60bed9a693b2c6fe54dbe5ff4a2b8d0"
+  },
+  "simulator_main": "2c30a833e74587c1012217ff6bf889465e4673f2",
+  "installed_source_unchanged": "212e925d010d3dbacaa0fd3dd55a97ceb3acbeb7",
+  "scope": "Shared Freeze/Binding/Sonic, actual prepared Frayed fuel, qualified counters and bounded condition strategies. No new canon.",
+  "explicit_test_policies": [
+    "qualified actual profile Power, permission and cost inputs",
+    "exact capability anatomy and lawful counter outcomes confirmed by caller",
+    "occupied copied applications and same current-target-basis counter packet",
+    "pre-damage status basis",
+    "worst Blind once and body pressure; retain base Initiative",
+    "confirmed stationary target location",
+    "one action and actual supply spent per committed counter attempt",
+    "hearing restoration clears Sonic and temporary Stun",
+    "six-second round-start clock for Frayed age",
+    "one actual Binding source until cleared/expired",
+    "persistent incapacitation terminal outcomes; no automatic emergency Break"
+  ],
+  "unresolved": [
+    "emergency status Break decision/timing",
+    "shared Burning damage ticks and broader elemental routing",
+    "independent simultaneous Binding source bookkeeping",
+    "Regalia creation/capacity, area/duration and advanced Jester execution",
+    "unoccupied machine and hearingless/custom Sonic physiology",
+    "complete Craft/medical qualifications and chronic Hex Rejection",
+    "group/sequence scheduling, integrated HP spatial play and tactical choice"
+  ]
+}
