@@ -50,7 +50,13 @@ provenance are checked. Missing effects remain explicit rejection paths.
 | Existing required validators | HP/d20, specialty, research, engineering, character, powered, technology compiler, machine and runtime validators all pass |
 | Outer stdio discovery | Unchanged four tools; tools SHA256 `245ffef0efb54cfe537f63204b3a50b4650da49ba8cccf07a7ab9d7011e00724`; submission schema SHA256 `cc8ff11e9401d868d35ca5e8669cdcd97062b47f44a4b63e6741947a7a9c9b7b` |
 | Restricted local full suite | Three pre-existing disposable Git push/setup failures, also reproduced before this change; remaining tests passed. No test is disabled to conceal this restriction. |
-| Independent schemas and unrestricted full Windows gate | Added to GitHub CI; initial published Windows CI passed (run 47142009851); boundary-corrected commit still requires its exact remote result |
+| Independent schemas and unrestricted full Windows gate | Corrected executable commit `280653c7eee0d5556f649106b004ffe5e10367e5` passes Windows run [47142877545](https://github.com/MyStalker/mystaria-combat-lab/actions/runs/47142877545): 570 full-suite tests, all protected acceptance checks and independent Draft 2020-12 validation |
+
+CI logs independently return the same engine source SHA256 and repeated-study
+digest as the final local Windows check. The full suite includes the three
+disposable Git deployment/rollback tests blocked only in the restricted local
+sandbox. [PR #21](https://github.com/MyStalker/mystaria-combat-lab/pull/21) contains
+this focused review unit; it has not been merged or deployed.
 
 The repeated digest identifies a tiny engineering fixture, not balance evidence.
 The installed source remains different. Worker tests use temporary local state;
