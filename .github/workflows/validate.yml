@@ -65,3 +65,9 @@ jobs:
       - name: Read-only runtime identity and queue diagnostics
         if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
         run: python scripts/validate_runtime.py
+
+      - name: Sourced technology effects and independent schema validation
+        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
+        run: |
+          python -m pip install jsonschema==4.26.0
+          python scripts/validate_technology_combat.py --external-schemas

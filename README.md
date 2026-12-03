@@ -1,5 +1,11 @@
 # Mystaria Combat Lab
 
+The review-stage [sourced technology effects](docs/TECHNOLOGY_COMBAT.md) add
+transactional Sonic, Disruptor and selected ammunition execution, current-HP
+status lifecycles, explicit turn clocks and bounded protected-worker studies.
+This is a rebuilt M3b substage, not the completed engineering/spatial/tactical
+upgrade or an installed release. See its explicit unsupported mechanics.
+
 [Read-only runtime diagnostics](docs/RUNTIME_DIAGNOSTICS.md) expose actual
 executable/source identity, queue counts and observed worker protections after a
 reviewed upgrade; older workers' missing runtime evidence remains explicitly unknown.
