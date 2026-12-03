@@ -9,6 +9,7 @@ engineering, group, spatial and tactical upgrade is not complete or installed.**
 |---|---|
 | Simulator main | `943641e37d539c4fb39a88615289af37c6c65e51` |
 | Previous effects review head | `1f0e0e7ddb4ddb7f8578f58aeca99d5ed25f64f3` |
+| Exact executable commit verified by Windows CI | `57317aab87c09a1fad29f7bb5cb5bd558a5c92be` |
 | Current Codex main | `c6b9a2032c4098a9393603ca92812d527730976a` |
 | New executed engine SHA256 | `ce6861df4b7adb8efb366ce7a04ca7d0a9cd1190ee13af99ff7296eaa299955a` |
 | Actual disposable repeated-study digest | `3688f68634be316917cebfb07011cfb76eb624933e53f79528968126347f7672` |
@@ -51,11 +52,11 @@ personal progression or a second Hero reserve.
 | Actual disposable Windows worker | Five scripts and seeded studies execute; real PID, executable, source, below-normal priority, single-process Job Object, 6-GiB ceiling and 4-GiB application target verified |
 | Reproduction/recovery | Same plan repeats exactly; cancellation/resume matches fresh run; paged receipts and history survive adapter restart |
 | Declared loaded QV fuel reference | 6.5 operation + 2.5 attack = 9 MP piloted; 25 operation/computation + 5 attack = 30 autonomous; three full autonomous rounds consume a genuine 90-MP Codex |
-| Full restricted local unit run | Initial 628-entry run: only the same three pre-existing disposable Git-helper setup failures seen in the prior task; all other tests passed. Later focused additions and exact final source are gated by native CI. |
+| Full unit and regression suite | All 633 tests pass on exact executable commit `57317aa` in Windows CI, including deployment/rollback fixtures. The earlier restricted local 628-entry run had only the same three pre-existing disposable Git-helper setup failures; the unrestricted CI result resolves that environment limitation. |
 | Historical/protected validators | Existing example smoke, HP/d20, training exports, specialty, discovery, research, engineering, character, powered, compiler, numerical machine and runtime checks pass |
 | Prior technology-effects validator | All 57 focused tests plus actual protected-worker repeat, cancellation/resume and restart/history pass against the frozen final source. |
 | Export synchronization | Three new schema contracts and six complete request examples generated and checked by the native validator |
-| Independent schemas/unrestricted full suite | Initial published source passed every Windows CI gate in run `47157730075`; the final access/qualification boundary fix awaits its exact-source CI run. No local external-validator result is invented. |
+| Independent schemas/unrestricted full suite | Final executable passed every Windows CI gate in [run 47160522630](https://github.com/MyStalker/mystaria-combat-lab/actions/runs/47160522630), including independent Draft 2020-12 validation of all three machine contracts/six examples, historical replay, deployment/rollback and actual protected-worker checks. No local external-validator result is invented. |
 
 The small paired fixture has seed `20261203`, four trials and one conditional
 QV case under `research-1` / `machine-combat-1`, engine version `4.0.0`. The
@@ -67,6 +68,9 @@ The final review makes cleanup ordering deterministic and requires explicit
 physical recharge access and lawful supporting-spell qualification. False
 access/qualification leaves the complete combat state unchanged; controller
 permission alone is insufficient.
+
+This report-only follow-up does not change executable files. The engine SHA256
+above and the linked CI commit identify the tested code exactly.
 
 ## Explicit limitations and next work
 
