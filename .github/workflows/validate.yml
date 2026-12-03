@@ -53,3 +53,7 @@ jobs:
       - name: Powered construction, resource resolution and protected-worker studies
         if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
         run: python scripts/validate_powered.py
+
+      - name: Source-pinned technology profiles and complete matrix compiler
+        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
+        run: python scripts/validate_technology.py

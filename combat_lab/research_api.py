@@ -17,7 +17,8 @@ ACTIONS=('capabilities','specification','expression.operations','ruleset.validat
     'job.submit','job.status','job.cancel','job.resume','job.results','job.compare',
     'engineering.specification','engineering.evaluate',
     'character.specification','character.construct','actions.evaluate',
-    'powered.specification','powered.resolve','powered.job.submit')
+    'powered.specification','powered.resolve','powered.job.submit',
+    'technology.specification','technology.construct','technology.matrix')
 
 
 def initialize(db):
@@ -59,6 +60,9 @@ def specification():
             'powered.specification':{'section':'optional scene/script/plan'},
             'powered.resolve':{'payload':'scripted powered-1 construction/resource/damage trace'},
             'powered.job.submit':{'plan':'bounded paired-duel powered-1 study; requires matching installed extension'},
+            'technology.specification':{'section':'optional case/matrix; sourced profiles and explicit research controls'},
+            'technology.construct':{'payload':'technology-research-1 case compiler; outputs ordinary powered-1 scene'},
+            'technology.matrix':{'payload':'bounded source-pinned matrix page; outputs a validated powered-1 plan'},
             'ruleset.validate':{'ruleset':'complete ruleset OR ruleset_id'},
             'ruleset.create':{'ruleset':'optional full config; omitted creates default experimental control'},
             'ruleset.clone':{'ruleset_id':'source hash','name':'new name'},
@@ -97,7 +101,8 @@ def handle(db,args):
         'checkpoint.get','checkpoint.history','build.construct','job.status','job.results','job.compare',
         'engineering.specification','engineering.evaluate',
         'character.specification','character.construct','actions.evaluate',
-        'powered.specification','powered.resolve')
+        'powered.specification','powered.resolve',
+        'technology.specification','technology.construct','technology.matrix')
     if not read_only:
         prior=db.execute('SELECT request,response FROM research_commands WHERE id=?',(command_id,)).fetchone()
         if prior:
@@ -112,6 +117,15 @@ def handle(db,args):
 
 
 def dispatch(db,action,p,command_id):
+    if action=='technology.specification':
+        shape(p,('section',))
+        from .technology_research import schema as technology_schema,SHAPES,ARMOR,control,ENGINE as TECH_ENGINE,MILESTONE as TECH_MILESTONE,BOUNDARIES,LIMITS as TECH_LIMITS
+        return dict(engine=TECH_ENGINE,milestone=TECH_MILESTONE,schema=technology_schema(p.get('section','case')),
+            shapes=deepcopy(SHAPES),armor=deepcopy(ARMOR),experimental_control=control(),limits=dict(TECH_LIMITS),
+            unsupported=list(BOUNDARIES),documentation='docs/TECHNOLOGY_M3B.md')
+    if action in ('technology.construct','technology.matrix'):
+        from .technology_research import compile_case,matrix_page
+        return (compile_case if action=='technology.construct' else matrix_page)(p)
     if action=='powered.specification':
         shape(p,('section',))
         from .powered_schema import schema as powered_schema,ENGINE as POWERED_ENGINE,MILESTONE as POWERED_MILESTONE,LIMITS as POWERED_LIMITS

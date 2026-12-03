@@ -1,0 +1,75 @@
+{
+  "development_repository": "MyStalker/mystaria-combat-lab",
+  "development_main": "943641e37d539c4fb39a88615289af37c6c65e51",
+  "canon_repository": "MyStalker/mystaria-codex",
+  "canon_commit": "34b95fb1f219d1a4feb18ea4de9810a943b23896",
+  "verification": "Retrieved current main index and changelog; each listed local source matches the current Git blob hash. Recovered compiler does not implement new unsupported magic mechanics.",
+  "files": [
+    {
+      "path": "00_Mystaria_Canon_Index.md",
+      "blob_sha": "2d558ac1c502dfcd4adb2a5f3f349b5bd46013ff"
+    },
+    {
+      "path": "01_World_and_Shimmer.md",
+      "blob_sha": "b402c9dd3e81483fa787c0240657b40694fb59a4"
+    },
+    {
+      "path": "02_Races.md",
+      "blob_sha": "22b348d1c0a7a0b7cff2448a71784b5e7ef458ec"
+    },
+    {
+      "path": "07_Centaurs_and_Smithcraft.md",
+      "blob_sha": "dde75503dac9c6b23c4363cb0e3ce3145ff5a633"
+    },
+    {
+      "path": "09_Equipment_and_Economy.md",
+      "blob_sha": "2a7330ba9a93c7eec075f3d4c4bc5fdb09f18c3e"
+    },
+    {
+      "path": "10_Canon_Changelog.md",
+      "blob_sha": "bdfac3a7176e70d25f5da696cff474536c0eb93d"
+    },
+    {
+      "path": "22_Combat_Endurance_and_Shimmer_Guard.md",
+      "blob_sha": "c8dfa6b6aae5bd045ce7fc0bf487dece35c85a06"
+    },
+    {
+      "path": "25_Melee_Weapon_Catalogue_DRAFT.md",
+      "blob_sha": "c46eaa672631348d034a992bc598de5f3155845b"
+    },
+    {
+      "path": "27_Ranged_Weapon_Catalogue_DRAFT.md",
+      "blob_sha": "90a797ffe3b433f3ee76880723c06d83460732de"
+    },
+    {
+      "path": "29_Physical_Shield_Profiles.md",
+      "blob_sha": "fef95a427ad34fc1cf2e1dbf333aff0ff9a977e2"
+    },
+    {
+      "path": "35_Magical_Media_and_Contests.md",
+      "blob_sha": "f3a5f2a4e405d1632d8b09c1d4b4e53446dd86ee"
+    },
+    {
+      "path": "40_Kobold_Technology_and_Orbcraft.md",
+      "blob_sha": "24f6d37ca8080a39f96c1725501c36ca538a6ef9"
+    },
+    {
+      "path": "41_Manufacturing_Price_Calibration_DRAFT.md",
+      "blob_sha": "db1c7c7e8f4fde5934cb4dd3ff7c6c73fd274b74"
+    },
+    {
+      "path": "AGENTS.md",
+      "blob_sha": "7dcb793ca60bed9a693b2c6fe54dbe5ff4a2b8d0"
+    },
+    {
+      "path": "reports/experimental/HP_D20_Equipment_Conversion_DRAFT.md",
+      "blob_sha": "02fc49b9b811b0b6796c66de3ab243d61533f350"
+    }
+  ],
+  "boundaries": [
+    "QI finished shape Weight and governing Weight/Handling follow owning references.",
+    "Inherent/AP/WR and armor conversion rows are working candidates.",
+    "Quality body Weight interpolation, Honed fraction handling, intermediate Hulking caps, training prices/benefits, stock/cost and active-load assumptions are explicit experimental controls.",
+    "No Codex files, canon rules or historical engine fixtures are changed."
+  ]
+}
