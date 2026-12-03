@@ -1,5 +1,11 @@
 # Mystaria Combat Lab
 
+The [body-interface substage](docs/BODY_INTERFACE.md) generates sourced
+implant enhancements from actual inventory, pays native utility MP/Hex without
+a mech discount, and routes occupied-shell versus direct-pilot Sleep. These are
+review-stage source capabilities; biological/chronic qualification, other shared
+statuses and the full M4 release remain incomplete and uninstalled.
+
 The [M4 structural-combat substage](docs/MACHINE_COMBAT.md) executes independent
 machine/pilot HP, actual operating and attack costs, structural and Codex failures,
 shared Guard conservation, cockpit cover and explicit controller transactions.

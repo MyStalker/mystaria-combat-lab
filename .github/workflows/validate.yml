@@ -75,3 +75,7 @@ jobs:
       - name: Structural machine combat and protected controller transactions
         if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
         run: python scripts/validate_machine_combat.py --external-schemas
+
+      - name: Installed body interfaces and occupied status transactions
+        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
+        run: python scripts/validate_body_interface.py --external-schemas
