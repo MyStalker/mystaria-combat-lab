@@ -1,5 +1,11 @@
 # Mystaria Combat Lab
 
+The [M4 structural-combat substage](docs/MACHINE_COMBAT.md) executes independent
+machine/pilot HP, actual operating and attack costs, structural and Codex failures,
+shared Guard conservation, cockpit cover and explicit controller transactions.
+It is review-stage development code, not an installed release or completed M4/M5,
+spatial combat, cybernetic installation or tactical engine.
+
 The review-stage [sourced technology effects](docs/TECHNOLOGY_COMBAT.md) add
 transactional Sonic, Disruptor and selected ammunition execution, current-HP
 status lifecycles, explicit turn clocks and bounded protected-worker studies.

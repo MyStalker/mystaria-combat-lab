@@ -1,6 +1,10 @@
 # Engineering, spatial combat and tactical reasoning: implementation audit
 
 Current status: M1–M3a are merged and connected-verified on the installed worker.
+The [M4 structural-combat/control substage](MACHINE_COMBAT.md) adds executable
+Frame damage, qualified costs, structural/Stability failures, shared-reserve
+conservation, cover and controller transactions. It is a separate review unit,
+not the complete M4 status/cybernetic/controller qualification or M5 scheduler.
 The [rebuilt M3b effects substage](TECHNOLOGY_COMBAT.md) adds actual stationary
 Sonic/Disruptor/selected ammunition and bounded worker studies on a separate
 review unit. It supersedes the December 2 unavailable-source checkpoint as a

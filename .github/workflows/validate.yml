@@ -71,3 +71,7 @@ jobs:
         run: |
           python -m pip install jsonschema==4.26.0
           python scripts/validate_technology_combat.py --external-schemas
+
+      - name: Structural machine combat and protected controller transactions
+        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
+        run: python scripts/validate_machine_combat.py --external-schemas
