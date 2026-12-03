@@ -1,3 +1,11 @@
+## M4 installed body interfaces and occupied Sleep (review, 2026-12-03)
+
+- Derive QI-VI passive implant enhancements and specialized qualification from actual installed assemblies; one bonus per system and the shared 15-source limit.
+- Preserve cybernetic END/Skill and racial mana distinctions; parameterize additive biological HP penalties explicitly without inventing chronic Hex Rejection rates.
+- Execute real native utility supply, Integration, shared Bandwidth and containment with no piloting discount, alias bypass, free attack or automatic hacking success.
+- Route paid Sleep attacks through occupied-shell or direct-pilot status HP, preserve conditions across control changes, and apply the real controller's check penalty once.
+- Add immutable bounded worker studies, strict schemas, six examples and native protection/recovery checks. Keep medical and broader status/tactical gaps explicit.
+
 ## M4 structural combat and controller transactions (review, 2026-12-03)
 
 - Add sourced Frame/plating combat, actual controller training and immutable mechanical construction binding.

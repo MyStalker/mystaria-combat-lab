@@ -1,0 +1,35 @@
+{
+  "reference_repository": "MyStalker/mystaria-codex",
+  "reference_branch": "main",
+  "reference_commit": "c6b9a2032c4098a9393603ca92812d527730976a",
+  "retrieved_date": "2026-12-03",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "0c7ce0c777c8c67da6e59d7213f7d19b934fce8c",
+    "10_Canon_Changelog.md": "f4b4b177d76627463bd53ee0f23ab7c3a84c65b7",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "c8dfa6b6aae5bd045ce7fc0bf487dece35c85a06",
+    "40_Kobold_Technology_and_Orbcraft.md": "24f6d37ca8080a39f96c1725501c36ca538a6ef9",
+    "AGENTS.md": "7dcb793ca60bed9a693b2c6fe54dbe5ff4a2b8d0"
+  },
+  "simulator_main": "943641e37d539c4fb39a88615289af37c6c65e51",
+  "review_base": "c8455acf6a7917994df6470edbb2075b984258c4",
+  "scope": "Sourced passive implants, paid native availability, occupied Sleep. No new canon.",
+  "explicit_test_policies": [
+    "floor composite Quality",
+    "additive displacement/inoculation HP fractions",
+    "physical implant Weight burden",
+    "one-action paid native function per round",
+    "worst applicable controller Sleep check penalty once",
+    "pre-damage status basis",
+    "ten-round one-minute clock",
+    "linked clear-on-wake bookkeeping"
+  ],
+  "unresolved": [
+    "actual anatomy and paired installation eligibility",
+    "chronic rejection and medical exposure",
+    "Pain Editor reserve cap/routing",
+    "Auxiliary Heart recovery safeguards",
+    "Synthetic Musculature and medication/potion execution",
+    "complete shared statuses and emergency status Break",
+    "final spell/native function tariffs and qualification"
+  ]
+}

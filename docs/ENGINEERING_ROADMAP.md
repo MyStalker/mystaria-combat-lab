@@ -1,6 +1,11 @@
 # Engineering, spatial combat and tactical reasoning: implementation audit
 
 Current status: M1–M3a are merged and connected-verified on the installed worker.
+The [body-interface substage](BODY_INTERFACE.md) adds sourced installed-system
+records, real native utility transactions and occupied-shell/direct-pilot Sleep
+routing, with explicit biological/controller/clock test policies. It remains a
+separate review unit; chronic/medical calibration, full implant functions, other
+shared statuses, group scheduling and the full M4 release are incomplete.
 The [M4 structural-combat/control substage](MACHINE_COMBAT.md) adds executable
 Frame damage, qualified costs, structural/Stability failures, shared-reserve
 conservation, cover and controller transactions. It is a separate review unit,
