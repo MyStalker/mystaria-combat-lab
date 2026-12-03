@@ -1,3 +1,11 @@
+## M4 structural combat and controller transactions (review, 2026-12-03)
+
+- Add sourced Frame/plating combat, actual controller training and immutable mechanical construction binding.
+- Execute real MP/discharge/Hex, qualified remote half-cost piloting, paid autonomous activation and computation, structural failures and Codex Stability.
+- Preserve independent ordinary HP and one exact shared Hero reserve across supported modes; resolve cockpit cover and bounded Anchor/upkeep fixtures.
+- Add conditional Prismind training/output controls, actual Bandwidth, rapid recharge, immutable paired worker jobs and six synchronized examples.
+- Keep status routing, full cybernetics, groups, spatial play, manufacture and open numerical policies explicit. No installed source or production history change.
+
 ## Sourced M3b powered-effects substage (review, 2026-12-03)
 
 - Rebuild the unavailable December 2 effects source from current canon as an isolated technology-combat-1 extension.

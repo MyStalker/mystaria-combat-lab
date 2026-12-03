@@ -20,7 +20,8 @@ ACTIONS=('capabilities','specification','expression.operations','ruleset.validat
     'powered.specification','powered.resolve','powered.job.submit',
     'technology.specification','technology.construct','technology.matrix',
     'machine.specification','machine.evaluate','machine.structure_check','runtime.status',
-    'technology.combat.specification','technology.combat.resolve','technology.combat.job.submit')
+    'technology.combat.specification','technology.combat.resolve','technology.combat.job.submit',
+    'machine.combat.specification','machine.combat.resolve','machine.combat.job.submit')
 
 
 def initialize(db):
@@ -65,6 +66,9 @@ def specification():
             'technology.combat.specification':{'section':'optional scene/script/plan'},
             'technology.combat.resolve':{'payload':'explicit-turn sourced Sonic/Disruptor/ammunition script'},
             'technology.combat.job.submit':{'plan':'bounded technology-combat-1 paired study'},
+            'machine.combat.specification':{'section':'optional scene/script/plan'},
+            'machine.combat.resolve':{'payload':'stationary structural combat, actual controllers and shared resources'},
+            'machine.combat.job.submit':{'plan':'bounded paired machine-combat-1 study; explicit preparation policy'},
             'technology.specification':{'section':'optional case/matrix; sourced profiles and explicit research controls'},
             'technology.construct':{'payload':'technology-research-1 case compiler; outputs ordinary powered-1 scene'},
             'technology.matrix':{'payload':'bounded source-pinned matrix page; outputs a validated powered-1 plan'},
@@ -113,7 +117,8 @@ def handle(db,args):
         'powered.specification','powered.resolve',
         'technology.specification','technology.construct','technology.matrix',
         'machine.specification','machine.evaluate','machine.structure_check','runtime.status',
-        'technology.combat.specification','technology.combat.resolve')
+        'technology.combat.specification','technology.combat.resolve',
+        'machine.combat.specification','machine.combat.resolve')
     if not read_only:
         prior=db.execute('SELECT request,response FROM research_commands WHERE id=?',(command_id,)).fetchone()
         if prior:
@@ -128,6 +133,18 @@ def handle(db,args):
 
 
 def dispatch(db,action,p,command_id):
+    if action=='machine.combat.specification':
+        shape(p,('section',))
+        from .machine_combat_schema import schema,ENGINE,MILESTONE,LIMITS
+        from .machine_combat import UNSUPPORTED
+        return dict(engine=ENGINE,milestone=MILESTONE,schema=schema(p.get('section','script')),limits=LIMITS,
+            unsupported=UNSUPPORTED,documentation='docs/MACHINE_COMBAT.md')
+    if action=='machine.combat.resolve':
+        from .machine_combat import resolve_script
+        return resolve_script(p)
+    if action=='machine.combat.job.submit':
+        from .machine_jobs import submit
+        return submit(db,p,command_id)
     if action=='technology.combat.specification':
         shape(p,('section',))
         from .technology_combat_schema import schema,ENGINE,MILESTONE,LIMITS
@@ -293,7 +310,7 @@ def dispatch(db,action,p,command_id):
         job=db.execute('SELECT * FROM jobs WHERE id=?',(p['job_id'],)).fetchone()
         if not job:fail('$.job_id','existing experiment UUID')
         if action in ('job.cancel','job.resume'):
-            if json.loads(job['spec']).get('experiment_type') not in (TYPE,'powered_job_v1','technology_job_v1'):fail('$.job_id','research, powered or technology job')
+            if json.loads(job['spec']).get('experiment_type') not in (TYPE,'powered_job_v1','technology_job_v1','machine_job_v1'):fail('$.job_id','research, powered, technology or machine job')
             if action=='job.cancel':db.execute("UPDATE jobs SET state='cancelled' WHERE id=? AND state IN ('queued','running')",(p['job_id'],))
             else:
                 counts=db.execute("SELECT count(*) FROM jobs WHERE state IN ('queued','running')").fetchone()[0]
@@ -308,12 +325,19 @@ def dispatch(db,action,p,command_id):
                     from .technology_combat_jobs import require_worker,validate_snapshot
                     validate_snapshot(json.loads(job['spec']))
                     require_worker(db)
+                if json.loads(job['spec']).get('experiment_type')=='machine_job_v1':
+                    from .machine_jobs import require_worker,validate_snapshot
+                    validate_snapshot(json.loads(job['spec']));require_worker(db)
                 db.execute("UPDATE jobs SET state='queued',error=NULL WHERE id=?",(p['job_id'],))
             job=db.execute('SELECT * FROM jobs WHERE id=?',(p['job_id'],)).fetchone()
         output=dict(job_id=p['job_id'],state=job['state'],completed_encounters=job['progress'],worker_online=store.online(db),error=job['error'])
         if action in ('job.status','job.cancel','job.resume'):return output
         if not job['result']:return output
         result=json.loads(job['result'])
+        if json.loads(job['spec']).get('experiment_type')=='machine_job_v1':
+            if action=='job.compare':fail('$.action','machine studies expose within-case paired intervals; separate comparison unsupported')
+            from .machine_jobs import results
+            return results(output,result,p)
         if json.loads(job['spec']).get('experiment_type')=='technology_job_v1':
             if action=='job.compare':fail('$.action','within-case paired intervals; separate technology job.compare unsupported')
             from .technology_combat_jobs import results

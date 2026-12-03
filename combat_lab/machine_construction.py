@@ -132,8 +132,8 @@ def part_profile(p):
 
 
 def integration(c):
-    if c['active_piloting'] and (c['mode'] not in ('occupied','hybrid') or not c['active_integration']):
-        fail('$.control','half-cost piloting requires actual occupied/hybrid active Integration')
+    if c['active_piloting'] and (c['mode'] not in ('occupied','remote','hybrid') or not c['active_integration']):
+        fail('$.control','half-cost piloting requires actual occupied/remote/hybrid active Integration')
     if c['active_integration'] and c['mode'] in ('autonomous','prismind'):
         fail('$.control','autonomous operation receives no operator Integration discount')
     if c['independent_combat'] and c['active_piloting']:

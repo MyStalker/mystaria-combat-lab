@@ -1,0 +1,38 @@
+{
+  "engine": "machine-combat-1",
+  "canon_repository": "MyStalker/mystaria-codex",
+  "canon_commit": "c6b9a2032c4098a9393603ca92812d527730976a",
+  "simulator_main": "943641e37d539c4fb39a88615289af37c6c65e51",
+  "review_base": "1f0e0e7ddb4ddb7f8578f58aeca99d5ed25f64f3",
+  "classification": "Retrieved current authority. Conditional operating/control/rounding policies and declared recipes are research inputs, not new canon.",
+  "files": [
+    {
+      "path": "00_Mystaria_Canon_Index.md",
+      "blob_sha": "0c7ce0c777c8c67da6e59d7213f7d19b934fce8c"
+    },
+    {
+      "path": "10_Canon_Changelog.md",
+      "blob_sha": "f4b4b177d76627463bd53ee0f23ab7c3a84c65b7"
+    },
+    {
+      "path": "22_Combat_Endurance_and_Shimmer_Guard.md",
+      "blob_sha": "c8dfa6b6aae5bd045ce7fc0bf487dece35c85a06"
+    },
+    {
+      "path": "40_Kobold_Technology_and_Orbcraft.md",
+      "blob_sha": "24f6d37ca8080a39f96c1725501c36ca538a6ef9"
+    },
+    {
+      "path": "AGENTS.md",
+      "blob_sha": "7dcb793ca60bed9a693b2c6fe54dbe5ff4a2b8d0"
+    }
+  ],
+  "unresolved": [
+    "Complete recipes, geometry and costs",
+    "Serial linked-target Guard/Break routing and multiple-machine bookkeeping",
+    "Structure failure rounding, simultaneous checks and static collapse",
+    "Hardening qualification, strength and upkeep ladders",
+    "Occupied-shell/direct-pilot statuses and medical Hex",
+    "Full controller, cybernetic, group and spatial qualification"
+  ]
+}
