@@ -23,7 +23,8 @@ ACTIONS=('capabilities','specification','expression.operations','ruleset.validat
     'technology.combat.specification','technology.combat.resolve','technology.combat.job.submit',
     'machine.combat.specification','machine.combat.resolve','machine.combat.job.submit',
     'implants.specification','implants.construct','body.interface.specification','body.interface.resolve','body.interface.job.submit',
-    'shared.status.specification','shared.status.resolve','shared.status.job.submit')
+    'shared.status.specification','shared.status.resolve','shared.status.job.submit',
+    'shared.burning.specification','shared.burning.resolve','shared.burning.job.submit')
 
 
 def initialize(db):
@@ -70,6 +71,9 @@ def specification():
             'technology.combat.job.submit':{'plan':'bounded technology-combat-1 paired study'},
             'implants.specification':{},
             'implants.construct':{'payload':'actual installed systems plus M2 body and engineering inventory'},
+            'shared.burning.specification':{'section':'optional scene/script/plan'},
+            'shared.burning.resolve':{'payload':'ordinary fire, proper body ticks and qualified counters'},
+            'shared.burning.job.submit':{'plan':'bounded ongoing-body condition study'},
             'shared.status.specification':{'section':'optional scene/script/plan'},
             'shared.status.resolve':{'payload':'shared Freeze/Binding/Sonic and qualified counters'},
             'shared.status.job.submit':{'plan':'bounded physical/condition strategies with explicit outcome policy'},
@@ -130,7 +134,8 @@ def handle(db,args):
         'technology.combat.specification','technology.combat.resolve',
         'machine.combat.specification','machine.combat.resolve',
         'implants.specification','implants.construct','body.interface.specification','body.interface.resolve',
-        'shared.status.specification','shared.status.resolve')
+        'shared.status.specification','shared.status.resolve',
+        'shared.burning.specification','shared.burning.resolve')
     if not read_only:
         prior=db.execute('SELECT request,response FROM research_commands WHERE id=?',(command_id,)).fetchone()
         if prior:
@@ -145,6 +150,17 @@ def handle(db,args):
 
 
 def dispatch(db,action,p,command_id):
+    if action=='shared.burning.specification':
+        shape(p,('section',))
+        from .shared_burning_schema import schema,ENGINE,MILESTONE,LIMITS
+        from .shared_burning import UNSUPPORTED
+        return dict(engine=ENGINE,milestone=MILESTONE,schema=schema(p.get('section','script')),limits=LIMITS,unsupported=UNSUPPORTED,documentation='docs/SHARED_BURNING.md')
+    if action=='shared.burning.resolve':
+        from .shared_burning import resolve_script
+        return resolve_script(p)
+    if action=='shared.burning.job.submit':
+        from .shared_burning_jobs import submit
+        return submit(db,p,command_id)
     if action=='shared.status.specification':
         shape(p,('section',))
         from .shared_status_schema import schema,ENGINE,MILESTONE,LIMITS
@@ -348,7 +364,7 @@ def dispatch(db,action,p,command_id):
         job=db.execute('SELECT * FROM jobs WHERE id=?',(p['job_id'],)).fetchone()
         if not job:fail('$.job_id','existing experiment UUID')
         if action in ('job.cancel','job.resume'):
-            if json.loads(job['spec']).get('experiment_type') not in (TYPE,'powered_job_v1','technology_job_v1','machine_job_v1','interface_job_v1','shared_status_job_v1'):fail('$.job_id','research, powered, technology or machine job')
+            if json.loads(job['spec']).get('experiment_type') not in (TYPE,'powered_job_v1','technology_job_v1','machine_job_v1','interface_job_v1','shared_status_job_v1','shared_burning_job_v1'):fail('$.job_id','research, powered, technology or machine job')
             if action=='job.cancel':db.execute("UPDATE jobs SET state='cancelled' WHERE id=? AND state IN ('queued','running')",(p['job_id'],))
             else:
                 counts=db.execute("SELECT count(*) FROM jobs WHERE state IN ('queued','running')").fetchone()[0]
@@ -363,6 +379,10 @@ def dispatch(db,action,p,command_id):
                     from .technology_combat_jobs import require_worker,validate_snapshot
                     validate_snapshot(json.loads(job['spec']))
                     require_worker(db)
+                if json.loads(job['spec']).get('experiment_type')=='shared_burning_job_v1':
+                    from .shared_burning_jobs import require_worker,validate_snapshot
+                    validate_snapshot(json.loads(job['spec']));require_worker(db)
+
                 if json.loads(job['spec']).get('experiment_type')=='shared_status_job_v1':
                     from .shared_status_jobs import require_worker,validate_snapshot
                     validate_snapshot(json.loads(job['spec']));require_worker(db)
@@ -379,6 +399,11 @@ def dispatch(db,action,p,command_id):
         if action in ('job.status','job.cancel','job.resume'):return output
         if not job['result']:return output
         result=json.loads(job['result'])
+        if json.loads(job['spec']).get('experiment_type')=='shared_burning_job_v1':
+            if action=='job.compare':fail('$.action','within-case paired intervals; separate ongoing-body comparison unsupported')
+            from .shared_burning_jobs import results
+            return results(output,result,p)
+
         if json.loads(job['spec']).get('experiment_type')=='shared_status_job_v1':
             if action=='job.compare':fail('$.action','within-case paired intervals; separate shared-status comparison unsupported')
             from .shared_status_jobs import results

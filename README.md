@@ -1,5 +1,14 @@
 # Mystaria Combat Lab
 
+## Ongoing-body Burning - next M4 review stage
+
+The new [Burning continuation](docs/SHARED_BURNING.md) adds paid ordinary fire,
+proper pilot/machine damage clocks, conserved Shimmer absorption, qualified water
+and severity-downgrade timing. Bounded studies finish real end phases before
+accounting for defeat or controller loss. This stage is for review and is not
+installed; the connected release remains the verified source below. See
+[development validation](docs/SHARED_BURNING_VALIDATION_2026-12-03.md).
+
 ## Shared restraint and Sonic - connected installation verified
 
 The new [shared-status continuation](docs/SHARED_STATUS.md) adds sourced

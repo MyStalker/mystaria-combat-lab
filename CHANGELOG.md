@@ -1,3 +1,12 @@
+## M4 ongoing-body Burning and supplied extinguishing (review, 2026-12-03)
+
+- Add isolated shared-burning-1 over frozen shared-status-1, preserving historical source/digests and the four-tool transport.
+- Execute actual ordinary-fire spell/Flame Projector costs, full non-incapacitating buildup, real cover and qualified body susceptibility.
+- Apply ceil(maximum ordinary HP/3) at proper body ends, normal Shimmer absorption, shared-reserve conservation and real Codex Stability failures.
+- Execute paid prepared-water clears and allied reductions with immediate downgrade-clock reset; retain explicit upgrade/sharing/endpoint test policies.
+- Finish owed end phases and recheck controller defeat/mutual disablement; exhausted attacks do not stop ongoing fire prematurely.
+- Add three schemas, six requests, 40 focused tests and disposable native protection/recovery validation. No live deployment, new canon, large balance study or completed M4 claim.
+
 ## M4 shared restraint, Sonic and qualified counters (review, 2026-12-03)
 
 - Add a separate shared-status-1 extension over frozen body-interface-1, preserving installed and historical behavior.
