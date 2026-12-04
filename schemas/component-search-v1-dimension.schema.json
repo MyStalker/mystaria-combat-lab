@@ -1,0 +1,601 @@
+{
+  "$defs": {
+    "expression": {
+      "oneOf": [
+        {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ref": {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "ref"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "args": {
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "type": "array"
+            },
+            "op": {
+              "enum": [
+                "add",
+                "mul",
+                "sub",
+                "div",
+                "mod",
+                "pow",
+                "min",
+                "max",
+                "clamp",
+                "floor",
+                "ceil",
+                "trunc",
+                "round",
+                "abs",
+                "sqrt",
+                "log",
+                "exp",
+                "lt",
+                "le",
+                "eq",
+                "ne",
+                "ge",
+                "gt",
+                "and",
+                "or",
+                "not",
+                "if",
+                "random"
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "args"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bands": {
+              "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "oneOf": [
+                      {
+                        "maximum": 1000000000000.0,
+                        "minimum": -1000000000000.0,
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  {
+                    "$ref": "#/$defs/expression"
+                  }
+                ],
+                "type": "array"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "type": "array"
+            },
+            "op": {
+              "enum": [
+                "marginal"
+              ]
+            },
+            "value": {
+              "$ref": "#/$defs/expression"
+            }
+          },
+          "required": [
+            "op",
+            "value",
+            "bands"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "enum": [
+                "curve"
+              ]
+            },
+            "points": {
+              "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "maximum": 1000000000000.0,
+                    "minimum": -1000000000000.0,
+                    "type": "number"
+                  },
+                  {
+                    "$ref": "#/$defs/expression"
+                  }
+                ],
+                "type": "array"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "type": "array"
+            },
+            "value": {
+              "$ref": "#/$defs/expression"
+            }
+          },
+          "required": [
+            "op",
+            "value",
+            "points"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "default": {
+              "$ref": "#/$defs/expression"
+            },
+            "op": {
+              "enum": [
+                "lookup"
+              ]
+            },
+            "points": {
+              "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "maximum": 1000000000000.0,
+                    "minimum": -1000000000000.0,
+                    "type": "number"
+                  },
+                  {
+                    "$ref": "#/$defs/expression"
+                  }
+                ],
+                "type": "array"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "type": "array"
+            },
+            "value": {
+              "$ref": "#/$defs/expression"
+            }
+          },
+          "required": [
+            "op",
+            "value",
+            "points",
+            "default"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Bounded typed component/training/Codex search over unchanged encounter-1. Declared costs and qualification are conditional; no catalogue-wide or manufacturing legality certificate.",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "component": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "machine_part"
+          ]
+        },
+        "label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "machine": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "maxLength": 80,
+                "minLength": 1,
+                "type": "string"
+              },
+              "part": {
+                "additionalProperties": false,
+                "properties": {
+                  "abstract_cost": {
+                    "maximum": 10000000.0,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  "burst": {
+                    "maximum": 10000000.0,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  "design": {
+                    "maxLength": 80,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "family": {
+                    "enum": [
+                      "structure",
+                      "frame",
+                      "actuator",
+                      "articulation",
+                      "propulsion",
+                      "plating",
+                      "hardware"
+                    ]
+                  },
+                  "id": {
+                    "maxLength": 80,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "material": {
+                    "maxLength": 80,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "mp": {
+                    "maximum": 10000000.0,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  "quality": {
+                    "maximum": 6,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "size": {
+                    "enum": [
+                      "miniature",
+                      "handheld",
+                      "personal",
+                      "vehicle",
+                      "industrial"
+                    ]
+                  },
+                  "sustained": {
+                    "maximum": 10000000.0,
+                    "minimum": 0,
+                    "type": "number"
+                  },
+                  "task": {
+                    "maxLength": 80,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "variant": {
+                    "maxLength": 80,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "weight": {
+                    "maximum": 10000000.0,
+                    "minimum": 0,
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "id",
+                  "family",
+                  "quality",
+                  "material",
+                  "size",
+                  "design",
+                  "variant",
+                  "task",
+                  "weight",
+                  "sustained",
+                  "burst",
+                  "mp",
+                  "abstract_cost"
+                ],
+                "type": "object"
+              },
+              "provenance": {
+                "additionalProperties": false,
+                "properties": {
+                  "source": {
+                    "maxLength": 80,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "status": {
+                    "enum": [
+                      "approved",
+                      "working_candidate",
+                      "experimental",
+                      "historical"
+                    ]
+                  }
+                },
+                "required": [
+                  "status",
+                  "source"
+                ],
+                "type": "object"
+              },
+              "stock_consumed": {
+                "maximum": 1000000000.0,
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "label",
+              "part",
+              "stock_consumed",
+              "provenance"
+            ],
+            "type": "object"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "machine",
+        "component",
+        "values"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "component": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "codex_design"
+          ]
+        },
+        "label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "machine": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "design": {
+                "enum": [
+                  "standard",
+                  "reservoir",
+                  "pulse",
+                  "rapid_cycle"
+                ]
+              },
+              "fill": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number"
+              },
+              "label": {
+                "maxLength": 80,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "design",
+              "fill"
+            ],
+            "type": "object"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "machine",
+        "component",
+        "values"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "actor": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "character_training"
+          ]
+        },
+        "label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "allocated": {
+                "additionalProperties": false,
+                "properties": {
+                  "dex": {
+                    "maximum": 100000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "end": {
+                    "maximum": 100000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "int": {
+                    "maximum": 100000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "skill": {
+                    "maximum": 100000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "str": {
+                    "maximum": 100000,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "str",
+                  "dex",
+                  "end",
+                  "int",
+                  "skill"
+                ],
+                "type": "object"
+              },
+              "label": {
+                "maxLength": 80,
+                "minLength": 1,
+                "type": "string"
+              },
+              "ranks": {
+                "additionalProperties": false,
+                "properties": {
+                  "accuracy": {
+                    "maximum": 1000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "agility": {
+                    "maximum": 1000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "armor": {
+                    "maximum": 1000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "energy_resistance": {
+                    "maximum": 1000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "hp": {
+                    "maximum": 1000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "magical_damage": {
+                    "maximum": 1000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "mana_capacity": {
+                    "maximum": 20,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "movement": {
+                    "maximum": 1000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "physical_damage": {
+                    "maximum": 1000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "status_resistance": {
+                    "maximum": 1000,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [],
+                "type": "object"
+              }
+            },
+            "required": [
+              "label",
+              "allocated",
+              "ranks"
+            ],
+            "type": "object"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "actor",
+        "values"
+      ],
+      "type": "object"
+    }
+  ]
+}
