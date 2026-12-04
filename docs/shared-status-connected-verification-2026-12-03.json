@@ -1,0 +1,78 @@
+{
+  "verification": "actual connected MCP shared-status installation smoke; not a balance study",
+  "date": "2026-12-03",
+  "installed_source_commit": "e38a883fabae6a959c33a1da735dea9c00393e08",
+  "engine_source_sha256": "77700b9f3b25e248492c113ea271f074422a9dddea0c2392671441af0ca6a417",
+  "adapter_version": "4.0.0",
+  "worker_version": "4.0.0",
+  "transport_ruleset": "research-1",
+  "worker_extensions": [
+    "powered-1",
+    "technology-combat-1",
+    "machine-combat-1",
+    "body-interface-1",
+    "shared-status-1"
+  ],
+  "adapter_worker_source_equal": true,
+  "observed_native_protection": {
+    "active_process_limit": 1,
+    "active_process_limit_enabled": true,
+    "application_memory_target_bytes": 4294967296,
+    "application_memory_target_scope": "configured admission/pacing threshold; distinct from observed OS Job Object ceiling",
+    "below_normal": true,
+    "job_limit_flags": 520,
+    "job_memory_ceiling_bytes": 6442450944,
+    "memory_ceiling_enabled": true,
+    "priority_class": 16384,
+    "verified": true
+  },
+  "scripted_checks": {
+    "cases": 5,
+    "freezeReduced": true,
+    "frayedPaid": true,
+    "bindingEscaped": true,
+    "sonicLostOneTurn": true,
+    "acousticOnlyBlock": true,
+    "hearingRestored": true,
+    "testedSource": true
+  },
+  "smoke": {
+    "engine": "shared-status-1",
+    "seed": 20261203,
+    "trials_per_run": 4,
+    "max_rounds": 4,
+    "total_encounters": 8,
+    "job_ids": [
+      "860a6013-4a38-435b-818d-000000000020",
+      "860a6013-4a38-435b-818d-000000000021"
+    ],
+    "completed_encounters": [
+      4,
+      4
+    ],
+    "configuration_sha256": "ef653c918fc922f3e8ee79191b4f77d6ac34dd81b3e79e1ffc5c55ed429507fb",
+    "simulation_sha256": "e44471d3ffdc73a8b9e36376ff3387911091ee58be15a4e1d92d76d781e5d821",
+    "repeat_equal": true,
+    "interpretation": "Functional installation verification only; no win-rate or balance conclusion"
+  },
+  "history_probe": {
+    "job_id": "af207adc-cc40-4fce-8f72-5a9b70cf4102",
+    "state": "completed",
+    "completed_trials": 6000
+  },
+  "queue_idle_after_smoke": true,
+  "completed_records_before_smoke": 464,
+  "completed_records_after_smoke": 466,
+  "canon_review": {
+    "latest_main": "e7320dca0822dc7fb776518bda3ca5a6092d6468",
+    "fixture_reference": "c6b9a2032c4098a9393603ca92812d527730976a",
+    "relevant_subject_blobs_unchanged": {
+      "05_Jestercraft.md": "71f2068a39ba8f01067083e9d9dcbd5d58ee89f5",
+      "22_Combat_Endurance_and_Shimmer_Guard.md": "c8dfa6b6aae5bd045ce7fc0bf487dece35c85a06",
+      "35_Magical_Media_and_Contests.md": "f3a5f2a4e405d1632d8b09c1d4b4e53446dd86ee",
+      "40_Kobold_Technology_and_Orbcraft.md": "24f6d37ca8080a39f96c1725501c36ca538a6ef9"
+    }
+  },
+  "scope": "PR 24 merged and installed. Shared Burning, emergency status Break, complete medical/chronic qualification, groups, HP spatial combat and tactics remain unfinished.",
+  "receipt_publication": "Documentation-only follow-up. Installed executable identity remains the commit above; this later receipt commit does not require another installation."
+}
