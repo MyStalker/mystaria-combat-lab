@@ -4,7 +4,7 @@
 - Preserve independent actual resources and condition clocks, paid next-round autonomy, confirmed ordered targets and proper round-end outcomes.
 - Carry one Session across disjoint enemy waves and optional paid utility rounds, with no automatic healing, repair or refill.
 - Add entity/event-addressed paired rolls, separate sequence/visited-encounter accounting, bounded traces and source-checked checkpoints.
-- Add two schemas, four requests, 35 focused tests and disposable protected Windows worker/recovery checks.
+- Add two schemas, four requests, 36 focused tests and disposable protected Windows worker/recovery checks, including legacy build/history API compatibility.
 - Defer all new installation to one final upgrade bundle per the user's preference. Burning is merged but held uninstalled; spatial/tactics, complete optimizer and medical/status gaps remain.
 
 ## M4 ongoing-body Burning and supplied extinguishing (review, 2026-12-03)

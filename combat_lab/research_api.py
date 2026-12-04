@@ -163,7 +163,6 @@ def dispatch(db,action,p,command_id):
     if action=='encounter.prepare':
         shape(p,('plan','offset','limit'),('plan',))
         from .encounters import prepare,UNSUPPORTED
-        from .research_rules import number
         offset=p.get('offset',0);limit=p.get('limit',1)
         number(offset,0,4,'$.offset',True);number(limit,1,4,'$.limit',True)
         rows,work,worst=prepare(p['plan'])

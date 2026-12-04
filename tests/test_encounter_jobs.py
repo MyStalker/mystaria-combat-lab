@@ -24,6 +24,18 @@ def online(db,extensions=None):
 
 
 class TeamJobTests(unittest.TestCase):
+    def test_existing_build_and_history_commands_keep_shared_number_validation(self):
+        from combat_lab.research_builds import standard_build
+        with TemporaryDirectory() as tmp,closing(store.connect(Path(tmp))) as db:
+            rules=mcp.call(db,'submit_experiment',request('ruleset.create'))['ruleset_id']
+            before=mcp.call(db,'submit_experiment',request('build.construct',dict(ruleset_id=rules,build=standard_build('damage'),level=25)))
+            mcp.call(db,'submit_experiment',request('encounter.prepare',dict(plan=plan())))
+            after=mcp.call(db,'submit_experiment',request('build.construct',dict(ruleset_id=rules,build=standard_build('damage'),level=25)))
+            self.assertEqual(before,after)
+            self.assertTrue(mcp.call(db,'submit_experiment',request('ruleset.history',dict(offset=0,limit=1)))['history'])
+            with self.assertRaises(ValueError):
+                mcp.call(db,'submit_experiment',request('build.construct',dict(ruleset_id=rules,build=standard_build('damage'),level=0)))
+
     def test_paired_repeated_team_results_and_totals(self):
         p=plan(outnumbered=True);a=simulate(dict(plan=p),lambda _:True);b=simulate(dict(plan=p),lambda _:True)
         self.assertEqual(a['simulation_sha256'],b['simulation_sha256']);self.assertEqual(a['completed_sequences'],4)

@@ -11,7 +11,7 @@ The user requested one final installation after remaining upgrades are ready.
 | Simulator main retrieved | `b27bc38a2ce8e2cbd80df48533cd7f2a79269b9c` |
 | Installed source retained | `e38a883fabae6a959c33a1da735dea9c00393e08` |
 | Canon main retrieved | `8d4a09aa05f06c3cfb81a52536bdd216c5d907ea` |
-| Executed engine SHA256 | `c5fc82530b59259593030921bcf46d6473d13f16fe97e89e3b64e8d74135273d` |
+| Executed engine SHA256 | `88fc41a14a5dec14b109ae96db87ecd3d61ab3547389df86b0afdef295b1aa95` |
 | Disposable repeated-study digest | `c323f9c7a0bd132c7c85cedd192217347ca3bfc37dec8dfadc644eea1fadac48` |
 
 Current Index, Changelog, combat/media/Orbcraft subjects and repository
@@ -24,7 +24,8 @@ main; a local import commit is not an upstream commit identity.
 
 | Check | Result |
 |---|---|
-| Focused suite | All 35 tests pass: 25 controller/team/carryover/RNG tests and ten job/API/recovery tests |
+| Focused suite | All 36 tests pass: 25 controller/team/carryover/RNG tests and eleven job/API/recovery tests |
+| Legacy API regression | Actual build construction and ruleset history retain shared numeric validation before and after encounter preparation |
 | Actual disposable Windows worker | Asymmetric five-body teams, two-wave carryover, supplied rescue and real stdio preparation execute |
 | Native protections | Actual PID, Python/source identity, below-normal priority, one-process Job Object, 6-GiB ceiling and 4-GiB target verified |
 | Reproduction | Two four-sequence studies, seed `20261203`, match the digest above |
@@ -32,6 +33,7 @@ main; a local import commit is not an upstream commit identity.
 | Carryover | The same Session persists; no-intermission traced state hashes match exactly at adjacent phase boundaries |
 | Recovery | Bounded 32-sequence/two-round cancellation/resume equals fresh execution; saved receipts and history survive adapter restart |
 | Transport | Exact four-tool discovery digest unchanged |
+| Actual legacy research acceptance | Protected worker and stdio pass; tournament digest remains `5cba86179e963648757237f3b92b4f97c2522701b03cc5ae2c979915bfa06185` |
 | Exports | Two strict schemas and four complete requests generated and synchronized |
 | Full Windows regression and independent schema gates | Pending publication and CI; no pass asserted yet |
 
