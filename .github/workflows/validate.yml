@@ -87,3 +87,7 @@ jobs:
       - name: Shared Burning, proper end phases and supplied water
         if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
         run: python scripts/validate_shared_burning.py --external-schemas
+
+      - name: Stationary teams, carryover waves and protected sequence jobs
+        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
+        run: python scripts/validate_encounters.py --external-schemas

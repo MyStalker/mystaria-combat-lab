@@ -3,13 +3,22 @@
 Current status: PRs #18-#24 are merged and connected-verified at installed source
 `e38a883fabae6a959c33a1da735dea9c00393e08`; see the
 [shared-status connected receipt](shared-status-connected-verification-2026-12-03.json).
-The [ongoing-body Burning continuation](SHARED_BURNING.md) is the next separate
-review unit: actual fire supplies, independent proper body ticks, conserved
-Shimmer absorption, supplied counters and end-phase outcomes. It is not installed.
+PR #25's [ongoing-body Burning continuation](SHARED_BURNING.md) is merged at
+`b27bc38a2ce8e2cbd80df48533cd7f2a79269b9c`, with actual fire supplies, proper body
+ticks, conserved Shimmer absorption, supplied counters and end-phase outcomes.
+It is held uninstalled for the final bundle.
+
+The [stationary team/sequence layer](TEAM_ENCOUNTERS.md) is the next M5 review
+unit: actual N-body rosters, one action budget per controller, independent real
+resources, round-end team outcomes and same-state consecutive enemy waves.
+It does not complete M5's full component optimizer, spatial or tactical execution.
+At the user's request, accumulate reviewed stages and perform one final guarded
+installation when the remaining upgrades are ready, with brief connected checks.
+Do not request a per-stage installation or change the installed worker now.
 The [shared-status continuation](SHARED_STATUS.md) is installed: Freeze/Binding/
 Sonic, actual Frayed fuel, qualified counters and bounded condition strategies.
-Emergency status Break, chronic/medical calibration, complete implant functions, group
-scheduling and the full M4 release are incomplete.
+Emergency status Break, chronic/medical calibration, complete implant functions,
+full group/component qualification and the full M4 release are incomplete.
 The installed [body-interface substage](BODY_INTERFACE.md) supplies sourced
 system records, real native utility transactions and occupied-shell/direct-pilot
 Sleep routing, with explicit biological/controller/clock test policies.
@@ -135,7 +144,7 @@ catalogue-qualified build. Unsupported mechanics are not silently approximated.
 | **4.1-M3a (PR #16)** | Shared executable powered kernel, actual component/fuel/memory binding, conditional technology templates and bounded paired worker duels | Merged and connected-verified; all 481 Windows tests pass; two actual 24-encounter studies repeat, miss/exhaustion/attunement traces pass; not full balance certification |
 | 4.1-M3b and remaining technology milestones | Source-qualified complete technology profiles, matrix authoring and capacity-reinvestment controls | Corrected complete Vibro matrix, equivalent conventional/enchanted controls and remaining stationary weapon/status families; unsupported geometry deferred |
 | 4.1-M4 | Structure/Frame/mechanical statistics, controller allocation and transitions, initial implant catalogue | Legal machine assembly receipts, QV fuel fixture, pilot/machine HP separation, no doubled training/reserves/actions |
-| 4.1-M5 | Stationary N-entity scheduler, team objectives, persistent encounter sequences and component optimizer | Asymmetric battles, removal, friendly effects, shared fuel identity, restart/resume equivalence, bounded missions |
+| 4.1-M5 | PR #26 reviews stationary N-entity scheduling and persistent waves; full component optimizer and mission events remain unfinished | Asymmetric battles, removal, friendly effects, shared fuel identity, restart/resume equivalence; final bundle installation deferred |
 | **4.1 release review** | Completed M1–M5, updated nested schemas, all six stationary research families | Full Windows protected suite and recovery gates; author review then authorized deployment and real connected smoke |
 | 4.2-M1 | Bounded map, footprints, pathfinding, range, elevation and visibility | Deterministic obstruction/reach/flight/movement fixtures; operation budgets |
 | 4.2-M2 | Area shapes, terrain durability, shields/barriers, displacement/collision, spatial group turns | Deduplicate targets by entity ID; friendly fire, multi-tile footprint, smoke endpoint and cutoff tests |

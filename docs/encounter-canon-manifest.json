@@ -1,0 +1,36 @@
+{
+  "reference_repository": "MyStalker/mystaria-codex",
+  "reference_branch": "main",
+  "reference_commit": "8d4a09aa05f06c3cfb81a52536bdd216c5d907ea",
+  "retrieved_date": "2026-12-03",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "f17e06050c6e38809179d2ccf30eb71056aae383",
+    "10_Canon_Changelog.md": "ebc993779a637ef1f20d85e69e8bbfe21696544c",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "c8dfa6b6aae5bd045ce7fc0bf487dece35c85a06",
+    "35_Magical_Media_and_Contests.md": "f3a5f2a4e405d1632d8b09c1d4b4e53446dd86ee",
+    "40_Kobold_Technology_and_Orbcraft.md": "24f6d37ca8080a39f96c1725501c36ca538a6ef9",
+    "AGENTS.md": "7dcb793ca60bed9a693b2c6fe54dbe5ff4a2b8d0"
+  },
+  "simulator_main": "b27bc38a2ce8e2cbd80df48533cd7f2a79269b9c",
+  "installed_source_unchanged": "e38a883fabae6a959c33a1da735dea9c00393e08",
+  "scope": "Stationary two-team real-body scheduling and persistent enemy waves; no new canon.",
+  "explicit_test_policies": [
+    "one actual controller initiative and shared action/offense budget",
+    "paired team then entity-ID initiative ties",
+    "actual operator clock for an inactive autonomous body; no actions granted",
+    "paid autonomous activation schedules next round",
+    "ordered confirmed targets without per-target rerolls",
+    "round-end roster defeat after all owed body end phases",
+    "same Session and resources across constant-party disjoint enemy waves",
+    "utility-only proper intermission rounds; no free recovery"
+  ],
+  "unresolved": [
+    "current-HP geometry, movement, visibility and area delivery",
+    "observation-limited tactical search and mission events",
+    "complete component optimizer",
+    "emergency status Break reaction/choice timing",
+    "full medical/chronic qualification, manufacturing and implant legality",
+    "inherited explicit body/elemental qualification and scheduling controls"
+  ],
+  "deployment_policy": "One final guarded installation after remaining upgrades are ready; do not install this stage separately."
+}

@@ -1,12 +1,24 @@
 # Mystaria Combat Lab
 
-## Ongoing-body Burning - next M4 review stage
+## Stationary teams and carryover - M5 review stage
+
+The new [team encounter layer](docs/TEAM_ENCOUNTERS.md) schedules multiple
+actual bodies under two teams, shares real controller budgets, and carries the
+same state through consecutive enemy waves. Read-only preparation and protected
+paired sequence jobs use the existing four tools. See
+[development validation](docs/TEAM_ENCOUNTERS_VALIDATION_2026-12-03.md).
+
+Installations are now batched at the user's request: continue reviewed development
+and do one final guarded installation when the remaining upgrades are ready.
+Installed source remains `e38a883`; no PowerShell action is required now.
+
+## Ongoing-body Burning - merged, installation deferred
 
 The new [Burning continuation](docs/SHARED_BURNING.md) adds paid ordinary fire,
 proper pilot/machine damage clocks, conserved Shimmer absorption, qualified water
 and severity-downgrade timing. Bounded studies finish real end phases before
-accounting for defeat or controller loss. This stage is for review and is not
-installed; the connected release remains the verified source below. See
+accounting for defeat or controller loss. PR #25 is merged at `b27bc38`, and
+installation is held for the final bundle. The connected release remains the verified source below. See
 [development validation](docs/SHARED_BURNING_VALIDATION_2026-12-03.md).
 
 ## Shared restraint and Sonic - connected installation verified
@@ -23,7 +35,7 @@ remain, and the historical 6,000-trial result is available. See the
 and [development validation](docs/SHARED_STATUS_VALIDATION_2026-12-03.md).
 
 Older deployment-status entries below are historical. Emergency status Break,
-shared Burning, complete medical qualification, groups, spatial play and tactics
+complete medical qualification, full group/component optimization, spatial play and tactics
 remain unfinished; this does not complete the whole M4 or 4.1 expansion.
 
 ## Connected deployment verified — December 3, 2026
