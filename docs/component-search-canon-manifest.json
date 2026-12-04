@@ -1,0 +1,36 @@
+{
+  "reference_repository": "MyStalker/mystaria-codex",
+  "reference_branch": "main",
+  "reference_commit": "8d4a09aa05f06c3cfb81a52536bdd216c5d907ea",
+  "retrieved_date": "2026-12-04",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "f17e06050c6e38809179d2ccf30eb71056aae383",
+    "09_Equipment_and_Economy.md": "2a7330ba9a93c7eec075f3d4c4bc5fdb09f18c3e",
+    "10_Canon_Changelog.md": "ebc993779a637ef1f20d85e69e8bbfe21696544c",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "c8dfa6b6aae5bd045ce7fc0bf487dece35c85a06",
+    "35_Magical_Media_and_Contests.md": "f3a5f2a4e405d1632d8b09c1d4b4e53446dd86ee",
+    "40_Kobold_Technology_and_Orbcraft.md": "24f6d37ca8080a39f96c1725501c36ca538a6ef9",
+    "AGENTS.md": "7dcb793ca60bed9a693b2c6fe54dbe5ff4a2b8d0"
+  },
+  "simulator_main": "20d832849374eb3fb241669244ddd3a6a067b6d9",
+  "installed_source_unchanged": "e38a883fabae6a959c33a1da735dea9c00393e08",
+  "scope": "Finite typed component/Codex/training search with conserved actual party budgets; no new canon.",
+  "explicit_test_policies": [
+    "declared abstract costs and component stock; no currency conversion or recipe certification",
+    "fixed opponent, strategy, controller and numerical policy inputs across search choices",
+    "same actual component identity and catalogue family through replacements",
+    "fixed actual attribute/SP/TP spending caps and unchanged prices/grants",
+    "initial stock independent of capacity; no between-wave recovery",
+    "complete bounded Cartesian expansion with baseline, aliases and infeasibility diagnostics",
+    "training party-win-rate selection; exact cost, Weight and stable-ID tie breakers",
+    "independent-seed holdouts never select or reselect the winner"
+  ],
+  "unresolved": [
+    "catalogue-wide component/discipline coverage and complete learned Craft/manufacturing legality",
+    "emergency status Break choice/reaction timing",
+    "full medical/chronic and implant qualification",
+    "current-HP spatial combat, visibility, area delivery and collision",
+    "observation-limited tactics and mission events"
+  ],
+  "deployment_policy": "User requested one final guarded installation when remaining upgrades are ready; no per-stage installation."
+}

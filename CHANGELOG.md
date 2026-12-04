@@ -1,3 +1,12 @@
+## M5 typed component optimizer and independent validation (review, 2026-12-04)
+
+- Add component-search-1 over frozen encounter-1, using typed catalogue-part, actual Codex-design/fill and character-allocation/rank choices.
+- Enumerate the complete bounded choice product, deduplicate physical candidates and retain explicit invalid-combination diagnostics.
+- Account unique party inventory, construction stock, finished Weight, actual fuel/capacities and real attribute/SP/TP spending without changing opponents, policies, prices or grants.
+- Freeze training-only selection before independent paired holdouts; preserve exact budget/tie arithmetic, separate phase metrics, source-checked checkpoints and paged receipts.
+- Add two contracts, four complete requests, 28 focused tests and actual disposable Windows protected-worker/recovery validation.
+- PR #26 is merged; all new installation stays deferred to the final upgrade bundle. No new canon, large balance study or complete 4.1-4.3 claim.
+
 ## M5 stationary teams and persistent waves (review, 2026-12-03)
 
 - Add isolated encounter-1 scheduling over frozen body resolvers, with real N-body two-team rosters, controller ownership and shared action/offense budgets.

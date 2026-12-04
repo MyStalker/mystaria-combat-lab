@@ -91,3 +91,7 @@ jobs:
       - name: Stationary teams, carryover waves and protected sequence jobs
         if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
         run: python scripts/validate_encounters.py --external-schemas
+
+      - name: Typed component search, constrained budgets and independent holdouts
+        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
+        run: python scripts/validate_component_search.py --external-schemas

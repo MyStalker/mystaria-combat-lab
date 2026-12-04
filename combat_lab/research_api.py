@@ -25,7 +25,8 @@ ACTIONS=('capabilities','specification','expression.operations','ruleset.validat
     'implants.specification','implants.construct','body.interface.specification','body.interface.resolve','body.interface.job.submit',
     'shared.status.specification','shared.status.resolve','shared.status.job.submit',
     'shared.burning.specification','shared.burning.resolve','shared.burning.job.submit',
-    'encounter.specification','encounter.prepare','encounter.job.submit')
+    'encounter.specification','encounter.prepare','encounter.job.submit',
+    'component.search.specification','component.search.prepare','component.search.job.submit')
 
 
 def initialize(db):
@@ -72,6 +73,9 @@ def specification():
             'technology.combat.job.submit':{'plan':'bounded technology-combat-1 paired study'},
             'implants.specification':{},
             'implants.construct':{'payload':'actual installed systems plus M2 body and engineering inventory'},
+            'component.search.specification':{'section':'optional plan/dimension'},
+            'component.search.prepare':{'plan':'typed component/training search qualification; zero trials','offset':'optional page offset','limit':'optional page size'},
+            'component.search.job.submit':{'plan':'bounded paired training and independent validation'},
             'encounter.specification':{'section':'optional scenario/plan'},
             'encounter.prepare':{'plan':'validate real team/sequence state and bounded work, without trials'},
             'encounter.job.submit':{'plan':'paired stationary team/sequence study'},
@@ -140,7 +144,8 @@ def handle(db,args):
         'implants.specification','implants.construct','body.interface.specification','body.interface.resolve',
         'shared.status.specification','shared.status.resolve',
         'shared.burning.specification','shared.burning.resolve',
-        'encounter.specification','encounter.prepare')
+        'encounter.specification','encounter.prepare',
+        'component.search.specification','component.search.prepare')
     if not read_only:
         prior=db.execute('SELECT request,response FROM research_commands WHERE id=?',(command_id,)).fetchone()
         if prior:
@@ -155,6 +160,27 @@ def handle(db,args):
 
 
 def dispatch(db,action,p,command_id):
+    if action=='component.search.specification':
+        shape(p,('section',))
+        from .component_search_schema import schema,ENGINE,MILESTONE,LIMITS
+        from .component_search import UNSUPPORTED
+        return dict(engine=ENGINE,milestone=MILESTONE,schema=schema(p.get('section','plan')),limits=LIMITS,unsupported=UNSUPPORTED,documentation='docs/COMPONENT_SEARCH.md')
+    if action=='component.search.prepare':
+        shape(p,('plan','offset','limit'),('plan',))
+        from .component_search import prepare,UNSUPPORTED
+        offset=p.get('offset',0);limit=p.get('limit',1)
+        number(offset,0,32,'$.offset',True);number(limit,1,4,'$.limit',True)
+        prepared=prepare(p['plan']);rows=prepared['rows']
+        output=dict(engine='component-search-1',executed_trials=0,total_candidates=len(rows),offset=offset,
+            candidates=[dict(candidate_id=r['id'],configuration_sha256=r['configuration_sha256'],choices=r['choices'],receipts=r['receipts']) for r in rows[offset:offset+limit]],
+            search=dict(raw_expansions=prepared['raw_expansions'],rejected=prepared['rejected'],aliases=prepared['aliases']),
+            conservative_work=prepared['conservative_work'],worst_case_encounters=prepared['worst_case_encounters'],
+            planned_sequences=prepared['planned_sequences'],unsupported=UNSUPPORTED)
+        if len(canonical(output).encode())>1048576:fail('$.limit','smaller preparation page <=1 MiB')
+        return output
+    if action=='component.search.job.submit':
+        from .component_search_jobs import submit
+        return submit(db,p,command_id)
     if action=='encounter.specification':
         shape(p,('section',))
         from .encounter_schema import schema,ENGINE,MILESTONE,LIMITS
@@ -386,7 +412,7 @@ def dispatch(db,action,p,command_id):
         job=db.execute('SELECT * FROM jobs WHERE id=?',(p['job_id'],)).fetchone()
         if not job:fail('$.job_id','existing experiment UUID')
         if action in ('job.cancel','job.resume'):
-            if json.loads(job['spec']).get('experiment_type') not in (TYPE,'powered_job_v1','technology_job_v1','machine_job_v1','interface_job_v1','shared_status_job_v1','shared_burning_job_v1','encounter_job_v1'):fail('$.job_id','research, powered, technology or machine job')
+            if json.loads(job['spec']).get('experiment_type') not in (TYPE,'powered_job_v1','technology_job_v1','machine_job_v1','interface_job_v1','shared_status_job_v1','shared_burning_job_v1','encounter_job_v1','component_search_job_v1'):fail('$.job_id','research, powered, technology or machine job')
             if action=='job.cancel':db.execute("UPDATE jobs SET state='cancelled' WHERE id=? AND state IN ('queued','running')",(p['job_id'],))
             else:
                 counts=db.execute("SELECT count(*) FROM jobs WHERE state IN ('queued','running')").fetchone()[0]
@@ -401,6 +427,9 @@ def dispatch(db,action,p,command_id):
                     from .technology_combat_jobs import require_worker,validate_snapshot
                     validate_snapshot(json.loads(job['spec']))
                     require_worker(db)
+                if json.loads(job['spec']).get('experiment_type')=='component_search_job_v1':
+                    from .component_search_jobs import require_worker,validate_snapshot
+                    validate_snapshot(json.loads(job['spec']));require_worker(db)
                 if json.loads(job['spec']).get('experiment_type')=='encounter_job_v1':
                     from .encounter_jobs import require_worker,validate_snapshot
                     validate_snapshot(json.loads(job['spec']));require_worker(db)
@@ -422,11 +451,17 @@ def dispatch(db,action,p,command_id):
                 db.execute("UPDATE jobs SET state='queued',error=NULL WHERE id=?",(p['job_id'],))
             job=db.execute('SELECT * FROM jobs WHERE id=?',(p['job_id'],)).fetchone()
         output=dict(job_id=p['job_id'],state=job['state'],completed_encounters=job['progress'],worker_online=store.online(db),error=job['error'])
+        if json.loads(job['spec']).get('experiment_type')=='component_search_job_v1':
+            output.pop('completed_encounters',None);output.update(completed_sequences=job['progress'],progress_unit='sequence_evaluations')
         if json.loads(job['spec']).get('experiment_type')=='encounter_job_v1':
             output.pop('completed_encounters',None);output.update(completed_sequences=job['progress'],progress_unit='sequence_trials')
         if action in ('job.status','job.cancel','job.resume'):return output
         if not job['result']:return output
         result=json.loads(job['result'])
+        if json.loads(job['spec']).get('experiment_type')=='component_search_job_v1':
+            if action=='job.compare':fail('$.action','use source-pinned training/holdout selection; cross-study comparison unsupported')
+            from .component_search_jobs import results
+            return results(output,result,p)
         if json.loads(job['spec']).get('experiment_type')=='encounter_job_v1':
             if action=='job.compare':fail('$.action','within-case paired team intervals; cross-study comparison unsupported')
             from .encounter_jobs import results

@@ -1,12 +1,22 @@
 # Mystaria Combat Lab
 
-## Stationary teams and carryover - M5 review stage
+## Typed component optimizer - M5 review stage
+
+The new [component search](docs/COMPONENT_SEARCH.md) enumerates explicit
+machine-part, Codex-design and character-training choices, reconstructs actual
+qualified inventory, and enforces shared Weight, stock, fuel and spending limits.
+Training selects a winner before independent validation. The existing protected
+worker runs all trials; preparation executes none. See
+[development validation](docs/COMPONENT_SEARCH_VALIDATION_2026-12-04.md).
+
+## Stationary teams and carryover - merged, installation deferred
 
 The new [team encounter layer](docs/TEAM_ENCOUNTERS.md) schedules multiple
 actual bodies under two teams, shares real controller budgets, and carries the
 same state through consecutive enemy waves. Read-only preparation and protected
 paired sequence jobs use the existing four tools. See
 [development validation](docs/TEAM_ENCOUNTERS_VALIDATION_2026-12-03.md).
+PR #26 is merged at `20d832849374eb3fb241669244ddd3a6a067b6d9`.
 
 Installations are now batched at the user's request: continue reviewed development
 and do one final guarded installation when the remaining upgrades are ready.
