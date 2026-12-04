@@ -24,7 +24,8 @@ ACTIONS=('capabilities','specification','expression.operations','ruleset.validat
     'machine.combat.specification','machine.combat.resolve','machine.combat.job.submit',
     'implants.specification','implants.construct','body.interface.specification','body.interface.resolve','body.interface.job.submit',
     'shared.status.specification','shared.status.resolve','shared.status.job.submit',
-    'shared.burning.specification','shared.burning.resolve','shared.burning.job.submit')
+    'shared.burning.specification','shared.burning.resolve','shared.burning.job.submit',
+    'encounter.specification','encounter.prepare','encounter.job.submit')
 
 
 def initialize(db):
@@ -71,6 +72,9 @@ def specification():
             'technology.combat.job.submit':{'plan':'bounded technology-combat-1 paired study'},
             'implants.specification':{},
             'implants.construct':{'payload':'actual installed systems plus M2 body and engineering inventory'},
+            'encounter.specification':{'section':'optional scenario/plan'},
+            'encounter.prepare':{'plan':'validate real team/sequence state and bounded work, without trials'},
+            'encounter.job.submit':{'plan':'paired stationary team/sequence study'},
             'shared.burning.specification':{'section':'optional scene/script/plan'},
             'shared.burning.resolve':{'payload':'ordinary fire, proper body ticks and qualified counters'},
             'shared.burning.job.submit':{'plan':'bounded ongoing-body condition study'},
@@ -135,7 +139,8 @@ def handle(db,args):
         'machine.combat.specification','machine.combat.resolve',
         'implants.specification','implants.construct','body.interface.specification','body.interface.resolve',
         'shared.status.specification','shared.status.resolve',
-        'shared.burning.specification','shared.burning.resolve')
+        'shared.burning.specification','shared.burning.resolve',
+        'encounter.specification','encounter.prepare')
     if not read_only:
         prior=db.execute('SELECT request,response FROM research_commands WHERE id=?',(command_id,)).fetchone()
         if prior:
@@ -150,6 +155,24 @@ def handle(db,args):
 
 
 def dispatch(db,action,p,command_id):
+    if action=='encounter.specification':
+        shape(p,('section',))
+        from .encounter_schema import schema,ENGINE,MILESTONE,LIMITS
+        from .encounters import UNSUPPORTED
+        return dict(engine=ENGINE,milestone=MILESTONE,schema=schema(p.get('section','plan')),limits=LIMITS,unsupported=UNSUPPORTED,documentation='docs/TEAM_ENCOUNTERS.md')
+    if action=='encounter.prepare':
+        shape(p,('plan','offset','limit'),('plan',))
+        from .encounters import prepare,UNSUPPORTED
+        from .research_rules import number
+        offset=p.get('offset',0);limit=p.get('limit',1)
+        number(offset,0,4,'$.offset',True);number(limit,1,4,'$.limit',True)
+        rows,work,worst=prepare(p['plan'])
+        out=dict(engine='encounter-1',conservative_work=work,worst_case_encounters=worst,sequence_trials=p['plan']['trials']*len(rows),total_cases=len(rows),offset=offset,cases=[dict(label=c['label'],teams=c['data']['teams'],phases=c['data']['phases'],receipts=c['receipts']) for c in rows[offset:offset+limit]],unsupported=UNSUPPORTED,executed_trials=0)
+        if len(canonical(out).encode())>1048576:fail('$.limit','smaller preparation receipt page <=1 MiB')
+        return out
+    if action=='encounter.job.submit':
+        from .encounter_jobs import submit
+        return submit(db,p,command_id)
     if action=='shared.burning.specification':
         shape(p,('section',))
         from .shared_burning_schema import schema,ENGINE,MILESTONE,LIMITS
@@ -364,7 +387,7 @@ def dispatch(db,action,p,command_id):
         job=db.execute('SELECT * FROM jobs WHERE id=?',(p['job_id'],)).fetchone()
         if not job:fail('$.job_id','existing experiment UUID')
         if action in ('job.cancel','job.resume'):
-            if json.loads(job['spec']).get('experiment_type') not in (TYPE,'powered_job_v1','technology_job_v1','machine_job_v1','interface_job_v1','shared_status_job_v1','shared_burning_job_v1'):fail('$.job_id','research, powered, technology or machine job')
+            if json.loads(job['spec']).get('experiment_type') not in (TYPE,'powered_job_v1','technology_job_v1','machine_job_v1','interface_job_v1','shared_status_job_v1','shared_burning_job_v1','encounter_job_v1'):fail('$.job_id','research, powered, technology or machine job')
             if action=='job.cancel':db.execute("UPDATE jobs SET state='cancelled' WHERE id=? AND state IN ('queued','running')",(p['job_id'],))
             else:
                 counts=db.execute("SELECT count(*) FROM jobs WHERE state IN ('queued','running')").fetchone()[0]
@@ -379,6 +402,10 @@ def dispatch(db,action,p,command_id):
                     from .technology_combat_jobs import require_worker,validate_snapshot
                     validate_snapshot(json.loads(job['spec']))
                     require_worker(db)
+                if json.loads(job['spec']).get('experiment_type')=='encounter_job_v1':
+                    from .encounter_jobs import require_worker,validate_snapshot
+                    validate_snapshot(json.loads(job['spec']));require_worker(db)
+
                 if json.loads(job['spec']).get('experiment_type')=='shared_burning_job_v1':
                     from .shared_burning_jobs import require_worker,validate_snapshot
                     validate_snapshot(json.loads(job['spec']));require_worker(db)
@@ -396,9 +423,16 @@ def dispatch(db,action,p,command_id):
                 db.execute("UPDATE jobs SET state='queued',error=NULL WHERE id=?",(p['job_id'],))
             job=db.execute('SELECT * FROM jobs WHERE id=?',(p['job_id'],)).fetchone()
         output=dict(job_id=p['job_id'],state=job['state'],completed_encounters=job['progress'],worker_online=store.online(db),error=job['error'])
+        if json.loads(job['spec']).get('experiment_type')=='encounter_job_v1':
+            output.pop('completed_encounters',None);output.update(completed_sequences=job['progress'],progress_unit='sequence_trials')
         if action in ('job.status','job.cancel','job.resume'):return output
         if not job['result']:return output
         result=json.loads(job['result'])
+        if json.loads(job['spec']).get('experiment_type')=='encounter_job_v1':
+            if action=='job.compare':fail('$.action','within-case paired team intervals; cross-study comparison unsupported')
+            from .encounter_jobs import results
+            return results(output,result,p)
+
         if json.loads(job['spec']).get('experiment_type')=='shared_burning_job_v1':
             if action=='job.compare':fail('$.action','within-case paired intervals; separate ongoing-body comparison unsupported')
             from .shared_burning_jobs import results

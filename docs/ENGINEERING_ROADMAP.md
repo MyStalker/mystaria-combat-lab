@@ -3,13 +3,22 @@
 Current status: PRs #18-#24 are merged and connected-verified at installed source
 `e38a883fabae6a959c33a1da735dea9c00393e08`; see the
 [shared-status connected receipt](shared-status-connected-verification-2026-12-03.json).
-The [ongoing-body Burning continuation](SHARED_BURNING.md) is the next separate
-review unit: actual fire supplies, independent proper body ticks, conserved
-Shimmer absorption, supplied counters and end-phase outcomes. It is not installed.
+PR #25's [ongoing-body Burning continuation](SHARED_BURNING.md) is merged at
+`b27bc38a2ce8e2cbd80df48533cd7f2a79269b9c`, with actual fire supplies, proper body
+ticks, conserved Shimmer absorption, supplied counters and end-phase outcomes.
+It is held uninstalled for the final bundle.
+
+The [stationary team/sequence layer](TEAM_ENCOUNTERS.md) is the next M5 review
+unit: actual N-body rosters, one action budget per controller, independent real
+resources, round-end team outcomes and same-state consecutive enemy waves.
+It does not complete M5's full component optimizer, spatial or tactical execution.
+At the user's request, accumulate reviewed stages and perform one final guarded
+installation when the remaining upgrades are ready, with brief connected checks.
+Do not request a per-stage installation or change the installed worker now.
 The [shared-status continuation](SHARED_STATUS.md) is installed: Freeze/Binding/
 Sonic, actual Frayed fuel, qualified counters and bounded condition strategies.
-Emergency status Break, chronic/medical calibration, complete implant functions, group
-scheduling and the full M4 release are incomplete.
+Emergency status Break, chronic/medical calibration, complete implant functions,
+full group/component qualification and the full M4 release are incomplete.
 The installed [body-interface substage](BODY_INTERFACE.md) supplies sourced
 system records, real native utility transactions and occupied-shell/direct-pilot
 Sleep routing, with explicit biological/controller/clock test policies.
