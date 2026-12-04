@@ -13,11 +13,18 @@ PR #26's [stationary team/sequence layer](TEAM_ENCOUNTERS.md) is merged at
 budget per controller, independent resources and persistent enemy waves.
 It is held uninstalled with Burning.
 
-The [typed component optimizer](COMPONENT_SEARCH.md) is the next M5 review unit:
+PR #27's [typed component optimizer](COMPONENT_SEARCH.md) is merged at
+`46502a5e3ff0bb2f0479b535d04c72ac1d80fcb8`:
 finite catalogue-part/Codex/training choices, complete bounded enumeration,
 actual inventory and spending caps, and training-only selection before
 independent validation. It does not certify unknown recipes or complete all
 component/discipline coverage, medical/status, spatial or tactical work.
+
+At the user's direction, development now proceeds into
+[4.2-M1 spatial combat](HP_SPATIAL.md): real map footprints, bounded movement
+and elevation, range/sight, smoke, paid propulsion and actual remote links using
+the unchanged HP resolver. M1 is a direct-target/single-active-encounter review
+unit, not area/barrier/falling/tactical completion or a full 4.1 release claim.
 At the user's request, accumulate reviewed stages and perform one final guarded
 installation when the remaining upgrades are ready, with brief connected checks.
 Do not request a per-stage installation or change the installed worker now.
@@ -150,9 +157,9 @@ catalogue-qualified build. Unsupported mechanics are not silently approximated.
 | **4.1-M3a (PR #16)** | Shared executable powered kernel, actual component/fuel/memory binding, conditional technology templates and bounded paired worker duels | Merged and connected-verified; all 481 Windows tests pass; two actual 24-encounter studies repeat, miss/exhaustion/attunement traces pass; not full balance certification |
 | 4.1-M3b and remaining technology milestones | Source-qualified complete technology profiles, matrix authoring and capacity-reinvestment controls | Corrected complete Vibro matrix, equivalent conventional/enchanted controls and remaining stationary weapon/status families; unsupported geometry deferred |
 | 4.1-M4 | Structure/Frame/mechanical statistics, controller allocation and transitions, initial implant catalogue | Legal machine assembly receipts, QV fuel fixture, pilot/machine HP separation, no doubled training/reserves/actions |
-| 4.1-M5 | PR #26 merged stationary N-entity scheduling and persistent waves; typed finite component search is the next review unit | Actual material/fuel/training caps, bounded Cartesian search, independent validation and restart/resume; final installation deferred |
+| 4.1-M5 | PRs #26-#27 merged stationary N-entity/wave execution and finite typed component search | Actual budgets, independent validation and source-checked recovery pass; installation deferred, broad qualification gaps remain |
 | **4.1 release review** | Completed M1–M5, updated nested schemas, all six stationary research families | Full Windows protected suite and recovery gates; author review then authorized deployment and real connected smoke |
-| 4.2-M1 | Bounded map, footprints, pathfinding, range, elevation and visibility | Deterministic obstruction/reach/flight/movement fixtures; operation budgets |
+| 4.2-M1 | Current-HP map/footprint/movement/range/sight adapter is the next review unit | Closed rays, actual remote links, paid movement/flight, stationary equivalence and protected worker/recovery; no falling or full spatial release claim |
 | 4.2-M2 | Area shapes, terrain durability, shields/barriers, displacement/collision, spatial group turns | Deduplicate targets by entity ID; friendly fire, multi-tile footprint, smoke endpoint and cutoff tests |
 | 4.2-M3 | Reusable scenario authoring, objectives and seeded spatial studies | Open/corridor/urban/fort/escort/retreat fixtures; cross-mode equivalent-scenario comparisons |
 | **4.2 release review** | Integrated spatial engine using common resolver | Historical and 4.1 replay, checkpoint migration, limits, reviewed deployment and connected smoke |
