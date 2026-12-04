@@ -1,4 +1,13 @@
-## 4.2-M1 current-HP positions, movement and direct delivery (review, 2026-12-04)
+## 4.2-M2a physical grenade bursts and shared Stonewall (review, 2026-12-04)
+
+- Add isolated hp-area-1 over frozen hp-spatial-1, preserving all earlier engines and four-tool transport.
+- Pay real draw/throw actions, one offensive commitment and finite consumable stock once per blast; use fixed item stats and one shared attack/confirmation check.
+- Resolve one exposure per real 3-D body with friendly fire, actual Agility/armor/Guard/conditions/Stability and pre-blast cover.
+- Execute one Stonewall HP pool, actual obstruction, full-versus-partial coverage damage and explicit nonbearing destruction/rounding tests.
+- Add strict contracts/examples, source/config-pinned paired jobs, bounded work/traces and disposable protected Windows acceptance.
+- PR #28 is merged. Installation remains batched; no new canon, live balance study or complete spatial/shield/collision qualification.
+
+## 4.2-M1 current-HP positions, movement and direct delivery (merged, 2026-12-04)
 
 - Add isolated hp-spatial-1 over frozen encounter-1 and the same HP/resource/condition resolver; preserve historical spatial-1 and all older outputs.
 - Execute bounded 3-D footprints, terrain/elevation paths, exact range gates, closed sightlines, body obstruction and approved smoke/qualified endpoint rules.

@@ -1,0 +1,40 @@
+{
+  "reference_repository": "MyStalker/mystaria-codex",
+  "reference_branch": "main",
+  "reference_commit": "8d4a09aa05f06c3cfb81a52536bdd216c5d907ea",
+  "retrieved_date": "2026-12-04",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "f17e06050c6e38809179d2ccf30eb71056aae383",
+    "10_Canon_Changelog.md": "ebc993779a637ef1f20d85e69e8bbfe21696544c",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "c8dfa6b6aae5bd045ce7fc0bf487dece35c85a06",
+    "35_Magical_Media_and_Contests.md": "f3a5f2a4e405d1632d8b09c1d4b4e53446dd86ee",
+    "40_Kobold_Technology_and_Orbcraft.md": "24f6d37ca8080a39f96c1725501c36ca538a6ef9",
+    "AGENTS.md": "7dcb793ca60bed9a693b2c6fe54dbe5ff4a2b8d0"
+  },
+  "simulator_main": "aa9c0102645f0dcd9ba2d8348be047e811d80676",
+  "installed_source_unchanged": "e38a883fabae6a959c33a1da735dea9c00393e08",
+  "scope": "4.2-M2a physical grenade bursts and pre-existing nonbearing Stonewall; no new canon",
+  "approved_behavior_preserved": [
+    "Orbcraft November 27: independent self-contained consumable stats; draw one action, held throw one action, one offensive attack; hand reference 30 ft",
+    "Orbcraft November 27 correction: one printed-Accuracy attack roll against each 10 + Agility; anti-armor defended half, other grenade negation; anti-infantry doubled armor",
+    "Orbcraft November 27 Stonewall: one wall-wide HP pool, material Armor, half damage unless the attack area encompasses the entire wall, never per-tile multiplication",
+    "Combat November 27: shared Quick -2, tile smoke and actual current-HP/Guard/condition/controller mechanics"
+  ],
+  "explicit_test_policies": [
+    "conditional item Accuracy/Power/AP/radius/stock and material HP/Armor; no catalogue, burden, recipe or price qualification",
+    "closed voxel-center sphere, clipped map and solid snapshot rays; no body blast shielding",
+    "shared confirmation die through frozen current-HP kernel",
+    "armor then half/critical then floor; wall armor then coverage half then floor",
+    "whole supported nonbearing wall disappears only at zero; no partial breach, formation or debris physics",
+    "pre-blast cockpit integrity and wall cover; no same-blast passthrough after destruction",
+    "scripted orders after paid movement and before utilities; known map, no tactical AI"
+  ],
+  "unresolved": [
+    "exact grenade catalogue ratings, prices, burden, assembly, launcher/colored/status/mined payloads",
+    "spell and other weapon area geometry and source-specific avoidance/payment",
+    "projected barriers, shield interception and direct attack wall targets",
+    "partial structures, Stonewall formation/displacement/Burial, falling/collision and load-bearing collapse",
+    "spatial waves/objectives, observation/tactics and remaining 4.1 medical/qualification gaps"
+  ],
+  "deployment_policy": "One final guarded installation when remaining upgrades are ready; do not install this stage separately."
+}
