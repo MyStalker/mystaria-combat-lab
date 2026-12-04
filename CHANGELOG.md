@@ -1,3 +1,12 @@
+## M4 shared restraint, Sonic and qualified counters (review, 2026-12-03)
+
+- Add a separate shared-status-1 extension over frozen body-interface-1, preserving installed and historical behavior.
+- Route sourced Freeze/Binding/Sonic through real body/controller state, cockpit cover, current-HP thresholds and actual capability requirements.
+- Pay ordinary Binding with prepared Frayed Stitches from real Draped sources, including miss costs, combined nominal Channel Limit and explicit charge expiry.
+- Execute qualified allied reductions, whole-captive self-escape and supplied magical hearing restoration without inventing counter check formulas.
+- Add condition strategies, distinct persistent-incapacitation outcomes, Frayed accounting, immutable bounded jobs, three schemas, six examples and 46 focused tests.
+- Preserve worker limits, saved records and the four outer tools. No installed release, automatic status Break, new canon or complete M4 claim.
+
 ## M4 installed body interfaces and occupied Sleep (review, 2026-12-03)
 
 - Derive QI-VI passive implant enhancements and specialized qualification from actual installed assemblies; one bonus per system and the shared 15-source limit.

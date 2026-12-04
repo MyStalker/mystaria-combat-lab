@@ -1,0 +1,4491 @@
+{
+  "type": "object",
+  "properties": {
+    "config_version": {
+      "enum": [
+        1
+      ]
+    },
+    "base": {
+      "type": "object",
+      "properties": {
+        "scene": {
+          "type": "object",
+          "properties": {
+            "config_version": {
+              "enum": [
+                1
+              ]
+            },
+            "body": {
+              "type": "object",
+              "properties": {
+                "config_version": {
+                  "enum": [
+                    1
+                  ]
+                },
+                "kernel": {
+                  "type": "object",
+                  "properties": {
+                    "config_version": {
+                      "enum": [
+                        1
+                      ]
+                    },
+                    "mode": {
+                      "enum": [
+                        "stationary"
+                      ]
+                    },
+                    "characters": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "config_version": {
+                            "enum": [
+                              1
+                            ]
+                          },
+                          "mode": {
+                            "enum": [
+                              "numerical"
+                            ]
+                          },
+                          "build": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "name": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "hero": {
+                                "type": "boolean"
+                              },
+                              "level": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 100
+                              },
+                              "race": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "custom_race": {
+                                "type": "object",
+                                "properties": {
+                                  "base": {
+                                    "type": "object",
+                                    "properties": {
+                                      "str": {
+                                        "type": "number",
+                                        "minimum": -10000,
+                                        "maximum": 10000
+                                      },
+                                      "dex": {
+                                        "type": "number",
+                                        "minimum": -10000,
+                                        "maximum": 10000
+                                      },
+                                      "end": {
+                                        "type": "number",
+                                        "minimum": -10000,
+                                        "maximum": 10000
+                                      },
+                                      "int": {
+                                        "type": "number",
+                                        "minimum": -10000,
+                                        "maximum": 10000
+                                      },
+                                      "skill": {
+                                        "type": "number",
+                                        "minimum": -10000,
+                                        "maximum": 10000
+                                      }
+                                    },
+                                    "required": [
+                                      "str",
+                                      "dex",
+                                      "end",
+                                      "int",
+                                      "skill"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "multipliers": {
+                                    "type": "object",
+                                    "properties": {
+                                      "str": {
+                                        "type": "number",
+                                        "minimum": 0.01,
+                                        "maximum": 10
+                                      },
+                                      "dex": {
+                                        "type": "number",
+                                        "minimum": 0.01,
+                                        "maximum": 10
+                                      },
+                                      "end": {
+                                        "type": "number",
+                                        "minimum": 0.01,
+                                        "maximum": 10
+                                      },
+                                      "int": {
+                                        "type": "number",
+                                        "minimum": 0.01,
+                                        "maximum": 10
+                                      },
+                                      "skill": {
+                                        "type": "number",
+                                        "minimum": 0.01,
+                                        "maximum": 10
+                                      }
+                                    },
+                                    "required": [
+                                      "str",
+                                      "dex",
+                                      "end",
+                                      "int",
+                                      "skill"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "mana_mode": {
+                                    "enum": [
+                                      "ordinary",
+                                      "moontouched",
+                                      "thornguard",
+                                      "drakyn"
+                                    ]
+                                  },
+                                  "provenance": {
+                                    "type": "object",
+                                    "properties": {
+                                      "status": {
+                                        "enum": [
+                                          "approved",
+                                          "working_candidate",
+                                          "experimental",
+                                          "historical"
+                                        ]
+                                      },
+                                      "source": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 80
+                                      }
+                                    },
+                                    "required": [
+                                      "status",
+                                      "source"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "base",
+                                  "multipliers",
+                                  "mana_mode",
+                                  "provenance"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "nonhero_progression": {
+                                "type": "object",
+                                "properties": {
+                                  "attribute_points": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 1000
+                                  },
+                                  "milestone_all": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 1000
+                                  },
+                                  "base_sp": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 1000
+                                  },
+                                  "base_tp": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 1000
+                                  },
+                                  "sp_per_skill": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 100000
+                                  },
+                                  "tp_per_skill": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 100000
+                                  },
+                                  "hp_allowance_per_skill": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 100000
+                                  },
+                                  "provenance": {
+                                    "type": "object",
+                                    "properties": {
+                                      "status": {
+                                        "enum": [
+                                          "approved",
+                                          "working_candidate",
+                                          "experimental",
+                                          "historical"
+                                        ]
+                                      },
+                                      "source": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 80
+                                      }
+                                    },
+                                    "required": [
+                                      "status",
+                                      "source"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "attribute_points",
+                                  "milestone_all",
+                                  "base_sp",
+                                  "base_tp",
+                                  "sp_per_skill",
+                                  "tp_per_skill",
+                                  "hp_allowance_per_skill",
+                                  "provenance"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "allocated": {
+                                "type": "object",
+                                "properties": {
+                                  "str": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 100000
+                                  },
+                                  "dex": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 100000
+                                  },
+                                  "end": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 100000
+                                  },
+                                  "int": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 100000
+                                  },
+                                  "skill": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 100000
+                                  }
+                                },
+                                "required": [
+                                  "str",
+                                  "dex",
+                                  "end",
+                                  "int",
+                                  "skill"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "grants": {
+                                "type": "object",
+                                "properties": {
+                                  "attribute_points": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 1000
+                                  },
+                                  "sp": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 1000
+                                  },
+                                  "tp": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 1000
+                                  },
+                                  "provenance": {
+                                    "type": "object",
+                                    "properties": {
+                                      "status": {
+                                        "enum": [
+                                          "approved",
+                                          "working_candidate",
+                                          "experimental",
+                                          "historical"
+                                        ]
+                                      },
+                                      "source": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 80
+                                      }
+                                    },
+                                    "required": [
+                                      "status",
+                                      "source"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "attribute_points",
+                                  "sp",
+                                  "tp",
+                                  "provenance"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "enhancements": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "kind": {
+                                      "enum": [
+                                        "enchantment",
+                                        "cybernetic"
+                                      ]
+                                    },
+                                    "attributes": {
+                                      "type": "object",
+                                      "properties": {
+                                        "str": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 100000
+                                        },
+                                        "dex": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 100000
+                                        },
+                                        "end": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 100000
+                                        },
+                                        "int": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 100000
+                                        },
+                                        "skill": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 100000
+                                        }
+                                      },
+                                      "required": [
+                                        "str",
+                                        "dex",
+                                        "end",
+                                        "int",
+                                        "skill"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "qualification": {
+                                      "type": "object",
+                                      "properties": {
+                                        "str": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 100000
+                                        },
+                                        "dex": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 100000
+                                        },
+                                        "end": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 100000
+                                        },
+                                        "int": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 100000
+                                        },
+                                        "skill": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 100000
+                                        },
+                                        "weight_capacity": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 100000
+                                        },
+                                        "handling": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 100000
+                                        }
+                                      },
+                                      "required": [
+                                        "str",
+                                        "dex",
+                                        "end",
+                                        "int",
+                                        "skill",
+                                        "weight_capacity",
+                                        "handling"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    "initiative_bonus": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 100000
+                                    },
+                                    "reflex_bonus": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 100000
+                                    },
+                                    "provenance": {
+                                      "type": "object",
+                                      "properties": {
+                                        "status": {
+                                          "enum": [
+                                            "approved",
+                                            "working_candidate",
+                                            "experimental",
+                                            "historical"
+                                          ]
+                                        },
+                                        "source": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 80
+                                        }
+                                      },
+                                      "required": [
+                                        "status",
+                                        "source"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "kind",
+                                    "attributes",
+                                    "qualification",
+                                    "initiative_bonus",
+                                    "reflex_bonus",
+                                    "provenance"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "minItems": 0,
+                                "maxItems": 32
+                              },
+                              "equipment": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "governing": {
+                                      "enum": [
+                                        "weight",
+                                        "handling"
+                                      ]
+                                    },
+                                    "burden": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 100000
+                                    },
+                                    "armor": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 100000
+                                    },
+                                    "energy_resistance": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 100000
+                                    },
+                                    "accuracy_bonus": {
+                                      "type": "number",
+                                      "minimum": -10000,
+                                      "maximum": 10000
+                                    },
+                                    "agility_bonus": {
+                                      "type": "number",
+                                      "minimum": -10000,
+                                      "maximum": 10000
+                                    },
+                                    "defense_bonus": {
+                                      "type": "number",
+                                      "minimum": -10000,
+                                      "maximum": 10000
+                                    },
+                                    "requirements": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "name": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 80
+                                          },
+                                          "expression": {
+                                            "$ref": "#/$defs/expression"
+                                          },
+                                          "provenance": {
+                                            "type": "object",
+                                            "properties": {
+                                              "status": {
+                                                "enum": [
+                                                  "approved",
+                                                  "working_candidate",
+                                                  "experimental",
+                                                  "historical"
+                                                ]
+                                              },
+                                              "source": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 80
+                                              }
+                                            },
+                                            "required": [
+                                              "status",
+                                              "source"
+                                            ],
+                                            "additionalProperties": false
+                                          }
+                                        },
+                                        "required": [
+                                          "name",
+                                          "expression",
+                                          "provenance"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      "minItems": 0,
+                                      "maxItems": 16
+                                    },
+                                    "provenance": {
+                                      "type": "object",
+                                      "properties": {
+                                        "status": {
+                                          "enum": [
+                                            "approved",
+                                            "working_candidate",
+                                            "experimental",
+                                            "historical"
+                                          ]
+                                        },
+                                        "source": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 80
+                                        }
+                                      },
+                                      "required": [
+                                        "status",
+                                        "source"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "governing",
+                                    "burden",
+                                    "armor",
+                                    "energy_resistance",
+                                    "accuracy_bonus",
+                                    "agility_bonus",
+                                    "defense_bonus",
+                                    "requirements",
+                                    "provenance"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "minItems": 0,
+                                "maxItems": 32
+                              },
+                              "sp_purchases": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "cost": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 100000
+                                    },
+                                    "category": {
+                                      "enum": [
+                                        "craft",
+                                        "ability",
+                                        "utility"
+                                      ]
+                                    },
+                                    "provenance": {
+                                      "type": "object",
+                                      "properties": {
+                                        "status": {
+                                          "enum": [
+                                            "approved",
+                                            "working_candidate",
+                                            "experimental",
+                                            "historical"
+                                          ]
+                                        },
+                                        "source": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 80
+                                        }
+                                      },
+                                      "required": [
+                                        "status",
+                                        "source"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "cost",
+                                    "category",
+                                    "provenance"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "minItems": 0,
+                                "maxItems": 64
+                              },
+                              "permissions": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "kind": {
+                                      "enum": [
+                                        "physical",
+                                        "tool",
+                                        "spell"
+                                      ]
+                                    },
+                                    "source": {
+                                      "enum": [
+                                        "innate",
+                                        "equipment",
+                                        "sp_purchase"
+                                      ]
+                                    },
+                                    "source_id": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "effects": {
+                                      "type": "array",
+                                      "items": {
+                                        "enum": [
+                                          "damage",
+                                          "physical_control",
+                                          "feint",
+                                          "utility"
+                                        ]
+                                      },
+                                      "minItems": 1,
+                                      "maxItems": 4
+                                    },
+                                    "provenance": {
+                                      "type": "object",
+                                      "properties": {
+                                        "status": {
+                                          "enum": [
+                                            "approved",
+                                            "working_candidate",
+                                            "experimental",
+                                            "historical"
+                                          ]
+                                        },
+                                        "source": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 80
+                                        }
+                                      },
+                                      "required": [
+                                        "status",
+                                        "source"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "kind",
+                                    "source",
+                                    "source_id",
+                                    "effects",
+                                    "provenance"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "minItems": 0,
+                                "maxItems": 64
+                              },
+                              "profiles": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "kind": {
+                                      "enum": [
+                                        "physical",
+                                        "magical",
+                                        "technological"
+                                      ]
+                                    },
+                                    "accuracy_basis": {
+                                      "enum": [
+                                        "physical_accuracy",
+                                        "magical_accuracy"
+                                      ]
+                                    },
+                                    "accuracy_bonus": {
+                                      "type": "number",
+                                      "minimum": -10000,
+                                      "maximum": 10000
+                                    },
+                                    "inherent_damage": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 100000
+                                    },
+                                    "attribute_damage": {
+                                      "$ref": "#/$defs/expression"
+                                    },
+                                    "fixed_ap": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 100000
+                                    },
+                                    "permission_ids": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 80
+                                      },
+                                      "minItems": 1,
+                                      "maxItems": 16
+                                    },
+                                    "provenance": {
+                                      "type": "object",
+                                      "properties": {
+                                        "status": {
+                                          "enum": [
+                                            "approved",
+                                            "working_candidate",
+                                            "experimental",
+                                            "historical"
+                                          ]
+                                        },
+                                        "source": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 80
+                                        }
+                                      },
+                                      "required": [
+                                        "status",
+                                        "source"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "kind",
+                                    "accuracy_basis",
+                                    "accuracy_bonus",
+                                    "inherent_damage",
+                                    "attribute_damage",
+                                    "fixed_ap",
+                                    "permission_ids",
+                                    "provenance"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "minItems": 0,
+                                "maxItems": 32
+                              },
+                              "ranks": {
+                                "type": "object",
+                                "properties": {
+                                  "accuracy": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 1000
+                                  },
+                                  "agility": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 1000
+                                  },
+                                  "hp": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 1000
+                                  },
+                                  "physical_damage": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 1000
+                                  },
+                                  "magical_damage": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 1000
+                                  },
+                                  "armor": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 1000
+                                  },
+                                  "energy_resistance": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 1000
+                                  },
+                                  "movement": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 1000
+                                  },
+                                  "status_resistance": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 1000
+                                  },
+                                  "mana_capacity": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 20
+                                  }
+                                },
+                                "required": [],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "hero",
+                              "level",
+                              "race",
+                              "allocated",
+                              "grants",
+                              "enhancements",
+                              "equipment",
+                              "sp_purchases",
+                              "permissions",
+                              "profiles",
+                              "ranks"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "policy": {
+                            "type": "object",
+                            "properties": {
+                              "config_version": {
+                                "enum": [
+                                  1
+                                ]
+                              },
+                              "status": {
+                                "enum": [
+                                  "experimental"
+                                ]
+                              },
+                              "poise_strength_bonus": {
+                                "$ref": "#/$defs/expression"
+                              },
+                              "hp_allowance_basis": {
+                                "enum": [
+                                  "natural_only",
+                                  "hp_eligible_end"
+                                ]
+                              },
+                              "training": {
+                                "type": "object",
+                                "properties": {
+                                  "accuracy": {
+                                    "type": "object",
+                                    "properties": {
+                                      "price": {
+                                        "$ref": "#/$defs/expression"
+                                      },
+                                      "benefit": {
+                                        "$ref": "#/$defs/expression"
+                                      },
+                                      "provenance": {
+                                        "type": "object",
+                                        "properties": {
+                                          "status": {
+                                            "enum": [
+                                              "approved",
+                                              "working_candidate",
+                                              "experimental",
+                                              "historical"
+                                            ]
+                                          },
+                                          "source": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 80
+                                          }
+                                        },
+                                        "required": [
+                                          "status",
+                                          "source"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "required": [
+                                      "price",
+                                      "benefit",
+                                      "provenance"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "agility": {
+                                    "type": "object",
+                                    "properties": {
+                                      "price": {
+                                        "$ref": "#/$defs/expression"
+                                      },
+                                      "benefit": {
+                                        "$ref": "#/$defs/expression"
+                                      },
+                                      "provenance": {
+                                        "type": "object",
+                                        "properties": {
+                                          "status": {
+                                            "enum": [
+                                              "approved",
+                                              "working_candidate",
+                                              "experimental",
+                                              "historical"
+                                            ]
+                                          },
+                                          "source": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 80
+                                          }
+                                        },
+                                        "required": [
+                                          "status",
+                                          "source"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "required": [
+                                      "price",
+                                      "benefit",
+                                      "provenance"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "hp": {
+                                    "type": "object",
+                                    "properties": {
+                                      "price": {
+                                        "$ref": "#/$defs/expression"
+                                      },
+                                      "benefit": {
+                                        "$ref": "#/$defs/expression"
+                                      },
+                                      "provenance": {
+                                        "type": "object",
+                                        "properties": {
+                                          "status": {
+                                            "enum": [
+                                              "approved",
+                                              "working_candidate",
+                                              "experimental",
+                                              "historical"
+                                            ]
+                                          },
+                                          "source": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 80
+                                          }
+                                        },
+                                        "required": [
+                                          "status",
+                                          "source"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "required": [
+                                      "price",
+                                      "benefit",
+                                      "provenance"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "physical_damage": {
+                                    "type": "object",
+                                    "properties": {
+                                      "price": {
+                                        "$ref": "#/$defs/expression"
+                                      },
+                                      "benefit": {
+                                        "$ref": "#/$defs/expression"
+                                      },
+                                      "provenance": {
+                                        "type": "object",
+                                        "properties": {
+                                          "status": {
+                                            "enum": [
+                                              "approved",
+                                              "working_candidate",
+                                              "experimental",
+                                              "historical"
+                                            ]
+                                          },
+                                          "source": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 80
+                                          }
+                                        },
+                                        "required": [
+                                          "status",
+                                          "source"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "required": [
+                                      "price",
+                                      "benefit",
+                                      "provenance"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "magical_damage": {
+                                    "type": "object",
+                                    "properties": {
+                                      "price": {
+                                        "$ref": "#/$defs/expression"
+                                      },
+                                      "benefit": {
+                                        "$ref": "#/$defs/expression"
+                                      },
+                                      "provenance": {
+                                        "type": "object",
+                                        "properties": {
+                                          "status": {
+                                            "enum": [
+                                              "approved",
+                                              "working_candidate",
+                                              "experimental",
+                                              "historical"
+                                            ]
+                                          },
+                                          "source": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 80
+                                          }
+                                        },
+                                        "required": [
+                                          "status",
+                                          "source"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "required": [
+                                      "price",
+                                      "benefit",
+                                      "provenance"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "armor": {
+                                    "type": "object",
+                                    "properties": {
+                                      "price": {
+                                        "$ref": "#/$defs/expression"
+                                      },
+                                      "benefit": {
+                                        "$ref": "#/$defs/expression"
+                                      },
+                                      "provenance": {
+                                        "type": "object",
+                                        "properties": {
+                                          "status": {
+                                            "enum": [
+                                              "approved",
+                                              "working_candidate",
+                                              "experimental",
+                                              "historical"
+                                            ]
+                                          },
+                                          "source": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 80
+                                          }
+                                        },
+                                        "required": [
+                                          "status",
+                                          "source"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "required": [
+                                      "price",
+                                      "benefit",
+                                      "provenance"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "energy_resistance": {
+                                    "type": "object",
+                                    "properties": {
+                                      "price": {
+                                        "$ref": "#/$defs/expression"
+                                      },
+                                      "benefit": {
+                                        "$ref": "#/$defs/expression"
+                                      },
+                                      "provenance": {
+                                        "type": "object",
+                                        "properties": {
+                                          "status": {
+                                            "enum": [
+                                              "approved",
+                                              "working_candidate",
+                                              "experimental",
+                                              "historical"
+                                            ]
+                                          },
+                                          "source": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 80
+                                          }
+                                        },
+                                        "required": [
+                                          "status",
+                                          "source"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "required": [
+                                      "price",
+                                      "benefit",
+                                      "provenance"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "movement": {
+                                    "type": "object",
+                                    "properties": {
+                                      "price": {
+                                        "$ref": "#/$defs/expression"
+                                      },
+                                      "benefit": {
+                                        "$ref": "#/$defs/expression"
+                                      },
+                                      "provenance": {
+                                        "type": "object",
+                                        "properties": {
+                                          "status": {
+                                            "enum": [
+                                              "approved",
+                                              "working_candidate",
+                                              "experimental",
+                                              "historical"
+                                            ]
+                                          },
+                                          "source": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 80
+                                          }
+                                        },
+                                        "required": [
+                                          "status",
+                                          "source"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "required": [
+                                      "price",
+                                      "benefit",
+                                      "provenance"
+                                    ],
+                                    "additionalProperties": false
+                                  },
+                                  "status_resistance": {
+                                    "type": "object",
+                                    "properties": {
+                                      "price": {
+                                        "$ref": "#/$defs/expression"
+                                      },
+                                      "benefit": {
+                                        "$ref": "#/$defs/expression"
+                                      },
+                                      "provenance": {
+                                        "type": "object",
+                                        "properties": {
+                                          "status": {
+                                            "enum": [
+                                              "approved",
+                                              "working_candidate",
+                                              "experimental",
+                                              "historical"
+                                            ]
+                                          },
+                                          "source": {
+                                            "type": "string",
+                                            "minLength": 1,
+                                            "maxLength": 80
+                                          }
+                                        },
+                                        "required": [
+                                          "status",
+                                          "source"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    },
+                                    "required": [
+                                      "price",
+                                      "benefit",
+                                      "provenance"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                },
+                                "required": [
+                                  "accuracy",
+                                  "agility",
+                                  "hp",
+                                  "physical_damage",
+                                  "magical_damage",
+                                  "armor",
+                                  "energy_resistance",
+                                  "movement",
+                                  "status_resistance"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "provenance": {
+                                "type": "object",
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "approved",
+                                      "working_candidate",
+                                      "experimental",
+                                      "historical"
+                                    ]
+                                  },
+                                  "source": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 80
+                                  }
+                                },
+                                "required": [
+                                  "status",
+                                  "source"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "config_version",
+                              "status",
+                              "poise_strength_bonus",
+                              "hp_allowance_basis",
+                              "training",
+                              "provenance"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "config_version",
+                          "mode",
+                          "build",
+                          "policy"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 12
+                    },
+                    "engineering": {
+                      "type": "object",
+                      "properties": {
+                        "config_version": {
+                          "enum": [
+                            1
+                          ]
+                        },
+                        "mode": {
+                          "enum": [
+                            "numerical"
+                          ]
+                        },
+                        "entities": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "team": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "kind": {
+                                "enum": [
+                                  "biological",
+                                  "mechanical",
+                                  "hybrid"
+                                ]
+                              },
+                              "hero": {
+                                "type": "boolean"
+                              },
+                              "controller": {
+                                "type": "object",
+                                "properties": {
+                                  "mode": {
+                                    "enum": [
+                                      "self",
+                                      "occupied",
+                                      "remote",
+                                      "autonomous",
+                                      "hybrid",
+                                      "prismind"
+                                    ]
+                                  },
+                                  "entity": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 80
+                                  }
+                                },
+                                "required": [
+                                  "mode",
+                                  "entity"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "pool_ids": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 80
+                                },
+                                "minItems": 0,
+                                "maxItems": 128
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "team",
+                              "kind",
+                              "hero",
+                              "controller",
+                              "pool_ids"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "minItems": 1,
+                          "maxItems": 32
+                        },
+                        "components": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "material": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "quality": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 6
+                              },
+                              "size": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "classification": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "finished_weight": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000.0
+                              },
+                              "stock_consumed": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000.0
+                              },
+                              "abstract_cost": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000.0
+                              },
+                              "ratings": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "value": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1000000000.0
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "value"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "minItems": 0,
+                                "maxItems": 32
+                              },
+                              "provenance": {
+                                "type": "object",
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "approved",
+                                      "working_candidate",
+                                      "experimental",
+                                      "historical"
+                                    ]
+                                  },
+                                  "source": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 80
+                                  }
+                                },
+                                "required": [
+                                  "status",
+                                  "source"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "material",
+                              "quality",
+                              "size",
+                              "classification",
+                              "finished_weight",
+                              "stock_consumed",
+                              "abstract_cost",
+                              "ratings",
+                              "provenance"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "minItems": 0,
+                          "maxItems": 128
+                        },
+                        "assemblies": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "owner": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "governing": {
+                                "enum": [
+                                  "weight",
+                                  "handling",
+                                  "installed"
+                                ]
+                              },
+                              "component_ids": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 80
+                                },
+                                "minItems": 1,
+                                "maxItems": 128
+                              },
+                              "composite_component_ids": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 80
+                                },
+                                "minItems": 1,
+                                "maxItems": 128
+                              },
+                              "modules": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "component_ids": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 80
+                                      },
+                                      "minItems": 1,
+                                      "maxItems": 128
+                                    },
+                                    "children": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 80
+                                      },
+                                      "minItems": 0,
+                                      "maxItems": 64
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "component_ids",
+                                    "children"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "minItems": 0,
+                                "maxItems": 64
+                              },
+                              "connections": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "source": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "target": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "kind": {
+                                      "enum": [
+                                        "structure",
+                                        "power",
+                                        "data",
+                                        "fluid"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "source",
+                                    "target",
+                                    "kind"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "minItems": 0,
+                                "maxItems": 256
+                              },
+                              "context": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "value": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1000000000.0
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "value"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "minItems": 0,
+                                "maxItems": 32
+                              },
+                              "requirements": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "expression": {
+                                      "$ref": "#/$defs/expression"
+                                    },
+                                    "provenance": {
+                                      "type": "object",
+                                      "properties": {
+                                        "status": {
+                                          "enum": [
+                                            "approved",
+                                            "working_candidate",
+                                            "experimental",
+                                            "historical"
+                                          ]
+                                        },
+                                        "source": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 80
+                                        }
+                                      },
+                                      "required": [
+                                        "status",
+                                        "source"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "expression",
+                                    "provenance"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "minItems": 0,
+                                "maxItems": 16
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "owner",
+                              "governing",
+                              "component_ids",
+                              "composite_component_ids",
+                              "modules",
+                              "connections",
+                              "context",
+                              "requirements"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "minItems": 0,
+                          "maxItems": 32
+                        },
+                        "pools": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "owner": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "kind": {
+                                "enum": [
+                                  "personal_mana",
+                                  "codex",
+                                  "leywell",
+                                  "capacitor",
+                                  "hex_cell",
+                                  "consumable"
+                                ]
+                              },
+                              "unit": {
+                                "enum": [
+                                  "MP",
+                                  "Hex",
+                                  "count"
+                                ]
+                              },
+                              "capacity": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000.0
+                              },
+                              "discharge": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000.0
+                              },
+                              "recharge": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000.0
+                              },
+                              "colors": {
+                                "type": "array",
+                                "items": {
+                                  "enum": [
+                                    "red",
+                                    "blue",
+                                    "green",
+                                    "white",
+                                    "black",
+                                    "neutral"
+                                  ]
+                                },
+                                "minItems": 1,
+                                "maxItems": 6
+                              },
+                              "contents": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "color": {
+                                      "enum": [
+                                        "red",
+                                        "blue",
+                                        "green",
+                                        "white",
+                                        "black",
+                                        "neutral"
+                                      ]
+                                    },
+                                    "amount": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 1000000000.0
+                                    }
+                                  },
+                                  "required": [
+                                    "color",
+                                    "amount"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "minItems": 0,
+                                "maxItems": 6
+                              },
+                              "provenance": {
+                                "type": "object",
+                                "properties": {
+                                  "status": {
+                                    "enum": [
+                                      "approved",
+                                      "working_candidate",
+                                      "experimental",
+                                      "historical"
+                                    ]
+                                  },
+                                  "source": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 80
+                                  }
+                                },
+                                "required": [
+                                  "status",
+                                  "source"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "owner",
+                              "kind",
+                              "unit",
+                              "capacity",
+                              "discharge",
+                              "recharge",
+                              "colors",
+                              "contents",
+                              "provenance"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "minItems": 0,
+                          "maxItems": 128
+                        },
+                        "transactions": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "step": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 1000000
+                              },
+                              "actor": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "reason": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "operations": {
+                                "type": "array",
+                                "items": {
+                                  "oneOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "kind": {
+                                          "enum": [
+                                            "consume"
+                                          ]
+                                        },
+                                        "pool": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 80
+                                        },
+                                        "color": {
+                                          "enum": [
+                                            "red",
+                                            "blue",
+                                            "green",
+                                            "white",
+                                            "black",
+                                            "neutral"
+                                          ]
+                                        },
+                                        "amount": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 1000000000.0
+                                        },
+                                        "waste": {
+                                          "type": "array",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "pool": {
+                                                "type": "string",
+                                                "minLength": 1,
+                                                "maxLength": 80
+                                              },
+                                              "color": {
+                                                "enum": [
+                                                  "red",
+                                                  "blue",
+                                                  "green",
+                                                  "white",
+                                                  "black",
+                                                  "neutral"
+                                                ]
+                                              },
+                                              "amount": {
+                                                "type": "number",
+                                                "minimum": 0,
+                                                "maximum": 1000000000.0
+                                              }
+                                            },
+                                            "required": [
+                                              "pool",
+                                              "color",
+                                              "amount"
+                                            ],
+                                            "additionalProperties": false
+                                          },
+                                          "minItems": 0,
+                                          "maxItems": 8
+                                        }
+                                      },
+                                      "required": [
+                                        "kind",
+                                        "pool",
+                                        "color",
+                                        "amount",
+                                        "waste"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "kind": {
+                                          "enum": [
+                                            "transfer"
+                                          ]
+                                        },
+                                        "source": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 80
+                                        },
+                                        "target": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 80
+                                        },
+                                        "color": {
+                                          "enum": [
+                                            "red",
+                                            "blue",
+                                            "green",
+                                            "white",
+                                            "black",
+                                            "neutral"
+                                          ]
+                                        },
+                                        "amount": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 1000000000.0
+                                        }
+                                      },
+                                      "required": [
+                                        "kind",
+                                        "source",
+                                        "target",
+                                        "color",
+                                        "amount"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "kind": {
+                                          "enum": [
+                                            "refuel"
+                                          ]
+                                        },
+                                        "pool": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 80
+                                        },
+                                        "color": {
+                                          "enum": [
+                                            "red",
+                                            "blue",
+                                            "green",
+                                            "white",
+                                            "black",
+                                            "neutral"
+                                          ]
+                                        },
+                                        "amount": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 1000000000.0
+                                        },
+                                        "supply_label": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 80
+                                        }
+                                      },
+                                      "required": [
+                                        "kind",
+                                        "pool",
+                                        "color",
+                                        "amount",
+                                        "supply_label"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "kind": {
+                                          "enum": [
+                                            "service"
+                                          ]
+                                        },
+                                        "pool": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 80
+                                        },
+                                        "color": {
+                                          "enum": [
+                                            "red",
+                                            "blue",
+                                            "green",
+                                            "white",
+                                            "black",
+                                            "neutral"
+                                          ]
+                                        },
+                                        "amount": {
+                                          "type": "number",
+                                          "minimum": 0,
+                                          "maximum": 1000000000.0
+                                        },
+                                        "service_label": {
+                                          "type": "string",
+                                          "minLength": 1,
+                                          "maxLength": 80
+                                        }
+                                      },
+                                      "required": [
+                                        "kind",
+                                        "pool",
+                                        "color",
+                                        "amount",
+                                        "service_label"
+                                      ],
+                                      "additionalProperties": false
+                                    }
+                                  ]
+                                },
+                                "minItems": 1,
+                                "maxItems": 16
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "step",
+                              "actor",
+                              "reason",
+                              "operations"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "minItems": 0,
+                          "maxItems": 128
+                        }
+                      },
+                      "required": [
+                        "config_version",
+                        "mode",
+                        "entities",
+                        "components",
+                        "assemblies",
+                        "pools",
+                        "transactions"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "loadouts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "actor": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "equipment": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "assemblies": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "minItems": 1,
+                            "maxItems": 32
+                          }
+                        },
+                        "required": [
+                          "actor",
+                          "equipment",
+                          "assemblies"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 0,
+                      "maxItems": 64
+                    },
+                    "machines": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "assembly": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "recipe": {
+                            "type": "object",
+                            "properties": {
+                              "config_version": {
+                                "enum": [
+                                  1
+                                ]
+                              },
+                              "components": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "family": {
+                                      "enum": [
+                                        "structure",
+                                        "frame",
+                                        "actuator",
+                                        "articulation",
+                                        "propulsion",
+                                        "plating",
+                                        "hardware"
+                                      ]
+                                    },
+                                    "quality": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 6
+                                    },
+                                    "material": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "size": {
+                                      "enum": [
+                                        "miniature",
+                                        "handheld",
+                                        "personal",
+                                        "vehicle",
+                                        "industrial"
+                                      ]
+                                    },
+                                    "design": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "variant": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "task": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "weight": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 10000000.0
+                                    },
+                                    "sustained": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 10000000.0
+                                    },
+                                    "burst": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 10000000.0
+                                    },
+                                    "mp": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 10000000.0
+                                    },
+                                    "abstract_cost": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 10000000.0
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "family",
+                                    "quality",
+                                    "material",
+                                    "size",
+                                    "design",
+                                    "variant",
+                                    "task",
+                                    "weight",
+                                    "sustained",
+                                    "burst",
+                                    "mp",
+                                    "abstract_cost"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                "minItems": 2,
+                                "maxItems": 128
+                              },
+                              "cargo_weight": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 10000000.0
+                              },
+                              "fabrication_rank": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 5
+                              },
+                              "mastercraft": {
+                                "type": "object",
+                                "properties": {
+                                  "orbcraft": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 5
+                                  },
+                                  "anvilcant": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 5
+                                  }
+                                },
+                                "required": [
+                                  "orbcraft",
+                                  "anvilcant"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "control": {
+                                "type": "object",
+                                "properties": {
+                                  "mode": {
+                                    "enum": [
+                                      "occupied",
+                                      "remote",
+                                      "autonomous",
+                                      "hybrid",
+                                      "prismind"
+                                    ]
+                                  },
+                                  "capability": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 10000000.0
+                                  },
+                                  "requirement": {
+                                    "type": "number",
+                                    "minimum": 1e-06,
+                                    "maximum": 10000000.0
+                                  },
+                                  "active_integration": {
+                                    "type": "boolean"
+                                  },
+                                  "active_piloting": {
+                                    "type": "boolean"
+                                  },
+                                  "independent_combat": {
+                                    "type": "boolean"
+                                  },
+                                  "computation_quality": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 6
+                                  }
+                                },
+                                "required": [
+                                  "mode",
+                                  "capability",
+                                  "requirement",
+                                  "active_integration",
+                                  "active_piloting",
+                                  "independent_combat",
+                                  "computation_quality"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "demand_policy": {
+                                "enum": [
+                                  "sum_declared_peak_test"
+                                ]
+                              },
+                              "hardening": {
+                                "type": "number",
+                                "minimum": 1,
+                                "maximum": 2
+                              }
+                            },
+                            "required": [
+                              "config_version",
+                              "components",
+                              "cargo_weight",
+                              "fabrication_rank",
+                              "mastercraft",
+                              "control",
+                              "demand_policy",
+                              "hardening"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "operator": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "occupant": {
+                            "oneOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              {
+                                "enum": [
+                                  null
+                                ]
+                              }
+                            ]
+                          },
+                          "closed_cockpit": {
+                            "type": "boolean"
+                          },
+                          "training_source": {
+                            "enum": [
+                              "operator",
+                              "prismind",
+                              "none"
+                            ]
+                          },
+                          "mind": {
+                            "oneOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              {
+                                "enum": [
+                                  null
+                                ]
+                              }
+                            ]
+                          },
+                          "orb": {
+                            "oneOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              {
+                                "enum": [
+                                  null
+                                ]
+                              }
+                            ]
+                          },
+                          "sensor": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "remote_component": {
+                            "oneOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              {
+                                "enum": [
+                                  null
+                                ]
+                              }
+                            ]
+                          },
+                          "remote_distance": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 10000000.0
+                          },
+                          "remote_path": {
+                            "type": "boolean"
+                          },
+                          "draws": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "pool": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 80
+                                },
+                                "color": {
+                                  "enum": [
+                                    "red",
+                                    "blue",
+                                    "green",
+                                    "white",
+                                    "black",
+                                    "neutral"
+                                  ]
+                                },
+                                "share": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1
+                                }
+                              },
+                              "required": [
+                                "pool",
+                                "color",
+                                "share"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "minItems": 1,
+                            "maxItems": 8
+                          },
+                          "codexes": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "pool": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 80
+                                },
+                                "component": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 80
+                                },
+                                "design": {
+                                  "enum": [
+                                    "standard",
+                                    "reservoir",
+                                    "pulse",
+                                    "rapid_cycle"
+                                  ]
+                                },
+                                "colored": {
+                                  "type": "boolean"
+                                },
+                                "base_weight": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 10000000.0
+                                },
+                                "chamber": {
+                                  "oneOf": [
+                                    {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    {
+                                      "enum": [
+                                        null
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "pool",
+                                "component",
+                                "design",
+                                "colored",
+                                "base_weight",
+                                "chamber"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "minItems": 1,
+                            "maxItems": 8
+                          },
+                          "waste": {
+                            "type": "object",
+                            "properties": {
+                              "pool": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "component": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              "filter": {
+                                "oneOf": [
+                                  {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 80
+                                  },
+                                  {
+                                    "enum": [
+                                      null
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "pool",
+                              "component",
+                              "filter"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "hardening": {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "anchor": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 80
+                                  },
+                                  "supporter": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 80
+                                  },
+                                  "permission": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 80
+                                  },
+                                  "pool": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 80
+                                  },
+                                  "color": {
+                                    "enum": [
+                                      "red",
+                                      "blue",
+                                      "green",
+                                      "white",
+                                      "black",
+                                      "neutral"
+                                    ]
+                                  },
+                                  "upkeep": {
+                                    "type": "number",
+                                    "minimum": 1e-06,
+                                    "maximum": 100000
+                                  }
+                                },
+                                "required": [
+                                  "anchor",
+                                  "supporter",
+                                  "permission",
+                                  "pool",
+                                  "color",
+                                  "upkeep"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "enum": [
+                                  null
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "assembly",
+                          "recipe",
+                          "operator",
+                          "occupant",
+                          "closed_cockpit",
+                          "training_source",
+                          "mind",
+                          "orb",
+                          "sensor",
+                          "remote_component",
+                          "remote_distance",
+                          "remote_path",
+                          "draws",
+                          "codexes",
+                          "waste",
+                          "hardening"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 4
+                    },
+                    "minds": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "component": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "teacher": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "uncaged": {
+                            "enum": [
+                              false
+                            ]
+                          },
+                          "known_training": {
+                            "type": "array",
+                            "items": {
+                              "enum": [
+                                "accuracy",
+                                "agility",
+                                "physical_damage",
+                                "armor",
+                                "energy_resistance"
+                              ]
+                            },
+                            "minItems": 0,
+                            "maxItems": 5
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "component",
+                          "teacher",
+                          "uncaged",
+                          "known_training"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 0,
+                      "maxItems": 4
+                    },
+                    "weapons": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "owner": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "component": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "profile": {
+                            "oneOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              {
+                                "enum": [
+                                  null
+                                ]
+                              }
+                            ]
+                          },
+                          "attribute_basis": {
+                            "enum": [
+                              "str",
+                              "dex",
+                              "both",
+                              "none"
+                            ]
+                          },
+                          "damage_type": {
+                            "enum": [
+                              "physical",
+                              "energy"
+                            ]
+                          },
+                          "inherent": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 10000000.0
+                          },
+                          "ap": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 10000000.0
+                          },
+                          "mp": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 10000000.0
+                          },
+                          "required_str": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 10000000.0
+                          },
+                          "required_dex": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 10000000.0
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "owner",
+                          "component",
+                          "profile",
+                          "attribute_basis",
+                          "damage_type",
+                          "inherent",
+                          "ap",
+                          "mp",
+                          "required_str",
+                          "required_dex"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 32
+                    },
+                    "pool_roles": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pool": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "role": {
+                            "enum": [
+                              "personal",
+                              "hardware",
+                              "enchantment_native_only"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "pool",
+                          "role"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 0,
+                      "maxItems": 128
+                    },
+                    "policy": {
+                      "type": "object",
+                      "properties": {
+                        "operating_clock": {
+                          "enum": [
+                            "prepaid_round_test"
+                          ]
+                        },
+                        "body_attack_clock": {
+                          "enum": [
+                            "one_offensive_per_body_round_test"
+                          ]
+                        },
+                        "integration_output": {
+                          "enum": [
+                            "final_attack_raw_test"
+                          ]
+                        },
+                        "prismind_policy": {
+                          "enum": [
+                            "inherited_output_no_discount_test"
+                          ]
+                        },
+                        "dex_damage_ratio": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "poise_strength_divisor": {
+                          "type": "number",
+                          "minimum": 1,
+                          "maximum": 1000
+                        },
+                        "structure_rounding": {
+                          "enum": [
+                            "floor_test",
+                            "ceil_test"
+                          ]
+                        },
+                        "combined_checks": {
+                          "enum": [
+                            "sustained_then_burst_stop_test"
+                          ]
+                        },
+                        "stability_clock": {
+                          "enum": [
+                            "next_body_turn_test"
+                          ]
+                        },
+                        "stability_damage": {
+                          "enum": [
+                            "structural_bypass_test"
+                          ]
+                        },
+                        "structure_zero": {
+                          "enum": [
+                            "inoperable_even_if_linked_test"
+                          ]
+                        },
+                        "static_overload": {
+                          "enum": [
+                            "reject_unresolved_operation"
+                          ]
+                        },
+                        "guard_break": {
+                          "enum": [
+                            "target_hp_plus_shared_reserve_test"
+                          ]
+                        },
+                        "guard_rebase": {
+                          "enum": [
+                            "exact_fraction_test"
+                          ]
+                        },
+                        "guard_overflow": {
+                          "enum": [
+                            "carry_test",
+                            "discard_test"
+                          ]
+                        },
+                        "transition_actions": {
+                          "enum": [
+                            1,
+                            2
+                          ]
+                        },
+                        "improved_cover": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 10
+                        },
+                        "unpaid_evasion": {
+                          "enum": [
+                            "zero_active_defense_test"
+                          ]
+                        },
+                        "hex_accounting": {
+                          "enum": [
+                            "fractional_environment_only_test"
+                          ]
+                        },
+                        "channel_per_int": {
+                          "type": "number",
+                          "minimum": 1e-06,
+                          "maximum": 10
+                        }
+                      },
+                      "required": [
+                        "operating_clock",
+                        "body_attack_clock",
+                        "integration_output",
+                        "prismind_policy",
+                        "dex_damage_ratio",
+                        "poise_strength_divisor",
+                        "structure_rounding",
+                        "combined_checks",
+                        "stability_clock",
+                        "stability_damage",
+                        "structure_zero",
+                        "static_overload",
+                        "guard_break",
+                        "guard_rebase",
+                        "guard_overflow",
+                        "transition_actions",
+                        "improved_cover",
+                        "unpaid_evasion",
+                        "hex_accounting",
+                        "channel_per_int"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "config_version",
+                    "mode",
+                    "characters",
+                    "engineering",
+                    "loadouts",
+                    "machines",
+                    "minds",
+                    "weapons",
+                    "pool_roles",
+                    "policy"
+                  ],
+                  "additionalProperties": false
+                },
+                "rigs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "actor": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "systems": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "assembly": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "site": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "installed": {
+                              "type": "boolean"
+                            },
+                            "qualification_confirmed": {
+                              "type": "boolean"
+                            },
+                            "profile": {
+                              "enum": [
+                                "wired_reflexes",
+                                "reinforced_skeleton",
+                                "lightweight_skeleton",
+                                "cerebral_coprocessor",
+                                "dermal_armor",
+                                "restorative"
+                              ]
+                            },
+                            "attribute": {
+                              "oneOf": [
+                                {
+                                  "enum": [
+                                    "str",
+                                    "dex",
+                                    "end",
+                                    "int",
+                                    "skill"
+                                  ]
+                                },
+                                {
+                                  "enum": [
+                                    null
+                                  ]
+                                }
+                              ]
+                            },
+                            "mastercraft": {
+                              "type": "object",
+                              "properties": {
+                                "orbcraft": {
+                                  "enum": [
+                                    0,
+                                    1,
+                                    2,
+                                    3,
+                                    4,
+                                    5
+                                  ]
+                                },
+                                "anvilcant": {
+                                  "enum": [
+                                    0,
+                                    1,
+                                    2,
+                                    3,
+                                    4,
+                                    5
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "orbcraft",
+                                "anvilcant"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "plating": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "family": {
+                                      "enum": [
+                                        "structure",
+                                        "frame",
+                                        "actuator",
+                                        "articulation",
+                                        "propulsion",
+                                        "plating",
+                                        "hardware"
+                                      ]
+                                    },
+                                    "quality": {
+                                      "type": "integer",
+                                      "minimum": 0,
+                                      "maximum": 6
+                                    },
+                                    "material": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "size": {
+                                      "enum": [
+                                        "miniature",
+                                        "handheld",
+                                        "personal",
+                                        "vehicle",
+                                        "industrial"
+                                      ]
+                                    },
+                                    "design": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "variant": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "task": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 80
+                                    },
+                                    "weight": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 10000000.0
+                                    },
+                                    "sustained": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 10000000.0
+                                    },
+                                    "burst": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 10000000.0
+                                    },
+                                    "mp": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 10000000.0
+                                    },
+                                    "abstract_cost": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 10000000.0
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "family",
+                                    "quality",
+                                    "material",
+                                    "size",
+                                    "design",
+                                    "variant",
+                                    "task",
+                                    "weight",
+                                    "sustained",
+                                    "burst",
+                                    "mp",
+                                    "abstract_cost"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "enum": [
+                                    null
+                                  ]
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "assembly",
+                            "site",
+                            "installed",
+                            "qualification_confirmed",
+                            "profile",
+                            "attribute",
+                            "mastercraft",
+                            "plating"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "minItems": 0,
+                        "maxItems": 16
+                      },
+                      "quality_rounding": {
+                        "enum": [
+                          "floor_composite_test"
+                        ]
+                      },
+                      "biology": {
+                        "type": "object",
+                        "properties": {
+                          "displacement_fraction": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 0.9
+                          },
+                          "inoculation_fraction": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 0.9
+                          },
+                          "rejection": {
+                            "enum": [
+                              "unresolved_not_simulated"
+                            ]
+                          },
+                          "provenance": {
+                            "type": "object",
+                            "properties": {
+                              "status": {
+                                "enum": [
+                                  "approved",
+                                  "working_candidate",
+                                  "experimental",
+                                  "historical"
+                                ]
+                              },
+                              "source": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              }
+                            },
+                            "required": [
+                              "status",
+                              "source"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "displacement_fraction",
+                          "inoculation_fraction",
+                          "rejection",
+                          "provenance"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "actor",
+                      "systems",
+                      "quality_rounding",
+                      "biology"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 0,
+                  "maxItems": 12
+                },
+                "functions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "actor": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "system": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "component": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "kind": {
+                        "enum": [
+                          "perception",
+                          "hacking"
+                        ]
+                      },
+                      "mp": {
+                        "type": "number",
+                        "minimum": 1e-06,
+                        "maximum": 100000
+                      },
+                      "requirement": {
+                        "type": "number",
+                        "minimum": 1e-06,
+                        "maximum": 100000
+                      },
+                      "bandwidth": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 1000
+                      },
+                      "draws": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "pool": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "color": {
+                              "enum": [
+                                "red",
+                                "blue",
+                                "green",
+                                "white",
+                                "black",
+                                "neutral"
+                              ]
+                            },
+                            "share": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            }
+                          },
+                          "required": [
+                            "pool",
+                            "color",
+                            "share"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "minItems": 1,
+                        "maxItems": 8
+                      },
+                      "waste": {
+                        "type": "object",
+                        "properties": {
+                          "pool": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          "filter": {
+                            "oneOf": [
+                              {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 80
+                              },
+                              {
+                                "enum": [
+                                  null
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "pool",
+                          "filter"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "qualification_confirmed": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "actor",
+                      "system",
+                      "component",
+                      "kind",
+                      "mp",
+                      "requirement",
+                      "bandwidth",
+                      "draws",
+                      "waste",
+                      "qualification_confirmed"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 0,
+                  "maxItems": 32
+                },
+                "spells": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "actor": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "profile": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "permission": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "pool": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "color": {
+                        "enum": [
+                          "red",
+                          "blue",
+                          "green",
+                          "white",
+                          "black",
+                          "neutral"
+                        ]
+                      },
+                      "mp": {
+                        "type": "number",
+                        "minimum": 1e-06,
+                        "maximum": 100000
+                      },
+                      "status": {
+                        "enum": [
+                          "sleep"
+                        ]
+                      },
+                      "delivery": {
+                        "enum": [
+                          "pure",
+                          "hybrid"
+                        ]
+                      },
+                      "qualification_confirmed": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "actor",
+                      "profile",
+                      "permission",
+                      "pool",
+                      "color",
+                      "mp",
+                      "status",
+                      "delivery",
+                      "qualification_confirmed"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 0,
+                  "maxItems": 32
+                },
+                "policy": {
+                  "type": "object",
+                  "properties": {
+                    "shared_sleep": {
+                      "enum": [
+                        "copy_shell_application_no_exit_cleanse_test"
+                      ]
+                    },
+                    "sleep_clock": {
+                      "enum": [
+                        "ten_round_minute_test"
+                      ]
+                    },
+                    "wake": {
+                      "enum": [
+                        "clear_linked_buildup_test"
+                      ]
+                    },
+                    "simultaneous": {
+                      "enum": [
+                        "pre_damage_threshold_test"
+                      ]
+                    },
+                    "displacement": {
+                      "enum": [
+                        "additive_hp_fraction_test"
+                      ]
+                    },
+                    "controller_penalty": {
+                      "enum": [
+                        "worst_applicable_sleep_check_once_test"
+                      ]
+                    },
+                    "active_function_clock": {
+                      "enum": [
+                        "one_action_paid_round_test"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "shared_sleep",
+                    "sleep_clock",
+                    "wake",
+                    "simultaneous",
+                    "displacement",
+                    "controller_penalty",
+                    "active_function_clock"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "config_version",
+                "kernel",
+                "rigs",
+                "functions",
+                "spells",
+                "policy"
+              ],
+              "additionalProperties": false
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "spell"
+                        ]
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "actor": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "profile": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "permission": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "pool": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "color": {
+                        "enum": [
+                          "red",
+                          "blue",
+                          "green",
+                          "white",
+                          "black",
+                          "neutral"
+                        ]
+                      },
+                      "cost": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100000
+                      },
+                      "fuel": {
+                        "enum": [
+                          "personal_mp",
+                          "frayed_stitches"
+                        ]
+                      },
+                      "charged_age_seconds": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 45
+                      },
+                      "status": {
+                        "enum": [
+                          "freeze",
+                          "binding",
+                          "sonic"
+                        ]
+                      },
+                      "delivery": {
+                        "enum": [
+                          "pure",
+                          "hybrid"
+                        ]
+                      },
+                      "damage_type": {
+                        "enum": [
+                          "physical",
+                          "energy"
+                        ]
+                      },
+                      "medium": {
+                        "oneOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 80
+                          },
+                          {
+                            "enum": [
+                              null
+                            ]
+                          }
+                        ]
+                      },
+                      "qualification_confirmed": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "id",
+                      "actor",
+                      "profile",
+                      "permission",
+                      "pool",
+                      "color",
+                      "cost",
+                      "fuel",
+                      "charged_age_seconds",
+                      "status",
+                      "delivery",
+                      "damage_type",
+                      "medium",
+                      "qualification_confirmed"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "mounted"
+                        ]
+                      },
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "body": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "weapon": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      "status": {
+                        "enum": [
+                          "sonic"
+                        ]
+                      },
+                      "delivery": {
+                        "enum": [
+                          "pure",
+                          "hybrid"
+                        ]
+                      },
+                      "power": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 10000000.0
+                      },
+                      "qualification_confirmed": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "id",
+                      "body",
+                      "weapon",
+                      "status",
+                      "delivery",
+                      "power",
+                      "qualification_confirmed"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "minItems": 0,
+              "maxItems": 32
+            },
+            "counters": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "actor": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "permission": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "component": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      {
+                        "enum": [
+                          null
+                        ]
+                      }
+                    ]
+                  },
+                  "stock": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      {
+                        "enum": [
+                          null
+                        ]
+                      }
+                    ]
+                  },
+                  "cost": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "effect": {
+                    "enum": [
+                      "reduce",
+                      "escape",
+                      "hearing"
+                    ]
+                  },
+                  "status": {
+                    "enum": [
+                      "freeze",
+                      "binding",
+                      "sonic"
+                    ]
+                  },
+                  "qualification_confirmed": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "actor",
+                  "permission",
+                  "component",
+                  "stock",
+                  "cost",
+                  "effect",
+                  "status",
+                  "qualification_confirmed"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 32
+            },
+            "requirements": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "weapon",
+                      "control",
+                      "recharge",
+                      "support",
+                      "wake",
+                      "function",
+                      "spell",
+                      "counter"
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "body_parts": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "arm",
+                        "leg",
+                        "mouth",
+                        "eyes"
+                      ]
+                    },
+                    "minItems": 0,
+                    "maxItems": 4
+                  },
+                  "operator_parts": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "arm",
+                        "leg",
+                        "mouth",
+                        "eyes"
+                      ]
+                    },
+                    "minItems": 0,
+                    "maxItems": 4
+                  },
+                  "speech": {
+                    "type": "boolean"
+                  },
+                  "sight": {
+                    "type": "boolean"
+                  },
+                  "qualification_confirmed": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "id",
+                  "body_parts",
+                  "operator_parts",
+                  "speech",
+                  "sight",
+                  "qualification_confirmed"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 128
+            },
+            "sonic_qualified": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "minItems": 0,
+              "maxItems": 16
+            },
+            "policy": {
+              "type": "object",
+              "properties": {
+                "sharing": {
+                  "enum": [
+                    "occupied_copy_no_exit_cleanse_test"
+                  ]
+                },
+                "binding_sources": {
+                  "enum": [
+                    "one_actual_source_until_cleared_test"
+                  ]
+                },
+                "shared_counter": {
+                  "enum": [
+                    "same_packet_current_occupancy_test"
+                  ]
+                },
+                "controller_checks": {
+                  "enum": [
+                    "worst_blind_once_body_pressure_test"
+                  ]
+                },
+                "blind_location": {
+                  "enum": [
+                    "confirmed_stationary_location_test"
+                  ]
+                },
+                "initiative_pressure": {
+                  "enum": [
+                    "retain_base_initiative_test"
+                  ]
+                },
+                "counter_action": {
+                  "enum": [
+                    "one_action_paid_attempt_test"
+                  ]
+                },
+                "hearing_restore": {
+                  "enum": [
+                    "clear_sonic_and_stun_test"
+                  ]
+                },
+                "frayed_clock": {
+                  "enum": [
+                    "round_start_six_seconds_test"
+                  ]
+                },
+                "emergency_status_break": {
+                  "enum": [
+                    "unsupported_no_automatic_break"
+                  ]
+                },
+                "unoccupied_sonic": {
+                  "enum": [
+                    "reject_unresolved_susceptibility"
+                  ]
+                }
+              },
+              "required": [
+                "sharing",
+                "binding_sources",
+                "shared_counter",
+                "controller_checks",
+                "blind_location",
+                "initiative_pressure",
+                "counter_action",
+                "hearing_restore",
+                "frayed_clock",
+                "emergency_status_break",
+                "unoccupied_sonic"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "config_version",
+            "body",
+            "sources",
+            "counters",
+            "requirements",
+            "sonic_qualified",
+            "policy"
+          ],
+          "additionalProperties": false
+        },
+        "combatants": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "strategies": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "actor": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "weapon": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "actions": {
+                    "enum": [
+                      1,
+                      2
+                    ]
+                  },
+                  "override": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "actor",
+                  "body",
+                  "weapon",
+                  "actions",
+                  "override"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "actor": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "source": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "actions": {
+                    "enum": [
+                      1,
+                      2
+                    ]
+                  },
+                  "binding_part": {
+                    "oneOf": [
+                      {
+                        "enum": [
+                          "arm",
+                          "leg",
+                          "mouth",
+                          "eyes"
+                        ]
+                      },
+                      {
+                        "enum": [
+                          null
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "actor",
+                  "body",
+                  "source",
+                  "actions",
+                  "binding_part"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "scene",
+        "combatants",
+        "strategies"
+      ],
+      "additionalProperties": false
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "enum": [
+                    "set",
+                    "remove"
+                  ]
+                },
+                "path": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 10000
+                      }
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 32
+                },
+                "value": {}
+              },
+              "required": [
+                "op",
+                "path"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 128
+          }
+        },
+        "required": [
+          "label",
+          "changes"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 4
+    },
+    "setup_policy": {
+      "enum": [
+        "prepaid_round_and_uncontested_activation_test"
+      ]
+    },
+    "trials": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 1000
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295
+    },
+    "max_rounds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "trace_trials": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2
+    },
+    "max_work": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50000000
+    },
+    "outcome_policy": {
+      "enum": [
+        "persistent_incapacitation_terminal_test"
+      ]
+    }
+  },
+  "required": [
+    "config_version",
+    "base",
+    "cases",
+    "setup_policy",
+    "trials",
+    "seed",
+    "max_rounds",
+    "trace_trials",
+    "max_work",
+    "outcome_policy"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "expression": {
+      "oneOf": [
+        {
+          "type": "number",
+          "minimum": -1000000000000.0,
+          "maximum": 1000000000000.0
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "required": [
+            "ref"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "enum": [
+                "add",
+                "mul",
+                "sub",
+                "div",
+                "mod",
+                "pow",
+                "min",
+                "max",
+                "clamp",
+                "floor",
+                "ceil",
+                "trunc",
+                "round",
+                "abs",
+                "sqrt",
+                "log",
+                "exp",
+                "lt",
+                "le",
+                "eq",
+                "ne",
+                "ge",
+                "gt",
+                "and",
+                "or",
+                "not",
+                "if",
+                "random"
+              ]
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 1,
+              "maxItems": 32
+            }
+          },
+          "required": [
+            "op",
+            "args"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "enum": [
+                "marginal"
+              ]
+            },
+            "value": {
+              "$ref": "#/$defs/expression"
+            },
+            "bands": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "oneOf": [
+                      {
+                        "type": "number",
+                        "minimum": -1000000000000.0,
+                        "maximum": 1000000000000.0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  {
+                    "$ref": "#/$defs/expression"
+                  }
+                ],
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 1,
+              "maxItems": 32
+            }
+          },
+          "required": [
+            "op",
+            "value",
+            "bands"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "enum": [
+                "curve"
+              ]
+            },
+            "value": {
+              "$ref": "#/$defs/expression"
+            },
+            "points": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": -1000000000000.0,
+                    "maximum": 1000000000000.0
+                  },
+                  {
+                    "$ref": "#/$defs/expression"
+                  }
+                ],
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 1,
+              "maxItems": 32
+            }
+          },
+          "required": [
+            "op",
+            "value",
+            "points"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "enum": [
+                "lookup"
+              ]
+            },
+            "value": {
+              "$ref": "#/$defs/expression"
+            },
+            "points": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": -1000000000000.0,
+                    "maximum": 1000000000000.0
+                  },
+                  {
+                    "$ref": "#/$defs/expression"
+                  }
+                ],
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "minItems": 1,
+              "maxItems": 32
+            },
+            "default": {
+              "$ref": "#/$defs/expression"
+            }
+          },
+          "required": [
+            "op",
+            "value",
+            "points",
+            "default"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "description": "Shared Freeze/Binding/Sonic with actual fuel, capabilities and counters. Geometry, complete Craft qualification, counter success and shared routing/clock/outcome policies remain explicit tests; emergency status Break is unsupported."
+}

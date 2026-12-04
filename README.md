@@ -1,5 +1,14 @@
 # Mystaria Combat Lab
 
+## Shared restraint and Sonic - next M4 review stage
+
+The new [shared-status continuation](docs/SHARED_STATUS.md) adds sourced
+Freeze/Binding/Sonic on occupied bodies, actual Frayed Stitch Binding fuel,
+qualified rescue/escape/hearing counters and bounded condition strategies.
+It is published for review and is not installed. Emergency status Break, shared
+Burning, complete medical qualification, groups, spatial play and tactics remain
+unfinished. See [validation](docs/SHARED_STATUS_VALIDATION_2026-12-03.md).
+
 ## Connected deployment verified — December 3, 2026
 
 The approved PR #18–#23 source is merged and installed at

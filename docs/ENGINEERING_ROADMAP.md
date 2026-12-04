@@ -1,21 +1,26 @@
 # Engineering, spatial combat and tactical reasoning: implementation audit
 
-Current status: M1–M3a are merged and connected-verified on the installed worker.
-The [body-interface substage](BODY_INTERFACE.md) adds sourced installed-system
-records, real native utility transactions and occupied-shell/direct-pilot Sleep
-routing, with explicit biological/controller/clock test policies. It remains a
-separate review unit; chronic/medical calibration, full implant functions, other
-shared statuses, group scheduling and the full M4 release are incomplete.
+Current status: PRs #18-#23 are merged and connected-verified at installed source
+`212e925d010d3dbacaa0fd3dd55a97ceb3acbeb7`; see the
+[December 3 connected receipt](engineering-2026-12-03-connected-verification.json).
+The [shared-status continuation](SHARED_STATUS.md) is the next separate review
+unit: Freeze/Binding/Sonic, actual prepared Frayed fuel, qualified counters and
+bounded condition strategies. It is not installed. Emergency status Break,
+shared Burning, chronic/medical calibration, complete implant functions, group
+scheduling and the full M4 release are incomplete.
+The installed [body-interface substage](BODY_INTERFACE.md) supplies sourced
+system records, real native utility transactions and occupied-shell/direct-pilot
+Sleep routing, with explicit biological/controller/clock test policies.
 The [M4 structural-combat/control substage](MACHINE_COMBAT.md) adds executable
 Frame damage, qualified costs, structural/Stability failures, shared-reserve
-conservation, cover and controller transactions. It is a separate review unit,
-not the complete M4 status/cybernetic/controller qualification or M5 scheduler.
+conservation, cover and controller transactions. It does not complete all M4
+status/cybernetic/controller qualification or the M5 scheduler.
 The [rebuilt M3b effects substage](TECHNOLOGY_COMBAT.md) adds actual stationary
 Sonic/Disruptor/selected ammunition and bounded worker studies on a separate
-review unit. It supersedes the December 2 unavailable-source checkpoint as a
+extension. It supersedes the December 2 unavailable-source checkpoint as a
 new implementation, not a recovered copy. It does not complete the catalogue,
 machine combat, group, spatial or tactical milestones.
-Recovered M3b compiler code is under review in PR #18. A separate
+Recovered M3b compiler code was merged in PR #18. A separate
 [M4 numerical construction substage](MACHINE_CONSTRUCTION.md) implements sourced
 Structure/Frame, material, plating, propulsion and controller-cost receipts;
 it does not complete machine combat, cybernetics or the M4 release gate.

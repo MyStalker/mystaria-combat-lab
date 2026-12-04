@@ -79,3 +79,7 @@ jobs:
       - name: Installed body interfaces and occupied status transactions
         if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
         run: python scripts/validate_body_interface.py --external-schemas
+
+      - name: Shared restraint, Sonic and qualified counter transactions
+        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
+        run: python scripts/validate_shared_status.py --external-schemas
