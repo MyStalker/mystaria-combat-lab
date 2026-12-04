@@ -95,3 +95,7 @@ jobs:
       - name: Typed component search, constrained budgets and independent holdouts
         if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
         run: python scripts/validate_component_search.py --external-schemas
+
+      - name: Current HP maps, movement, sightlines and protected spatial encounters
+        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
+        run: python scripts/validate_hp_spatial.py --external-schemas

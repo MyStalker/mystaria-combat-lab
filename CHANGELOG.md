@@ -1,3 +1,12 @@
+## 4.2-M1 current-HP positions, movement and direct delivery (review, 2026-12-04)
+
+- Add isolated hp-spatial-1 over frozen encounter-1 and the same HP/resource/condition resolver; preserve historical spatial-1 and all older outputs.
+- Execute bounded 3-D footprints, terrain/elevation paths, exact range gates, closed sightlines, body obstruction and approved smoke/qualified endpoint rules.
+- Preserve shared controller movement/actions, occupied pilot positions, actual propulsion/Hex, round upkeep and current remote-control geometry.
+- Reject unsupported airborne failure instead of inventing falling/collision or free hovering; keep area/barrier/mission/tactical stages separate.
+- Add strict scene/plan/query schemas, four complete requests, 44 focused tests, source-pinned paired jobs and actual disposable protected Windows verification.
+- PR #27 is merged. Installation remains deferred to the final bundle; remaining 4.1 qualification gaps are not declared complete.
+
 ## M5 typed component optimizer and independent validation (review, 2026-12-04)
 
 - Add component-search-1 over frozen encounter-1, using typed catalogue-part, actual Codex-design/fill and character-allocation/rank choices.

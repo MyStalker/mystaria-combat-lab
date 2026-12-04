@@ -1,6 +1,15 @@
 # Mystaria Combat Lab
 
-## Typed component optimizer - M5 review stage
+## Current-HP spatial combat - 4.2-M1 review stage
+
+The new [spatial foundation](docs/HP_SPATIAL.md) executes actual map positions,
+footprints, terrain/elevation routes, shared controller movement, qualified range,
+closed sightlines and approved smoke penalties over the unchanged HP resolver.
+Remote controls use actual geometry, and powered flight pays real upkeep.
+See [development validation](docs/HP_SPATIAL_VALIDATION_2026-12-04.md).
+Area effects, barrier damage, falling/collision and tactical AI remain later stages.
+
+## Typed component optimizer - merged, installation deferred
 
 The new [component search](docs/COMPONENT_SEARCH.md) enumerates explicit
 machine-part, Codex-design and character-training choices, reconstructs actual
@@ -8,6 +17,7 @@ qualified inventory, and enforces shared Weight, stock, fuel and spending limits
 Training selects a winner before independent validation. The existing protected
 worker runs all trials; preparation executes none. See
 [development validation](docs/COMPONENT_SEARCH_VALIDATION_2026-12-04.md).
+PR #27 is merged at `46502a5e3ff0bb2f0479b535d04c72ac1d80fcb8`.
 
 ## Stationary teams and carryover - merged, installation deferred
 

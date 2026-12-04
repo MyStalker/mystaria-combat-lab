@@ -1,0 +1,45 @@
+{
+  "reference_repository": "MyStalker/mystaria-codex",
+  "reference_branch": "main",
+  "reference_commit": "8d4a09aa05f06c3cfb81a52536bdd216c5d907ea",
+  "retrieved_date": "2026-12-04",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "f17e06050c6e38809179d2ccf30eb71056aae383",
+    "02_Races.md": "22b348d1c0a7a0b7cff2448a71784b5e7ef458ec",
+    "10_Canon_Changelog.md": "ebc993779a637ef1f20d85e69e8bbfe21696544c",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "c8dfa6b6aae5bd045ce7fc0bf487dece35c85a06",
+    "25_Melee_Weapon_Catalogue_DRAFT.md": "c46eaa672631348d034a992bc598de5f3155845b",
+    "27_Ranged_Weapon_Catalogue_DRAFT.md": "90a797ffe3b433f3ee76880723c06d83460732de",
+    "35_Magical_Media_and_Contests.md": "f3a5f2a4e405d1632d8b09c1d4b4e53446dd86ee",
+    "40_Kobold_Technology_and_Orbcraft.md": "24f6d37ca8080a39f96c1725501c36ca538a6ef9",
+    "AGENTS.md": "7dcb793ca60bed9a693b2c6fe54dbe5ff4a2b8d0"
+  },
+  "simulator_main": "46502a5e3ff0bb2f0479b535d04c72ac1d80fcb8",
+  "installed_source_unchanged": "e38a883fabae6a959c33a1da735dea9c00393e08",
+  "scope": "4.2-M1 current-HP positions, bounded paths/elevation, direct range/sight, smoke and actual controller/propulsion integration. No new canon.",
+  "explicit_test_policies": [
+    "five-foot orthogonal voxels; flat supported volumes and one-cell ground steps",
+    "qualified character speed/flight, body dimensions and direct delivery ranges",
+    "one controller movement commitment; ordinary free allowance, one-action double or two-action quadruple allowance",
+    "movement/airborne upkeep at turn start before utilities",
+    "closed supercover first-clear nearest footprint ray; corpse/body obstruction retained",
+    "occupied pilot follows actual shell; cockpit/status/Guard resolver preserved",
+    "remote hardware range and clear solid/body path at action endpoints; smoke not transmission attenuation",
+    "paid flight each body turn; reject missing airborne failure/falling resolution",
+    "scripted known maps and explicit range/sight profiles; no observer-limited AI"
+  ],
+  "approved_behavior_preserved": [
+    "actual HP/Guard/status/resource/controller resolver and all historical engines",
+    "smoke -2 per sightline tile including endpoints, blocking at -10 from smoke alone",
+    "qualified Smoke Sense ignores only the two endpoint tiles",
+    "real source permissions, one offensive budget, actual MP/Hex, integration and bandwidth"
+  ],
+  "unresolved": [
+    "area delivery, shields/terrain durability and interception damage",
+    "forced movement, falling/collision, emergency landing and reach-control procedures",
+    "spatial reinforcement/wave/intermission placement and mission events",
+    "complete movement/racial/anatomical/sensor qualification and tactical observation policies",
+    "remaining 4.1 medical/status/Craft/manufacturing coverage"
+  ],
+  "deployment_policy": "One final guarded installation when remaining upgrades are ready; do not install this stage separately."
+}
