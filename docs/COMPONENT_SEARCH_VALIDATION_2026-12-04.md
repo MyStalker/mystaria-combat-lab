@@ -12,6 +12,7 @@ limits changed during this stage. All trial execution used disposable state.
 | Simulator main retrieved / PR #26 merge | `20d832849374eb3fb241669244ddd3a6a067b6d9` |
 | Installed source retained | `e38a883fabae6a959c33a1da735dea9c00393e08` |
 | Canon main retrieved | `8d4a09aa05f06c3cfb81a52536bdd216c5d907ea` |
+| Exact executable commit tested in Windows CI | `12f494eb19731a7a4683731d5cde573333956ce3` |
 | Executed engine SHA256 | `4c70b1b5e640f92b2850c02335739f583fdff040069467a41441a7fa7fb1b671` |
 | Disposable repeated-search digest | `a7fa4199686fc11cfb6734e5461b3d1455e8c430f73403544d850934f3e3da4e` |
 
@@ -37,12 +38,18 @@ not upstream commit identities.
 | Recovery | Bounded cancellation/resume equals fresh execution; candidate/phase/config checkpoint mismatches reject; paged history survives adapter restart |
 | Legacy API and transport | Actual legacy build command still works; read-only preparation creates no jobs; exact four-tool discovery unchanged |
 | Exports | Two strict schemas and four complete requests generated and synchronized |
-| Full Windows regression and independent schema gates | Pending publication and CI; no pass asserted yet |
+| Full Windows unit/regression suite | All 834 tests pass on executable commit `12f494e`, including staged deployment/rollback fixtures |
+| Required historical/native gates | All published examples, historical digests, protected-worker, construction, runtime, technology, machine, body-interface, shared-status, Burning and encounter checks pass in [PR run 47360017169](https://github.com/MyStalker/mystaria-combat-lab/actions/runs/47360017169) |
+| Independent search schemas and native acceptance | Both Draft 2020-12 contracts and all four requests pass; CI repeats the exact search digest, phase/accounting and native recovery evidence |
+| Historical replay | Research tournament `5cba86179e963648757237f3b92b4f97c2522701b03cc5ae2c979915bfa06185` and encounter `c323f9c7a0bd132c7c85cedd192217347ca3bfc37dec8dfadc644eea1fadac48` remain exact |
+| Publication | All 25 changed contents re-read exactly; all 506 tracked blob identities match the reviewed index, preserving untouched source and the original history archive |
 
 Version `4.0.0`, outer capability `research-1`, new extension
 `component-search-1`. Small acceptance searches establish functionality and
 recovery, not balance or a global optimum. Full required historical/native
-checks run in Windows CI; local checks stay focused.
+checks pass in Windows CI; local checks stay focused.
+The final evidence-only follow-up changes this report and no executable files.
+The code commit and source hash above identify the actual validated engine.
 
 ## Remaining scope
 
