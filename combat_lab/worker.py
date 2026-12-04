@@ -17,7 +17,7 @@ from .lifecycle import WorkerControl
 @lru_cache(maxsize=1)
 def runtime_source():
     from .runtime_diagnostics import worker_identity
-    return canonical(dict(source_provenance(),extensions=['powered-1','technology-combat-1','machine-combat-1','body-interface-1','shared-status-1'],runtime=worker_identity(windows.protection_report)))
+    return canonical(dict(source_provenance(),extensions=['powered-1','technology-combat-1','machine-combat-1','body-interface-1','shared-status-1','shared-burning-1'],runtime=worker_identity(windows.protection_report)))
 
 
 def heartbeat(db):
@@ -38,7 +38,7 @@ def run(db, control):
             spec=json.loads(row['spec'])
             if spec.get('experiment_type')=='research_job_v1' and spec.get('engine_version')==VERSION:
                 db.execute("UPDATE jobs SET state='queued',error=NULL WHERE id=?",(row['id'],))
-            elif spec.get('experiment_type') in ('powered_job_v1','technology_job_v1','machine_job_v1','interface_job_v1','shared_status_job_v1') and spec.get('engine_version')==VERSION and spec.get('engine_source_sha256')==json.loads(runtime_source())['engine_source_sha256']:
+            elif spec.get('experiment_type') in ('powered_job_v1','technology_job_v1','machine_job_v1','interface_job_v1','shared_status_job_v1','shared_burning_job_v1') and spec.get('engine_version')==VERSION and spec.get('engine_source_sha256')==json.loads(runtime_source())['engine_source_sha256']:
                 db.execute("UPDATE jobs SET state='queued',error=NULL WHERE id=?",(row['id'],))
     while not control.stopped():
         job = None
@@ -87,13 +87,16 @@ def execute(db, job, control):
 
     try:
         spec=json.loads(job["spec"])
-        if spec.get("experiment_type") in ("research_job_v1","powered_job_v1","technology_job_v1","machine_job_v1","interface_job_v1","shared_status_job_v1"):
+        if spec.get("experiment_type") in ("research_job_v1","powered_job_v1","technology_job_v1","machine_job_v1","interface_job_v1","shared_status_job_v1","shared_burning_job_v1"):
             from .research_api import initialize
             from .research_jobs import simulate as research_simulate
             if spec.get('experiment_type')=='powered_job_v1':
                 from .powered_jobs import simulate as research_simulate
             if spec.get('experiment_type')=='technology_job_v1':
                 from .technology_combat_jobs import simulate as research_simulate
+            if spec.get('experiment_type')=='shared_burning_job_v1':
+                from .shared_burning_jobs import simulate as research_simulate
+
             if spec.get('experiment_type')=='shared_status_job_v1':
                 from .shared_status_jobs import simulate as research_simulate
 

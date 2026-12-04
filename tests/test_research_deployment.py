@@ -40,7 +40,7 @@ class RealDeploymentClassTests(unittest.TestCase):
         self.git('push','origin','main')
         (self.install/'combat_lab/__init__.py').write_text('VERSION = "4.0.0"\n')
         (self.install/'scripts').mkdir()
-        for script in ('validate_engineering.py','validate_character.py','validate_powered.py','validate_technology.py','validate_machines.py','validate_runtime.py','validate_technology_combat.py','validate_machine_combat.py','validate_body_interface.py','validate_shared_status.py'):
+        for script in ('validate_engineering.py','validate_character.py','validate_powered.py','validate_technology.py','validate_machines.py','validate_runtime.py','validate_technology_combat.py','validate_machine_combat.py','validate_body_interface.py','validate_shared_status.py','validate_shared_burning.py'):
             (self.install/'scripts'/script).write_text('# Disposable validator stand-in\n')
         self.git('add','--','combat_lab/__init__.py','scripts');self.git('commit','-m','reviewed release')
         self.new=self.git('rev-parse','HEAD');self.git('push','origin','main')
@@ -89,7 +89,7 @@ class RealDeploymentClassTests(unittest.TestCase):
         self.assertTrue(deploy(actions)['installed'])
         self.assertEqual(self.git('rev-parse','HEAD'),self.new)
         self.assertEqual(actions.running,'4.0.0')
-        for script in ('validate_engineering.py','validate_character.py','validate_powered.py','validate_technology.py','validate_machines.py','validate_runtime.py','validate_technology_combat.py','validate_machine_combat.py','validate_body_interface.py','validate_shared_status.py'):
+        for script in ('validate_engineering.py','validate_character.py','validate_powered.py','validate_technology.py','validate_machines.py','validate_runtime.py','validate_technology_combat.py','validate_machine_combat.py','validate_body_interface.py','validate_shared_status.py','validate_shared_burning.py'):
             self.assertIn(('scripts/'+script,),actions.validations)
         actions.cleanup();self.assertFalse(actions.stage.exists())
 

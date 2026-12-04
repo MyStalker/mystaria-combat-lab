@@ -1,0 +1,34 @@
+{
+  "reference_repository": "MyStalker/mystaria-codex",
+  "reference_branch": "main",
+  "reference_commit": "e7320dca0822dc7fb776518bda3ca5a6092d6468",
+  "retrieved_date": "2026-12-03",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "0c7ce0c777c8c67da6e59d7213f7d19b934fce8c",
+    "10_Canon_Changelog.md": "4283faf6142e74c875bae56591465e43c82452a8",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "c8dfa6b6aae5bd045ce7fc0bf487dece35c85a06",
+    "35_Magical_Media_and_Contests.md": "f3a5f2a4e405d1632d8b09c1d4b4e53446dd86ee",
+    "40_Kobold_Technology_and_Orbcraft.md": "24f6d37ca8080a39f96c1725501c36ca538a6ef9",
+    "AGENTS.md": "7dcb793ca60bed9a693b2c6fe54dbe5ff4a2b8d0"
+  },
+  "simulator_main": "5e3e80b9acb9dcc1282dd335d3c69ccff2427d16",
+  "installed_source_unchanged": "e38a883fabae6a959c33a1da735dea9c00393e08",
+  "scope": "Ordinary Burning, proper body clocks, actual water, conserved guard and end-phase outcomes. No new canon.",
+  "explicit_test_policies": [
+    "ordinary fire profile/permission/rated output qualification",
+    "applicable body/material susceptibility and anatomy",
+    "occupied independent body packets against one conserved reserve",
+    "entity-ID tick order before remote expiry",
+    "preserve/reset I-to-II phase; next proper turn for own-turn contact",
+    "qualified counted water and lawful rescue outcomes",
+    "receiver issued-packet metrics without last-attacker credit",
+    "finish proper ends then terminal persistent incapacity/controller defeat"
+  ],
+  "unresolved": [
+    "emergency status Break choice/reaction timing",
+    "named three-flame qualification and other elemental interactions",
+    "terrain exposure and water/fire conversion",
+    "complete manufacture/medical/chronic rejection",
+    "full groups/sequences, current-HP spatial combat and tactics"
+  ]
+}

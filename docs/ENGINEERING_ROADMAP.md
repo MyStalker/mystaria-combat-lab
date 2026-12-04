@@ -1,12 +1,14 @@
 # Engineering, spatial combat and tactical reasoning: implementation audit
 
-Current status: PRs #18-#23 are merged and connected-verified at installed source
-`212e925d010d3dbacaa0fd3dd55a97ceb3acbeb7`; see the
-[December 3 connected receipt](engineering-2026-12-03-connected-verification.json).
-The [shared-status continuation](SHARED_STATUS.md) is the next separate review
-unit: Freeze/Binding/Sonic, actual prepared Frayed fuel, qualified counters and
-bounded condition strategies. It is not installed. Emergency status Break,
-shared Burning, chronic/medical calibration, complete implant functions, group
+Current status: PRs #18-#24 are merged and connected-verified at installed source
+`e38a883fabae6a959c33a1da735dea9c00393e08`; see the
+[shared-status connected receipt](shared-status-connected-verification-2026-12-03.json).
+The [ongoing-body Burning continuation](SHARED_BURNING.md) is the next separate
+review unit: actual fire supplies, independent proper body ticks, conserved
+Shimmer absorption, supplied counters and end-phase outcomes. It is not installed.
+The [shared-status continuation](SHARED_STATUS.md) is installed: Freeze/Binding/
+Sonic, actual Frayed fuel, qualified counters and bounded condition strategies.
+Emergency status Break, chronic/medical calibration, complete implant functions, group
 scheduling and the full M4 release are incomplete.
 The installed [body-interface substage](BODY_INTERFACE.md) supplies sourced
 system records, real native utility transactions and occupied-shell/direct-pilot
