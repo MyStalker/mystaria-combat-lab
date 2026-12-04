@@ -12,8 +12,8 @@ credentials, tunnel or resource limits changed.
 | Simulator main retrieved / PR #27 merge | `46502a5e3ff0bb2f0479b535d04c72ac1d80fcb8` |
 | Installed source retained | `e38a883fabae6a959c33a1da735dea9c00393e08` |
 | Canon main retrieved | `8d4a09aa05f06c3cfb81a52536bdd216c5d907ea` |
-| Executed engine SHA256 | `623f1a645ab41bc11b1fc465bc8d62410c58c4042ddbbd91dc22aeafaee9d04c` |
-| Disposable repeated-map-study digest | `d77c45dacb2f33a37ee50db8422ffb024cd3e156de182967415eaa60eb094367` |
+| Executed engine SHA256 | `7f5f612f4c08125698bb8f09fad0b259eebbe8d0a539d7df7f26ccbeba7e2c9d` |
+| Disposable repeated-map-study digest | `efeadeb242adfe8781fed79188e370dd7b8fb5493cf85db10c01d6ab7079a9dd` |
 
 Current Index, Changelog, combat/media/Orbcraft/racial/melee/ranged subjects
 and repository instructions were retrieved. Exact blobs are pinned in

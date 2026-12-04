@@ -15,14 +15,16 @@ from .hp_geometry import Board,voxels
 from .hp_spatial_schema import ENGINE,MILESTONE,LIMITS,SCENE,PLAN,QUERY,MOVE
 
 F=lambda x:Fraction(str(x))
-UNSUPPORTED=[x for x in OLD_GAPS if not x.startswith(('Stationary scripted','Candidate cases'))]+[
+UNSUPPORTED=[x.replace('stationary blind location','qualified sight profiles').replace('medical/chronic Hex, spatial play and tactics','medical/chronic Hex and tactics')
+    for x in OLD_GAPS if not x.startswith(('Stationary scripted','Stationary serial','Candidate cases'))]+[
     '4.2-M1 bounded direct-target maps only; no area shapes, terrain/barrier damage, interception damage, forced displacement, reach-control contests or tactical AI.',
     'Single active encounter only. Reinforcement placement, spatial waves/intermissions and mission travel/recovery are not silently inferred.',
     'Five-foot orthogonal voxels, flat supported footprints, one-cell steps, closed rays and retained corpse footprints are explicit test policies.',
     'Character speed/flight, footprints, direct delivery ranges and Smoke Sense qualification are sourced conditional inputs; no automatic racial/anatomical certification or trained-speed conversion.',
     'One controller movement commitment: free ordinary allowance, one-action double allowance or two-action quadruple allowance are explicit HP-prototype tests. No extra attack or split-movement engine is granted.',
     'Map knowledge and orders are scripted inputs, not an observer-limited decision policy. Transparent solids can be seen through but block delivery until a real barrier interaction is implemented.',
-    'Airborne machines pay actual upkeep each body turn. Disabled/destroyed airborne hardware or failed airborne operation rejects as unsupported; falling/collision is not replaced with free hovering.'
+    'Airborne machines pay actual upkeep each body turn. Disabled/destroyed airborne hardware or failed airborne operation rejects as unsupported; falling/collision is not replaced with free hovering.',
+    'Terrain partial-cover bonuses, anatomical aim points, interception and contact resolution are not certified; footprint-ray visibility is an explicit geometry test model.'
 ]
 
 

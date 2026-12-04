@@ -32,6 +32,9 @@ Maps use explicit five-foot orthogonal voxels. Columns declare ground elevation,
 wall height, opacity, smoke and terrain movement cost. Bodies occupy qualified
 rectangular voxel volumes. Every real entity has exactly one footprint; initial
 overlap, unsupported positions and out-of-map dimensions reject.
+Partial terrain-cover bonuses and anatomical hit locations are not modeled by
+these visibility rays; use this stage as a geometry/control fixture, not a
+complete cover-balance engine.
 
 Ground footprints require flat support. Under the named step policy, a route
 may change one elevation cell on a ground step and pays vertical distance as
