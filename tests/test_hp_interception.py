@@ -88,6 +88,14 @@ class InterceptionTests(unittest.TestCase):
         r=cast(s,'sonic',actor='pilot',actions=1);self.assertTrue(r['committed']);self.assertTrue(r['barrier_interception']['paid'])
         self.assertEqual(status_amount(s,'sonic'),0);self.assertEqual(mana(s),6);self.assertGreater(s.metrics['mech']['mp_spent'],0)
 
+    def test_native_mounted_sonic_stays_physical_despite_generic_weapon_label(self):
+        d=sonic_scene();next(w for w in kernel(d)['weapons'] if w['id']=='mounted')['damage_type']='energy'
+        s=Session(d);s.characters['foe2']['stats'].update(armor=20,energy_resistance=100)
+        event(s,'turn_start');activate(s);event(s,'operate',machine='mech',burst=False,override=False,sustained_roll=20,burst_roll=20,stability_rolls=[20,20])
+        r=cast(s,'sonic',actor='pilot',actions=1);ward=r['barrier_interception'];self.assertTrue(ward['damage_eligible'])
+        expected=max(0,floor(ward['damage_raw_before']-50-max(0,20-s.weapons['mounted']['ap'])))
+        self.assertEqual(r['damage_applied'],expected);self.assertEqual(mana(s),6)
+
     def test_miss_and_wrong_mode_spend_no_interception_fuel(self):
         for mode,roll in (('energy',1),('kinetic',20)):
             s=ready(mode=mode);r=cast(s,roll=roll);self.assertIsNone(r['barrier_interception']);self.assertEqual(mana(s),6.75)

@@ -102,7 +102,7 @@ class Session(ProjectionSession):
         r=self.packets.get(identifier)
         if r is None:fail('$.source','explicit qualified crossing source; Sleep/internal effects and unbound packets unsupported')
         s=self.condition_sources[identifier];mounted=s['kind']=='mounted';w=self.weapons[s['weapon']] if mounted else None
-        damage_type=None if s['delivery']=='pure' else ('energy' if s['status']=='burning' else w['damage_type'] if mounted else s['damage_type'])
+        damage_type=None if s['delivery']=='pure' else ('energy' if s['status']=='burning' else 'physical' if mounted else s['damage_type'])
         return dict(binding=r,source=s,mounted=mounted,body=s['body'] if mounted else s['actor'],weapon=w,damage_type=damage_type)
 
     def preview_packet(self,identifier):

@@ -8,10 +8,10 @@ instructions were retrieved from main. Exact source pins and declared test
 policies are in `hp-interception-canon-manifest.json`. No canon document is changed.
 
 Executed engine SHA256:
-`0df6f664cd076f48626551a071da179a49bbcca75adaaa75992ed5c6ede18a25`.
+`076ded4030086f44b0a8facf7854a5b04e4b6312175aa13301763626141787ff`.
 Version 4.0.0 / primary `research-1` / additive `hp-interception-1`.
 
-All 51 focused tests pass: 42 packet-behavior tests and nine worker/API/persistence
+All 52 focused tests pass: 43 packet-behavior tests and nine worker/API/persistence
 tests. They exercise real pure Binding/Frayed and mounted Sonic; pure/hybrid
 Freeze and ordinary fire; component-specific matching; one charge for hybrids;
 damage/critical and status/critical ordering; no phantom zero Binding window;
@@ -45,7 +45,10 @@ CI. All 53 existing examples and the exported MCP schema validate; both existing
 20-trial caster smoke controls complete. The full local suite ran 1,085 tests:
 1,082 pass, with only the three known disposable deployment-fixture setup errors
 at local `git push` under the MSYS sandbox restriction. Those tests remain intact
-and required in Windows CI. Exact publication and CI evidence follow after execution.
+and required in Windows CI. A final review corrected mounted Sonic typing to retain
+its native physical damage even with a generic energy weapon label; the added
+behavior test and all three native controls pass at the source hash above.
+The final 1,086-test local run and exact publication/CI evidence follow after execution.
 
 Scope and open decisions remain explicit: native Binding is pure only; status BR
 ordering and simultaneous blast fields are tests; frozen half-damage misses pass

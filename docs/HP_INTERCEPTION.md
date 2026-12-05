@@ -41,6 +41,9 @@ interception policy governs the added packet behavior in this engine only.
 | Sonic | Physical | Actual qualified spell/projector, susceptibility and controller handling |
 | Ordinary Burning | Energy | Existing ordinary red fire/Flame Projector; native pure or hybrid delivery |
 
+Mounted Sonic retains native physical mitigation and mounted Flame Projectors
+retain native energy mitigation; a generic weapon label does not change either.
+
 Source bindings explicitly confirm eligible crossing and provenance. They do not
 grant new learned abilities, medium, personal mana shaping, hardware, status
 susceptibility or delivery permission. Native MP/Frayed costs, expiry, Channel
