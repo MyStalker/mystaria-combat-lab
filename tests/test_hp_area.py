@@ -106,13 +106,40 @@ class AreaTests(unittest.TestCase):
         r=throw(s,roll=1);self.assertTrue(all(x['damage']==0 for x in r['recipients']))
 
     def test_item_output_does_not_scale_with_thrower(self):
-        a=ready();b=ready();original=b.interface
-        def boosted(body,w=None):
-            value=original(body,w)
-            if body=='pilot':value['stats']['physical_accuracy']+=10000
-            return value
-        b.interface=boosted
+        a=ready();b=ready()
+        b.characters['pilot']['stats']['physical_accuracy']+=10000
         self.assertEqual([x['check']['attack_bonus'] for x in throw(a)['recipients']], [x['check']['attack_bonus'] for x in throw(b)['recipients']])
+
+    def test_fixed_item_accuracy_retains_actual_drowsy_thrower_penalty(self):
+        s=ready();s.sleep['pilot'].update(buildup=s.basis('pilot'),severity=1,refreshed=1,until=None)
+        r=throw(s)
+        self.assertTrue(r['committed'])
+        self.assertEqual({x['body'] for x in r['recipients']},{'foe','foe2'})
+        self.assertTrue(all(x['check']['attack_bonus']==4 for x in r['recipients']))
+
+    def test_drowsiness_smoke_and_quick_penalties_stack_once(self):
+        from combat_lab.hp_spatial_fixtures import column
+        d=scene(held=True,orders=False)
+        d['spatial']['world']['columns']=[column(1,5,smoke=True),column(6,4,smoke=True)]
+        s=Session(d);event(s,'turn_start')
+        s.sleep['pilot'].update(buildup=s.basis('pilot'),severity=1,refreshed=1,until=None)
+        r=throw(s,roll=20)
+        self.assertTrue(all(x['check']['attack_bonus']==0 for x in r['recipients']))
+        self.assertTrue(all(x['check']['critical_confirmed'] for x in r['recipients']))
+
+    def test_item_rating_excludes_personal_training_but_keeps_drowsy_confirmation(self):
+        s=ready();s.characters['pilot']['stats']['physical_accuracy']+=10000
+        s.sleep['pilot'].update(buildup=s.basis('pilot'),severity=1,refreshed=1,until=None)
+        original=s.interface
+        def defenses(body,w=None):
+            value=original(body,w)
+            if body in ('foe','foe2'):value['stats']['evasive_defense']=5
+            return value
+        s.interface=defenses
+        r=event(s,'grenade_throw',grenade='blast',center=[6,4,0],roll=20,confirmation=10,
+            target_rolls=[dict(body=b,rolls=[20,20]) for b in s.entities])
+        self.assertTrue(all(x['check']['hit'] and not x['check']['critical_confirmed'] for x in r['recipients']))
+        self.assertTrue(all(x['check']['attack_bonus']==4 for x in r['recipients']))
 
     def test_blocked_delivery_preserves_item_offense_and_held_state(self):
         from combat_lab.hp_spatial_fixtures import column

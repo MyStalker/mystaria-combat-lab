@@ -8,6 +8,7 @@ from combat_lab.powered_jobs import digest
 from combat_lab.hp_area_fixtures import scene
 from scripts.build_hp_area_examples import exports,cover_plan,resume_plan
 from scripts.validate_technology_combat import Adapter
+from scripts.worker_acceptance import await_job as wait_for_job
 
 
 def protected():
@@ -34,13 +35,7 @@ def protected():
             assert queried['committed_actions']==0 and queried['preview']['delivery']['allowed'] and len(queried['preview']['entities'])==2
             assert adapter.action('runtime.status')['queue']['idle']
             def await_job(job):
-                deadline=time.monotonic()+90
-                while time.monotonic()<deadline:
-                    state=adapter.action('job.status',dict(job_id=job));assert state['progress_unit']=='area_encounters'
-                    if state['state']=='completed':return adapter.action('job.results',dict(job_id=job))
-                    if state['state'] in ('failed','cancelled'):raise RuntimeError(state)
-                    time.sleep(.1)
-                raise RuntimeError('Bounded disposable spatial job timeout')
+                return wait_for_job(adapter,job,worker=worker,progress_unit='area_encounters')
             p=cover_plan();job=adapter.action('hp.area.job.submit',dict(plan=p))['job_id'];first=await_job(job)
             second=await_job(adapter.action('hp.area.job.submit',dict(plan=p))['job_id'])
             assert first['simulation_sha256']==second['simulation_sha256'] and first['completed_encounters']==4

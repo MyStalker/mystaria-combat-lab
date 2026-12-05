@@ -42,6 +42,9 @@ to the approved 30-ft reference without STR scaling. Real arm Binding, Sleep,
 stun/incapacitation, sight, solid terrain/body obstruction and smoke apply.
 Drawing alone does not require visual detection.
 
+Fixed item Accuracy replaces the personal attribute/training rating, while actual
+temporary d20 modifiers (including Sleep I), sightline smoke and the one-action
+penalty still apply once. The same modified bonus applies to critical confirmation.
 One attack die is compared separately against each actual recipient's
 10 + current Agility. The frozen current-HP natural-1/20 and confirmation kernel
 is reused; sharing the confirmation die across recipients is an explicit test
@@ -115,6 +118,10 @@ Windows worker acceptance. CI additionally independently validates Draft 2020-12
 contracts and runs the full required Windows regression/native gates. Read the
 dated validation report for exact executed source and evidence. Small acceptance
 fixtures are not a balance experiment or a completed equipment qualification.
+Disposable interface/area acceptance waits allow up to 180 seconds total while
+requiring real completed-encounter progress within 60 seconds. Repeated status or
+heartbeats cannot extend either bound; worker exits and failures surface directly.
+This only changes developer waits, preserving trial counts and worker protections.
 
 PR #28 is merged. All new stages remain held for one final guarded installation.
 No live source, records, launcher, connection, credentials or resource ceilings

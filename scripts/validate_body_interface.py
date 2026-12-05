@@ -8,6 +8,7 @@ from combat_lab.powered_jobs import digest
 from combat_lab.body_interface_fixtures import plan
 from scripts.build_body_interface_examples import exports
 from scripts.validate_technology_combat import Adapter
+from scripts.worker_acceptance import await_job as wait_for_job
 
 
 def protected():
@@ -38,13 +39,7 @@ def protected():
             assert not cases['advanced_sleep_control']['trace'][-2]['committed']
             assert cases['direct_pilot_sleep']['state']['sleep']['mech']['buildup']==0
             def await_job(job):
-                deadline=time.monotonic()+60
-                while time.monotonic()<deadline:
-                    state=adapter.action('job.status',dict(job_id=job))
-                    if state['state']=='completed':return adapter.action('job.results',dict(job_id=job))
-                    if state['state'] in ('failed','cancelled'):raise RuntimeError(state)
-                    time.sleep(.1)
-                raise RuntimeError('Bounded disposable interface study timeout')
+                return wait_for_job(adapter,job,worker=worker)
             p=plan();job=adapter.action('body.interface.job.submit',dict(plan=p))['job_id'];first=await_job(job)
             second=await_job(adapter.action('body.interface.job.submit',dict(plan=p))['job_id'])
             assert first['simulation_sha256']==second['simulation_sha256'] and all(c['totals_valid'] for c in first['cases'])

@@ -1,5 +1,7 @@
 ## 4.2-M2a physical grenade bursts and shared Stonewall (review, 2026-12-04)
 
+- Correct fixed-item Accuracy to preserve temporary thrower d20 penalties, including Sleep I and critical confirmation, without adding personal attribute/training ratings.
+- Harden disposable interface/area acceptance with real-progress and absolute deadlines, immediate worker-exit checks and diagnostic last status; retain trial counts and production resource policies.
 - Add isolated hp-area-1 over frozen hp-spatial-1, preserving all earlier engines and four-tool transport.
 - Pay real draw/throw actions, one offensive commitment and finite consumable stock once per blast; use fixed item stats and one shared attack/confirmation check.
 - Resolve one exposure per real 3-D body with friendly fire, actual Agility/armor/Guard/conditions/Stability and pre-blast cover.

@@ -163,7 +163,11 @@ class Session(SpatialSession):
         source=deepcopy(self.interface(b));pid='area_grenade'
         while any(p['id']==pid for p in source['profiles']+source['configuration']['build']['permissions']):pid+='x'
         source['configuration']['build']['permissions'].append(dict(id=pid,kind='weapon',effects=['damage']))
-        source['stats']['physical_accuracy']=g['printed_accuracy']+preview['delivery']['accuracy_modifier']
+        # Replace the personal rating, not the actual thrower's temporary check
+        # modifiers (for example Sleep I). The current body interface owns those
+        # modifiers; item independence never cancels an existing d20 penalty.
+        situational=source['stats']['physical_accuracy']-self.characters[b]['stats']['physical_accuracy']
+        source['stats']['physical_accuracy']=g['printed_accuracy']+situational+preview['delivery']['accuracy_modifier']
         source['profiles'].append(dict(id=pid,kind='physical',permission_ids=[pid],accuracy_basis='physical_accuracy',accuracy_bonus=0,raw_damage=g['power']))
         action=dict(id=e['id'],actor=b,target=b,profile=pid,permission=pid,effect='damage',actions=1,
             geometry_confirmed=True,mana_source='none',mana_investment=0,full_channel_limit=0,minimum_one_mp_eligible=False,roll=e['roll'],confirmation=e['confirmation'])

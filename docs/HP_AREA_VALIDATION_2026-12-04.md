@@ -22,6 +22,51 @@ application target and 6 GiB Job Object ceiling. No installed process was used.
 Executed engine SHA256: `a3af340ca03ab238d3e42149d77d46f628cd39235f33ace2decf5509eaa7881f`.
 Independent JSON Schema validation requires the jsonschema package absent from
 the local development Python; it is included in the required GitHub CI gate.
-Full historical/Windows checks are delegated to GitHub CI to keep local testing
-brief. Remote exact-source CI evidence will be recorded after completion. Projector/shield, spell-area, formation, displacement/collision and broader
+Original full Windows CI push run [47380845535](https://github.com/MyStalker/mystaria-combat-lab/actions/runs/47380845535)
+passed all 908 tests, historical/native gates and independent area schemas at
+`0012195e0ab0d3874e979dee884dcbe3633e4b80`. Its PR run
+[47380896215](https://github.com/MyStalker/mystaria-combat-lab/actions/runs/47380896215)
+passed the unit suite but timed out after 60 seconds awaiting the resumed
+body-interface study. It did not reach the area gate. That failure is retained
+as evidence, not described as a successful PR check.
+
+## Continuation: temporary grenade modifiers and bounded acceptance
+
+The new review correction preserves the actual thrower's temporary d20 modifiers
+when substituting printed grenade Accuracy. Three regressions first failed on
+the original implementation, then passed: Drowsy throwing, Drowsy plus smoke and
+Quick penalties, and Drowsy critical confirmation despite very high personal
+Accuracy. Personal attribute/training ratings still do not improve the grenade.
+No new numerical canon or schema field is introduced.
+
+The interface and area developer waits now permit 180 seconds total with a
+60-second real-progress stall bound, check the actual disposable worker's exit,
+and report the last status on failure. Eight deterministic wait tests cover slow
+progress beyond the old total timeout, stalls, repeating/regressing progress,
+absolute expiry, worker exit, failed/cancelled jobs and invalid progress/unit.
+No workload, batch size, production pacing or memory limit was reduced or raised.
+
+Executed corrected engine SHA256:
+`4e30886a6573127f69a8c9863f23d99eb254e5c85eed2912a772b8c0ba5da9f9`.
+All 33 focused area tests and eight wait tests pass. Actual disposable Windows
+area acceptance repeats four encounters at seed 42 with digest
+`c350cc9367ac2c9bdceb087bcd5ef35fedbc3017a055311b914f69d501af689f`;
+cancel/resume, history after adapter restart, four-tool identity and native
+below-normal/one-process/4-GiB-target/6-GiB-ceiling protections pass.
+The 51 interface tests and its actual protected acceptance also pass, preserving
+digest `69eee978385d79d55d4c8c3640ce857837c275b84dece670ea3f1a6215df7fa4`.
+
+The corrected full local Windows suite ran 919 tests: 916 passed and three
+deployment-fixture setup operations failed. The isolated local bare-Git push
+reproduces Windows MSYS `NtCreateDirectoryObject` access denial (`0xC0000022`),
+before any deployment method runs. No test is skipped or weakened for this
+environment restriction; unrestricted Windows CI remains the release gate.
+Updated exact-source CI evidence will be recorded after completion.
+
+Latest GitHub canon pins were retrieved again and are unchanged. Connected
+read-only diagnostics confirm the installed adapter/worker still match `e38a883`,
+queue idle with 476 completed records, and protections verified. No development
+experiment or source change was sent to that installed worker.
+
+Projector/shield, spell-area, formation, displacement/collision and broader
 4.1/4.2/4.3 qualification gaps remain open; see `HP_AREA.md`.

@@ -18,7 +18,8 @@
     "Orbcraft November 27: independent self-contained consumable stats; draw one action, held throw one action, one offensive attack; hand reference 30 ft",
     "Orbcraft November 27 correction: one printed-Accuracy attack roll against each 10 + Agility; anti-armor defended half, other grenade negation; anti-infantry doubled armor",
     "Orbcraft November 27 Stonewall: one wall-wide HP pool, material Armor, half damage unless the attack area encompasses the entire wall, never per-tile multiplication",
-    "Combat November 27: shared Quick -2, tile smoke and actual current-HP/Guard/condition/controller mechanics"
+    "Combat November 27: shared Quick -2, tile smoke and actual current-HP/Guard/condition/controller mechanics",
+    "Current HP Sleep I: -2 on all d20 checks still affects fixed-item grenade attacks and confirmation; item independence removes personal attribute/training ratings, not temporary status modifiers"
   ],
   "explicit_test_policies": [
     "conditional item Accuracy/Power/AP/radius/stock and material HP/Armor; no catalogue, burden, recipe or price qualification",
