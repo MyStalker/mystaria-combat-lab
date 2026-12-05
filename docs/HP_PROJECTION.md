@@ -130,3 +130,10 @@ review unit. Installation remains held for one final guarded bundle.
 Status/hybrid/area interception, hostile anchors, Collimated walls, Hardlight,
 conventional-shield ordering, complete hardware/size qualification and broader
 spatial/tactical work remain incomplete. No full Orbcraft balance claim is made.
+
+## Reviewed continuation
+
+PR #32 is merged at `621818ea675b76e4a98f6453d9f14b8223fbade4`.
+The separate [typed interception stage](HP_INTERCEPTION.md) adds qualified
+conditions and physical bursts without broadening this frozen direct-weapon
+interface. General spell areas, hostile anchors, walls and shield ordering remain open.
