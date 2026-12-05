@@ -9,7 +9,7 @@ between sourced projection rules and cover research policies are recorded in
 `hp-projection-canon-manifest.json`. No canon file is edited.
 
 Executed engine SHA256:
-`768b1b9f1249e7017ecb6d846539616bdb7f8655b4b176866ba73a6086d627d8`.
+`1dc3624b153843b1898e60aa722055bc8cd4b7170bc7ed092fb1855191ef6150`.
 Version 4.0.0, primary `research-1`, additive `hp-projection-1`.
 
 All 44 focused tests pass. Coverage includes willing ally/self/actual machine
@@ -27,7 +27,7 @@ The actual disposable protected Windows worker repeats two paired trials per
 case, four encounters, seed `20261205`, maximum two rounds. The projected/covered
 case spends owner field fuel and records real target cover attempts; the
 inactive/uncovered control spends no field fuel. Repeated simulation digest:
-`f6529748a55f6e4ed66c021be10f67144a735631f40f486c3c8b263cbed659da`.
+`74295f58f56533f6f27859a0a944f68f7f8ae66794a199dcfe7aebab11d2a037`.
 Cancellation/resume equals fresh execution and history survives adapter restart.
 Observed source/Python/PID, below-normal priority, single-process Job Object,
 4-GiB memory target, 6-GiB ceiling and the same four outer tools are verified.
@@ -40,6 +40,11 @@ CI. All 53 existing examples and exported MCP schema validate, and both existing
 occur at local `git push` under the MSYS sandbox restriction. These tests are
 retained and required in full Windows CI. Exact publication and CI evidence
 will be recorded after execution.
+
+Final review also corrected inherited limitation labels that still described
+ranged barriers and geometry as unavailable. Arithmetic, targeting, geometry
+and cover behavior did not change; the final focused/native acceptance was
+rerun and the hashes above identify that corrected source and diagnostic output.
 
 This is direct-weapon projected self/willing ally/allied one-voxel machine
 protection plus explicit programmable partial-cover policies. Hostile anchors,

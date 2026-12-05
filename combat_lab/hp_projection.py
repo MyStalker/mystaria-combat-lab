@@ -16,7 +16,12 @@ from .research_jobs import patch
 from .hp_projection_schema import ENGINE,MILESTONE,LIMITS,SCENE,PLAN,EVENTS
 
 REFS={'distance_feet','smoke_tiles','target.agility','round'}
-UNSUPPORTED=[x for x in OLD_GAPS if not x.startswith(('Self-anchored handheld','Direct ordinary/mounted','Start-turn mode'))]+[
+UNSUPPORTED=[x.replace('ranged/collimated barriers','hostile/collimated barriers')
+    .replace('Geometry, shields, counter-pressure sources and tactical selection remain unsupported',
+        'Status-area geometry, conventional shields, counter-pressure sources and tactical selection remain unsupported')
+    .replace('No tactical AI, partial-cover geometry or spatial wave placement is inferred.',
+        'No tactical AI, anatomical aperture geometry or spatial wave placement is inferred.')
+    for x in OLD_GAPS if not x.startswith(('Self-anchored handheld','Direct ordinary/mounted','Start-turn mode'))]+[
     'Handheld projector owners remain independent one-voxel characters; anchors are self, willing same-team characters or allied unoccupied one-voxel machines. Hostile anchoring, other sizes, inert terrain objects and collocated occupied shells reject.',
     'Direct weapon HP only; no status/hybrid/area/grenade/launcher interception, Collimated walls, Hardlight, or conventional-shield interception order.',
     'Cover is an explicitly qualified partial-obstacle overlay on an actual exposed direct ranged ray. Expressions and directional geometry are research policies, not a canonical d20 bonus table or inferred anatomy.',
