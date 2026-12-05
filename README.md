@@ -1,13 +1,22 @@
 # Mystaria Combat Lab
 
-## Current-HP spatial combat - 4.2-M1 review stage
+## Current-HP grenade areas - 4.2-M2a review stage
+
+The new [area substage](docs/HP_AREA.md) executes finite physical grenade stock,
+one shared attack roll, friendly blast exposure and shared Stonewall durability
+over the same HP/Guard/controller resolver. Item ratings and geometry policies
+remain explicit test inputs. See [development validation](docs/HP_AREA_VALIDATION_2026-12-04.md).
+Projected shields, spell areas, formation and collision remain later work.
+
+## Current-HP spatial combat - merged, installation deferred
 
 The new [spatial foundation](docs/HP_SPATIAL.md) executes actual map positions,
 footprints, terrain/elevation routes, shared controller movement, qualified range,
 closed sightlines and approved smoke penalties over the unchanged HP resolver.
 Remote controls use actual geometry, and powered flight pays real upkeep.
 See [development validation](docs/HP_SPATIAL_VALIDATION_2026-12-04.md).
-Area effects, barrier damage, falling/collision and tactical AI remain later stages.
+PR #28 is merged. Broader area effects, projected barriers, falling/collision and
+tactical AI remain later stages. All installation stays deferred to one final bundle.
 
 ## Typed component optimizer - merged, installation deferred
 

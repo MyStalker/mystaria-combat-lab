@@ -99,3 +99,6 @@ jobs:
       - name: Current HP maps, movement, sightlines and protected spatial encounters
         if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
         run: python scripts/validate_hp_spatial.py --external-schemas
+      - name: Current HP grenade areas and shared Stonewall
+        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
+        run: python scripts/validate_hp_area.py --external-schemas
