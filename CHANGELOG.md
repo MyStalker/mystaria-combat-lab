@@ -1,3 +1,15 @@
+# 4.2-M2d projected fields and programmable cover (review)
+
+- Actual self/willing ally/allied one-voxel machine anchors with source-owned
+  actions/fuel, continuous range/light checks along every movement route cell,
+  target exclusivity and no automatic reattachment.
+- Qualified directional partial-cover map overlays; bounded expressions select
+  the best packet-local ranged hit/confirmation bonus without armor/Agility changes.
+- Additive source/configuration-checked worker jobs, schemas, five requests, focused
+  regressions and native/deployment/Windows CI gates. Earlier engines remain frozen.
+- PR #31 merged at `00a0a97c343bfc9bf59c791b21cba43e45369308`; no canon or
+  installed-runtime changes. Installation stays held for the final bundle.
+
 ## 4.2-M2c handheld self-projector barriers (review, 2026-12-05)
 
 - Add isolated hp-barrier-1 over frozen hp-launcher-1 for actual handheld self fields and direct weapon HP packets.

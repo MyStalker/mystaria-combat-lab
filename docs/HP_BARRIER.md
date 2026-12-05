@@ -126,3 +126,10 @@ PR #30 is merged at `3c044b74de60f39e29ddf8a55f23473984749e87`. This major
 combat extension is a separate review unit. Installation stays deferred to one
 final guarded bundle. Version 4.0.0, primary `research-1` and the exact four outer
 MCP tools remain unchanged. No new canon or balance verdict is established.
+
+## Reviewed continuation
+
+PR #31 is merged at `00a0a97c343bfc9bf59c791b21cba43e45369308`.
+The separate [projected-field/programmable-cover stage](HP_PROJECTION.md) adds
+explicit targets and qualified cover without changing this frozen self-only interface.
+Area/status interception, hostile anchors, Collimated walls and shield ordering remain open.
