@@ -110,3 +110,7 @@ jobs:
       - name: Current HP self-projector barriers and real interception fuel
         if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
         run: python scripts/validate_hp_barrier.py --external-schemas
+
+      - name: Current HP projected fields and programmable directional cover
+        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
+        run: python scripts/validate_hp_projection.py --external-schemas

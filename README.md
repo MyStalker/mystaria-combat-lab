@@ -1,6 +1,15 @@
 # Mystaria Combat Lab
 
-## Self-projector barriers - 4.2-M2c review stage
+## Projected fields and programmable cover - 4.2-M2d review stage
+
+The [projected-field/cover foundation](docs/HP_PROJECTION.md) adds willing ally/object
+anchors, actual range/light continuity along movement paths, and bounded programmable
+directional cover for direct ranged hit/confirmation checks. Fixtures are research
+settings, not new cover canon. Schemas/examples/tests/native gates are synchronized.
+PR #31 is merged at `00a0a97c343bfc9bf59c791b21cba43e45369308`. Installation
+remains deferred to the final guarded bundle; broader interception and walls stay open.
+
+## Self-projector barriers - 4.2-M2c merged stage
 
 The new [self-barrier layer](docs/HP_BARRIER.md) adds actual handheld Kinetic/Energy
 projectors, equipped manifests, automatic upkeep and fixed per-hit fuel. Matching

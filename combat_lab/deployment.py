@@ -84,7 +84,7 @@ class LocalInstallation:
             self.python_run(*args,cwd=self.stage)
         # Additive milestone checks apply only to a checkout containing them.
         # Earlier reviewed releases and rollback sources retain their old gates.
-        for script in ('validate_engineering.py','validate_character.py','validate_powered.py','validate_technology.py','validate_machines.py','validate_runtime.py','validate_technology_combat.py','validate_machine_combat.py','validate_body_interface.py','validate_shared_status.py','validate_shared_burning.py','validate_encounters.py','validate_component_search.py','validate_hp_spatial.py','validate_hp_area.py','validate_hp_launcher.py','validate_hp_barrier.py'):
+        for script in ('validate_engineering.py','validate_character.py','validate_powered.py','validate_technology.py','validate_machines.py','validate_runtime.py','validate_technology_combat.py','validate_machine_combat.py','validate_body_interface.py','validate_shared_status.py','validate_shared_burning.py','validate_encounters.py','validate_component_search.py','validate_hp_spatial.py','validate_hp_area.py','validate_hp_launcher.py','validate_hp_barrier.py','validate_hp_projection.py'):
             if (self.stage/'scripts'/script).is_file():
                 self.python_run('scripts/'+script,cwd=self.stage)
         self.python_run('-c','from combat_lab import VERSION; assert VERSION=="4.0.0"',cwd=self.stage)

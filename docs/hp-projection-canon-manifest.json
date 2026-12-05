@@ -1,0 +1,37 @@
+{
+  "reference_repository": "MyStalker/mystaria-codex",
+  "reference_branch": "main",
+  "reference_commit": "8d4a09aa05f06c3cfb81a52536bdd216c5d907ea",
+  "retrieved_date": "2026-12-05",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "f17e06050c6e38809179d2ccf30eb71056aae383",
+    "10_Canon_Changelog.md": "ebc993779a637ef1f20d85e69e8bbfe21696544c",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "c8dfa6b6aae5bd045ce7fc0bf487dece35c85a06",
+    "29_Physical_Shield_Profiles.md": "fef95a427ad34fc1cf2e1dbf333aff0ff9a977e2",
+    "35_Magical_Media_and_Contests.md": "f3a5f2a4e405d1632d8b09c1d4b4e53446dd86ee",
+    "40_Kobold_Technology_and_Orbcraft.md": "24f6d37ca8080a39f96c1725501c36ca538a6ef9",
+    "AGENTS.md": "7dcb793ca60bed9a693b2c6fe54dbe5ff4a2b8d0"
+  },
+  "simulator_main": "00a0a97c343bfc9bf59c791b21cba43e45369308",
+  "scope": "Projected self/willing ally/allied machine one-voxel fields and programmable direct-ranged cover; no new canon",
+  "approved_behavior_preserved": [
+    "Handheld range 30 feet, actual continuous Line of Light, one technological barrier per target",
+    "Activation/deactivation one action; first upkeep at activation; new activation after a field ends; no automatic reattachment",
+    "Frozen Quality BR/native fixed upkeep and interception costs, actual equipped hardware, raw-before-armor and no partial protection"
+  ],
+  "explicit_test_policies": [
+    "Same-team willing biological anchors and allied unoccupied one-voxel machine objects only; hostile and other-size anchors excluded",
+    "Closed center light rays, body/smoke obstruction, transparent solids transmit projection light, every movement route cell checked",
+    "Qualified directional partial-cover overlays on selected direct ranged rays, separate from full solid blocking and unchanged movement",
+    "Bounded expressions over distance_feet/smoke_tiles/target.agility/round; best integer bonus 0..20 only for this direct hit and confirmation",
+    "Fixture 2/4/6 cover settings are research inputs; no migration of archived hit-difficulty ladder to current additive d20",
+    "Existing dedicated supply, fractional environment-only Hex, upkeep/free-switch phase and source/target defeat policies retained"
+  ],
+  "unresolved": [
+    "Hostile anchors and outgoing suppression; inert terrain objects and other target/projector sizes",
+    "Status/hybrid/area interception, Collimated walls, Hardlight, physical shield order",
+    "Complete partial-obstacle/anatomical geometry and destruction, final canonical d20 cover values, full hardware recipes/Weight",
+    "Broader spatial and tactical stages; final combined guarded installation"
+  ],
+  "deployment_policy": "Hold installation for one final guarded bundle"
+}
