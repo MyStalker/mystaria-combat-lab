@@ -1,0 +1,36 @@
+{
+  "reference_repository": "MyStalker/mystaria-codex",
+  "reference_branch": "main",
+  "reference_commit": "8d4a09aa05f06c3cfb81a52536bdd216c5d907ea",
+  "retrieved_date": "2026-12-05",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "f17e06050c6e38809179d2ccf30eb71056aae383",
+    "10_Canon_Changelog.md": "ebc993779a637ef1f20d85e69e8bbfe21696544c",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "c8dfa6b6aae5bd045ce7fc0bf487dece35c85a06",
+    "35_Magical_Media_and_Contests.md": "f3a5f2a4e405d1632d8b09c1d4b4e53446dd86ee",
+    "40_Kobold_Technology_and_Orbcraft.md": "24f6d37ca8080a39f96c1725501c36ca538a6ef9",
+    "AGENTS.md": "7dcb793ca60bed9a693b2c6fe54dbe5ff4a2b8d0"
+  },
+  "simulator_main": "25a4b541812300f1917013d2db62b2126f581f27",
+  "scope": "4.2-M2b QI mechanical consumable launcher delivery; no new canon",
+  "approved_behavior_preserved": [
+    "QI auxiliary +1.5 Weight, one real compatible Gadget Mount, one ready grenade, 60 ft",
+    "QI dedicated Weight 4, one ready grenade, 120 ft; repeating Weight 7, four selectable ready positions, 90 ft",
+    "One action for loaded firing or individual reload, actual grenade consumption and no extra offensive attacks",
+    "No increase to grenade damage, Accuracy or coverage; preserve temporary modifiers, Quick -2 and shared physical blast resolution"
+  ],
+  "explicit_test_policies": [
+    "QI Boughsteel monolithic mechanical fixture and actual declared host/mount construction; not a complete recipe certificate",
+    "Finite quantity includes hand-held and ready reservations; no duplicated stock",
+    "Reject launcher use while holding a hand grenade; no full grip/anatomy certification",
+    "Manual mechanical fixture has no native MP/Hex; powered launcher rates are unresolved and unsupported",
+    "Scripted known-map actions after movement/before utilities; all usual bounds and one controller budget"
+  ],
+  "unresolved": [
+    "Powered launcher fuel/Hex, complete recipes/component allocation, final higher-Quality Weight, other material conversion",
+    "Full anatomy/grip and machine/cockpit launcher use",
+    "Colored/status/mined payloads, source-specific spell/other weapon areas, shields, displacement/collision and partial structures",
+    "Spatial waves/objectives and observer-limited tactics; remaining 4.1 qualification gaps"
+  ],
+  "deployment_policy": "One final guarded installation; no per-stage deployment."
+}

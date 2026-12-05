@@ -128,3 +128,10 @@ No live source, records, launcher, connection, credentials or resource ceilings
 are changed by this development. Next M2 work remains source-specific spell and
 weapon areas, shields/projectors, displacement/collision and partial structures;
 spatial groups/waves, objectives and observer-limited tactics follow separately.
+
+## Reviewed continuation
+
+PR #29 is merged at `25a4b541812300f1917013d2db62b2126f581f27`.
+The frozen hp-area-1 interface remains unchanged. Separately opt into
+[hp-launcher-1](HP_LAUNCHER.md) for qualified QI mechanical launcher delivery.
+Installation stays deferred; this is not a complete spatial release.
