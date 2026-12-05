@@ -1,4 +1,13 @@
-## 4.2-M2b consumable launcher delivery (review, 2026-12-05)
+## 4.2-M2c handheld self-projector barriers (review, 2026-12-05)
+
+- Add isolated hp-barrier-1 over frozen hp-launcher-1 for actual handheld self fields and direct weapon HP packets.
+- Bind one real equipped projector/mount/Codex/Cell/filter manifest; preserve fixed sourced Quality BR and native costs, independent of personal stats.
+- Pay activation's first upkeep, subsequent owner-turn upkeep and one full charge per matching hit; preserve discharge/Hex and atomic failure.
+- Reduce raw damage before armor and critical multiplication; retain misses, typing, friendly outgoing passage and protection while incapacitated/Trapped.
+- Add strict contracts/examples, paired protected-worker recovery, tests and documentation. Area/status/ranged/Collimated/Hardlight/shield ordering remain unsupported.
+- PR #30 is merged; this new major stage remains a separate review unit with installation deferred to one final bundle.
+
+## 4.2-M2b consumable launcher delivery (merged, 2026-12-05)
 
 - Add isolated hp-launcher-1 over frozen hp-area-1 with QI auxiliary/dedicated/repeating mechanical delivery fixtures.
 - Bind actual equipped component/Weight, host handling and one real connected auxiliary Gadget Mount; reject unknown powered/Quality/material conversions.

@@ -26,11 +26,15 @@ and elevation, range/sight, smoke, paid propulsion and actual remote links using
 the unchanged HP resolver. M1 is a direct-target/single-active-encounter review
 unit, not area/barrier/falling/tactical completion or a full 4.1 release claim.
 PR #29's [grenade/Stonewall substage](HP_AREA.md) is merged at
-`25a4b541812300f1917013d2db62b2126f581f27`. The next review unit is
+`25a4b541812300f1917013d2db62b2126f581f27`. The merged continuation is
 [4.2-M2b launcher delivery](HP_LAUNCHER.md): finite ready ammunition, actual
 equipped/mounted hardware and shared one-action reload/fire, using frozen
 physical blast resolution. Complete powered launcher qualification and the
 other source-specific area/shield/collision stages remain open.
+PR #30 is merged at `3c044b74de60f39e29ddf8a55f23473984749e87`.
+The next review unit is [self-projector direct-weapon defense](HP_BARRIER.md).
+Area/status interception, ranged/hostile anchors, Collimated walls, Hardlight and
+physical-shield ordering remain outside this first barrier foundation.
 At the user's request, accumulate reviewed stages and perform one final guarded
 installation when the remaining upgrades are ready, with brief connected checks.
 Do not request a per-stage installation or change the installed worker now.
@@ -167,7 +171,8 @@ catalogue-qualified build. Unsupported mechanics are not silently approximated.
 | **4.1 release review** | Completed M1–M5, updated nested schemas, all six stationary research families | Full Windows protected suite and recovery gates; author review then authorized deployment and real connected smoke |
 | 4.2-M1 (PR #28 merged) | Current-HP map/footprint/movement/range/sight adapter | Closed rays, actual remote links, paid movement/flight and protected recovery pass; installation deferred |
 | 4.2-M2a (PR #29 merged) | Physical grenade bursts and pre-existing shared Stonewall durability | Actual stock/action payment, one shared attack, deduplicated 3-D friendly exposure, snapshot cover, bounded worker/recovery |
-| 4.2-M2b (review) | QI auxiliary/dedicated/repeating mechanical launcher delivery | Real equipped/mounted hardware, conserved ready stock, one shared attack and protected recovery |
+| 4.2-M2b (PR #30 merged) | QI auxiliary/dedicated/repeating mechanical launcher delivery | Real equipped/mounted hardware, conserved ready stock, one shared attack and protected recovery |
+| 4.2-M2c (review) | Handheld self-anchored Barrier Projectors for direct weapon HP | Real equipped fuel/Hex, fixed per-hit cost, raw-before-armor and protected recovery |
 | Remaining 4.2-M2 | Source-specific spell/weapon areas, projected shields/barriers, displacement/collision, partial structures and spatial group turns | Preserve family-specific defenses, real supplies, one application per entity and complete geometry/resource gates |
 | 4.2-M3 | Reusable scenario authoring, objectives and seeded spatial studies | Open/corridor/urban/fort/escort/retreat fixtures; cross-mode equivalent-scenario comparisons |
 | **4.2 release review** | Integrated spatial engine using common resolver | Historical and 4.1 replay, checkpoint migration, limits, reviewed deployment and connected smoke |
