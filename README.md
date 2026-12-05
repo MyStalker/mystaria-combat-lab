@@ -1,6 +1,16 @@
 # Mystaria Combat Lab
 
-## Typed status and physical-burst interception - 4.2-M2e review
+## Collimated fixed one-way walls - 4.2-M2f review
+
+The [Collimated wall layer](docs/HP_COLLIMATION.md) adds an actual paid Collimator,
+a fixed protected face, 45-ft continuous full-face light/range checks and qualified
+direct weapon/status interception. Real source/field fuel and programmable cover
+remain; outward fire and creature passage are free. Shape/edge/link policies are
+explicit experiments; area packets and multiwall/shield order remain unsupported.
+PR #33 is merged at `ceab3e81c102eb229283948a55f4bb09287d7535`.
+Installation stays deferred to the final guarded bundle.
+
+## Typed status and physical-burst interception - 4.2-M2e merged stage
 
 The [typed packet layer](docs/HP_INTERCEPTION.md) adds qualified Freeze/Binding/
 Sonic/ordinary fire and frozen grenade/launcher interception. Hybrid components

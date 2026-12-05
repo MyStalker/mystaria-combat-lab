@@ -1,5 +1,12 @@
 # Engineering, spatial combat and tactical reasoning: implementation audit
 
+Current continuation: PR #33 is merged at
+`ceab3e81c102eb229283948a55f4bb09287d7535`; its
+[typed interception](HP_INTERCEPTION.md) stage is held uninstalled. Development
+now adds [Collimated direct-packet walls](HP_COLLIMATION.md) as a separate review
+unit. Canonical dimensions and area/multiwall/shield ordering remain open. All
+installation stays deferred to the final guarded bundle.
+
 Current status: PRs #18-#24 are merged and connected-verified at installed source
 `e38a883fabae6a959c33a1da735dea9c00393e08`; see the
 [shared-status connected receipt](shared-status-connected-verification-2026-12-03.json).
@@ -177,6 +184,8 @@ catalogue-qualified build. Unsupported mechanics are not silently approximated.
 | 4.2-M2c (PR #31 merged) | Handheld self-anchored Barrier Projectors for direct weapon HP | Real equipped fuel/Hex, fixed per-hit cost, raw-before-armor and protected recovery |
 | 4.2-M2d (PR #32 merged) | Projected ally/object fields and programmable directional cover | Actual range/light continuity, every route-cell cutoff, owner fuel, bounded packet-local cover and protected recovery |
 | 4.2-M2e (review) | Qualified status/hybrid and physical grenade/launcher interception | One matching charge, independent components, native source fuel, snapshot bursts, direct status cover and atomic recovery |
+| 4.2-M2e (PR #33 merged) | Qualified typed status/hybrid and physical burst interception | Independent HP/buildup, one fixed field charge, real source/stock, snapshot fields and protected recovery |
+| 4.2-M2f (review) | Collimated fixed one-way direct-packet walls | Actual Collimator burden, every-tile 45-ft link, every-route cutoff, free outward fire/passage, typed packets and protected recovery; area/multiwall/shield order remain open |
 | Remaining 4.2-M2 | Source-specific spell/weapon areas, projected shields/barriers, displacement/collision, partial structures and spatial group turns | Preserve family-specific defenses, real supplies, one application per entity and complete geometry/resource gates |
 | 4.2-M3 | Reusable scenario authoring, objectives and seeded spatial studies | Open/corridor/urban/fort/escort/retreat fixtures; cross-mode equivalent-scenario comparisons |
 | **4.2 release review** | Integrated spatial engine using common resolver | Historical and 4.1 replay, checkpoint migration, limits, reviewed deployment and connected smoke |
