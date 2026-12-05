@@ -1,4 +1,13 @@
-## 4.2-M2a physical grenade bursts and shared Stonewall (review, 2026-12-04)
+## 4.2-M2b consumable launcher delivery (review, 2026-12-05)
+
+- Add isolated hp-launcher-1 over frozen hp-area-1 with QI auxiliary/dedicated/repeating mechanical delivery fixtures.
+- Bind actual equipped component/Weight, host handling and one real connected auxiliary Gadget Mount; reject unknown powered/Quality/material conversions.
+- Conserve physical ammunition across ready positions, reloads and hand throws; one action per reload/fire and one shared offensive commitment.
+- Preserve printed payload ratings, status/smoke penalties, friendly exposure, shared Stonewall, atomic failure and all old engine behavior.
+- Add strict schemas/examples, bounded work/pages, paired source-pinned worker jobs and protected cancellation/resume/restart verification.
+- PR #29 is merged; this new delivery stage remains a separate review unit and all installation stays deferred.
+
+## 4.2-M2a physical grenade bursts and shared Stonewall (merged, 2026-12-04)
 
 - Correct fixed-item Accuracy to preserve temporary thrower d20 penalties, including Sleep I and critical confirmation, without adding personal attribute/training ratings.
 - Harden disposable interface/area acceptance with real-progress and absolute deadlines, immediate worker-exit checks and diagnostic last status; retain trial counts and production resource policies.

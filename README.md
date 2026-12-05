@@ -1,12 +1,23 @@
 # Mystaria Combat Lab
 
-## Current-HP grenade areas - 4.2-M2a review stage
+## Consumable launcher delivery - 4.2-M2b review stage
+
+The new [launcher substage](docs/HP_LAUNCHER.md) adds QI auxiliary, dedicated and
+repeating delivery, actual equipped/mounted hardware, finite ready positions and
+paid one-action reload/fire. It reuses the frozen grenade blast resolver and
+conserves shared hand/launcher stock and offensive actions. Powered fuel, complete
+recipes and higher-Quality conversion remain outside this conditional fixture.
+See [validation](docs/HP_LAUNCHER_VALIDATION_2026-12-05.md). Installation stays
+deferred to the final bundle.
+
+## Current-HP grenade areas - merged, installation deferred
 
 The new [area substage](docs/HP_AREA.md) executes finite physical grenade stock,
 one shared attack roll, friendly blast exposure and shared Stonewall durability
 over the same HP/Guard/controller resolver. Item ratings and geometry policies
 remain explicit test inputs. See [development validation](docs/HP_AREA_VALIDATION_2026-12-04.md).
 Projected shields, spell areas, formation and collision remain later work.
+PR #29 is merged at `25a4b541812300f1917013d2db62b2126f581f27`.
 
 ## Current-HP spatial combat - merged, installation deferred
 
