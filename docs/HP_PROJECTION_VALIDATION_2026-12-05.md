@@ -39,7 +39,7 @@ CI. All 53 existing examples and exported MCP schema validate, and both existing
 1,031 pass and only the three known disposable deployment-fixture setup errors
 occur at local `git push` under the MSYS sandbox restriction. These tests are
 retained and required in full Windows CI. Exact publication and CI evidence
-will be recorded after execution.
+follows below.
 
 Final review also corrected inherited limitation labels that still described
 ranged barriers and geometry as unavailable. Arithmetic, targeting, geometry
@@ -53,3 +53,44 @@ ordering and full size/recipe/anatomy qualification remain open. The cover
 fixture values are research inputs, not new current-d20 canon. No installed
 source, credentials, live jobs/data, service, launcher or resource limit is
 changed. Installation remains held for one final guarded bundle.
+
+## Published review and exact-source Windows CI
+
+PR #32: https://github.com/MyStalker/mystaria-combat-lab/pull/32.
+Final executable source commit: `68f5ce3795160c43651d032a91f97506282e36aa`.
+Tree: `eeb2f016c4b619a4e226856efee6c9c4fe20ada1`.
+
+All 28 published files were retrieved at this final code commit and match staged
+blob hashes and complete contents. All 570 other blobs match the merged base,
+including the original history bundle. The final clarification changes inherited
+limitation messages only; final focused/native checks were rerun. Staged policy
+and whitespace scans pass. Connector Git trees/commits preserve the upstream
+parent and branch lease because native Git networking is unavailable here.
+
+Both complete Windows CI runs pass on that exact final executable source:
+
+- Push: https://github.com/MyStalker/mystaria-combat-lab/actions/runs/47550906013
+- PR: https://github.com/MyStalker/mystaria-combat-lab/actions/runs/47550911548
+
+Each run passes all 1,034 unit/regression tests, including all three disposable
+Git deployment fixtures blocked locally. Every applicable historical/native
+gate passes: examples/caster controls; HP/training; specialty replay; actual
+MCP transport; research; engineering/character/powered/technology/machine/runtime;
+body/status/Burning; teams; component search; maps; grenade areas; launchers;
+self barriers; and projected fields/programmable cover. The unrelated bounded-only
+shield branch gate retains its existing conditional skip; no required test is
+removed or bypassed.
+
+Independent Draft 2020-12 validation accepts all three new contracts and all five
+complete requests. Both actual native projection gates reproduce the final local
+digest `74295f58f56533f6f27859a0a944f68f7f8ae66794a199dcfe7aebab11d2a037`.
+Each confirms native protection, unchanged transport, cancellation/resume equality
+and history after adapter restart. Final local full regression also reran 1,034
+tests with only the same three known Git/MSYS setup restrictions; all other checks
+pass. No numerical or resource behavior changed during the limitation-label fix.
+
+The evidence-only follow-up changes this report alone. Executable source hash,
+code, schemas, examples and tests remain exactly as tested above. Automatic CI
+may rerun on that documentation head; the two completed exact-source runs above
+are the executable acceptance record. PR #32 remains open for review, not merged
+or installed. There is no connected live-runtime verification or balance claim.
