@@ -1,0 +1,38 @@
+{
+  "reference_repository": "MyStalker/mystaria-codex",
+  "reference_branch": "main",
+  "reference_commit": "8d4a09aa05f06c3cfb81a52536bdd216c5d907ea",
+  "retrieved_date": "2026-12-05",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "f17e06050c6e38809179d2ccf30eb71056aae383",
+    "10_Canon_Changelog.md": "ebc993779a637ef1f20d85e69e8bbfe21696544c",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "c8dfa6b6aae5bd045ce7fc0bf487dece35c85a06",
+    "35_Magical_Media_and_Contests.md": "f3a5f2a4e405d1632d8b09c1d4b4e53446dd86ee",
+    "40_Kobold_Technology_and_Orbcraft.md": "24f6d37ca8080a39f96c1725501c36ca538a6ef9",
+    "AGENTS.md": "7dcb793ca60bed9a693b2c6fe54dbe5ff4a2b8d0"
+  },
+  "simulator_main": "621818ea675b76e4a98f6453d9f14b8223fbade4",
+  "scope": "Qualified direct status/hybrid and frozen physical grenade/launcher interception; no new canon",
+  "approved_behavior_preserved": [
+    "Fixed full owner field upkeep and one cost per eligible successful attack, independent matching damage and buildup reduction",
+    "No shield HP, no partial payment/protection, no interception charge for a miss or ineligible type",
+    "Actual source permissions/medium/fuel/CL/discharge and equipped hardware; no free attack, capability, supply or extra action",
+    "Native current-HP damage/armor/critical/Guard and existing qualified status, counter and proper-body clocks"
+  ],
+  "explicit_test_policies": [
+    "Native pure/hybrid/critical buildup before status BR; raw HP BR before ordinary mitigation/critical; existing pre-damage threshold basis",
+    "Physical burst center is packet origin; a center inside target footprint is not incoming crossing",
+    "Frozen anti-armor half-damage miss passes unchanged without field charge; final area/save interaction is open",
+    "Qualify and pay all recipient fields before applying any blast damage; preserve exposure/wall snapshot",
+    "After body/movement, field upkeep/controls precede scripted ordnance; actual budgets still apply",
+    "Qualified direct status-cover uses existing bounded directional expressions, without automatic area/Reflex bonus",
+    "Existing handheld one-voxel anchors, dedicated source, fractional environment-only Hex, defeat and light/ray policies retained"
+  ],
+  "unresolved": [
+    "General spell areas, status grenades and other source-specific distributions",
+    "Hostile/outgoing anchors, other sizes, Collimated walls, Hardlight and physical shield ordering",
+    "Final status/critical and area/save/barrier timing calibration; exact sub-voxel carrier/detonation crossing",
+    "Binding hybrid/source coexistence, multiple projectors per owner, full recipes/anatomy, chronic/medical Hex, spatial waves, collisions/structures and tactics"
+  ],
+  "deployment_policy": "Hold installation for one final guarded bundle"
+}

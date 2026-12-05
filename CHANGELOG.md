@@ -1,3 +1,15 @@
+# 4.2-M2e typed status/hybrid and physical-burst interception (review)
+
+- Qualified condition components and native source fuel; one actual field charge
+  for a hybrid hit with independent raw HP and buildup reduction.
+- Frozen physical grenade/launcher bursts: snapshot field payment, conserved ready
+  stock, ordinary armor/critical/body routing and explicit half-miss/origin policies.
+- Programmable direct status cover, atomic receiver rebinding, zero Binding cleanup,
+  unchanged counters/ticks and actual controller budgets.
+- Three schemas, seven complete requests, focused/native tests and additive
+  deployment/full Windows CI gates. No canon or installed-runtime change.
+- PR #32 merged at `621818ea675b76e4a98f6453d9f14b8223fbade4`.
+
 # 4.2-M2d projected fields and programmable cover (review)
 
 - Actual self/willing ally/allied one-voxel machine anchors with source-owned

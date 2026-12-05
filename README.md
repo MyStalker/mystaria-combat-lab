@@ -1,6 +1,16 @@
 # Mystaria Combat Lab
 
-## Projected fields and programmable cover - 4.2-M2d review stage
+## Typed status and physical-burst interception - 4.2-M2e review
+
+The [typed packet layer](docs/HP_INTERCEPTION.md) adds qualified Freeze/Binding/
+Sonic/ordinary fire and frozen grenade/launcher interception. Hybrid components
+are reduced independently for one actual field charge; source fuel, shared action
+budgets, programmable direct cover and atomic body/status resolution remain.
+Status/critical ordering, snapshot blasts and half-damage miss compatibility are
+explicit tests, not final area/save canon. PR #32 is merged at
+`621818ea675b76e4a98f6453d9f14b8223fbade4`. Installation stays held for the bundle.
+
+## Projected fields and programmable cover - 4.2-M2d merged stage
 
 The [projected-field/cover foundation](docs/HP_PROJECTION.md) adds willing ally/object
 anchors, actual range/light continuity along movement paths, and bounded programmable
