@@ -61,7 +61,23 @@ deployment-fixture setup operations failed. The isolated local bare-Git push
 reproduces Windows MSYS `NtCreateDirectoryObject` access denial (`0xC0000022`),
 before any deployment method runs. No test is skipped or weakened for this
 environment restriction; unrestricted Windows CI remains the release gate.
-Updated exact-source CI evidence will be recorded after completion.
+The unrestricted Windows PR run
+[47476683369](https://github.com/MyStalker/mystaria-combat-lab/actions/runs/47476683369)
+is fully successful on corrected executable commit
+`7c71aed23cda088b160a6708d9f705ebc6e046dc`: all 919 unit/regression tests
+pass, including all three deployment fixtures blocked locally. Every required
+historical/native gate passes, including the formerly timed-out body-interface
+cancel/resume, independent Draft 2020-12 area schemas and all three requests.
+CI repeats the exact corrected area digest above and verifies native protections,
+history after adapter restart and cancellation/resume. Existing interface,
+encounter and component-search digests also remain exact.
+
+All ten changed files were retrieved from GitHub and matched the reviewed staged
+contents and Git blob hashes; all 535 untouched blobs were preserved. The final
+evidence-only follow-up changes this report, with no executable/schema/example
+change. The code commit and engine SHA256 above identify the tested implementation.
+The change remains on PR #29; main stays `aa9c010`, and merge approval and the
+final guarded installation remain separate from this completed development gate.
 
 Latest GitHub canon pins were retrieved again and are unchanged. Connected
 read-only diagnostics confirm the installed adapter/worker still match `e38a883`,
