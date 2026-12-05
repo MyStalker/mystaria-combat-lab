@@ -106,3 +106,7 @@ jobs:
       - name: Current HP consumable launcher delivery and finite ready stock
         if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
         run: python scripts/validate_hp_launcher.py --external-schemas
+
+      - name: Current HP self-projector barriers and real interception fuel
+        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
+        run: python scripts/validate_hp_barrier.py --external-schemas

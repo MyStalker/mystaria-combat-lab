@@ -1,0 +1,38 @@
+{
+  "reference_repository": "MyStalker/mystaria-codex",
+  "reference_branch": "main",
+  "reference_commit": "8d4a09aa05f06c3cfb81a52536bdd216c5d907ea",
+  "retrieved_date": "2026-12-05",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "f17e06050c6e38809179d2ccf30eb71056aae383",
+    "10_Canon_Changelog.md": "ebc993779a637ef1f20d85e69e8bbfe21696544c",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "c8dfa6b6aae5bd045ce7fc0bf487dece35c85a06",
+    "29_Physical_Shield_Profiles.md": "fef95a427ad34fc1cf2e1dbf333aff0ff9a977e2",
+    "35_Magical_Media_and_Contests.md": "f3a5f2a4e405d1632d8b09c1d4b4e53446dd86ee",
+    "40_Kobold_Technology_and_Orbcraft.md": "24f6d37ca8080a39f96c1725501c36ca538a6ef9",
+    "AGENTS.md": "7dcb793ca60bed9a693b2c6fe54dbe5ff4a2b8d0"
+  },
+  "simulator_main": "3c044b74de60f39e29ddf8a55f23473984749e87",
+  "scope": "Self-anchored handheld Kinetic/Energy projectors; direct weapon HP only; no new canon",
+  "approved_behavior_preserved": [
+    "One technological barrier per target, omnidirectional and no shield HP; manual hardware output independent of personal INT/END/training",
+    "Handheld Junk-VI BR 25/50/80/120/160/200/240 and fixed upkeep/intercept MP .5/.75/1.25/1.75/2/2.5/3",
+    "Activation/deactivation one action, first upkeep at activation; automatic later upkeep; full interception cost per eligible successful attack",
+    "Matching raw reduction before armor; no AP penetration of BR; no partial defense, no interception charge for miss/wrong type",
+    "Outgoing friendly attacks pass; active defense independent of facing/prone/Pressure/Trapped; one free start-turn or one-action later mode change"
+  ],
+  "explicit_test_policies": [
+    "One-voxel independent self body and handheld projector only; dedicated actual Codex supply",
+    "Required declared module routes and actual prototype Weight; not complete recipe/anatomy certification",
+    "Owner-turn upkeep after body start; free switch before paid actions",
+    "End self field on biological body defeat; not an object-field ruling",
+    "Reuse fractional filter/Cell/environment-only Hex policy; medical/chronic rules excluded"
+  ],
+  "unresolved": [
+    "Status/hybrid buildup and area/grenade/launcher interception",
+    "Ally/hostile/ranged anchors, other sizes, projection path loss and Collimated walls",
+    "Hardlight, physical shield ordering and upgrades such as Dual Field/Amplifier/Field Shaper",
+    "Multi-consumer source/interception payment order, complete recipes/Weight/anatomy, broader spatial/tactical and 4.1 gaps"
+  ],
+  "deployment_policy": "One final guarded installation; do not deploy this stage separately."
+}

@@ -124,3 +124,10 @@ four outer MCP tools remain unchanged.
 Source-specific spell and other weapon areas, projected shields, displacement,
 collision, partial structures, spatial waves/objectives and observer-limited
 tactics remain later work, along with the recorded 4.1 qualification gaps.
+
+## Reviewed continuation
+
+PR #30 is merged at `3c044b74de60f39e29ddf8a55f23473984749e87`.
+The hp-launcher-1 engine remains frozen. Separately opt into
+[hp-barrier-1](HP_BARRIER.md) for the restricted self-projector/direct-weapon
+foundation. Launcher-area interception remains unsupported in that substage.

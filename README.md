@@ -1,6 +1,15 @@
 # Mystaria Combat Lab
 
-## Consumable launcher delivery - 4.2-M2b review stage
+## Self-projector barriers - 4.2-M2c review stage
+
+The new [self-barrier layer](docs/HP_BARRIER.md) adds actual handheld Kinetic/Energy
+projectors, equipped manifests, automatic upkeep and fixed per-hit fuel. Matching
+direct weapon damage loses BR before armor and critical multiplication; failed
+payments grant no partial defense. No shield HP, status/area interception,
+ranged anchors or Collimated/Hardlight behavior is inferred. See
+[validation](docs/HP_BARRIER_VALIDATION_2026-12-05.md). Installation remains deferred.
+
+## Consumable launcher delivery - merged, installation deferred
 
 The new [launcher substage](docs/HP_LAUNCHER.md) adds QI auxiliary, dedicated and
 repeating delivery, actual equipped/mounted hardware, finite ready positions and
@@ -9,6 +18,7 @@ conserves shared hand/launcher stock and offensive actions. Powered fuel, comple
 recipes and higher-Quality conversion remain outside this conditional fixture.
 See [validation](docs/HP_LAUNCHER_VALIDATION_2026-12-05.md). Installation stays
 deferred to the final bundle.
+PR #30 is merged at `3c044b74de60f39e29ddf8a55f23473984749e87`.
 
 ## Current-HP grenade areas - merged, installation deferred
 
