@@ -44,8 +44,28 @@ deployment fixtures were blocked during setup, before deployment methods run.
 The known local sandbox blocks the disposable deployment fixtures' Git MSYS
 named-object access. Those fixtures remain enabled for unrestricted Windows CI;
 no production limit or test is weakened to accommodate this environment.
-Exact-source full Windows CI and independent schema results will be recorded
-after publication. Staged content and repository policy checks are required.
+## Final Windows CI and publication
+
+Executable commit `d95cd6b4b48a5a81371d601f58396211537faaff` is fully green in
+both [push run 47541728411](https://github.com/MyStalker/mystaria-combat-lab/actions/runs/47541728411)
+and [PR run 47541783953](https://github.com/MyStalker/mystaria-combat-lab/actions/runs/47541783953).
+All 953 unit/regression tests pass, including the three deployment fixtures
+blocked locally. Every required historical/native gate passes: HP/d20, training,
+specialty replay, actual stdio discovery, programmable research, construction,
+technology, machines, body interfaces, shared status/Burning, team carryover,
+component search, maps, grenade areas and this launcher extension.
+
+Independent Draft 2020-12 validation accepts all three new contracts and complete
+requests. Both native runs repeat the exact four-encounter launcher digest above,
+with cancellation/resume, restart history, source identity and resource protections
+verified. The frozen historical seed-42 regression remains exact.
+
+All 26 changed files were re-read from GitHub and exactly matched the reviewed
+staged contents and blob hashes. All 536 untouched blobs, including the original
+history archive, are preserved. Staged diff and repository policy checks pass.
+The final evidence-only follow-up changes this report, with no executable, schema
+or example changes; the code commit and engine hash above identify the validated
+implementation. PR #30 remains the review unit; main is `25a4b541812300f1917013d2db62b2126f581f27`.
 
 Production data, launcher, credentials, tunnel, services and resource limits are
 not changed. Installation remains held for one final guarded bundle. Small
