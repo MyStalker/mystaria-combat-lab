@@ -1,6 +1,16 @@
 # Mystaria Combat Lab
 
-## Collimated fixed one-way walls - 4.2-M2f review
+## Hostile projector anchoring - 4.2-M2g review
+
+The [hostile-anchor layer](docs/HP_HOSTILE.md) adds actual disadvantaged Reflex,
+one offensive commitment, incoming enemy protection and matching outgoing direct
+packet reduction. Real source/field fuel, stable target identity and programmable
+cover remain. Resisted fuel/DC integration are explicit tests; multiple fields,
+areas and shield ordering stay open. PR #34 is merged at
+`4c39481b524e91b20d598759df8d090eff336d1c`.
+Installation stays deferred to the final guarded bundle.
+
+## Collimated fixed one-way walls - 4.2-M2f merged stage
 
 The [Collimated wall layer](docs/HP_COLLIMATION.md) adds an actual paid Collimator,
 a fixed protected face, 45-ft continuous full-face light/range checks and qualified

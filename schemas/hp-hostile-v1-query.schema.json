@@ -1,0 +1,373 @@
+{
+  "$defs": {
+    "expression": {
+      "oneOf": [
+        {
+          "maximum": 1000000000000.0,
+          "minimum": -1000000000000.0,
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "ref": {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          "required": [
+            "ref"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "args": {
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "type": "array"
+            },
+            "op": {
+              "enum": [
+                "add",
+                "mul",
+                "sub",
+                "div",
+                "mod",
+                "pow",
+                "min",
+                "max",
+                "clamp",
+                "floor",
+                "ceil",
+                "trunc",
+                "round",
+                "abs",
+                "sqrt",
+                "log",
+                "exp",
+                "lt",
+                "le",
+                "eq",
+                "ne",
+                "ge",
+                "gt",
+                "and",
+                "or",
+                "not",
+                "if",
+                "random"
+              ]
+            }
+          },
+          "required": [
+            "op",
+            "args"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "bands": {
+              "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "oneOf": [
+                      {
+                        "maximum": 1000000000000.0,
+                        "minimum": -1000000000000.0,
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  {
+                    "$ref": "#/$defs/expression"
+                  }
+                ],
+                "type": "array"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "type": "array"
+            },
+            "op": {
+              "enum": [
+                "marginal"
+              ]
+            },
+            "value": {
+              "$ref": "#/$defs/expression"
+            }
+          },
+          "required": [
+            "op",
+            "value",
+            "bands"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "op": {
+              "enum": [
+                "curve"
+              ]
+            },
+            "points": {
+              "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "maximum": 1000000000000.0,
+                    "minimum": -1000000000000.0,
+                    "type": "number"
+                  },
+                  {
+                    "$ref": "#/$defs/expression"
+                  }
+                ],
+                "type": "array"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "type": "array"
+            },
+            "value": {
+              "$ref": "#/$defs/expression"
+            }
+          },
+          "required": [
+            "op",
+            "value",
+            "points"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "default": {
+              "$ref": "#/$defs/expression"
+            },
+            "op": {
+              "enum": [
+                "lookup"
+              ]
+            },
+            "points": {
+              "items": {
+                "maxItems": 2,
+                "minItems": 2,
+                "prefixItems": [
+                  {
+                    "maximum": 1000000000000.0,
+                    "minimum": -1000000000000.0,
+                    "type": "number"
+                  },
+                  {
+                    "$ref": "#/$defs/expression"
+                  }
+                ],
+                "type": "array"
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "type": "array"
+            },
+            "value": {
+              "$ref": "#/$defs/expression"
+            }
+          },
+          "required": [
+            "op",
+            "value",
+            "points",
+            "default"
+          ],
+          "type": "object"
+        }
+      ]
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "One actual handheld projector: willing incoming protection or opposed biological hostile anchor, disadvantaged native Reflex and qualified incoming/outgoing typed direct packets. Save extremes, resisted fuel, basis and timing are explicit tests. No area, Collimator, multiple fields or shield order.",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "barrier": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "field"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "barrier"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "barrier": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "projection"
+          ]
+        },
+        "target": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "barrier",
+        "target"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "barrier": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "hostile_check"
+          ]
+        },
+        "reflex_rolls": {
+          "items": {
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "target": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "barrier",
+        "target",
+        "reflex_rolls"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "cover"
+          ]
+        },
+        "target": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "weapon": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "body",
+        "weapon",
+        "target"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "packet"
+          ]
+        },
+        "source": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "source"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "status_cover"
+          ]
+        },
+        "source": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        },
+        "target": {
+          "maxLength": 80,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "source",
+        "target"
+      ],
+      "type": "object"
+    }
+  ]
+}

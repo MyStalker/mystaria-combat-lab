@@ -1,5 +1,12 @@
 # Engineering, spatial combat and tactical reasoning: implementation audit
 
+Current continuation: PR #34 is merged at
+`4c39481b524e91b20d598759df8d090eff336d1c`; its
+[Collimated walls](HP_COLLIMATION.md) stage is held uninstalled. The next review
+unit is [hostile biological anchoring and outgoing packets](HP_HOSTILE.md).
+Resisted fuel/DC, area/multiwall/shield ordering and other body/size qualifications
+remain open. Installation stays deferred to the final guarded bundle.
+
 Current continuation: PR #33 is merged at
 `ceab3e81c102eb229283948a55f4bb09287d7535`; its
 [typed interception](HP_INTERCEPTION.md) stage is held uninstalled. Development
@@ -185,7 +192,8 @@ catalogue-qualified build. Unsupported mechanics are not silently approximated.
 | 4.2-M2d (PR #32 merged) | Projected ally/object fields and programmable directional cover | Actual range/light continuity, every route-cell cutoff, owner fuel, bounded packet-local cover and protected recovery |
 | 4.2-M2e (review) | Qualified status/hybrid and physical grenade/launcher interception | One matching charge, independent components, native source fuel, snapshot bursts, direct status cover and atomic recovery |
 | 4.2-M2e (PR #33 merged) | Qualified typed status/hybrid and physical burst interception | Independent HP/buildup, one fixed field charge, real source/stock, snapshot fields and protected recovery |
-| 4.2-M2f (review) | Collimated fixed one-way direct-packet walls | Actual Collimator burden, every-tile 45-ft link, every-route cutoff, free outward fire/passage, typed packets and protected recovery; area/multiwall/shield order remain open |
+| 4.2-M2f (PR #34 merged) | Collimated fixed one-way direct-packet walls | Actual Collimator burden, every-tile 45-ft link, every-route cutoff, free outward fire/passage, typed packets and protected recovery; area/multiwall/shield order remain open |
+| 4.2-M2g (review) | Contested biological anchors and outgoing direct packets | Native disadvantaged Reflex, real offensive/fuel budgets, stable incoming/outgoing target identity, every-route cutoff, programmable cover and protected recovery |
 | Remaining 4.2-M2 | Source-specific spell/weapon areas, projected shields/barriers, displacement/collision, partial structures and spatial group turns | Preserve family-specific defenses, real supplies, one application per entity and complete geometry/resource gates |
 | 4.2-M3 | Reusable scenario authoring, objectives and seeded spatial studies | Open/corridor/urban/fort/escort/retreat fixtures; cross-mode equivalent-scenario comparisons |
 | **4.2 release review** | Integrated spatial engine using common resolver | Historical and 4.1 replay, checkpoint migration, limits, reviewed deployment and connected smoke |

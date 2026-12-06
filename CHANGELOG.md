@@ -1,5 +1,19 @@
 # 4.2-M2e typed status/hybrid and physical-burst interception (review)
 
+## 4.2-M2g - Contested anchors and outgoing direct packets
+
+- Add hp-hostile-1: qualified opposing biological anchors, disadvantaged actual
+  Reflex, native modified Attack and one shared offensive action even when resisted.
+- Preserve incoming protection while suppressing matching outgoing HP/status for
+  one real owner charge, stable anchor links, actual source fuel, native packet
+  math, programmable cover, atomic failures and free movement/range escape.
+- Add three schemas, eight requests, paired jobs/recovery and additive native/full
+  Windows/deployment gates. Resisted fuel, DC/basis, save extremes and timing stay
+  explicit tests; areas, multiple fields, other body/size interfaces, Collimator
+  coexistence, Hardlight and shield ordering remain open. PR #34 is merged;
+  installation stays held for the final bundle.
+
+
 ## 4.2-M2f - Collimated direct-packet wall review
 
 - Add hp-collimation-1: real Collimator burden, fixed one-way permeable faces,
