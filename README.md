@@ -1,5 +1,14 @@
 # Mystaria Combat Lab
 
+## Qualified projector attachments - 4.2-M2h review
+
+The [attachment stage](docs/HP_PROJECTOR.md) adds real Amplifier, Economizer,
+Field Shaper and second dual Emitter hardware, actual equipped Weight, enhanced
+fuel/discharge/Hex, independent hybrid typing and one full charge per attack.
+Unresolved output stacking rejects; older engines remain frozen. See
+[validation](docs/HP_PROJECTOR_VALIDATION_2026-12-05.md). Installation remains
+deferred to the final guarded bundle.
+
 ## Hostile projector anchoring - 4.2-M2g merged, installation deferred
 
 The [hostile-anchor layer](docs/HP_HOSTILE.md) adds actual disadvantaged Reflex,

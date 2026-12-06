@@ -1,6 +1,13 @@
 # Engineering, spatial combat and tactical reasoning: implementation audit
 
-Current continuation: [PR #35](https://github.com/MyStalker/mystaria-combat-lab/pull/35)
+Current review unit: [4.2-M2h qualified projector attachments](HP_PROJECTOR.md),
+over merged hostile-anchor main `4226e88a2fb956a508ded916b1458783e3f15bed`.
+Actual Amplifier, Economizer, Field Shaper and second Emitter hardware share the
+real equipped burden, native source/resolver and complete fuel/Hex transactions.
+Unresolved output stacking rejects. Native validation and review precede merge;
+installation stays deferred to the final guarded bundle.
+
+Previous continuation: [PR #35](https://github.com/MyStalker/mystaria-combat-lab/pull/35)
 is merged at `2cc2e08d0ff8f929574104d38b7584cd0c601a57`. The
 [hostile-anchor stage](HP_HOSTILE.md) passed all 1,185 exact-source native Windows
 tests and protected acceptance gates; complete publication and runtime boundaries
@@ -207,6 +214,7 @@ catalogue-qualified build. Unsupported mechanics are not silently approximated.
 | 4.2-M2e (PR #33 merged) | Qualified typed status/hybrid and physical burst interception | Independent HP/buildup, one fixed field charge, real source/stock, snapshot fields and protected recovery |
 | 4.2-M2f (PR #34 merged) | Collimated fixed one-way direct-packet walls | Actual Collimator burden, every-tile 45-ft link, every-route cutoff, free outward fire/passage, typed packets and protected recovery; area/multiwall/shield order remain open |
 | 4.2-M2g (PR #35 merged) | Contested biological anchors and outgoing direct packets | Native disadvantaged Reflex, real offensive/fuel budgets, stable incoming/outgoing target identity, every-route cutoff, programmable cover and protected recovery |
+| 4.2-M2h (review) | Qualified Amplifier/Economizer/Field Shaper/dual Emitter hardware | Actual working module Weight, full enhanced payment, independent hybrid typing, stable hostile links, native recovery and no inferred output stacking |
 | Remaining 4.2-M2 | Source-specific spell/weapon areas, projected shields/barriers, displacement/collision, partial structures and spatial group turns | Preserve family-specific defenses, real supplies, one application per entity and complete geometry/resource gates |
 | 4.2-M3 | Reusable scenario authoring, objectives and seeded spatial studies | Open/corridor/urban/fort/escort/retreat fixtures; cross-mode equivalent-scenario comparisons |
 | **4.2 release review** | Integrated spatial engine using common resolver | Historical and 4.1 replay, checkpoint migration, limits, reviewed deployment and connected smoke |

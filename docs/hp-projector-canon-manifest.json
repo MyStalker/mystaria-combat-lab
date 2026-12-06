@@ -1,0 +1,33 @@
+{
+  "reference_repository": "MyStalker/mystaria-codex",
+  "reference_branch": "main",
+  "reference_commit": "8d4a09aa05f06c3cfb81a52536bdd216c5d907ea",
+  "retrieved_date": "2026-12-05",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "f17e06050c6e38809179d2ccf30eb71056aae383",
+    "10_Canon_Changelog.md": "ebc993779a637ef1f20d85e69e8bbfe21696544c",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "c8dfa6b6aae5bd045ce7fc0bf487dece35c85a06",
+    "35_Magical_Media_and_Contests.md": "f3a5f2a4e405d1632d8b09c1d4b4e53446dd86ee",
+    "40_Kobold_Technology_and_Orbcraft.md": "24f6d37ca8080a39f96c1725501c36ca538a6ef9",
+    "AGENTS.md": "7dcb793ca60bed9a693b2c6fe54dbe5ff4a2b8d0"
+  },
+  "simulator_main": "4226e88a2fb956a508ded916b1458783e3f15bed",
+  "approved_behavior_preserved": [
+    "Actual Amplifier BR/cost x1.5, Economizer BR x0.9/cost x0.75 and second dual Emitter cost x2 with both types protected",
+    "One actual eligible attack incurs one complete enhanced charge even when HP and status have different eligible types",
+    "Working QI handheld Amplifier/Economizer/Field Shaper Weight .50/.25/.50, existing Quality multipliers .5/1/1.5/2/2.5/3/3",
+    "Actual source permissions, fuel/discharge/Hex, action economy, incoming enemy protection, outgoing suppression and continuous range/light escape remain"
+  ],
+  "explicit_test_policies": [
+    "One output/cost enhancement plus optional shaper; unresolved output stacking rejects",
+    "Same equipped item, distinct positive-Weight same-size/Quality passive attachments; conditional base/second Emitter recipe",
+    "Actual Field Shaper required for inherited once-before-paid-actions free switch cadence",
+    "Preserve native fractional tariff/BR, status-critical order, source-defeat and resisted activation fuel/DC tests"
+  ],
+  "unresolved": [
+    "Combined output/cost stacking, Stabilizer disruption procedures and Collimated enhancement combinations",
+    "Final complete recipes/prices, body/anatomy and broader size/controller qualification",
+    "General areas, physical-shield order, Hardlight, displacement/collision, structures, spatial sequences and tactics"
+  ],
+  "deployment_policy": "Hold installation for one final guarded bundle"
+}
