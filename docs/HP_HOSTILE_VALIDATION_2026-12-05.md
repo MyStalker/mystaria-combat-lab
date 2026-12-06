@@ -45,9 +45,41 @@ the exported MCP schema validate; both existing 20-trial caster smokes complete.
 The full local suite ran 1,185 tests in 471.400 seconds: 1,182 pass, with only the
 same three known disposable deployment-fixture setup errors at local `git push`
 under the Git/MSYS sandbox restriction. Those tests and assertions remain intact
-and required in Windows CI. Exact publication and full Windows CI evidence follow
-after execution. Three schemas and eight requests are synchronized;
-independent Draft 2020-12 and all applicable historical/native gates remain
-required in Windows CI. Resisted-attempt fuel, Attack-basis/DC integration, raw-extreme
+and required in Windows CI. The published executable source now has a completed full native Windows
+validation, recorded below. Three schemas and eight requests are synchronized;
+independent Draft 2020-12 and all applicable historical/native gates pass in
+native Windows CI. Resisted-attempt fuel, Attack-basis/DC integration, raw-extreme
 save policy and startup timing remain explicit tests. The controls do not imply
 final balance, deployment, broad area/shield or tactical completion.
+
+## Published source and native Windows evidence
+
+Executable commit: `53d62e30f980e77ba579d67598b7bb83ec4fa54e`.
+[Review PR #35](https://github.com/MyStalker/mystaria-combat-lab/pull/35)
+covers this major engine extension; installation stays deferred.
+
+The [exact-source Windows push run](https://github.com/MyStalker/mystaria-combat-lab/actions/runs/47593942623)
+completed successfully. Its actual job log reports all **1,185 tests passed** in
+621.606 seconds, all **50 focused tests passed**, independent Draft 2020-12
+validation of all three contracts/eight requests, all 53 existing examples, both
+existing caster smokes and every applicable historical/native gate. The three
+local Git/MSYS deployment-fixture errors above do not occur on native Windows.
+
+The actual protected-worker status, weapon and resistance results match the
+three digests above exactly, including observed resisted commitment,
+cancellation/resume equality, retained history after adapter restart and native
+single-worker/memory protection. These are disposable development workers,
+not the user's connected installation.
+
+On continuation, all 31 changed source/schema/example/document files were read
+back from GitHub and their complete contents verified against their Git blob
+hashes. All 632 untouched base blobs, including the audited history archive,
+remain identical; no base file was removed. Independent local Draft 2020-12
+checks also accept the three published contracts and eight complete requests.
+Current Codex main still matches the recorded source pin.
+
+The [automatic PR validation](https://github.com/MyStalker/mystaria-combat-lab/actions/runs/47614879740)
+is an additional independent run on the same executable commit. Its outcome is
+separate from the completed exact-source push evidence above. This evidence-only
+follow-up changes this validation document; executable code, schemas, examples
+and the tested engine identity are unchanged.
