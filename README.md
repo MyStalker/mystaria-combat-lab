@@ -1,13 +1,14 @@
 # Mystaria Combat Lab
 
-## Hostile projector anchoring - 4.2-M2g review
+## Hostile projector anchoring - 4.2-M2g merged, installation deferred
 
 The [hostile-anchor layer](docs/HP_HOSTILE.md) adds actual disadvantaged Reflex,
 one offensive commitment, incoming enemy protection and matching outgoing direct
 packet reduction. Real source/field fuel, stable target identity and programmable
 cover remain. Resisted fuel/DC integration are explicit tests; multiple fields,
-areas and shield ordering stay open. PR #34 is merged at
-`4c39481b524e91b20d598759df8d090eff336d1c`.
+areas and shield ordering stay open. [PR #35](https://github.com/MyStalker/mystaria-combat-lab/pull/35) is merged at
+`2cc2e08d0ff8f929574104d38b7584cd0c601a57`. All 1,185 tests and protected acceptance gates passed on the
+exact executable source; see [validation](docs/HP_HOSTILE_VALIDATION_2026-12-05.md).
 Installation stays deferred to the final guarded bundle.
 
 ## Collimated fixed one-way walls - 4.2-M2f merged stage

@@ -83,3 +83,14 @@ is an additional independent run on the same executable commit. Its outcome is
 separate from the completed exact-source push evidence above. This evidence-only
 follow-up changes this validation document; executable code, schemas, examples
 and the tested engine identity are unchanged.
+
+## Merge verification
+
+PR #35 merged to main at `2cc2e08d0ff8f929574104d38b7584cd0c601a57`.
+The complete recursive merge tree matches reviewed head
+`b13408b70cf36ff88024f759ce8dee54b183d024` exactly (all 663 blobs).
+A subsequent documentation-status commit updates README, roadmap, changelog,
+the subject guide and this validation record only. It changes no executable,
+schema, example or tested engine identity. Automatic PR/push/merge runs remain
+additional checks; only the completed exact-source run above is claimed here.
+No installation, service restart or user action is required for this stage.

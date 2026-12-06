@@ -144,9 +144,9 @@ source/configuration and seed limits remain. No database migration is required.
 The same version 4.0.0 / `research-1`, four outer tools, single below-normal
 worker, 4-GiB target and 6-GiB ceiling remain. See
 [validation](HP_HOSTILE_VALIDATION_2026-12-05.md) and
-`hp-hostile-canon-manifest.json`. PR #34 is merged at
-`4c39481b524e91b20d598759df8d090eff336d1c`. This is a separate major engine review
-unit; installation remains held for the final guarded bundle.
+`hp-hostile-canon-manifest.json`. [PR #35](https://github.com/MyStalker/mystaria-combat-lab/pull/35)
+is merged at `2cc2e08d0ff8f929574104d38b7584cd0c601a57`. This reviewed stage is published on
+main; installation remains held for the final guarded bundle.
 
 Area/grenade/launcher packets reject in this new mode because outgoing origins,
 multi-target charges and combined field/shield order remain unresolved. The older
