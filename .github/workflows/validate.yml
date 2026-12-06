@@ -118,3 +118,7 @@ jobs:
       - name: Current HP typed status and physical burst interception
         if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
         run: python scripts/validate_hp_interception.py --external-schemas
+
+      - name: Current HP Collimated fixed one-way direct-packet walls
+        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
+        run: python scripts/validate_hp_collimation.py --external-schemas

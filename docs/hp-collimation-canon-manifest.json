@@ -1,0 +1,37 @@
+{
+  "reference_repository": "MyStalker/mystaria-codex",
+  "reference_branch": "main",
+  "reference_commit": "8d4a09aa05f06c3cfb81a52536bdd216c5d907ea",
+  "retrieved_date": "2026-12-05",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "f17e06050c6e38809179d2ccf30eb71056aae383",
+    "10_Canon_Changelog.md": "ebc993779a637ef1f20d85e69e8bbfe21696544c",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "c8dfa6b6aae5bd045ce7fc0bf487dece35c85a06",
+    "35_Magical_Media_and_Contests.md": "f3a5f2a4e405d1632d8b09c1d4b4e53446dd86ee",
+    "40_Kobold_Technology_and_Orbcraft.md": "24f6d37ca8080a39f96c1725501c36ca538a6ef9",
+    "AGENTS.md": "7dcb793ca60bed9a693b2c6fe54dbe5ff4a2b8d0"
+  },
+  "simulator_main": "ceab3e81c102eb229283948a55f4bb09287d7535",
+  "approved_behavior_preserved": [
+    "Collimator adds real hardware, 50% range and replaces creature-anchored field with a fixed one-way permeable world wall",
+    "Same BR and costs, no shield HP, one upkeep per wall and one full cost per eligible successful attack",
+    "Protected-face incoming matching damage and buildup, outward fire and ordinary creature passage remain free",
+    "Actual range and continuous Line of Light; break ends field without automatic reattachment",
+    "Actual inventory, equipped Weight, fuel/discharge/Hex, source permissions and shared action budgets"
+  ],
+  "explicit_test_policies": [
+    "One handheld wall, up to eight prepared placements, each at most sixteen axis-aligned face tiles; not canonical dimensions",
+    "Closed rational intersection on the actual selected direct ray; every face-tile center within 45 ft and closed voxel light path",
+    "Emitter and face-touching bodies excluded from endpoint body occlusion; other bodies, opaque terrain and inherited smoke cutoff can interrupt light",
+    "Every committed movement route cell, fixed world placement and explicit deactivate/reactivate for relocation",
+    "Wall controls after actual movement/upkeep before utilities/offense; existing dedicated supply, fractional environment-only Hex and defeat tests",
+    "Inherited independent damage/status matching and native delivery/critical then status BR test; no extra random draw"
+  ],
+  "unresolved": [
+    "Canonical wall dimensions, sub-voxel geometry, area/save and multi-target packet accounting",
+    "Multiple walls or personal fields, combined physical-shield order, hostile anchors, other sizes, Hardlight and enhancements",
+    "Complete component attachment recipes/Weight/price/anatomy and mixed supplies",
+    "General spell areas, status grenades, medical/chronic status, collision/structures, spatial waves and tactics"
+  ],
+  "deployment_policy": "Hold installation for one final guarded bundle"
+}

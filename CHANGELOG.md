@@ -1,5 +1,18 @@
 # 4.2-M2e typed status/hybrid and physical-burst interception (review)
 
+## 4.2-M2f - Collimated direct-packet wall review
+
+- Add hp-collimation-1: real Collimator burden, fixed one-way permeable faces,
+  protected-side direct weapon/status interception and unchanged one-charge hybrids.
+- Preserve programmable cover, real MP/Hex/discharge, one wall upkeep, actual action
+  budgets and atomic body/status transactions. Continuous links check all face tiles
+  and every committed route cell; restored light/range never reattaches automatically.
+- Add strict contracts, eight requests, paired source-checked jobs, focused/native
+  acceptance and additive Windows/deployment gates. PR #33 is merged; installation
+  remains held. Dimensions and link/edge policies are tests; areas, multiple walls,
+  Hardlight, physical-shield ordering and full engineering/tactical qualification remain open.
+
+
 - Qualified condition components and native source fuel; one actual field charge
   for a hybrid hit with independent raw HP and buildup reduction.
 - Frozen physical grenade/launcher bursts: snapshot field payment, conserved ready

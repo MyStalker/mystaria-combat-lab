@@ -156,3 +156,10 @@ General spell areas, status grenades, hostile/outgoing anchors, other sizes,
 Collimated walls, Hardlight, physical-shield ordering, complete recipes/anatomy,
 medical/chronic Hex, finer collisions/structures, spatial waves and tactical
 reasoning remain incomplete. No canon update or full Orbcraft balance claim is made.
+
+## Merged status and next review unit
+
+PR #33 is merged at `ceab3e81c102eb229283948a55f4bb09287d7535`.
+The [Collimated continuation](HP_COLLIMATION.md) adds a separate fixed-world,
+one-way direct-packet wall mode without changing this engine. Installation
+remains deferred; area/shield ordering is still open.

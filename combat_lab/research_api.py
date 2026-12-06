@@ -32,7 +32,8 @@ ACTIONS=('capabilities','specification','expression.operations','ruleset.validat
     'hp.launcher.specification','hp.launcher.query','hp.launcher.prepare','hp.launcher.job.submit',
     'hp.barrier.specification','hp.barrier.query','hp.barrier.prepare','hp.barrier.job.submit',
     'hp.projection.specification','hp.projection.query','hp.projection.prepare','hp.projection.job.submit',
-    'hp.interception.specification','hp.interception.query','hp.interception.prepare','hp.interception.job.submit')
+    'hp.interception.specification','hp.interception.query','hp.interception.prepare','hp.interception.job.submit',
+    'hp.collimation.specification','hp.collimation.query','hp.collimation.prepare','hp.collimation.job.submit')
 
 
 def initialize(db):
@@ -79,6 +80,10 @@ def specification():
             'technology.combat.job.submit':{'plan':'bounded technology-combat-1 paired study'},
             'implants.specification':{},
             'implants.construct':{'payload':'actual installed systems plus M2 body and engineering inventory'},
+            'hp.collimation.specification':{'section':'optional scene/plan/query'},
+            'hp.collimation.query':{'scene':'Collimated wall scene','query':'wall, projection, crossing, cover, packet or status_cover preview'},
+            'hp.collimation.prepare':{'plan':'bounded fixed one-way direct-packet wall study; zero trials'},
+            'hp.collimation.job.submit':{'plan':'paired protected-worker Collimated direct-packet encounters'},
             'hp.interception.specification':{'section':'optional scene/plan/query'},
             'hp.interception.query':{'scene':'typed interception scene','query':'field, projection, cover, packet, status_cover or area preview'},
             'hp.interception.prepare':{'plan':'bounded qualified status/hybrid/physical-burst study; zero trials'},
@@ -181,7 +186,8 @@ def handle(db,args):
         'hp.launcher.specification','hp.launcher.query','hp.launcher.prepare',
         'hp.barrier.specification','hp.barrier.query','hp.barrier.prepare',
         'hp.projection.specification','hp.projection.query','hp.projection.prepare',
-        'hp.interception.specification','hp.interception.query','hp.interception.prepare')
+        'hp.interception.specification','hp.interception.query','hp.interception.prepare',
+        'hp.collimation.specification','hp.collimation.query','hp.collimation.prepare')
     if not read_only:
         prior=db.execute('SELECT request,response FROM research_commands WHERE id=?',(command_id,)).fetchone()
         if prior:
@@ -196,6 +202,37 @@ def handle(db,args):
 
 
 def dispatch(db,action,p,command_id):
+    if action=='hp.collimation.specification':
+        shape(p,('section',))
+        from .hp_collimation_schema import schema,ENGINE,MILESTONE,LIMITS
+        from .hp_collimation import UNSUPPORTED
+        return dict(engine=ENGINE,milestone=MILESTONE,schema=schema(p.get('section','plan')),limits=LIMITS,unsupported=UNSUPPORTED,documentation='docs/HP_COLLIMATION.md')
+    if action=='hp.collimation.query':
+        shape(p,('scene','query'),('scene','query'))
+        from .hp_collimation import Session
+        from .hp_collimation_schema import QUERY
+        from .spatial_schema import check
+        check(p['query'],QUERY,'$.query');q=p['query'];s=Session(p['scene'])
+        if q['kind']=='wall':result=s.preview_wall(q['barrier'])
+        elif q['kind']=='projection':result=s.wall_projection(s.barrier(q['barrier']),q['placement'])
+        elif q['kind']=='packet':result=s.preview_packet(q['source'])
+        elif q['kind']=='status_cover':result=s.status_cover(q['source'],q['target'])
+        elif q['kind']=='crossing':result=s.crossing(q['body'],q['delivery'],q['source'],q['target'],q['placement'])
+        else:result=s.cover(q['body'],q['weapon'],q['target'])
+        return dict(engine='hp-collimation-1',preview=result,geometry_steps=s.board.steps,executed_trials=0,committed_actions=0)
+    if action=='hp.collimation.prepare':
+        shape(p,('plan','offset','limit'),('plan',))
+        from .hp_collimation import prepare,UNSUPPORTED
+        offset=p.get('offset',0);limit=p.get('limit',1)
+        number(offset,0,4,'$.offset',True);number(limit,1,4,'$.limit',True)
+        rows,work=prepare(p['plan'])
+        out=dict(engine='hp-collimation-1',executed_trials=0,planned_encounters=len(rows)*p['plan']['trials'],total_cases=len(rows),offset=offset,conservative_work=work,
+            cases=[dict(label=r['label'],receipts=r['receipts']) for r in rows[offset:offset+limit]],unsupported=UNSUPPORTED)
+        if len(canonical(out).encode())>1048576:fail('$.limit','smaller wall preparation page <=1 MiB')
+        return out
+    if action=='hp.collimation.job.submit':
+        from .hp_collimation_jobs import submit
+        return submit(db,p,command_id)
     if action=='hp.interception.specification':
         shape(p,('section',))
         from .hp_interception_schema import schema,ENGINE,MILESTONE,LIMITS
@@ -615,7 +652,7 @@ def dispatch(db,action,p,command_id):
         job=db.execute('SELECT * FROM jobs WHERE id=?',(p['job_id'],)).fetchone()
         if not job:fail('$.job_id','existing experiment UUID')
         if action in ('job.cancel','job.resume'):
-            if json.loads(job['spec']).get('experiment_type') not in (TYPE,'powered_job_v1','technology_job_v1','machine_job_v1','interface_job_v1','shared_status_job_v1','shared_burning_job_v1','encounter_job_v1','component_search_job_v1','hp_spatial_job_v1','hp_area_job_v1','hp_launcher_job_v1','hp_barrier_job_v1','hp_projection_job_v1','hp_interception_job_v1'):fail('$.job_id','research, powered, technology or machine job')
+            if json.loads(job['spec']).get('experiment_type') not in (TYPE,'powered_job_v1','technology_job_v1','machine_job_v1','interface_job_v1','shared_status_job_v1','shared_burning_job_v1','encounter_job_v1','component_search_job_v1','hp_spatial_job_v1','hp_area_job_v1','hp_launcher_job_v1','hp_barrier_job_v1','hp_projection_job_v1','hp_interception_job_v1','hp_collimation_job_v1'):fail('$.job_id','research, powered, technology or machine job')
             if action=='job.cancel':db.execute("UPDATE jobs SET state='cancelled' WHERE id=? AND state IN ('queued','running')",(p['job_id'],))
             else:
                 counts=db.execute("SELECT count(*) FROM jobs WHERE state IN ('queued','running')").fetchone()[0]
@@ -630,6 +667,9 @@ def dispatch(db,action,p,command_id):
                     from .technology_combat_jobs import require_worker,validate_snapshot
                     validate_snapshot(json.loads(job['spec']))
                     require_worker(db)
+                if json.loads(job['spec']).get('experiment_type')=='hp_collimation_job_v1':
+                    from .hp_collimation_jobs import require_worker,validate_snapshot
+                    validate_snapshot(json.loads(job['spec']));require_worker(db)
                 if json.loads(job['spec']).get('experiment_type')=='hp_interception_job_v1':
                     from .hp_interception_jobs import require_worker,validate_snapshot
                     validate_snapshot(json.loads(job['spec']));require_worker(db)
@@ -672,6 +712,8 @@ def dispatch(db,action,p,command_id):
                 db.execute("UPDATE jobs SET state='queued',error=NULL WHERE id=?",(p['job_id'],))
             job=db.execute('SELECT * FROM jobs WHERE id=?',(p['job_id'],)).fetchone()
         output=dict(job_id=p['job_id'],state=job['state'],completed_encounters=job['progress'],worker_online=store.online(db),error=job['error'])
+        if json.loads(job['spec']).get('experiment_type')=='hp_collimation_job_v1':
+            output.update(completed_sequences=job['progress'],progress_unit='collimation_encounters')
         if json.loads(job['spec']).get('experiment_type')=='hp_interception_job_v1':
             output.update(completed_sequences=job['progress'],progress_unit='interception_encounters')
         if json.loads(job['spec']).get('experiment_type')=='hp_projection_job_v1':
@@ -691,6 +733,10 @@ def dispatch(db,action,p,command_id):
         if action in ('job.status','job.cancel','job.resume'):return output
         if not job['result']:return output
         result=json.loads(job['result'])
+        if json.loads(job['spec']).get('experiment_type')=='hp_collimation_job_v1':
+            if action=='job.compare':fail('$.action','within-case Collimated wall intervals; cross-mode comparison requires an explicit study')
+            from .hp_collimation_jobs import results
+            return results(output,result,p)
         if json.loads(job['spec']).get('experiment_type')=='hp_interception_job_v1':
             if action=='job.compare':fail('$.action','within-case typed interception intervals; cross-mode comparison requires an explicit study')
             from .hp_interception_jobs import results
