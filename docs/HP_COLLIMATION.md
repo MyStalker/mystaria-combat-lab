@@ -142,3 +142,10 @@ Collimated multi-target packet accounting, multiple walls/fields, physical shiel
 ordering, other projector sizes, Hardlight, hostile anchors, medical calibration,
 collision/structure detail and tactics remain incomplete. No canon update or
 full Orbcraft balance result is claimed.
+
+## Merged status and next review unit
+
+PR #34 is merged at `4c39481b524e91b20d598759df8d090eff336d1c`.
+The [hostile-anchor continuation](HP_HOSTILE.md) is a separate creature-anchor
+mode; it does not combine Collimator walls with hostile fields or change this
+engine. Installation remains deferred to the final bundle.
