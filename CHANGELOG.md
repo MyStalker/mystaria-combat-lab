@@ -1,4 +1,4 @@
-## 4.2-M2h - Qualified Barrier Projector attachments (review)
+## 4.2-M2h - Qualified Barrier Projector attachments (merged)
 
 - Add hp-projector-1 with real Amplifier, Economizer, Field Shaper and second
   dual Emitter inventory; shared equipped Weight and unchanged native ratings.
@@ -9,7 +9,9 @@
 - Add strict schemas, ten requests, focused/job tests, bounded protected-worker
   studies and additive Windows/deployment gates. Output stacking, complete
   recipes, areas/shield order, Hardlight and spatial/tactical gaps remain open.
-- No canon or installed-runtime change; installation stays deferred.
+- PR #36 merged at `86e5ae9f28924992b0fe3fed032d3ff8e4a5fcd8`. All 1,224 native
+  Windows tests and historical/new protected-worker gates pass. No canon or
+  installed-runtime change; installation stays deferred.
 
 # 4.2-M2e typed status/hybrid and physical-burst interception (review)
 

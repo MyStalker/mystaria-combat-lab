@@ -107,7 +107,8 @@ trace/page, queue, storage, cancellation and immutable source/configuration limi
 remain bounded. No database migration or resource-limit increase is introduced.
 Worker version remains **4.0.0**, primary capability **research-1**, additive
 extension **hp-projector-1**. Native Windows regression and protected acceptance
-are required before merge. See [validation](HP_PROJECTOR_VALIDATION_2026-12-05.md)
+passed for the exact executable source; PR #36 is merged at
+`86e5ae9f28924992b0fe3fed032d3ff8e4a5fcd8`. See [validation](HP_PROJECTOR_VALIDATION_2026-12-05.md)
 and `hp-projector-canon-manifest.json` for exact evidence and source pins.
 
 Installation remains deferred to one final guarded bundle. This stage does not
