@@ -1,3 +1,16 @@
+## 4.2-M2h - Qualified Barrier Projector attachments (review)
+
+- Add hp-projector-1 with real Amplifier, Economizer, Field Shaper and second
+  dual Emitter inventory; shared equipped Weight and unchanged native ratings.
+- Pay enhanced full upkeep/interception MP and Hex, respect discharge, reduce
+  independent HP/status components for one attack charge and preserve atomicity.
+- Retain actual hostile Reflex/action/source/range behavior and programmable
+  cover. Require shaping hardware for the inherited free-mode cadence.
+- Add strict schemas, ten requests, focused/job tests, bounded protected-worker
+  studies and additive Windows/deployment gates. Output stacking, complete
+  recipes, areas/shield order, Hardlight and spatial/tactical gaps remain open.
+- No canon or installed-runtime change; installation stays deferred.
+
 # 4.2-M2e typed status/hybrid and physical-burst interception (review)
 
 ## 4.2-M2g - Contested anchors and outgoing direct packets (merged)

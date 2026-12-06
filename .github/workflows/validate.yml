@@ -126,3 +126,7 @@ jobs:
       - name: Current HP hostile Reflex anchors and outgoing direct packets
         if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
         run: python scripts/validate_hp_hostile.py --external-schemas
+
+      - name: Current HP source-qualified projector attachments and protected transactions
+        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
+        run: python scripts/validate_hp_projector.py --external-schemas
