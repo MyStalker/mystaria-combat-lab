@@ -1,132 +1,124 @@
 name: Validate Combat Lab
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
 permissions:
   contents: read
+  actions: read
+  pull-requests: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
-  windows-validation:
-    runs-on: windows-latest
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      mode: ${{ steps.route.outputs.mode }}
+      reused_run: ${{ steps.route.outputs.reused_run }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
-      - name: Unit and regression tests
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python -m unittest discover -s tests -q
-      - name: Validate published JSON and protected-worker caster smoke
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_examples.py --smoke
-      - name: Bounded shield upgrade verification (no simulation batches)
-        if: github.ref_name == 'magical-shields-area-v1' || github.head_ref == 'magical-shields-area-v1'
+      - name: Select conservative validation mode
+        id: route
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/ci_plan.py --event-file "$GITHUB_EVENT_PATH" --output "$GITHUB_OUTPUT"
+      - name: Verify CI routing and evidence rules
+        if: steps.route.outputs.mode != 'bounded'
+        run: python -m unittest discover -s tests -p test_ci_pipeline.py -q
+      - name: Check tracked-file publication policy
+        run: python scripts/check_repository.py
+  unit:
+    needs: plan
+    if: needs.plan.outputs.mode == 'full'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Complete unit and regression suite
+        run: python scripts/run_ci_lane.py unit
+  integration:
+    needs: plan
+    if: needs.plan.outputs.mode == 'full'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        lane: [compatibility, engineering, delivery, projected-fields, hostile-attachments]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install schema validator
+        run: python -m pip install jsonschema==4.26.0
+      - name: Run existing protected acceptance lane
+        run: python scripts/run_ci_lane.py "${{ matrix.lane }}"
+  bounded:
+    needs: plan
+    if: needs.plan.outputs.mode == 'bounded'
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Author-limited historical shield checks
         run: |
           python -m unittest discover -s tests -p test_spatial.py -q
           python scripts/validate_examples.py
-      - name: Check tracked-file publication policy
-        run: python scripts/check_repository.py
-      - name: HP/d20 and training isolated protected-worker verification
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_hp_d20.py
-      - name: Verify training reproducibility manifests
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/verify_training_exports.py
-
-      - name: Specialty weapon examples and historical replay
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_specialty_weapons.py
-
-      - name: Inspect actual stdio MCP discovery
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/inspect_mcp_discovery.py
-
-      - name: Programmable research protected-worker acceptance
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_research.py
-
-      - name: Engineering numerical milestone and export synchronization
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_engineering.py
-
-      - name: Current character and commitment numerical milestone
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_character.py
-
-      - name: Powered construction, resource resolution and protected-worker studies
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_powered.py
-
-      - name: Source-pinned technology profiles and complete matrix compiler
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_technology.py
-
-      - name: Machine material, Load and control numerical receipts
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_machines.py
-
-      - name: Read-only runtime identity and queue diagnostics
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_runtime.py
-
-      - name: Sourced technology effects and independent schema validation
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: |
-          python -m pip install jsonschema==4.26.0
-          python scripts/validate_technology_combat.py --external-schemas
-
-      - name: Structural machine combat and protected controller transactions
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_machine_combat.py --external-schemas
-
-      - name: Installed body interfaces and occupied status transactions
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_body_interface.py --external-schemas
-
-      - name: Shared restraint, Sonic and qualified counter transactions
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_shared_status.py --external-schemas
-
-      - name: Shared Burning, proper end phases and supplied water
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_shared_burning.py --external-schemas
-
-      - name: Stationary teams, carryover waves and protected sequence jobs
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_encounters.py --external-schemas
-
-      - name: Typed component search, constrained budgets and independent holdouts
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_component_search.py --external-schemas
-
-      - name: Current HP maps, movement, sightlines and protected spatial encounters
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_hp_spatial.py --external-schemas
-      - name: Current HP grenade areas and shared Stonewall
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_hp_area.py --external-schemas
-
-      - name: Current HP consumable launcher delivery and finite ready stock
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_hp_launcher.py --external-schemas
-
-      - name: Current HP self-projector barriers and real interception fuel
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_hp_barrier.py --external-schemas
-
-      - name: Current HP projected fields and programmable directional cover
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_hp_projection.py --external-schemas
-
-      - name: Current HP typed status and physical burst interception
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_hp_interception.py --external-schemas
-
-      - name: Current HP Collimated fixed one-way direct-packet walls
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_hp_collimation.py --external-schemas
-
-      - name: Current HP hostile Reflex anchors and outgoing direct packets
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_hp_hostile.py --external-schemas
-
-      - name: Current HP source-qualified projector attachments and protected transactions
-        if: github.ref_name != 'magical-shields-area-v1' && github.head_ref != 'magical-shields-area-v1'
-        run: python scripts/validate_hp_projector.py --external-schemas
+  windows-validation:
+    name: windows-validation
+    needs: [plan, unit, integration, bounded]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Require every applicable validation group
+        env:
+          VALIDATION_MODE: ${{ needs.plan.outputs.mode }}
+          PLAN_RESULT: ${{ needs.plan.result }}
+          UNIT_RESULT: ${{ needs.unit.result }}
+          INTEGRATION_RESULT: ${{ needs.integration.result }}
+          BOUNDED_RESULT: ${{ needs.bounded.result }}
+        run: python scripts/ci_plan.py --assert-results
+      - name: Record exact full-validation evidence
+        if: needs.plan.outputs.mode == 'full'
+        env:
+          VALIDATION_MODE: ${{ needs.plan.outputs.mode }}
+        run: python scripts/ci_plan.py --write-evidence validation-output/ci-evidence.json
+      - uses: actions/upload-artifact@v4
+        if: needs.plan.outputs.mode == 'full'
+        with:
+          name: full-validation-evidence
+          path: validation-output/ci-evidence.json
+          retention-days: 30
+          if-no-files-found: error

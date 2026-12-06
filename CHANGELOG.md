@@ -1,3 +1,15 @@
+## Bundled development workflow and resource audit (review, 2026-12-06)
+
+- Preserve every existing Windows regression/acceptance command in a declared
+  manifest; run the unit suite and five isolated acceptance lanes in parallel.
+- Stop duplicate feature-branch push runs, cancel superseded PR runs and use
+  conservative prose-only checks with the stable required aggregate.
+- Reuse a completed same-repository full PR run on main only with matching full
+  tree, tested commit, workflow and command-manifest evidence; otherwise run full.
+- Adopt coherent milestone bundles and reuse verified source checkouts.
+- Confirm CPU-only source and configured RAM/pacing limits; live connection
+  returns Session terminated. No GPU, runtime limit or installation change.
+
 ## 4.2-M2h - Qualified Barrier Projector attachments (merged)
 
 - Add hp-projector-1 with real Amplifier, Economizer, Field Shaper and second

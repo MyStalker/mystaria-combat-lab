@@ -1,5 +1,17 @@
 # Mystaria Combat Lab
 
+## Development workflow and resource audit
+
+Related features now use [bundled milestones and parallel CI](docs/DEVELOPMENT_WORKFLOW.md).
+Every existing full acceptance command remains. Reviewed prose uses light checks;
+main can reuse successful full PR evidence only for the identical complete tree.
+Unknown evidence falls back to the complete suite. Source/installation remain separate.
+
+The [resource audit](docs/PERFORMANCE_AUDIT.md) confirms a CPU-only engine: there
+is no GPU/VRAM execution backend or VRAM limit to raise. Live hardware/headroom
+could not be measured because the existing Lab connection returned Session terminated.
+The workflow change leaves production worker limits unchanged.
+
 ## Qualified projector attachments - 4.2-M2h merged, installation deferred
 
 The [attachment stage](docs/HP_PROJECTOR.md) adds real Amplifier, Economizer,

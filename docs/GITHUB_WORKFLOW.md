@@ -8,6 +8,16 @@ active jobs, validate before restarting, and reuse the existing launcher/plugin.
 Repository: https://github.com/MyStalker/mystaria-combat-lab (private, main).
 Mystaria Codex is separate and unchanged by this workflow.
 
+## Current bundled iteration policy
+
+The author requested less repeated release overhead on December 6, 2026.
+[DEVELOPMENT_WORKFLOW.md](DEVELOPMENT_WORKFLOW.md) governs coherent milestone
+bundles, focused iteration, pinned parallel native CI and exact-tree reuse.
+Run the full native cycle on the finished code candidate; prose-only status
+commits use conservative lightweight checks. Main reuse requires verified full
+PR evidence, otherwise the entire suite runs. The guarded installer's full
+release checks and all publication/privacy protections remain.
+
 ## Deliberate publication
 
 Retrieve main before development. Inspect local status and preserve unrelated work.

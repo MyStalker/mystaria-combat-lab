@@ -1,5 +1,11 @@
 # Engineering, spatial combat and tactical reasoning: implementation audit
 
+Development process: the author requested larger coherent milestone bundles and
+less repeated acceptance overhead. See [the workflow](DEVELOPMENT_WORKFLOW.md)
+and [hardware audit](PERFORMANCE_AUDIT.md). All existing final correctness gates
+remain; exact-tree reuse and bounded parallel hosted validation reduce duplication.
+This process update does not complete another combat stage or raise PC limits.
+
 Current continuation: [PR #36](https://github.com/MyStalker/mystaria-combat-lab/pull/36)
 is merged at `86e5ae9f28924992b0fe3fed032d3ff8e4a5fcd8`. The
 [4.2-M2h attachment stage](HP_PROJECTOR.md) passed all 1,224 native Windows tests
