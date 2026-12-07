@@ -96,3 +96,10 @@ Worker version remains **4.0.0**, primary capability **research-1**, extension
 installation is included; installation stays deferred to one final guarded bundle.
 Full native acceptance is required before merge. Complete Hardlight, displacement,
 partial structures, source-specific areas, spatial sequences and tactics remain open.
+
+## Combined-defense continuation
+
+The standalone contract above remains unchanged. Separately opt into
+[hp-defense-1](HP_DEFENSE.md) for enhanced willing fields, physical grenade/launcher
+bursts and qualified hybrid HP/buildup over the same actual Hardlight loadout.
+Its combined ordering and expanded coverage are explicit research policies.

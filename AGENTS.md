@@ -1,3 +1,17 @@
+# Combined defense isolation — 4.2-M2j
+
+Read docs/HP_DEFENSE.md before editing hp-defense-1. Preserve every older engine,
+including standalone hp-hardlight-1. One independently validated manifest and one
+ledger own all actual source, field, armor, shield and HP state. Matching raw BR,
+native armor/critical, finite shield and native HP/Guard ordering is an explicit
+research policy, not newly approved canon. Preserve independent hybrid buildup,
+complete per-attack enhanced tariffs, pre-damage blast snapshots, actual hand/stock
+and controller budgets, continuous links and atomic failures. Never make ongoing
+status ticks or internal/structural packets into new crossing attacks. Keep all
+nested schemas/examples synchronized; add validate_hp_defense.py to full native
+acceptance. The current bundle remains unmerged/uninstalled while GitHub fails
+before runner startup. No resource changes or per-stage deployment.
+
 # Hardlight loadout research isolation
 
 Read docs/HP_HARDLIGHT.md before editing hp-hardlight-1. Keep the preexisting

@@ -1,5 +1,5 @@
 Pending December 7 review candidate: the parallel workflow is carried with the
-Hardlight loadout bundle. Native GitHub jobs are failing before runner startup;
+Hardlight/combined-defense bundle. Native GitHub jobs are failing before runner startup;
 main has not adopted these changes and no measured speedup/reuse is claimed yet.
 
 # GitHub-first development and recovery

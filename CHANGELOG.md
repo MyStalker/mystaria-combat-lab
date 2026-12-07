@@ -1,3 +1,18 @@
+## Pending review — integrated defenses and physical area packets
+
+- Add hp-defense-1 over one independently validated actual body/inventory/ledger,
+  combining qualified enhanced willing fields with Hardlight armor/shields/weapons.
+- Preserve native direct, typed hybrid and physical grenade/launcher source rules;
+  reduce matching raw packets once, then apply native armor/critical and finite
+  shield overflow under a named experimental combined-order policy.
+- Preserve pre-damage blast field payments, one application per actual body,
+  cockpit/Stonewall snapshots and actual consumable/ready-slot conservation.
+- Account active field/form, held-grenade and declared launcher grips together;
+  complete both control families before same-turn ordnance using shared actions.
+- Add schemas/examples, API/worker/checkpoint/result routes and native acceptance.
+  Older engine modules and contracts are unchanged. No general spell area,
+  hostile/Collimated combination, collision, canon, GPU or deployment claim.
+
 ## Pending review — coordinated Hardlight loadouts and bundled validation
 
 - Add hp-hardlight-1 as a separate research mode: real separate Armor/Shield/Weapon

@@ -39,7 +39,8 @@
     "hostile-attachments": [
       "python scripts/validate_hp_hostile.py --external-schemas",
       "python scripts/validate_hp_projector.py --external-schemas",
-      "python scripts/validate_hp_hardlight.py --external-schemas"
+      "python scripts/validate_hp_hardlight.py --external-schemas",
+      "python scripts/validate_hp_defense.py --external-schemas"
     ]
   }
 }

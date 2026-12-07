@@ -1,4 +1,13 @@
-Current review candidate — December 7, 2026: [4.2-M2i Hardlight loadouts](HP_HARDLIGHT.md)
+Current review candidate — [PR #38](https://github.com/MyStalker/mystaria-combat-lab/pull/38)
+now includes [4.2-M2j combined defenses and physical areas](HP_DEFENSE.md), alongside
+Hardlight and the workflow update. Direct/qualified hybrid packets and physical
+grenade/launcher bursts use actual independent defenses and a labeled combined
+order, full enhanced tariffs, real grips and pre-damage snapshots. Main remains
+`a4330e9cce02e94d0598693368e25ff0c629738e`; native runner startup is blocked, so
+publication does not imply acceptance/installation. General spell areas, hostile/
+Collimated combinations, collision, partial structures, scenarios and tactics remain.
+
+Previous review candidate — December 7, 2026: [4.2-M2i Hardlight loadouts](HP_HARDLIGHT.md)
 adds qualified Armor/Shield/Weapon output, actual coordinated hardware and atomic
 fuel with native direct physical combat. Shield ordering/refresh/floor and broader
 qualification remain explicit tests. It carries the unmerged workflow improvements;
@@ -229,6 +238,8 @@ catalogue-qualified build. Unsupported mechanics are not silently approximated.
 | 4.2-M2f (PR #34 merged) | Collimated fixed one-way direct-packet walls | Actual Collimator burden, every-tile 45-ft link, every-route cutoff, free outward fire/passage, typed packets and protected recovery; area/multiwall/shield order remain open |
 | 4.2-M2g (PR #35 merged) | Contested biological anchors and outgoing direct packets | Native disadvantaged Reflex, real offensive/fuel budgets, stable incoming/outgoing target identity, every-route cutoff, programmable cover and protected recovery |
 | 4.2-M2h (PR #36 merged) | Qualified Amplifier/Economizer/Field Shaper/dual Emitter hardware | Actual working module Weight, full enhanced payment, independent hybrid typing, stable hostile links, native recovery and no inferred output stacking |
+| 4.2-M2i (PR #38 review) | Coordinated actual Hardlight Armor/Shield/Weapon loadouts | Exact fuel, finite renewal and native direct physical references; open coverage/order tests |
+| 4.2-M2j (PR #38 review) | Combined enhanced willing fields, Hardlight and physical areas | Independent hybrid components, snapshot payments, real grips/stock and labeled combined order; native gate pending |
 | Remaining 4.2-M2 | Source-specific spell/weapon areas, projected shields/barriers, displacement/collision, partial structures and spatial group turns | Preserve family-specific defenses, real supplies, one application per entity and complete geometry/resource gates |
 | 4.2-M3 | Reusable scenario authoring, objectives and seeded spatial studies | Open/corridor/urban/fort/escort/retreat fixtures; cross-mode equivalent-scenario comparisons |
 | **4.2 release review** | Integrated spatial engine using common resolver | Historical and 4.1 replay, checkpoint migration, limits, reviewed deployment and connected smoke |

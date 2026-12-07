@@ -1,12 +1,13 @@
-## Pending Hardlight and workflow bundle — December 7, 2026
+## Pending spatial-defense and workflow bundle — December 7, 2026
 
-The next review candidate adds [coordinated Hardlight loadouts](docs/HP_HARDLIGHT.md):
-actual Armor/Shield/Weapon hardware, one-action set changes, exact shared fuel,
-finite renewing shields and native physical weapon/armor behavior. It also carries
-the pending workflow improvements so new acceptance remains complete and parallel.
-This candidate is not yet merged or installed; native Windows acceptance is blocked
-before runner startup. See [validation](docs/HP_HARDLIGHT_VALIDATION_2026-12-07.md).
-Existing main/installed source and PC resource policy are unchanged.
+The review candidate adds [coordinated Hardlight loadouts](docs/HP_HARDLIGHT.md)
+and [combined defenses with physical area attacks](docs/HP_DEFENSE.md): actual
+projector attachments, armor/shield/weapon equipment, real hand/action/fuel/stock
+budgets, independent hybrid HP/buildup and pre-damage grenade/launcher snapshots.
+Combined ordering and open coverage/recipe details remain explicitly labeled tests.
+It also carries parallel complete acceptance and conservative evidence routing.
+This candidate is not merged or installed while GitHub jobs fail before starting
+a runner. Existing main/PC resource policy remains unchanged; see the validation notes.
 
 # Mystaria Combat Lab
 

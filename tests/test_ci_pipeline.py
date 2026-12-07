@@ -165,7 +165,7 @@ class CommandCoverageTests(unittest.TestCase):
     def test_lane_runner_uses_fixed_python_and_no_shell(self):
         with patch('sys.argv',['run_ci_lane.py','hostile-attachments']),patch('scripts.run_ci_lane.subprocess.run') as run:
             run_ci_lane.main()
-        self.assertEqual(run.call_count,3)
+        self.assertEqual(run.call_count,4)
         for call in run.call_args_list:
             self.assertIsInstance(call.args[0],list)
             self.assertTrue(call.kwargs['check'])
