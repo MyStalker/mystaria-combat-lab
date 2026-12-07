@@ -38,7 +38,8 @@ ACTIONS=('capabilities','specification','expression.operations','ruleset.validat
     'hp.projector.specification','hp.projector.query','hp.projector.prepare','hp.projector.job.submit',
     'hp.hardlight.specification','hp.hardlight.query','hp.hardlight.prepare','hp.hardlight.job.submit',
     'hp.defense.specification','hp.defense.query','hp.defense.prepare','hp.defense.job.submit',
-    'hp.environment.specification','hp.environment.query','hp.environment.prepare','hp.environment.job.submit')
+    'hp.environment.specification','hp.environment.query','hp.environment.prepare','hp.environment.job.submit',
+    'hp.scenario.specification','hp.scenario.templates','hp.scenario.query','hp.scenario.prepare','hp.scenario.job.submit')
 
 
 def initialize(db):
@@ -85,6 +86,11 @@ def specification():
             'technology.combat.job.submit':{'plan':'bounded technology-combat-1 paired study'},
             'implants.specification':{},
             'implants.construct':{'payload':'actual installed systems plus M2 body and engineering inventory'},
+            'hp.scenario.specification':{'section':'optional scene/plan/query/template'},
+            'hp.scenario.templates':{'name':'optional open/corridor/urban/fort/escort/retreat fixture'},
+            'hp.scenario.query':{'scene':'qualified scenario','query':'zone/objectives preview; no progress/action mutation'},
+            'hp.scenario.prepare':{'plan':'bounded objective scenario; zero trials'},
+            'hp.scenario.job.submit':{'plan':'paired protected-worker objective scenarios'},
             'hp.environment.specification':{'section':'optional scene/plan/query'},
             'hp.environment.query':{'scene':'one actual environmental manifest','query':'fall, hazard or burial preview'},
             'hp.environment.prepare':{'plan':'bounded environmental study; zero trials'},
@@ -216,6 +222,7 @@ def handle(db,args):
         'hp.hostile.specification','hp.hostile.query','hp.hostile.prepare',
         'hp.projector.specification','hp.projector.query','hp.projector.prepare',
         'hp.environment.specification','hp.environment.query','hp.environment.prepare',
+        'hp.scenario.specification','hp.scenario.templates','hp.scenario.query','hp.scenario.prepare',
         'hp.hardlight.specification','hp.hardlight.query','hp.hardlight.prepare',
         'hp.defense.specification','hp.defense.query','hp.defense.prepare')
     if not read_only:
@@ -232,6 +239,38 @@ def handle(db,args):
 
 
 def dispatch(db,action,p,command_id):
+    if action=='hp.scenario.specification':
+        shape(p,('section',))
+        from .hp_scenario_schema import schema,ENGINE,MILESTONE,LIMITS
+        from .hp_scenario import UNSUPPORTED
+        return dict(engine=ENGINE,milestone=MILESTONE,schema=schema(p.get('section','plan')),limits=LIMITS,unsupported=UNSUPPORTED,documentation='docs/HP_SCENARIO.md')
+    if action=='hp.scenario.query':
+        shape(p,('scene','query'),('scene','query'))
+        from .hp_scenario import Session
+        from .hp_scenario_schema import QUERY
+        from .spatial_schema import check
+        check(p['query'],QUERY,'$.query');q=p['query'];s=Session(p['scene'])
+        result=s.zone_preview(q['zone']) if q['kind']=='zone' else dict(objectives=s.evaluate_objectives(False),round=s.round)
+        return dict(engine='hp-scenario-1',preview=result,geometry_steps=s.board.steps,executed_trials=0,committed_actions=0)
+    if action=='hp.scenario.prepare':
+        shape(p,('plan','offset','limit'),('plan',))
+        from .hp_scenario import prepare,UNSUPPORTED
+        offset=p.get('offset',0);limit=p.get('limit',1)
+        number(offset,0,4,'$.offset',True);number(limit,1,4,'$.limit',True)
+        rows,work=prepare(p['plan'])
+        out=dict(engine='hp-scenario-1',executed_trials=0,planned_encounters=len(rows)*p['plan']['trials'],total_cases=len(rows),offset=offset,conservative_work=work,
+            cases=[dict(label=r['label'],receipts=r['receipts']) for r in rows[offset:offset+limit]],unsupported=UNSUPPORTED)
+        if len(canonical(out).encode())>1048576:fail('$.limit','smaller objective-scenario preparation page <=1 MiB')
+        return out
+    if action=='hp.scenario.job.submit':
+        from .hp_scenario_jobs import submit
+        return submit(db,p,command_id)
+    if action=='hp.scenario.templates':
+        from .hp_scenario_schema import TEMPLATE
+        from .hp_scenario_fixtures import catalogue,scene
+        from .spatial_schema import check
+        check(p,TEMPLATE,'$.payload')
+        return dict(engine='hp-scenario-1',templates=catalogue(),scene=scene(p['name']) if 'name' in p else None,executed_trials=0,committed_actions=0)
     if action=='hp.environment.specification':
         shape(p,('section',))
         from .hp_environment_schema import schema,ENGINE,MILESTONE,LIMITS
@@ -829,7 +868,7 @@ def dispatch(db,action,p,command_id):
         job=db.execute('SELECT * FROM jobs WHERE id=?',(p['job_id'],)).fetchone()
         if not job:fail('$.job_id','existing experiment UUID')
         if action in ('job.cancel','job.resume'):
-            if json.loads(job['spec']).get('experiment_type') not in (TYPE,'powered_job_v1','technology_job_v1','machine_job_v1','interface_job_v1','shared_status_job_v1','shared_burning_job_v1','encounter_job_v1','component_search_job_v1','hp_spatial_job_v1','hp_area_job_v1','hp_launcher_job_v1','hp_barrier_job_v1','hp_projection_job_v1','hp_interception_job_v1','hp_collimation_job_v1','hp_hostile_job_v1','hp_projector_job_v1','hp_hardlight_job_v1','hp_defense_job_v1','hp_environment_job_v1'):fail('$.job_id','research, powered, technology or machine job')
+            if json.loads(job['spec']).get('experiment_type') not in (TYPE,'powered_job_v1','technology_job_v1','machine_job_v1','interface_job_v1','shared_status_job_v1','shared_burning_job_v1','encounter_job_v1','component_search_job_v1','hp_spatial_job_v1','hp_area_job_v1','hp_launcher_job_v1','hp_barrier_job_v1','hp_projection_job_v1','hp_interception_job_v1','hp_collimation_job_v1','hp_hostile_job_v1','hp_projector_job_v1','hp_hardlight_job_v1','hp_defense_job_v1','hp_environment_job_v1','hp_scenario_job_v1'):fail('$.job_id','research, powered, technology or machine job')
             if action=='job.cancel':db.execute("UPDATE jobs SET state='cancelled' WHERE id=? AND state IN ('queued','running')",(p['job_id'],))
             else:
                 counts=db.execute("SELECT count(*) FROM jobs WHERE state IN ('queued','running')").fetchone()[0]
@@ -844,6 +883,9 @@ def dispatch(db,action,p,command_id):
                     from .technology_combat_jobs import require_worker,validate_snapshot
                     validate_snapshot(json.loads(job['spec']))
                     require_worker(db)
+                if json.loads(job['spec']).get('experiment_type')=='hp_scenario_job_v1':
+                    from .hp_scenario_jobs import require_worker,validate_snapshot
+                    validate_snapshot(json.loads(job['spec']));require_worker(db)
                 if json.loads(job['spec']).get('experiment_type')=='hp_environment_job_v1':
                     from .hp_environment_jobs import require_worker,validate_snapshot
                     validate_snapshot(json.loads(job['spec']));require_worker(db)
@@ -907,6 +949,8 @@ def dispatch(db,action,p,command_id):
                 db.execute("UPDATE jobs SET state='queued',error=NULL WHERE id=?",(p['job_id'],))
             job=db.execute('SELECT * FROM jobs WHERE id=?',(p['job_id'],)).fetchone()
         output=dict(job_id=p['job_id'],state=job['state'],completed_encounters=job['progress'],worker_online=store.online(db),error=job['error'])
+        if json.loads(job['spec']).get('experiment_type')=='hp_scenario_job_v1':
+            output.update(completed_sequences=job['progress'],progress_unit='scenario_encounters')
         if json.loads(job['spec']).get('experiment_type')=='hp_environment_job_v1':
             output.update(completed_sequences=job['progress'],progress_unit='environment_encounters')
         if json.loads(job['spec']).get('experiment_type')=='hp_defense_job_v1':
@@ -938,6 +982,10 @@ def dispatch(db,action,p,command_id):
         if action in ('job.status','job.cancel','job.resume'):return output
         if not job['result']:return output
         result=json.loads(job['result'])
+        if json.loads(job['spec']).get('experiment_type')=='hp_scenario_job_v1':
+            if action=='job.compare':fail('$.action','within-case scenario intervals; explicit study required across modes')
+            from .hp_scenario_jobs import results
+            return results(output,result,p)
         if json.loads(job['spec']).get('experiment_type')=='hp_environment_job_v1':
             if action=='job.compare':fail('$.action','within-case environmental intervals; explicit study required across modes')
             from .hp_environment_jobs import results

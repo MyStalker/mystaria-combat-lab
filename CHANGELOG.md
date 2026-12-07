@@ -1,3 +1,14 @@
+## Pending review — reusable scenarios and objectives
+
+- Add hp-scenario-1 with six conditional map fixtures and authored Reach, Escort,
+  consecutive Hold and timed Protect goals, actual identities/geometry/controllers,
+  completed-round outcomes, failure precedence and simultaneous draws.
+- Preserve native combat/clocks and exact objective-empty behavior; add strict
+  schemas, complete requests, read-only authoring, protected jobs/recovery,
+  objective statistics and native CI/staging gate. No prior gate removed.
+- Victory policies and fixture inputs remain explicit research data. No new
+  canon, tactical AI, missing area/structural rules, installation or PC limits.
+
 ## Pending review — environmental incident rebuild
 
 - Add opt-in source-qualified falls/natural collapse, actual area Reflex/routes,

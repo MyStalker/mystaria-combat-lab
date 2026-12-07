@@ -1,3 +1,9 @@
+Current continuation — [4.2-M3a reusable objective scenarios](HP_SCENARIO.md) in
+PR #38 adds six source-qualified templates, real Reach/Escort/Hold/Protect goals,
+complete-round outcomes and protected seeded studies over the native resolver.
+It advances authoring while remaining M2 area/shield/structural capabilities,
+full spatial sequences and tactics stay open. No canon or installation change.
+
 Current review candidate — [PR #38](https://github.com/MyStalker/mystaria-combat-lab/pull/38)
 now includes [4.2-M2j combined defenses and physical areas](HP_DEFENSE.md), alongside
 Hardlight and the workflow update. Direct/qualified hybrid packets and physical
@@ -242,6 +248,7 @@ catalogue-qualified build. Unsupported mechanics are not silently approximated.
 | 4.2-M2j (PR #38 review) | Combined enhanced willing fields, Hardlight and physical areas | Independent hybrid components, snapshot payments, real grips/stock and labeled combined order; native gate pending |
 | 4.2-M2k (PR #38 review) | Source-qualified fall/collapse incidents and persistent Buried | Native fall Break, one Reflex/body with real routes, separate rubble, paid struggles/rescue and protected recovery; no automatic support/failing-flight solver |
 | Remaining 4.2-M2 | Source-specific spell/weapon areas, projected shields/barriers, displacement/collision, partial structures and spatial group turns | Preserve family-specific defenses, real supplies, one application per entity and complete geometry/resource gates |
+| 4.2-M3a (PR #38 review) | Six reusable maps and explicit Reach/Escort/Hold/Protect objectives | Actual footprints/controllers, owed end phases, exact no-goal native replay, paired studies and source-safe recovery; no tactical AI |
 | 4.2-M3 | Reusable scenario authoring, objectives and seeded spatial studies | Open/corridor/urban/fort/escort/retreat fixtures; cross-mode equivalent-scenario comparisons |
 | **4.2 release review** | Integrated spatial engine using common resolver | Historical and 4.1 replay, checkpoint migration, limits, reviewed deployment and connected smoke |
 | 4.3-M1 | Observation/sensors/communication and scripted/reactive policies | Hidden-data noninterference and legal-candidate tests |

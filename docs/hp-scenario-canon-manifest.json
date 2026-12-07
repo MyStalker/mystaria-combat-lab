@@ -1,0 +1,37 @@
+{
+  "reference_repository": "MyStalker/mystaria-codex",
+  "reference_branch": "main",
+  "reference_commit": "a57b746bc108051b45ab2623d7d34b2eefcdc4cb",
+  "retrieved_date": "2026-12-07",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "f9452676742d3d1ce7efa6c3cf7b219dac0a159a",
+    "10_Canon_Changelog.md": "3409e68bef8fb421ebb80bc824565267e0eb185e",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "a6deb0440e923426cc46de7a1d988b7e470c1a78",
+    "35_Magical_Media_and_Contests.md": "57d7dc0bf9dbdb076337cac7f8c7a4bc9f9c5abf",
+    "AGENTS.md": "cfd08f401f3f143450bed1b635835e36b3ac74e2"
+  },
+  "simulator_parent": "e3ebfad54c4977d77996cbd5e471ed0738facbc1",
+  "pinned_native_scheduler_blob": "30dc0d7a2161f0464a33cbeeb4ddaf35bc457a47",
+  "scope": "Research objective/scenario authoring, not a canon update or a claim that remaining 4.2-M2 mechanics are complete.",
+  "preserved": [
+    "Actual shared controllers, two actions and one offense; current native HP/Shimmer/condition/resource/geometry rules",
+    "Every earlier engine, schema, example and native scheduler stays frozen",
+    "All due body turns and end phases resolve before objective outcomes",
+    "Current operating state and real paid movement/source/field supply remain necessary"
+  ],
+  "explicit_test_policies": [
+    "Whole-body zone containment, any operable hostile intersection contests hold",
+    "Consecutive uncontested hold with distinct actual controller credit",
+    "Reach, timed protection and distinct nearby escort are live scenario predicates",
+    "Required-subject/native-roster failure before success; simultaneous failures or successes draw",
+    "No-objective controls use the native scheduler exactly",
+    "Conditional open/corridor/urban/fort/escort/retreat templates grant no equipment, actions, skills or knowledge"
+  ],
+  "unsupported": [
+    "Observation-limited/adaptive tactical AI or automatic planning",
+    "Capture permissions, off-map removal, carrying and rescue not provided by native actions",
+    "Spatial waves, mission travel and recovery",
+    "Remaining spell areas, combined hostile/Collimated/conventional shields, structural/failing-flight routing",
+    "Canon approval, installation, resource-limit or old-record migration changes"
+  ]
+}

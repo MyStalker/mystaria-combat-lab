@@ -1,3 +1,14 @@
+## Reusable objective scenarios — 4.2-M3a review candidate
+
+The [scenario layer](docs/HP_SCENARIO.md) adds six reusable maps and authored
+Reach/Escort/Hold/Protect goals over the same actual native encounter. Goal
+outcomes wait for complete rounds and owed effects; controller identities,
+geometry, movement and resources remain real. Four schemas, ten complete requests,
+read-only authoring/previews, protected jobs and recovery are synchronized.
+See [evidence](docs/HP_SCENARIO_VALIDATION_2026-12-07.md). This advances scenario
+authoring; remaining area/shield/structural mechanics and tactics stay open.
+Unmerged and uninstalled; final-bundle installation remains deferred.
+
 ## Environmental incidents — 4.2-M2k review candidate
 
 The [environment layer](docs/HP_ENVIRONMENT.md) adds scheduled falling impacts,

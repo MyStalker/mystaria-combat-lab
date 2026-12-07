@@ -1,3 +1,16 @@
+# Reusable objective scenario isolation — 4.2-M3a
+
+Read docs/HP_SCENARIO.md before editing hp-scenario-1. Freeze prior engines and
+the native scheduler. Goal predicates are explicit research inputs, not new
+canon, permissions or tactical AI. Preserve actual identities/footprints, distinct
+controller Hold credit, paid operation/movement, independent escort proximity,
+round-end failure precedence and all owed body clocks before outcomes. Empty
+goals use the native scheduler exactly. Keep exports/templates, API/worker,
+checkpoint/recovery and validate_hp_scenario.py synchronized. Keep every earlier
+CI/staging gate and final acceptance requirements; source publication is not
+deployment. Remaining M2 areas/shields/structures and full spatial/tactical work
+are not complete. No installation, resource or old-record changes.
+
 # Environmental incident isolation — 4.2-M2k
 
 Read docs/HP_ENVIRONMENT.md before editing hp-environment-1. Freeze earlier
