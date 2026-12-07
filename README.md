@@ -1,4 +1,14 @@
-## Pending spatial-defense and workflow bundle — December 7, 2026
+## Environmental incidents — 4.2-M2k review candidate
+
+The [environment layer](docs/HP_ENVIRONMENT.md) adds scheduled falling impacts,
+natural collapse Reflex/routes/cover, persistent physical Buried and paid struggle
+or allied rescue over combined defenses. Incident qualification and unresolved
+timing/cover/rubble policies remain explicit. Automatic structural collapse,
+machine/failing-flight impacts and hourly recovery are unsupported. This rebuild
+corrects an unsupported previous publication claim; see
+[evidence](docs/HP_ENVIRONMENT_VALIDATION_2026-12-07.md). Unmerged and uninstalled.
+
+## Pending spatial-defense and workflow bundle - December 7, 2026
 
 The review candidate adds [coordinated Hardlight loadouts](docs/HP_HARDLIGHT.md)
 and [combined defenses with physical area attacks](docs/HP_DEFENSE.md): actual

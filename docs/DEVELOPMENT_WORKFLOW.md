@@ -35,7 +35,7 @@ applicable dependency rather than treating skipped jobs as test success.
 
 | Mode | When | Checks |
 |---|---|---|
-| full | Executable/schema/example/data/workflow/test changes; unknown history; explicit dispatch; missing valid evidence | Full Windows unit suite plus all 30 integration acceptance commands (the 28 original commands plus Hardlight and combined defenses) |
+| full | Executable/schema/example/data/workflow/test changes; unknown history; explicit dispatch; missing valid evidence | Full Windows unit suite plus all 31 integration acceptance commands (the 28 original commands plus Hardlight, combined defenses and environmental incidents) |
 | docs | Only explicitly reviewed prose paths changed | CI-routing tests and full publication scan; no combat simulation claim |
 | reused | Main push has successful full PR evidence for the exact complete source tree and validation definitions | Validate server run status, repository, artifact, tested commit/tree and definition hashes; publication scan and routing tests |
 | bounded | Historical `magical-shields-area-v1` branch | Retain the author's two limited shield commands and publication scan |

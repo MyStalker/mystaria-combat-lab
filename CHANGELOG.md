@@ -1,4 +1,13 @@
-## Pending review — integrated defenses and physical area packets
+## Pending review — environmental incident rebuild
+
+- Add opt-in source-qualified falls/natural collapse, actual area Reflex/routes,
+  persistent Buried, dormant status Break choice, shared-budget struggles/rescue.
+- Add nested schemas/examples, immutable worker jobs/recovery and native CI/staging
+  gate. Preserve prior engines, four outer tools and PC limits; no installation.
+- Prior environmental publication claim did not match GitHub. This rebuild does
+  not implement support failure, machine/failed-flight impacts or hourly recovery.
+
+## Pending review - integrated defenses and physical area packets
 
 - Add hp-defense-1 over one independently validated actual body/inventory/ledger,
   combining qualified enhanced willing fields with Hardlight armor/shields/weapons.

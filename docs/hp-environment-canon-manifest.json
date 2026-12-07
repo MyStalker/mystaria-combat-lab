@@ -1,0 +1,36 @@
+{
+  "reference_repository": "MyStalker/mystaria-codex",
+  "reference_branch": "main",
+  "reference_commit": "a57b746bc108051b45ab2623d7d34b2eefcdc4cb",
+  "retrieved_date": "2026-12-07",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "f9452676742d3d1ce7efa6c3cf7b219dac0a159a",
+    "10_Canon_Changelog.md": "3409e68bef8fb421ebb80bc824565267e0eb185e",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "a6deb0440e923426cc46de7a1d988b7e470c1a78",
+    "35_Magical_Media_and_Contests.md": "57d7dc0bf9dbdb076337cac7f8c7a4bc9f9c5abf",
+    "AGENTS.md": "cfd08f401f3f143450bed1b635835e36b3ac74e2"
+  },
+  "simulator_parent": "d4ff6ea78547d14f719e397c99e87e4e69d58184",
+  "approved_preserved": [
+    "Fall formula, water reduction, no ordinary AR/ER/critical or generic evasion",
+    "Falling-specific dormant Guard Break causes HP zero, reserve forfeiture and knockout",
+    "Natural collapse one Reflex check, reachable actual safety/cover, independent physical Buried",
+    "Environmental 100/300/750/1500/3000 ladder, density modifiers, HP floor, no automatic ongoing damage",
+    "Paid max(1,2*STR) self-struggle including advanced Buried; qualified allied fractional rescue",
+    "Dormant status Break cannot be reused after impact activates or breaks Guard"
+  ],
+  "test_policies": [
+    "Round-start scheduled qualified impact incidents",
+    "Impact before new Burial threshold; downward threshold checks only on legitimate clearing",
+    "Qualified cover voxel overlay; sorted actual body response paths; native pressure cap",
+    "Physical rubble metadata remains independently of restraint, no inferred terrain solidification"
+  ],
+  "unsupported": [
+    "Automatic structural support/collapse trigger",
+    "Aimed/mutual collisions, automatic flight-failure falling, shell/pilot incident routing",
+    "New rubble solidity, extreme geometry, attacks/tractor debris clearing, prepared defense compiler",
+    "Hourly recovery/long rest/healing and general knockout-history migration",
+    "Broad area/shield/tactical work not completed"
+  ],
+  "recovery_note": "Prior chat publication claim was not supported by current GitHub tree; this is a rebuilt implementation, not the recovered missing source."
+}

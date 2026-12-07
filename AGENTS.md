@@ -1,3 +1,15 @@
+# Environmental incident isolation — 4.2-M2k
+
+Read docs/HP_ENVIRONMENT.md before editing hp-environment-1. Freeze earlier
+engines. Incident distance/DC/impact/material access must be sourced; never infer
+collapse permission, failed-flight landing or prepared defenses. Preserve fall
+Break, one actual area Reflex/body, reachable safety, persistent rubble separate
+from restraint, conscious Buried II struggle, shared actions and no second Guard
+sacrifice. Timing/cover/pressure and unresolved terrain are explicit tests. Sync
+nested exports and run validate_hp_environment.py plus full native acceptance.
+This rebuild corrects an unsupported prior environmental publication claim.
+No per-stage installation, resource change, old-result migration or new canon.
+
 # Combined defense isolation — 4.2-M2j
 
 Read docs/HP_DEFENSE.md before editing hp-defense-1. Preserve every older engine,
