@@ -1,0 +1,33 @@
+{
+  "reference_repository": "MyStalker/mystaria-codex",
+  "reference_branch": "main",
+  "reference_commit": "a57b746bc108051b45ab2623d7d34b2eefcdc4cb",
+  "retrieved_date": "2026-12-07",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "f9452676742d3d1ce7efa6c3cf7b219dac0a159a",
+    "10_Canon_Changelog.md": "3409e68bef8fb421ebb80bc824565267e0eb185e",
+    "AGENTS.md": "cfd08f401f3f143450bed1b635835e36b3ac74e2",
+    "40_Kobold_Technology_and_Orbcraft.md": "24f6d37ca8080a39f96c1725501c36ca538a6ef9",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "a6deb0440e923426cc46de7a1d988b7e470c1a78",
+    "35_Magical_Media_and_Contests.md": "57d7dc0bf9dbdb076337cac7f8c7a4bc9f9c5abf"
+  },
+  "simulator_main": "a4330e9cce02e94d0598693368e25ff0c629738e",
+  "approved_behavior_preserved": [
+    "Three distinct Armor/Shield/Weapon projectors and Gadget Mounts; one coordinated activation, deactivation or reconfiguration action",
+    "Matched Codex capacity / 30 combined Medium upkeep; individual Light/Medium/Heavy factors .75/1/1.5; capacity and rate headroom are real",
+    "Ordinary physical reference melee profiles; no detached projectile platform; appropriate form prerequisite without blanket INT Integration",
+    "Hardlight physical armor uses stronger equivalent worn/projected layer; finite one-third conventional shield HP with once-per-turn renewal and no per-hit mana"
+  ],
+  "explicit_test_policies": [
+    "Independent one-voxel biological body, handheld/personal matched construction and explicit remaining grips",
+    "Caller-sourced conventional profiles, requirements, generalist HP, range, fabrication allowance and fitted full-body armor/coverage",
+    "Physical direct shield absorption post-armor/post-critical before existing HP/Guard, integer-floor HP and owner-start refresh phase",
+    "Positive-only same-round upkeep-rate increases, no refunds and no extra mid-turn shield HP on shape changes/reactivation"
+  ],
+  "unresolved": [
+    "Final manufacturing recipes/prices and exact hardware/form Weight; broader anatomy, mounted/occupied and Magic Handling qualification",
+    "Combined Barrier/physical shield ordering, facing, status/area/energy shielding, duplicate shields, shield bashes and throw/recovery",
+    "Hardlight material emulation, exact approved refresh/overflow sequencing and universal rounding"
+  ],
+  "deployment_policy": "No live installation or resource-limit changes; final guarded bundle deferred; full native acceptance required before merge"
+}

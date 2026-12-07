@@ -1,4 +1,17 @@
+Current review candidate — December 7, 2026: [4.2-M2i Hardlight loadouts](HP_HARDLIGHT.md)
+adds qualified Armor/Shield/Weapon output, actual coordinated hardware and atomic
+fuel with native direct physical combat. Shield ordering/refresh/floor and broader
+qualification remain explicit tests. It carries the unmerged workflow improvements;
+main remains a4330e9cce02e94d0598693368e25ff0c629738e while GitHub jobs fail before
+runner startup. Installation remains deferred. See [validation](HP_HARDLIGHT_VALIDATION_2026-12-07.md).
+
 # Engineering, spatial combat and tactical reasoning: implementation audit
+
+Development process: the author requested larger coherent milestone bundles and
+less repeated acceptance overhead. See [the workflow](DEVELOPMENT_WORKFLOW.md)
+and [hardware audit](PERFORMANCE_AUDIT.md). All existing final correctness gates
+remain; exact-tree reuse and bounded parallel hosted validation reduce duplication.
+This process update does not complete another combat stage or raise PC limits.
 
 Current continuation: [PR #36](https://github.com/MyStalker/mystaria-combat-lab/pull/36)
 is merged at `86e5ae9f28924992b0fe3fed032d3ff8e4a5fcd8`. The

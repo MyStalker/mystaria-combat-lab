@@ -1,3 +1,7 @@
+Pending December 7 review candidate: the parallel workflow is carried with the
+Hardlight loadout bundle. Native GitHub jobs are failing before runner startup;
+main has not adopted these changes and no measured speedup/reuse is claimed yet.
+
 # GitHub-first development and recovery
 
 For the explicitly authorized Upgrade 2 deployment, see
@@ -7,6 +11,16 @@ active jobs, validate before restarting, and reuse the existing launcher/plugin.
 
 Repository: https://github.com/MyStalker/mystaria-combat-lab (private, main).
 Mystaria Codex is separate and unchanged by this workflow.
+
+## Current bundled iteration policy
+
+The author requested less repeated release overhead on December 6, 2026.
+[DEVELOPMENT_WORKFLOW.md](DEVELOPMENT_WORKFLOW.md) governs coherent milestone
+bundles, focused iteration, pinned parallel native CI and exact-tree reuse.
+Run the full native cycle on the finished code candidate; prose-only status
+commits use conservative lightweight checks. Main reuse requires verified full
+PR evidence, otherwise the entire suite runs. The guarded installer's full
+release checks and all publication/privacy protections remain.
 
 ## Deliberate publication
 

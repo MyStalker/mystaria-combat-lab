@@ -1,4 +1,26 @@
+## Pending Hardlight and workflow bundle — December 7, 2026
+
+The next review candidate adds [coordinated Hardlight loadouts](docs/HP_HARDLIGHT.md):
+actual Armor/Shield/Weapon hardware, one-action set changes, exact shared fuel,
+finite renewing shields and native physical weapon/armor behavior. It also carries
+the pending workflow improvements so new acceptance remains complete and parallel.
+This candidate is not yet merged or installed; native Windows acceptance is blocked
+before runner startup. See [validation](docs/HP_HARDLIGHT_VALIDATION_2026-12-07.md).
+Existing main/installed source and PC resource policy are unchanged.
+
 # Mystaria Combat Lab
+
+## Development workflow and resource audit
+
+Related features now use [bundled milestones and parallel CI](docs/DEVELOPMENT_WORKFLOW.md).
+Every existing full acceptance command remains. Reviewed prose uses light checks;
+main can reuse successful full PR evidence only for the identical complete tree.
+Unknown evidence falls back to the complete suite. Source/installation remain separate.
+
+The [resource audit](docs/PERFORMANCE_AUDIT.md) confirms a CPU-only engine: there
+is no GPU/VRAM execution backend or VRAM limit to raise. Live hardware/headroom
+could not be measured because the existing Lab connection returned Session terminated.
+The workflow change leaves production worker limits unchanged.
 
 ## Qualified projector attachments - 4.2-M2h merged, installation deferred
 
