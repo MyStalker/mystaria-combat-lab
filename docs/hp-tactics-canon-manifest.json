@@ -1,0 +1,38 @@
+{
+  "reference_repository": "MyStalker/mystaria-codex",
+  "reference_branch": "main",
+  "reference_commit": "a57b746bc108051b45ab2623d7d34b2eefcdc4cb",
+  "retrieved_date": "2026-12-07",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "f9452676742d3d1ce7efa6c3cf7b219dac0a159a",
+    "10_Canon_Changelog.md": "3409e68bef8fb421ebb80bc824565267e0eb185e",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "a6deb0440e923426cc46de7a1d988b7e470c1a78",
+    "35_Magical_Media_and_Contests.md": "57d7dc0bf9dbdb076337cac7f8c7a4bc9f9c5abf",
+    "AGENTS.md": "cfd08f401f3f143450bed1b635835e36b3ac74e2"
+  },
+  "simulator_parent": "e1388c23a4bbd1e45280cd368c077342522685de",
+  "scope": "Research observer-local physical tactics foundation, not a canon update or completion of broader 4.3-M1/M2 or remaining 4.2 work.",
+  "preserved": [
+    "Current additive HP/d20, real shared actions/controllers, native HP/Shimmer/conditions/defenses/resources and geometry",
+    "Every previous engine/schema/request/scheduler frozen",
+    "Actual native execution checks once after perceived selection, without hidden-data retry",
+    "Existing four-tool outer envelope, protected single worker, ceilings, immutable source-safe recovery and saved records"
+  ],
+  "explicit_test_policies": [
+    "Qualified independent biological ground observers and caller-declared vision range",
+    "Own state, visible faction/targetable/shape/position and public static map only",
+    "Native closed rays, normal smoke and bound-eyes/cockpit visibility boundary",
+    "Deterministic nearest-or-ID target ordering; waypoint or one-step approach/retreat",
+    "One owned qualified conventional zero-MP physical source, native Quick/Full costs",
+    "Movement after body clocks; fresh offense observation after native controls; other participants remain scripted",
+    "Bounded diagnostics and own waypoint memory; no target memory or future RNG"
+  ],
+  "unsupported": [
+    "Machine/remote/autonomous sensors, team communication/sharing, special senses/stealth/illusions",
+    "Reactive flight, powered/Hardlight/spell/status sources or dynamic map discovery",
+    "Utility scoring, lookahead/adversarial/team reasoning or racial/Prismind intelligence equivalence",
+    "Broader sensor and mission work; inherited missing area/shield/structure mechanics",
+    "Canon approval, installation, resource-limit or saved-record migration changes"
+  ],
+  "pinned_scenario_scheduler_blob": "43ad1ee0979724f2514fdcc6e899421c7cfd0eef"
+}

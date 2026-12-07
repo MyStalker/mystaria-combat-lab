@@ -1,4 +1,17 @@
-## Pending review — reusable scenarios and objectives
+## Pending review - observer-local reactive physical tactics
+
+- Add hp-tactics-1 with qualified biological normal vision and a strict pure
+  observation boundary: own state, visible bodies and authored public static map.
+  Hidden positions/sheets/resources, intentions and future RNG are excluded.
+- Select bounded waypoint/approach/retreat movement and conventional zero-MP
+  physical offense, then execute once through native legality/actions/defenses.
+  Preserve smoke/eyes/cockpit boundaries, one offense and no hidden-data retry.
+- Add five controls/schemas, nine complete requests, read-only previews, paired
+  jobs, diagnostics, source-safe recovery and additive native CI/staging gate.
+  No machine sensors/team feeds, powered/spell planning, lookahead, racial INT,
+  canon, installation, resource-limit or old-record changes.
+
+## Pending review - reusable scenarios and objectives
 
 - Add hp-scenario-1 with six conditional map fixtures and authored Reach, Escort,
   consecutive Hold and timed Protect goals, actual identities/geometry/controllers,

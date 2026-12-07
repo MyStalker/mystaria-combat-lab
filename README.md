@@ -1,4 +1,15 @@
-## Reusable objective scenarios — 4.2-M3a review candidate
+## Observer-local physical tactics - 4.3-M1a review candidate
+
+The [tactics layer](docs/HP_TACTICS.md) lets qualified biological actors choose
+ground movement and conventional physical targets from restricted normal-vision
+observations. Pure decisions exclude hidden positions/sheets, intentions and
+future rolls; actual native actions/geometry still recheck legality. Five controls,
+five schemas, nine complete requests and protected recovery are synchronized.
+See [evidence](docs/HP_TACTICS_VALIDATION_2026-12-07.md). Broader sensors,
+communication, powered/spell policies, lookahead and remaining M2 work stay open.
+Unmerged and uninstalled; final-bundle installation remains deferred.
+
+## Reusable objective scenarios - 4.2-M3a review candidate
 
 The [scenario layer](docs/HP_SCENARIO.md) adds six reusable maps and authored
 Reach/Escort/Hold/Protect goals over the same actual native encounter. Goal

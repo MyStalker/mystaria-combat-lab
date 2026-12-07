@@ -1,4 +1,18 @@
-# Reusable objective scenario isolation — 4.2-M3a
+# Observer-local physical tactics isolation - 4.3-M1a
+
+Read docs/HP_TACTICS.md before editing hp-tactics-1. Freeze every prior engine and
+scheduler. Keep the pure selector restricted to validated observer-own state,
+visible bodies and explicitly public static map. Never pass Session, hidden
+positions/sheets/resources/intentions, future RNG, machine sensors or team feeds.
+Preserve normal-vision smoke/eyes/cockpit boundaries, actual source qualification,
+shared action costs, native execution rechecks and no hidden-block retry. No
+powered/spell/Hardlight or racial intelligence equivalence. Reset trial memory;
+bound decisions, diagnostics and geometry. Synchronize exports, API/worker,
+recovery and validate_hp_tactics.py; retain all earlier gates. Empty actors use
+the preceding scenario mode. Full M1/M2 and release acceptance remain open.
+No installation, resource-limit, saved-record or canon changes.
+
+# Reusable objective scenario isolation - 4.2-M3a
 
 Read docs/HP_SCENARIO.md before editing hp-scenario-1. Freeze prior engines and
 the native scheduler. Goal predicates are explicit research inputs, not new

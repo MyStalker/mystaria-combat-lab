@@ -1,8 +1,12 @@
-Current continuation — [4.2-M3a reusable objective scenarios](HP_SCENARIO.md) in
-PR #38 adds six source-qualified templates, real Reach/Escort/Hold/Protect goals,
-complete-round outcomes and protected seeded studies over the native resolver.
-It advances authoring while remaining M2 area/shield/structural capabilities,
-full spatial sequences and tactics stay open. No canon or installation change.
+Current continuation - [4.3-M1a observer-local physical tactics](HP_TACTICS.md) in
+PR #38 adds qualified biological normal vision, restricted observations, bounded
+ground movement and conventional physical choices over actual native actions.
+Hidden data and future rolls are excluded from pure decisions. Full sensors/
+communication, reasoning, sequences and remaining M2 mechanics stay open.
+No canon or installation change.
+
+Previous continuation - [4.2-M3a reusable objective scenarios](HP_SCENARIO.md)
+adds six templates, Reach/Escort/Hold/Protect goals and complete-round outcomes.
 
 Current review candidate — [PR #38](https://github.com/MyStalker/mystaria-combat-lab/pull/38)
 now includes [4.2-M2j combined defenses and physical areas](HP_DEFENSE.md), alongside
@@ -11,7 +15,7 @@ grenade/launcher bursts use actual independent defenses and a labeled combined
 order, full enhanced tariffs, real grips and pre-damage snapshots. Main remains
 `a4330e9cce02e94d0598693368e25ff0c629738e`; native runner startup is blocked, so
 publication does not imply acceptance/installation. General spell areas, hostile/
-Collimated combinations, collision, partial structures, scenarios and tactics remain.
+Collimated combinations, collision, partial structures and broader tactics remain.
 
 Previous review candidate — December 7, 2026: [4.2-M2i Hardlight loadouts](HP_HARDLIGHT.md)
 adds qualified Armor/Shield/Weapon output, actual coordinated hardware and atomic
@@ -252,6 +256,7 @@ catalogue-qualified build. Unsupported mechanics are not silently approximated.
 | 4.2-M3 | Reusable scenario authoring, objectives and seeded spatial studies | Open/corridor/urban/fort/escort/retreat fixtures; cross-mode equivalent-scenario comparisons |
 | **4.2 release review** | Integrated spatial engine using common resolver | Historical and 4.1 replay, checkpoint migration, limits, reviewed deployment and connected smoke |
 | 4.3-M1 | Observation/sensors/communication and scripted/reactive policies | Hidden-data noninterference and legal-candidate tests |
+| 4.3-M1a (PR #38 review) | Observer-local biological normal vision, waypoint/approach/retreat movement and conventional physical target selection | Pure restricted observations, native action rechecks/no hidden-block retry, smoke/eyes/cockpit/unknown-obstacle regressions and protected recovery; broader sensors/communication remain |
 | 4.3-M2 | Utility, bounded lookahead/adversarial/team policies and diagnostics | Equivalent seeds, action/search/memory/time ceilings; quality/cost reporting |
 | 4.3-M3 | Travel/exploration/hazards/servicing/objectives/return mission sequences | Persistent failure/recovery/refuel/repair fixtures and mission practicality reports |
 | **4.3 release review** | Optional reasoning and mission engine | Cross-policy studies, leakage tests, protected limits, reviewed deployment and connected smoke |
