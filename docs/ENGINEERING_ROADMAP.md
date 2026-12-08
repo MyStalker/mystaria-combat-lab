@@ -1,4 +1,11 @@
-Current continuation - [4.3-M1a observer-local physical tactics](HP_TACTICS.md) in
+Current continuation - [4.3-M1b sight memory and paid reports](HP_AWARENESS.md) in
+PR #38 adds bounded sourced last-seen snapshots, investigation and qualified
+same-team reports using actual shared actions and delivery checks. Memory never
+tracks hidden current state or grants blind attacks. TTL/route/tariff are explicit
+research policies; machine sensors, broader communication/reasoning, remaining
+M2 mechanics and final release acceptance stay open. No canon or installation change.
+
+Previous continuation - [4.3-M1a observer-local physical tactics](HP_TACTICS.md) in
 PR #38 adds qualified biological normal vision, restricted observations, bounded
 ground movement and conventional physical choices over actual native actions.
 Hidden data and future rolls are excluded from pure decisions. Full sensors/
@@ -257,6 +264,7 @@ catalogue-qualified build. Unsupported mechanics are not silently approximated.
 | **4.2 release review** | Integrated spatial engine using common resolver | Historical and 4.1 replay, checkpoint migration, limits, reviewed deployment and connected smoke |
 | 4.3-M1 | Observation/sensors/communication and scripted/reactive policies | Hidden-data noninterference and legal-candidate tests |
 | 4.3-M1a (PR #38 review) | Observer-local biological normal vision, waypoint/approach/retreat movement and conventional physical target selection | Pure restricted observations, native action rechecks/no hidden-block retry, smoke/eyes/cockpit/unknown-obstacle regressions and protected recovery; broader sensors/communication remain |
+| 4.3-M1b (PR #38 review) | Bounded sight memory and action-paid qualified biological ally reports | Snapshot provenance/expiry, one-step investigation, own-current-sight attacks, no relays/refunds/retries, native shared actions and exact disabled replay; machine sensors and broader communication remain |
 | 4.3-M2 | Utility, bounded lookahead/adversarial/team policies and diagnostics | Equivalent seeds, action/search/memory/time ceilings; quality/cost reporting |
 | 4.3-M3 | Travel/exploration/hazards/servicing/objectives/return mission sequences | Persistent failure/recovery/refuel/repair fixtures and mission practicality reports |
 | **4.3 release review** | Optional reasoning and mission engine | Cross-policy studies, leakage tests, protected limits, reviewed deployment and connected smoke |

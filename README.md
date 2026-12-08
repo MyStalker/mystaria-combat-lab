@@ -1,3 +1,15 @@
+## Sight memory and paid ally reports - 4.3-M1b review candidate
+
+The [awareness layer](docs/HP_AWARENESS.md) adds bounded last-seen snapshots and
+qualified same-team sight reports over native tactics. Actors can investigate an
+unexpired position; attacks still require their own current vision. Reports copy
+fresh sightings and spend a real shared action before delivery checks, with no
+blocked-link refund or relay. TTL, range, route and tariff remain research policies.
+Five schemas, nine requests and native recovery controls are synchronized; see
+[evidence](docs/HP_AWARENESS_VALIDATION_2026-12-07.md). Machine sensors, broader
+communication/reasoning and remaining spatial mechanics stay open. Unmerged and
+uninstalled; final-bundle installation remains deferred.
+
 ## Observer-local physical tactics - 4.3-M1a review candidate
 
 The [tactics layer](docs/HP_TACTICS.md) lets qualified biological actors choose

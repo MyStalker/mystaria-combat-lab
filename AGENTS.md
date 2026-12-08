@@ -1,3 +1,18 @@
+# Sight memory and paid-report isolation - 4.3-M1b
+
+Read docs/HP_AWARENESS.md before editing hp-awareness-1. Freeze prior engines,
+selectors and schedulers. Cache only actual sight snapshots with provenance and
+bounded TTL; never track hidden current positions/sheets, intent or RNG. Reports
+copy fresh direct sightings only, never caches, and spend the authored shared
+action before actual delivery checks. Preserve qualification, range, normal
+sight/eyes/mouth/consciousness boundaries, no refund/retry and actual arrival time.
+Memory can select an investigation step; it grants no blind attack permission.
+Reset fresh-trial state, preserve exact disabled replay and source-safe recovery.
+Synchronize exports/templates/API/worker and validate_hp_awareness.py; retain all
+earlier gates. Communication/TTL tariffs are research inputs, not canon. Machine
+sensors, broader communication/reasoning and final release acceptance remain open.
+No installation, resource-limit, saved-record or canon changes.
+
 # Observer-local physical tactics isolation - 4.3-M1a
 
 Read docs/HP_TACTICS.md before editing hp-tactics-1. Freeze every prior engine and

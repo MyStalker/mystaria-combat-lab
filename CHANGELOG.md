@@ -1,3 +1,16 @@
+## Pending review - bounded sight memory and paid ally reports
+
+- Add hp-awareness-1: actual last-observed snapshots, bounded TTL/provenance and
+  one-step investigation without hidden-state tracking or blind attack permission.
+- Add qualified same-team direct-sight reports, one authored shared action before
+  actual range/visibility/recipient checks, no refund/retry or cached-data relay.
+  Native body/action/HP/defense/outcome scheduling remains unchanged.
+- Add five schemas/controls, nine complete requests, read-only previews, immutable
+  paired jobs, bounded diagnostics, recovery and an additive native CI/staging gate.
+  Disabled awareness reproduces frozen tactics exactly. Knowledge/route/tariff
+  choices remain test policies; no machine sensors, broader planning, new canon,
+  resource-limit, saved-record or installation changes.
+
 ## Pending review - observer-local reactive physical tactics
 
 - Add hp-tactics-1 with qualified biological normal vision and a strict pure
