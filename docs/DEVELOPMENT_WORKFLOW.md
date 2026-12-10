@@ -56,12 +56,14 @@ and fork evidence all select full validation. No branch protection is bypassed.
 ## Parallel hosted validation
 
 Every job checks out the same pinned event commit. The full unit suite runs in
-one Windows VM. Six bounded acceptance lanes run in separate Windows VMs:
+one Windows VM. Seven bounded acceptance lanes run in separate Windows VMs:
 compatibility, engineering, delivery (spatial, area, launcher, barrier and
-environment), reasoning (scenario, tactics, awareness, planning, sensors, countersensors, links, team and mission),
-projected fields and hostile attachments. The reasoning lane was split from
-delivery on December 10, 2026, when delivery reached ten commands; no command
-changed. Commands within each lane remain sequential. Every job uses CPython 3.15,
+environment), reasoning (scenario, tactics, awareness, planning and sensors),
+coordination (countersensors, links, team and mission), projected fields and
+hostile attachments. The reasoning lane was split from delivery on December 10,
+2026, when delivery reached ten commands, and coordination was split from
+reasoning the same day when reasoning ran 27 of its 30 minutes and then timed
+out on a slower runner; no command changed. Commands within each lane remain sequential. Every job uses CPython 3.15,
 matching the author's local Windows installation (3.15.2). The manifest preserves every
 preexisting acceptance command, arguments and trial count; no correctness gate
 is removed or replaced with an easier fixture.

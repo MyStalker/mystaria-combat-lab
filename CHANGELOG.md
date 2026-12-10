@@ -9,6 +9,9 @@
 - The worker's progress, batch, completion and failure writes retry a busy
   queue (up to 300 s, or until the worker stops) instead of failing the job. A
   failed job caused by SQLite now records the SQLite message.
+- CI: the reasoning lane ran 27 of its 30 minutes on a good runner and timed out
+  on a slower one, so countersensors, links, team and mission move to a new
+  `coordination` lane. Every command is unchanged.
 - No engine, digest, resource, installation or canon change.
 
 ## Merged in PR #48 (`e80387f`) - mission sequences (4.3-M3a)

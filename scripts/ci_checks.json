@@ -37,7 +37,9 @@
       "python scripts/validate_hp_tactics.py --external-schemas",
       "python scripts/validate_hp_awareness.py --external-schemas",
       "python scripts/validate_hp_planning.py --external-schemas",
-      "python scripts/validate_hp_sensors.py --external-schemas",
+      "python scripts/validate_hp_sensors.py --external-schemas"
+    ],
+    "coordination": [
       "python scripts/validate_hp_countersensors.py --external-schemas",
       "python scripts/validate_hp_links.py --external-schemas",
       "python scripts/validate_hp_team.py --external-schemas",
