@@ -14,9 +14,19 @@ Collimated and hostile engines retain their original behavior and contracts.
 
 These output/cost rules are approved in the current Orbcraft reference. The
 implementation admits **one** Amplifier, Economizer or second dual Emitter,
-plus an optional Field Shaper. This is an implementation boundary while combined
-output/cost stacking remains unresolved; it is not a canon prohibition on future
-compatible assemblies. Stabilizer disruption checks, Collimated enhancement
+plus an optional Field Shaper, under the default stacking policy.
+
+**Amplifier with Economizer (author decision, December 10, 2026).** Stalker ruled
+that the approved Fabricator rule, "Economizer and Amplifier combine
+multiplicatively for applicable equipment Power and MP", also applies to Barrier
+Projectors and Hardlight. The stacking policy
+`amplifier_times_economizer_multiplicative_author_approved_2026_12_10` admits one
+Amplifier together with one Economizer (plus an optional Field Shaper): BR
+1.5 × 0.9 = 1.35 and operating cost 1.5 × 0.75 = 1.125 of native, kept as exact
+fractions. Two modules of the same kind, and a dual Emitter combined with either
+module, still reject because no rule covers them. The default policy is unchanged,
+so earlier scenes and results replay exactly. The codex does not yet record the
+ruling; until it does, this document and the policy name are its source. Stabilizer disruption checks, Collimated enhancement
 combinations, areas, multiple fields and physical-shield ordering remain outside
 this mode. A dual Emitter does not provide a half-price single-type fallback.
 

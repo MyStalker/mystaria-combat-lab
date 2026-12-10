@@ -206,7 +206,7 @@
     }
   },
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "description": "Actual Amplifier, Economizer, second dual Emitter and Field Shaper hardware over qualified willing/hostile direct packets. One output attachment plus optional shaper; no inferred stacking, areas, walls or physical shield order.",
+  "description": "Actual Amplifier, Economizer, second dual Emitter and Field Shaper hardware over qualified willing/hostile direct packets. One output attachment plus optional shaper by default; the author-approved policy also admits one Amplifier with one Economizer, combined multiplicatively. No other stacking, areas, walls or physical shield order.",
   "oneOf": [
     {
       "additionalProperties": false,
