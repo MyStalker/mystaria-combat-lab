@@ -1,3 +1,13 @@
+# Linked team coordination isolation - 4.3-M2b
+
+Read docs/HP_TEAM.md before editing hp-team-1. Freeze prior engines, including
+hp-planning-1 and hp-links-1. Coordinators compare the frozen default plan with
+one plan restricted to marked or unmarked hostiles; focus/spread weights, mark
+content, same-round use and zero tariff are labeled test policies. Marks are
+positions only and never grant attack permission; no coordinators replays links
+exactly. Sync exports/API/worker and validate_hp_team.py; retain every gate. No
+lookahead, installation, resource or canon changes.
+
 # Cipherlight contact link isolation - 4.3-M1e
 
 Read docs/HP_LINKS.md before editing hp-links-1. Freeze prior engines, including
