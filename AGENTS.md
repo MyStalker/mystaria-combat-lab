@@ -1,3 +1,14 @@
+# Mission sequence isolation - 4.3-M3a
+
+Read docs/HP_MISSION.md before editing hp-mission-1. Freeze prior engines,
+including hp-team-1; each encounter is an unchanged hp-team-1 trial whose party
+state is replaced by the carried values before the first event. Apply only the
+approved travel pace, MP/sleep recovery, knockout, field repair, refuel and fuel
+density rules; carryover scope, proration, repair tariff and outcome are
+labeled tests. Nothing refills without a declared step. Sync exports/API/worker
+and validate_hp_mission.py; retain every gate. No exploration, hazards,
+installation, resource or canon changes.
+
 # Linked team coordination isolation - 4.3-M2b
 
 Read docs/HP_TEAM.md before editing hp-team-1. Freeze prior engines, including

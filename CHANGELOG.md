@@ -1,4 +1,17 @@
-## Pending review - linked team target coordination (4.3-M2b)
+## Pending review - mission sequences (4.3-M3a)
+
+- Add hp-mission-1: ordered encounter, travel, rest and service steps over
+  hp-team-1 encounters. Party HP, Shimmer, pools, stock, destroyed machines and
+  the knockout count carry; nothing refills without a declared step.
+- Applies the author's December 10 rulings (24 miles per day on a default road,
+  half on difficult and a quarter on very difficult ground; MP recovery 50% per
+  day and 100% per night of sleep; field repair equal to defensive spell Power)
+  and the approved knockout, sleep recovery, daily refuelling and fuel density
+  rules. Carryover, proration, repair tariff and outcome are labeled tests.
+- Four schemas, seven requests, four controls, 23 focused tests and an additive
+  native gate in the reasoning lane. No installation, resource or canon changes.
+
+## Merged in PR #45 (`f274a7d`) - linked team target coordination (4.3-M2b)
 
 - Add hp-team-1: an attacker with an actual Cipherlight sending module announces
   its current target position; same-team planners with a receiving module weigh

@@ -1,0 +1,17 @@
+{
+  "configuration": {
+    "request": {
+      "action": "hp.mission.templates",
+      "api_version": 1,
+      "payload": {
+        "name": "hard_road"
+      }
+    },
+    "ruleset": "research-1",
+    "schema_version": 4
+  },
+  "experiment_id": "c0000000-0000-4000-8000-000000000003",
+  "experiment_type": "hp_d20_duel_v1",
+  "seed": 0,
+  "trials": 1
+}

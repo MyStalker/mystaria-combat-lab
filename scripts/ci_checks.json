@@ -40,7 +40,8 @@
       "python scripts/validate_hp_sensors.py --external-schemas",
       "python scripts/validate_hp_countersensors.py --external-schemas",
       "python scripts/validate_hp_links.py --external-schemas",
-      "python scripts/validate_hp_team.py --external-schemas"
+      "python scripts/validate_hp_team.py --external-schemas",
+      "python scripts/validate_hp_mission.py --external-schemas"
     ],
     "projected-fields": [
       "python scripts/validate_hp_projection.py --external-schemas",
