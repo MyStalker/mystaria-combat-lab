@@ -3,6 +3,7 @@
 from contextlib import closing
 import json
 import msvcrt
+import sqlite3
 import sys
 import time
 
@@ -27,6 +28,11 @@ def heartbeat(db):
     db.execute('INSERT OR REPLACE INTO worker_runtime VALUES (1,?,?)',(VERSION,runtime_source()))
 
 
+def busy(error):
+    message = str(error).lower()
+    return 'locked' in message or 'busy' in message
+
+
 def run(db, control):
     with db:
         db.execute("UPDATE jobs SET state = 'failed', error = 'Worker interrupted' "
@@ -42,14 +48,21 @@ def run(db, control):
                 db.execute("UPDATE jobs SET state='queued',error=NULL WHERE id=?",(row['id'],))
     while not control.stopped():
         job = None
-        with db:
-            db.execute("BEGIN IMMEDIATE")
-            heartbeat(db)
-            if windows.memory_available() >= windows.MEMORY_TARGET:
-                job = db.execute("SELECT id, spec FROM jobs WHERE state = 'queued' "
-                                 "ORDER BY rowid LIMIT 1").fetchone()
-                if job:
-                    db.execute("UPDATE jobs SET state = 'running' WHERE id = ?", (job["id"],))
+        try:
+            with db:
+                db.execute("BEGIN IMMEDIATE")
+                heartbeat(db)
+                if windows.memory_available() >= windows.MEMORY_TARGET:
+                    job = db.execute("SELECT id, spec FROM jobs WHERE state = 'queued' "
+                                     "ORDER BY rowid LIMIT 1").fetchone()
+                    if job:
+                        db.execute("UPDATE jobs SET state = 'running' WHERE id = ?", (job["id"],))
+        except sqlite3.OperationalError as error:
+            # A submit may hold the queue write lock past the busy timeout while
+            # it validates a slow plan. Nothing was claimed; poll again.
+            if not busy(error):
+                raise
+            job = None
         if not job:
             time.sleep(0.25)
             continue

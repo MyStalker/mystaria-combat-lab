@@ -10,6 +10,9 @@
   rules. Carryover, proration, repair tariff and outcome are labeled tests.
 - Four schemas, seven requests, four controls, 23 focused tests and an additive
   native gate in the reasoning lane. No installation, resource or canon changes.
+- The idle worker now polls again when a submit holds the queue write lock past
+  SQLite's busy timeout, instead of exiting; mission submits also prepare before
+  taking the lock.
 
 ## Merged in PR #47 (`88bbf81`) - 4.3 interim release review
 
