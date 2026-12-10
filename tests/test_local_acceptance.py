@@ -32,9 +32,10 @@ class LocalAcceptanceTests(unittest.TestCase):
             self.assertTrue(Path(env['LOCALAPPDATA']).is_dir())
             return Result(0)
         with patch.dict(os.environ, CONTROL_PLANE_API_KEY='x', OPENAI_API_KEY='y', LOCALAPPDATA='live'):
-            results = la.run(la.select(['unit', 'reasoning']), 'site', runner=runner)
-        self.assertEqual(len(results), 6)
-        self.assertEqual(len({s[1] for s in seen}), 6)
+            commands = la.select(['unit', 'reasoning'])
+            results = la.run(commands, 'site', runner=runner)
+        self.assertEqual(len(results), len(commands))
+        self.assertEqual(len({s[1] for s in seen}), len(commands))
         for args, data, env in seen:
             self.assertEqual(args[0], sys.executable)
             self.assertNotEqual(data, 'live')
@@ -44,9 +45,10 @@ class LocalAcceptanceTests(unittest.TestCase):
             self.assertTrue(env['PYTHONPATH'].startswith(str(Path('site').resolve())))
 
     def test_failures_are_reported_and_can_stop_early(self):
-        codes = iter([0, 3, 0, 0, 0, 0])
-        results = la.run(la.select(['unit', 'reasoning']), None, runner=lambda *a, **k: Result(next(codes)))
-        self.assertEqual([r['returncode'] for r in results], [0, 3, 0, 0, 0, 0])
+        commands = la.select(['unit', 'reasoning'])
+        codes = iter([0, 3] + [0] * (len(commands) - 2))
+        results = la.run(commands, None, runner=lambda *a, **k: Result(next(codes)))
+        self.assertEqual([r['returncode'] for r in results], [0, 3] + [0] * (len(commands) - 2))
         results = la.run(la.select(['unit', 'reasoning']), None, True, runner=lambda *a, **k: Result(1))
         self.assertEqual(len(results), 1)
 

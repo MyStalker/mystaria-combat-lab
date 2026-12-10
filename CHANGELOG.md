@@ -1,3 +1,14 @@
+## Pending review - countersensor concealment (4.3-M1d)
+
+- Add hp-countersensors-1: owner-worn countersensor modules using the approved
+  effective concealment tier max(0, Quality + equipment size - target size)
+  against matching Mana Sensor or Echosounder Quality; higher tier conceals.
+- Equal-tier contests (declared detected or concealed), lower-tier detection,
+  owner-only non-stacking coverage, declared body sizes and zero tariff are tests.
+  Observers never learn tiers; empty countersensors replay hp-sensors-1 exactly.
+- Five schemas, nine requests, five controls, 19 focused tests and an additive
+  native gate in the reasoning lane. No installation, resource or canon changes.
+
 ## Pending review - local acceptance, venv-safe launcher and CI alignment
 
 - Launcher: identify the worker it started by a per-launch nonce recorded in

@@ -1,3 +1,12 @@
+## Countersensor concealment - 4.3-M1d review candidate
+
+The [countersensor layer](docs/HP_COUNTERSENSORS.md) applies the approved
+concealment tier, max(0, Quality + equipment size - target size), against the
+Quality of a matching Mana Sensor or Echosounder. A higher tier removes the body
+from that sample; equal-tier contests and coverage remain declared research
+policies. Natural vision is unaffected and observers never learn tiers. Five
+schemas, nine requests and five controls are synchronized. Unmerged and uninstalled.
+
 ## Handheld sensor contacts - 4.3-M1c review candidate
 
 The [sensor layer](docs/HP_SENSORS.md) lets actors operate actual handheld Mana
