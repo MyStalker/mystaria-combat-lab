@@ -1,0 +1,38 @@
+{
+  "reference_repository": "MyStalker/mystaria-codex",
+  "reference_branch": "main",
+  "reference_commit": "a57b746bc108051b45ab2623d7d34b2eefcdc4cb",
+  "retrieved_date": "2026-12-07",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "f9452676742d3d1ce7efa6c3cf7b219dac0a159a",
+    "10_Canon_Changelog.md": "3409e68bef8fb421ebb80bc824565267e0eb185e",
+    "AGENTS.md": "cfd08f401f3f143450bed1b635835e36b3ac74e2",
+    "40_Kobold_Technology_and_Orbcraft.md": "24f6d37ca8080a39f96c1725501c36ca538a6ef9",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "a6deb0440e923426cc46de7a1d988b7e470c1a78",
+    "35_Magical_Media_and_Contests.md": "57d7dc0bf9dbdb076337cac7f8c7a4bc9f9c5abf"
+  },
+  "simulator_main": "a4330e9cce02e94d0598693368e25ff0c629738e",
+  "approved_behavior_preserved": [
+    "One technological barrier per eligible target; compatible distinct equipment defenses do not imply an approved combined interception order",
+    "Actual fixed full upkeep/interception tariffs, one charge per eligible attack, real Codex discharge/color and ordinary Hex",
+    "Independent HP/status typing, raw HP reduction before native armor, no ordinary AP penetration of BR or retroactive removal of existing conditions",
+    "Actual Amplifier/Economizer/dual-Emitter factors and equipped Weight; no inferred output stacking",
+    "Actual Hardlight hardware and appropriate form prerequisites, stronger equivalent armor layer, finite renewing shield HP and no per-hit MP",
+    "Actual one-action offensive/stock/ready-slot expenditure and uninterrupted native geometry/range/light"
+  ],
+  "explicit_test_policies": [
+    "Matching raw BR, native armor/critical, finite Hardlight shield, native HP/Guard ordering; not newly approved combined rules",
+    "Existing typed buildup/critical ordering, independent hybrid HP shield without status erasure",
+    "Pre-damage burst exposure and complete field payments; one shield application per actual recipient",
+    "Actual packet origin outside receiver voxels; native anti-armor half miss pays no BR but arriving physical HP may use shield",
+    "Barrier controls then Hardlight controls then ordnance, with actual shared controller and grip budgets",
+    "Existing conditional field/Hardlight recipes, fitted coverage, HP/floor/refresh, source output and launcher grip profiles"
+  ],
+  "unresolved": [
+    "Final combined shield/Barrier ordering and area/save rules",
+    "General spell/status areas, hostile/Collimated combinations, conventional shields, new anatomical/mounted/size qualification",
+    "Complete recipes/prices, Magic Handling, material emulation, collision/falling/partial structures, scenarios and tactics"
+  ],
+  "deployment_policy": "No live installation or resource-limit changes; final guarded bundle deferred; full native acceptance required before merge",
+  "prior_review_candidate": "92eb181a25974e6f69101f36b3cdf5e633fa0497"
+}

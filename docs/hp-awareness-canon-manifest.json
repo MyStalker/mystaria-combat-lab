@@ -1,0 +1,39 @@
+{
+  "reference_repository": "MyStalker/mystaria-codex",
+  "reference_branch": "main",
+  "reference_commit": "a57b746bc108051b45ab2623d7d34b2eefcdc4cb",
+  "retrieved_date": "2026-12-07",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "f9452676742d3d1ce7efa6c3cf7b219dac0a159a",
+    "10_Canon_Changelog.md": "3409e68bef8fb421ebb80bc824565267e0eb185e",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "a6deb0440e923426cc46de7a1d988b7e470c1a78",
+    "35_Magical_Media_and_Contests.md": "57d7dc0bf9dbdb076337cac7f8c7a4bc9f9c5abf",
+    "AGENTS.md": "cfd08f401f3f143450bed1b635835e36b3ac74e2"
+  },
+  "simulator_parent": "8afde8ec512a4ffaf9343925c360c0e57ac5f41e",
+  "scope": "Research bounded sight memory and paid biological reports. No canon update or completion of machine sensor/communication, reasoning, mission or remaining spatial work.",
+  "preserved": [
+    "Current additive HP/d20, real shared actions/controllers, native HP/Shimmer/conditions/defenses/resources and geometry",
+    "Every previous engine/schema/request/scheduler frozen",
+    "Actual native execution checks once after perceived selection, without hidden-data retry",
+    "Existing four-tool outer envelope, protected single worker, ceilings, immutable source-safe recovery and saved records"
+  ],
+  "explicit_test_policies": [
+    "Caller-qualified biological line-of-sight report range and one shared nonoffensive action per sender turn",
+    "Current direct sightings only; no received/cached-data relay, hidden tracking or future RNG",
+    "Bounded last-observed provenance; TTL age <= authored rounds, own direct sight wins equal-round report ties",
+    "Immediate actual delivery after movement/native preparation, before offense; no off-turn recipient action",
+    "Recipient consciousness/eyes and normal clear-sight geometry; fixed paid attempt without delivery refund or retry",
+    "One perceived legal orthogonal investigation step toward one remembered hostile anchor; attacks remain current-own-sight only",
+    "Fully disabled awareness preserves complete prior tactics result and work; no new scheduler fork"
+  ],
+  "unsupported": [
+    "Universal speech/hearing/knowledge/action-cost canon or numerical sensory tariff approval",
+    "Machine/remote sensors, radio/relay networks, fusion, language, spoofing/interception or negative-evidence inference",
+    "Moving-target prediction, blind attack permission, powered/Hardlight/spell sources, flight or tactical/racial INT equivalence",
+    "Broader sensors/communication, reasoning/mission engine and inherited remaining area/shield/structure mechanics",
+    "Canon changes, installation, resource limits, credentials, service or saved-record migration"
+  ],
+  "pinned_tactics_scheduler_blob": "ca27854ca8a02718c3b99ed9f1a9426f0995353d",
+  "pinned_pure_selector_blob": "1e590282042556c714c6e547482787286838ea9d"
+}

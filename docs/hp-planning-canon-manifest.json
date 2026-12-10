@@ -1,0 +1,41 @@
+{
+  "reference_repository": "MyStalker/mystaria-codex",
+  "reference_branch": "main",
+  "reference_commit": "a57b746bc108051b45ab2623d7d34b2eefcdc4cb",
+  "retrieved_date": "2026-12-09",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "f9452676742d3d1ce7efa6c3cf7b219dac0a159a",
+    "10_Canon_Changelog.md": "3409e68bef8fb421ebb80bc824565267e0eb185e",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "a6deb0440e923426cc46de7a1d988b7e470c1a78",
+    "35_Magical_Media_and_Contests.md": "57d7dc0bf9dbdb076337cac7f8c7a4bc9f9c5abf",
+    "AGENTS.md": "cfd08f401f3f143450bed1b635835e36b3ac74e2"
+  },
+  "simulator_parent": "976ef79b2cd98fb7f39fd2c1569cb391d4111f80",
+  "scope": "Research bounded geometric own-move/physical-opportunity plans with authored utility. Not a canon update, completed sensor/communication/reasoning engine, game backend or final spatial release.",
+  "preserved": [
+    "Current additive HP/d20, real shared actions/controllers, native HP/Shimmer/conditions/defenses/resources and geometry",
+    "Every previous engine/schema/request/scheduler frozen",
+    "Actual native execution checks once after perceived selection, without hidden-data retry",
+    "Existing four-tool outer envelope, protected single worker, ceilings, immutable source-safe recovery and saved records"
+  ],
+  "explicit_test_policies": [
+    "At most twelve unique offsets and three modes plus Hold; shared bounded path/normal-sight/physical-ray work",
+    "Only own candidate position/actions change; observed bodies are static for this geometric horizon",
+    "Authored attack/Full/goal/closing/move-action/path-distance/smoke utility in arbitrary preference units",
+    "Public named-zone anchors must contain the whole actual footprint; native outcomes still adjudicate victory",
+    "Stable score/cost/distance/position/mode/target ties and at most three scored explanations",
+    "One native move execution check; fresh current-position offense after real controls/reports; no hidden or post-roll retry",
+    "Fixed, Quick or Full-when-available commitment uses existing native attack costs and bonuses",
+    "No current hostile/goal delegates prior awareness; empty planners preserve complete prior trial"
+  ],
+  "unsupported": [
+    "Enemy HP/armor/resources, intentions, future rolls, projected damage or adversarial native simulation",
+    "Machine sensor feeds, reactive powered/Hardlight/spell/area sources, tactical field/cover forecasting or enemy replies",
+    "Full M1 sensing/communication, multi-turn/team reasoning, racial/Prismind intelligence equivalence and mission engine",
+    "Inherited remaining spell/shield/structure mechanics, canon changes, deployment, resource limits or saved-record migration"
+  ],
+  "pinned_tactics_scheduler_blob": "ca27854ca8a02718c3b99ed9f1a9426f0995353d",
+  "pinned_pure_selector_blob": "1e590282042556c714c6e547482787286838ea9d",
+  "pinned_awareness_adapter_blob": "1f276a7ab028b91fb14d5e50ea8f6f6342067715",
+  "pinned_awareness_selector_blob": "f2cb62877fc4d8c91e0fba442cd88ff4b4a38758"
+}

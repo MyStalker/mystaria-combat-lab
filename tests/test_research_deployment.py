@@ -40,7 +40,7 @@ class RealDeploymentClassTests(unittest.TestCase):
         self.git('push','origin','main')
         (self.install/'combat_lab/__init__.py').write_text('VERSION = "4.0.0"\n')
         (self.install/'scripts').mkdir()
-        for script in ('validate_engineering.py','validate_character.py','validate_powered.py','validate_technology.py','validate_machines.py','validate_runtime.py','validate_technology_combat.py','validate_machine_combat.py','validate_body_interface.py','validate_shared_status.py','validate_shared_burning.py','validate_encounters.py','validate_component_search.py','validate_hp_spatial.py','validate_hp_area.py','validate_hp_launcher.py','validate_hp_barrier.py','validate_hp_projection.py','validate_hp_interception.py','validate_hp_collimation.py','validate_hp_hostile.py','validate_hp_projector.py'):
+        for script in ('validate_engineering.py','validate_character.py','validate_powered.py','validate_technology.py','validate_machines.py','validate_runtime.py','validate_technology_combat.py','validate_machine_combat.py','validate_body_interface.py','validate_shared_status.py','validate_shared_burning.py','validate_encounters.py','validate_component_search.py','validate_hp_spatial.py','validate_hp_area.py','validate_hp_launcher.py','validate_hp_barrier.py','validate_hp_projection.py','validate_hp_interception.py','validate_hp_collimation.py','validate_hp_hostile.py','validate_hp_projector.py','validate_hp_hardlight.py','validate_hp_defense.py'):
             (self.install/'scripts'/script).write_text('# Disposable validator stand-in\n')
         self.git('add','--','combat_lab/__init__.py','scripts');self.git('commit','-m','reviewed release')
         self.new=self.git('rev-parse','HEAD');self.git('push','origin','main')
@@ -66,7 +66,7 @@ class RealDeploymentClassTests(unittest.TestCase):
                 if cwd is not None:
                     self.events.append('validate_stage')
                     self.validations.append(args)
-                    if fail=='stage':raise RuntimeError('injected stage failure')
+                    if fail in ('stage',args[0]):raise RuntimeError('injected stage failure')
                     assert (Path(cwd)/'.git').is_file()
                     assert '4.0.0' in (Path(cwd)/'combat_lab/__init__.py').read_text()
                 elif args[:2]==('-m','combat_lab.launcher'):
@@ -89,7 +89,7 @@ class RealDeploymentClassTests(unittest.TestCase):
         self.assertTrue(deploy(actions)['installed'])
         self.assertEqual(self.git('rev-parse','HEAD'),self.new)
         self.assertEqual(actions.running,'4.0.0')
-        for script in ('validate_engineering.py','validate_character.py','validate_powered.py','validate_technology.py','validate_machines.py','validate_runtime.py','validate_technology_combat.py','validate_machine_combat.py','validate_body_interface.py','validate_shared_status.py','validate_shared_burning.py','validate_encounters.py','validate_component_search.py','validate_hp_spatial.py','validate_hp_area.py','validate_hp_launcher.py','validate_hp_barrier.py','validate_hp_projection.py','validate_hp_interception.py','validate_hp_collimation.py','validate_hp_hostile.py','validate_hp_projector.py'):
+        for script in ('validate_engineering.py','validate_character.py','validate_powered.py','validate_technology.py','validate_machines.py','validate_runtime.py','validate_technology_combat.py','validate_machine_combat.py','validate_body_interface.py','validate_shared_status.py','validate_shared_burning.py','validate_encounters.py','validate_component_search.py','validate_hp_spatial.py','validate_hp_area.py','validate_hp_launcher.py','validate_hp_barrier.py','validate_hp_projection.py','validate_hp_interception.py','validate_hp_collimation.py','validate_hp_hostile.py','validate_hp_projector.py','validate_hp_hardlight.py','validate_hp_defense.py'):
             self.assertIn(('scripts/'+script,),actions.validations)
         actions.cleanup();self.assertFalse(actions.stage.exists())
 
@@ -107,3 +107,13 @@ class RealDeploymentClassTests(unittest.TestCase):
         self.assertEqual(actions.running,'0.13.1')
         self.assertEqual(self.git('rev-parse','HEAD'),self.old)
         self.assertNotIn('stop',actions.events)
+
+    def test_combined_defense_gate_failure_prevents_service_cutover(self):
+        actions=self.actions('scripts/validate_hp_defense.py')
+        with self.assertRaisesRegex(RuntimeError,'stage failure'):deploy(actions)
+        self.assertIn(('scripts/validate_hp_hardlight.py',),actions.validations)
+        self.assertIn(('scripts/validate_hp_defense.py',),actions.validations)
+        self.assertEqual(actions.running,'0.13.1')
+        self.assertEqual(self.git('rev-parse','HEAD'),self.old)
+        self.assertNotIn('stop',actions.events)
+        self.assertTrue((self.data/'experiments.sqlite3').is_file())

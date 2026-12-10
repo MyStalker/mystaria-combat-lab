@@ -1,3 +1,126 @@
+# Bounded geometric planning isolation - 4.3-M2a
+
+Read docs/HP_PLANNING.md before editing hp-planning-1. Freeze prior engines,
+selectors and schedulers. Pass only restricted awareness, own authored preferences
+and whole-footprint public goal anchors to the pure scorer. No Session, hidden
+sheets/current positions, intentions, future RNG or native counterfactual probes.
+Bound offsets/modes/paths and both normal-sight/weapon rays before queueing. Utility
+units are preferences, never damage/accuracy bonuses or racial INT. Select one
+move, recheck natively once and refresh actual offense after all paid controls/
+reports; no hidden-block or post-roll retry. Preserve current-sight attacks,
+shared actions, prior memory fallback, exact disabled replay and source-safe
+recovery. Sync exports/API/worker and validate_hp_planning.py; retain every gate.
+Machine sensors, broader reasoning/remaining mechanics and final release stay open.
+No installation, resource, credentials, old-record or canon changes.
+
+# Sight memory and paid-report isolation - 4.3-M1b
+
+Read docs/HP_AWARENESS.md before editing hp-awareness-1. Freeze prior engines,
+selectors and schedulers. Cache only actual sight snapshots with provenance and
+bounded TTL; never track hidden current positions/sheets, intent or RNG. Reports
+copy fresh direct sightings only, never caches, and spend the authored shared
+action before actual delivery checks. Preserve qualification, range, normal
+sight/eyes/mouth/consciousness boundaries, no refund/retry and actual arrival time.
+Memory can select an investigation step; it grants no blind attack permission.
+Reset fresh-trial state, preserve exact disabled replay and source-safe recovery.
+Synchronize exports/templates/API/worker and validate_hp_awareness.py; retain all
+earlier gates. Communication/TTL tariffs are research inputs, not canon. Machine
+sensors, broader communication/reasoning and final release acceptance remain open.
+No installation, resource-limit, saved-record or canon changes.
+
+# Observer-local physical tactics isolation - 4.3-M1a
+
+Read docs/HP_TACTICS.md before editing hp-tactics-1. Freeze every prior engine and
+scheduler. Keep the pure selector restricted to validated observer-own state,
+visible bodies and explicitly public static map. Never pass Session, hidden
+positions/sheets/resources/intentions, future RNG, machine sensors or team feeds.
+Preserve normal-vision smoke/eyes/cockpit boundaries, actual source qualification,
+shared action costs, native execution rechecks and no hidden-block retry. No
+powered/spell/Hardlight or racial intelligence equivalence. Reset trial memory;
+bound decisions, diagnostics and geometry. Synchronize exports, API/worker,
+recovery and validate_hp_tactics.py; retain all earlier gates. Empty actors use
+the preceding scenario mode. Full M1/M2 and release acceptance remain open.
+No installation, resource-limit, saved-record or canon changes.
+
+# Reusable objective scenario isolation - 4.2-M3a
+
+Read docs/HP_SCENARIO.md before editing hp-scenario-1. Freeze prior engines and
+the native scheduler. Goal predicates are explicit research inputs, not new
+canon, permissions or tactical AI. Preserve actual identities/footprints, distinct
+controller Hold credit, paid operation/movement, independent escort proximity,
+round-end failure precedence and all owed body clocks before outcomes. Empty
+goals use the native scheduler exactly. Keep exports/templates, API/worker,
+checkpoint/recovery and validate_hp_scenario.py synchronized. Keep every earlier
+CI/staging gate and final acceptance requirements; source publication is not
+deployment. Remaining M2 areas/shields/structures and full spatial/tactical work
+are not complete. No installation, resource or old-record changes.
+
+# Environmental incident isolation — 4.2-M2k
+
+Read docs/HP_ENVIRONMENT.md before editing hp-environment-1. Freeze earlier
+engines. Incident distance/DC/impact/material access must be sourced; never infer
+collapse permission, failed-flight landing or prepared defenses. Preserve fall
+Break, one actual area Reflex/body, reachable safety, persistent rubble separate
+from restraint, conscious Buried II struggle, shared actions and no second Guard
+sacrifice. Timing/cover/pressure and unresolved terrain are explicit tests. Sync
+nested exports and run validate_hp_environment.py plus full native acceptance.
+This rebuild corrects an unsupported prior environmental publication claim.
+No per-stage installation, resource change, old-result migration or new canon.
+
+# Combined defense isolation — 4.2-M2j
+
+Read docs/HP_DEFENSE.md before editing hp-defense-1. Preserve every older engine,
+including standalone hp-hardlight-1. One independently validated manifest and one
+ledger own all actual source, field, armor, shield and HP state. Matching raw BR,
+native armor/critical, finite shield and native HP/Guard ordering is an explicit
+research policy, not newly approved canon. Preserve independent hybrid buildup,
+complete per-attack enhanced tariffs, pre-damage blast snapshots, actual hand/stock
+and controller budgets, continuous links and atomic failures. Never make ongoing
+status ticks or internal/structural packets into new crossing attacks. Keep all
+nested schemas/examples synchronized; add validate_hp_defense.py to full native
+acceptance. The current bundle remains unmerged/uninstalled while GitHub fails
+before runner startup. No resource changes or per-stage deployment.
+
+# Hardlight loadout research isolation
+
+Read docs/HP_HARDLIGHT.md before editing hp-hardlight-1. Keep the preexisting
+spatial/area/launcher/barrier/projection/interception/collimation/hostile/projector
+engines frozen. Separate Armor, Shield and Weapon Gadgets/Mounts remain actual
+accounted hardware; one coordinated control never adds attacks or merges costs.
+Retain exact internal rational fuel and full shared-ledger atomicity. No shape or
+reactivation can refresh same-turn shield HP. Shield ordering/floor/refresh, fitted
+coverage and construction qualifications are tests, not newly approved canon.
+Synchronize nested schemas/examples and run validate_hp_hardlight.py with independent
+schemas plus full native acceptance. Source publication is not deployment; preserve
+existing PC limits and final-bundle installation deferral. Native CI is currently
+blocked before runner startup; do not merge or claim native acceptance without
+successful evidence. Bundle this with the pending workflow changes for review.
+
+# Bundled development workflow — author direction, December 6, 2026
+
+Read docs/DEVELOPMENT_WORKFLOW.md for the current iteration and CI policy.
+Build coherent milestones, use focused tests during implementation, and perform
+one complete native acceptance cycle for each finished source bundle. Reuse a
+verified complete checkout and fetch changes rather than redownloading it.
+This supersedes per-small-step full-test wording below for development iteration
+and prose-only status updates; it does not weaken final acceptance, source identity,
+historical preservation, guarded installation or the author's bounded old-shield test limit.
+
+CI now pins every job to the same event commit, preserves every old full command,
+and runs isolated Windows acceptance lanes in parallel with the full unit suite.
+Only explicit prose paths get lightweight checks. Main merges reuse full PR
+acceptance only with successful same-repository exact-tree evidence and matching
+validation definitions; missing or uncertain evidence falls back to full checks.
+Do not claim docs/reused modes executed fresh simulations. Keep the required
+windows-validation aggregate and update scripts/ci_checks.json when adding gates.
+
+Source publication, reviewed merge and connected installation remain distinct.
+Installation stays deferred to the final bundle under the current user preference.
+CPU/RAM and GPU VRAM are distinct. Do not fill memory to manufacture utilization
+or claim GPU acceleration without a working backend and measured useful throughput.
+Follow the user's latest resource direction; the workflow update itself leaves
+production worker limits unchanged.
+
 # Programmable research Upgrade 4.0 isolation
 
 Read docs/PROGRAMMABLE_RESEARCH.md and docs/REMOTE_AND_DEPLOYMENT.md before changing

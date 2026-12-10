@@ -1,3 +1,104 @@
+## Pending review - bounded geometric action planning
+
+- Add hp-planning-1: at most 37 authored ground move/attack-opportunity plans,
+  explicit geometric utility, full-footprint public goals and stable explanations.
+- Keep hidden sheets/current positions, intentions and RNG outside the scorer;
+  check hypothetical normal vision and weapon delivery, then recheck one actual
+  native move and refresh offense after real shared action/preparation/report costs.
+- Add Quick/Full commitment preferences without altering combat bonuses/costs,
+  strict schemas, ten requests, six controls, source-safe jobs/recovery and an
+  additive native gate. Empty planners reproduce frozen awareness exactly.
+  No new scheduler, machine sensors, defense/roll forecasts, team/racial INT,
+  resource, installation, saved-record or canon changes.
+
+## Pending review - bounded sight memory and paid ally reports
+
+- Add hp-awareness-1: actual last-observed snapshots, bounded TTL/provenance and
+  one-step investigation without hidden-state tracking or blind attack permission.
+- Add qualified same-team direct-sight reports, one authored shared action before
+  actual range/visibility/recipient checks, no refund/retry or cached-data relay.
+  Native body/action/HP/defense/outcome scheduling remains unchanged.
+- Add five schemas/controls, nine complete requests, read-only previews, immutable
+  paired jobs, bounded diagnostics, recovery and an additive native CI/staging gate.
+  Disabled awareness reproduces frozen tactics exactly. Knowledge/route/tariff
+  choices remain test policies; no machine sensors, broader planning, new canon,
+  resource-limit, saved-record or installation changes.
+
+## Pending review - observer-local reactive physical tactics
+
+- Add hp-tactics-1 with qualified biological normal vision and a strict pure
+  observation boundary: own state, visible bodies and authored public static map.
+  Hidden positions/sheets/resources, intentions and future RNG are excluded.
+- Select bounded waypoint/approach/retreat movement and conventional zero-MP
+  physical offense, then execute once through native legality/actions/defenses.
+  Preserve smoke/eyes/cockpit boundaries, one offense and no hidden-data retry.
+- Add five controls/schemas, nine complete requests, read-only previews, paired
+  jobs, diagnostics, source-safe recovery and additive native CI/staging gate.
+  No machine sensors/team feeds, powered/spell planning, lookahead, racial INT,
+  canon, installation, resource-limit or old-record changes.
+
+## Pending review - reusable scenarios and objectives
+
+- Add hp-scenario-1 with six conditional map fixtures and authored Reach, Escort,
+  consecutive Hold and timed Protect goals, actual identities/geometry/controllers,
+  completed-round outcomes, failure precedence and simultaneous draws.
+- Preserve native combat/clocks and exact objective-empty behavior; add strict
+  schemas, complete requests, read-only authoring, protected jobs/recovery,
+  objective statistics and native CI/staging gate. No prior gate removed.
+- Victory policies and fixture inputs remain explicit research data. No new
+  canon, tactical AI, missing area/structural rules, installation or PC limits.
+
+## Pending review — environmental incident rebuild
+
+- Add opt-in source-qualified falls/natural collapse, actual area Reflex/routes,
+  persistent Buried, dormant status Break choice, shared-budget struggles/rescue.
+- Add nested schemas/examples, immutable worker jobs/recovery and native CI/staging
+  gate. Preserve prior engines, four outer tools and PC limits; no installation.
+- Prior environmental publication claim did not match GitHub. This rebuild does
+  not implement support failure, machine/failed-flight impacts or hourly recovery.
+
+## Pending review - integrated defenses and physical area packets
+
+- Add hp-defense-1 over one independently validated actual body/inventory/ledger,
+  combining qualified enhanced willing fields with Hardlight armor/shields/weapons.
+- Preserve native direct, typed hybrid and physical grenade/launcher source rules;
+  reduce matching raw packets once, then apply native armor/critical and finite
+  shield overflow under a named experimental combined-order policy.
+- Preserve pre-damage blast field payments, one application per actual body,
+  cockpit/Stonewall snapshots and actual consumable/ready-slot conservation.
+- Account active field/form, held-grenade and declared launcher grips together;
+  complete both control families before same-turn ordnance using shared actions.
+- Add schemas/examples, API/worker/checkpoint/result routes and native acceptance.
+  Older engine modules and contracts are unchanged. No general spell area,
+  hostile/Collimated combination, collision, canon, GPU or deployment claim.
+
+## Pending review — coordinated Hardlight loadouts and bundled validation
+
+- Add hp-hardlight-1 as a separate research mode: real separate Armor/Shield/Weapon
+  projectors, complete hardware/grip accounting, native melee/armor references,
+  finite shield HP and one-action coordinated controls.
+- Pay independent class-weighted upkeep with exact rational internal MP/Hex and
+  actual shared capacity/discharge. No per-hit mana or midturn shield-HP farming.
+- Keep shield sequence/refresh/floor, fitted coverage, form qualification and
+  reconfiguration tariff choices labeled tests; no canon changes or silent gaps.
+- Add nested schemas, complete requests, API/job/checkpoint integration, portable
+  regressions and disposable native protected-worker acceptance. Retain all previous
+  acceptance commands and add the Hardlight command to the pending parallel workflow.
+- Source remains a review candidate until native acceptance; no deployment,
+  resource-limit increase, GPU backend or historical engine rewrite.
+
+## Bundled development workflow and resource audit (review, 2026-12-06)
+
+- Preserve every existing Windows regression/acceptance command in a declared
+  manifest; run the unit suite and five isolated acceptance lanes in parallel.
+- Stop duplicate feature-branch push runs, cancel superseded PR runs and use
+  conservative prose-only checks with the stable required aggregate.
+- Reuse a completed same-repository full PR run on main only with matching full
+  tree, tested commit, workflow and command-manifest evidence; otherwise run full.
+- Adopt coherent milestone bundles and reuse verified source checkouts.
+- Confirm CPU-only source and configured RAM/pacing limits; live connection
+  returns Session terminated. No GPU, runtime limit or installation change.
+
 ## 4.2-M2h - Qualified Barrier Projector attachments (merged)
 
 - Add hp-projector-1 with real Amplifier, Economizer, Field Shaper and second

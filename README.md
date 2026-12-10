@@ -1,4 +1,83 @@
+## Bounded geometric action plans - 4.3-M2a review candidate
+
+The [planning layer](docs/HP_PLANNING.md) compares reachable ground moves and
+physical attack opportunities against explicit authored preferences and public
+objectives. It can move into range, retain a Quick Attack after Dash, or hold for
+Full Attack. Only permitted knowledge enters scores; native movement rechecks
+once and offense refreshes after real preparation/report costs. Five schemas,
+ten requests, six controls and protected recovery are synchronized; see
+[evidence](docs/HP_PLANNING_VALIDATION_2026-12-09.md). Utility is a research policy;
+machine sensors, broader reasoning and remaining mechanics stay open. Unmerged
+and uninstalled; final-bundle installation remains deferred.
+
+## Sight memory and paid ally reports - 4.3-M1b review candidate
+
+The [awareness layer](docs/HP_AWARENESS.md) adds bounded last-seen snapshots and
+qualified same-team sight reports over native tactics. Actors can investigate an
+unexpired position; attacks still require their own current vision. Reports copy
+fresh sightings and spend a real shared action before delivery checks, with no
+blocked-link refund or relay. TTL, range, route and tariff remain research policies.
+Five schemas, nine requests and native recovery controls are synchronized; see
+[evidence](docs/HP_AWARENESS_VALIDATION_2026-12-07.md). Machine sensors, broader
+communication/reasoning and remaining spatial mechanics stay open. Unmerged and
+uninstalled; final-bundle installation remains deferred.
+
+## Observer-local physical tactics - 4.3-M1a review candidate
+
+The [tactics layer](docs/HP_TACTICS.md) lets qualified biological actors choose
+ground movement and conventional physical targets from restricted normal-vision
+observations. Pure decisions exclude hidden positions/sheets, intentions and
+future rolls; actual native actions/geometry still recheck legality. Five controls,
+five schemas, nine complete requests and protected recovery are synchronized.
+See [evidence](docs/HP_TACTICS_VALIDATION_2026-12-07.md). Broader sensors,
+communication, powered/spell policies, lookahead and remaining M2 work stay open.
+Unmerged and uninstalled; final-bundle installation remains deferred.
+
+## Reusable objective scenarios - 4.2-M3a review candidate
+
+The [scenario layer](docs/HP_SCENARIO.md) adds six reusable maps and authored
+Reach/Escort/Hold/Protect goals over the same actual native encounter. Goal
+outcomes wait for complete rounds and owed effects; controller identities,
+geometry, movement and resources remain real. Four schemas, ten complete requests,
+read-only authoring/previews, protected jobs and recovery are synchronized.
+See [evidence](docs/HP_SCENARIO_VALIDATION_2026-12-07.md). This advances scenario
+authoring; remaining area/shield/structural mechanics and tactics stay open.
+Unmerged and uninstalled; final-bundle installation remains deferred.
+
+## Environmental incidents — 4.2-M2k review candidate
+
+The [environment layer](docs/HP_ENVIRONMENT.md) adds scheduled falling impacts,
+natural collapse Reflex/routes/cover, persistent physical Buried and paid struggle
+or allied rescue over combined defenses. Incident qualification and unresolved
+timing/cover/rubble policies remain explicit. Automatic structural collapse,
+machine/failing-flight impacts and hourly recovery are unsupported. This rebuild
+corrects an unsupported previous publication claim; see
+[evidence](docs/HP_ENVIRONMENT_VALIDATION_2026-12-07.md). Unmerged and uninstalled.
+
+## Pending spatial-defense and workflow bundle - December 7, 2026
+
+The review candidate adds [coordinated Hardlight loadouts](docs/HP_HARDLIGHT.md)
+and [combined defenses with physical area attacks](docs/HP_DEFENSE.md): actual
+projector attachments, armor/shield/weapon equipment, real hand/action/fuel/stock
+budgets, independent hybrid HP/buildup and pre-damage grenade/launcher snapshots.
+Combined ordering and open coverage/recipe details remain explicitly labeled tests.
+It also carries parallel complete acceptance and conservative evidence routing.
+This candidate is not merged or installed while GitHub jobs fail before starting
+a runner. Existing main/PC resource policy remains unchanged; see the validation notes.
+
 # Mystaria Combat Lab
+
+## Development workflow and resource audit
+
+Related features now use [bundled milestones and parallel CI](docs/DEVELOPMENT_WORKFLOW.md).
+Every existing full acceptance command remains. Reviewed prose uses light checks;
+main can reuse successful full PR evidence only for the identical complete tree.
+Unknown evidence falls back to the complete suite. Source/installation remain separate.
+
+The [resource audit](docs/PERFORMANCE_AUDIT.md) confirms a CPU-only engine: there
+is no GPU/VRAM execution backend or VRAM limit to raise. Live hardware/headroom
+could not be measured because the existing Lab connection returned Session terminated.
+The workflow change leaves production worker limits unchanged.
 
 ## Qualified projector attachments - 4.2-M2h merged, installation deferred
 
