@@ -182,6 +182,55 @@ class LauncherTests(unittest.TestCase):
         self.assertFalse(launcher.database_status()['online'])
         self.assertFalse((launcher.root() / 'worker-runtime.json').exists())
 
+    def test_failed_tunnel_launch_rolls_back_worker_behind_venv_style_redirector(self):
+        # A venv python.exe is a redirector: the real interpreter runs as its child
+        # with a different PID. Reproduce that shape and require token rollback.
+        launcher.save_key('fixture-only-not-an-api-key')
+        real_popen = subprocess.Popen
+        redirector = []
+
+        class ExitedSupervisor:
+            def poll(self):
+                return 1
+
+        def launch(args, **kwargs):
+            if '--supervise-tunnel' in args:
+                return ExitedSupervisor()
+            if args[1:] == ['-m', 'combat_lab.worker']:
+                child = real_popen([args[0], '-c', 'import subprocess,sys;'
+                                    'sys.exit(subprocess.call([sys.executable,"-m","combat_lab.worker"]))'], **kwargs)
+                redirector.append(child)
+                return child
+            return real_popen(args, **kwargs)
+
+        with patch.object(launcher, 'tunnels', return_value=([], [])), \
+             patch.object(subprocess, 'Popen', side_effect=launch):
+            with self.assertRaisesRegex(RuntimeError, 'tunnel failed to start'):
+                launcher.start()
+        self.assertFalse(launcher.database_status()['online'])
+        self.assertFalse((launcher.root() / 'worker-runtime.json').exists())
+        redirector[0].wait(timeout=10)
+
+    def test_launch_nonce_matches_only_the_worker_this_launch_created(self):
+        class Child:
+            pid = 101
+        record = dict(pid=202, created=1, token='t', launch='a' * 32)
+        with patch.object(launcher, 'valid', return_value=True):
+            self.assertTrue(launcher.launched_by(record, Child(), 'a' * 32))
+            self.assertTrue(launcher.launched_by(dict(record, pid=101, launch=None), Child(), 'a' * 32))
+            self.assertFalse(launcher.launched_by(record, Child(), 'b' * 32))
+            self.assertFalse(launcher.launched_by(dict(record, launch=None), Child(), 'b' * 32))
+        with patch.object(launcher, 'valid', return_value=False):
+            self.assertFalse(launcher.launched_by(record, Child(), 'a' * 32))
+
+    def test_worker_records_only_a_well_formed_launch_nonce(self):
+        from combat_lab.lifecycle import WorkerControl, LAUNCH_VARIABLE
+        root = Path(self.temp.name)
+        for value, expected in (('c' * 32, 'c' * 32), ('not-a-nonce', None), ('', None)):
+            with patch.dict(os.environ, {LAUNCH_VARIABLE: value}):
+                WorkerControl(root)
+            self.assertEqual(read_json(root / 'worker-runtime.json').get('launch'), expected)
+
     def test_supervisor_graceful_signal_and_owned_child_cleanup(self):
         # Python executes this file as a stand-in for `tunnel-client run ...`.
         # It never connects to the internet or uses a real key.

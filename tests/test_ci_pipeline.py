@@ -171,6 +171,14 @@ class CommandCoverageTests(unittest.TestCase):
             self.assertTrue(call.kwargs['check'])
             self.assertNotIn('shell',call.kwargs)
 
+    def test_workflow_matrix_runs_every_declared_lane_on_one_python(self):
+        import re
+        d=json.loads((ROOT/'scripts/ci_checks.json').read_text());text=(ROOT/WORKFLOW).read_text()
+        matrix=re.search(r'lane: \[([^\]]*)\]',text).group(1)
+        self.assertEqual([x.strip() for x in matrix.split(',')],list(d['lanes']))
+        self.assertGreaterEqual(int(re.search(r'max-parallel: (\d+)',text).group(1)),len(d['lanes']))
+        self.assertEqual(set(re.findall(r"python-version: '([^']+)'",text)),{'3.15'})
+
     def test_unknown_lane_is_not_executed(self):
         with patch('sys.argv',['run_ci_lane.py','unknown']),patch('scripts.run_ci_lane.subprocess.run') as run:
             with self.assertRaises(SystemExit):run_ci_lane.main()

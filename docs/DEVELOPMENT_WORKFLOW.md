@@ -2,6 +2,14 @@ Status: this workflow, originally PR #37, merged with the Hardlight/combined-def
 bundle in PR #38 (`b93fa7e`). Main pushes after a fully validated PR now reuse its
 exact-tree evidence (for example `bad06fb`).
 
+For local acceptance on the author's PC, run `scripts/local_acceptance.py` with the
+base interpreter (`C:\Python315\python.exe`) and `--site-packages` pointing at a
+folder that provides jsonschema. It runs the same manifest (`--lane` selects
+lanes, `--list` prints them) in order with a fresh disposable LOCALAPPDATA per
+command and prints one JSON summary with the source commit/tree and interpreter.
+It refuses a venv `python.exe` by default, because that redirector runs the real
+interpreter under another PID and the protected-worker identity gates reject it.
+
 # Bundled development and bounded parallel validation
 
 The author approved improving development throughput on December 6, 2026.
@@ -48,9 +56,13 @@ and fork evidence all select full validation. No branch protection is bypassed.
 ## Parallel hosted validation
 
 Every job checks out the same pinned event commit. The full unit suite runs in
-one Windows VM. Five bounded acceptance lanes run in separate Windows VMs:
-compatibility, engineering, delivery, projected fields and hostile attachments.
-Commands within each lane remain sequential. The manifest preserves every
+one Windows VM. Six bounded acceptance lanes run in separate Windows VMs:
+compatibility, engineering, delivery (spatial, area, launcher, barrier and
+environment), reasoning (scenario, tactics, awareness, planning and sensors),
+projected fields and hostile attachments. The reasoning lane was split from
+delivery on December 10, 2026, when delivery reached ten commands; no command
+changed. Commands within each lane remain sequential. Every job uses CPython 3.15,
+matching the author's local Windows installation (3.15.2). The manifest preserves every
 preexisting acceptance command, arguments and trial count; no correctness gate
 is removed or replaced with an easier fixture.
 
