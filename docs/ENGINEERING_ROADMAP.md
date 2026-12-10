@@ -1,4 +1,10 @@
-Current continuation - [4.3-M1e Cipherlight contact links](HP_LINKS.md) shares a
+Current continuation - [4.3-M2b linked team target coordination](HP_TEAM.md)
+lets same-team geometric planners focus on or spread from target positions an
+ally announces over actual Cipherlight modules. Weights, mark content, timing and
+selection are labeled research policies. Lookahead, enemy-response forecasts and
+role assignment remain open. No canon or installation change.
+
+Previous continuation - [4.3-M1e Cipherlight contact links](HP_LINKS.md) shares a
 sensor operator's identity-free contacts with same-team receivers over actual
 Transmitter/Receiver/Transceiver modules, using the approved sender broadcast
 Range and Line of Light wall limit. Path, timing, tariff and listener use are
@@ -301,6 +307,7 @@ catalogue-qualified build. Unsupported mechanics are not silently approximated.
 | 4.3-M1e (review) | Cipherlight sharing of current identity-free sensor contacts with same-team receivers | Approved sender Range/size factors/Line of Light wall limit, countersensors first, no identity or attack permission, exact empty replay and protected recovery; relays, weather, encryption and Prismind transit remain |
 | 4.3-M2 | Utility, bounded lookahead/adversarial/team policies and diagnostics | Equivalent seeds, action/search/memory/time ceilings; quality/cost reporting |
 | 4.3-M2a (PR #38 merged) | Observation-only bounded own-move/physical-opportunity plans with public goals and authored utility | Worst-case geometry/candidate limits, current-sight attacks, real shared action/preparation rechecks, exact disabled replay and protected recovery; no enemy/roll/defense forecast or racial INT |
+| 4.3-M2b (review) | Same-team focus/spread target coordination from linked identity-free target marks | Frozen default plan versus one restricted plan, approved Cipherlight Range/Line of Light, no attack permission, exact empty replay and protected recovery; lookahead, enemy forecasts and roles remain |
 | 4.3-M3 | Travel/exploration/hazards/servicing/objectives/return mission sequences | Persistent failure/recovery/refuel/repair fixtures and mission practicality reports |
 | **4.3 release review** | Optional reasoning and mission engine | Cross-policy studies, leakage tests, protected limits, reviewed deployment and connected smoke |
 

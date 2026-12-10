@@ -1,3 +1,14 @@
+## Pending review - linked team target coordination (4.3-M2b)
+
+- Add hp-team-1: an attacker with an actual Cipherlight sending module announces
+  its current target position; same-team planners with a receiving module weigh
+  it with authored focus or spread weights against their frozen default plan.
+- Delivery uses the hp-links-1 sender Range and Line of Light. Marks are
+  identity-free, same-round only and never grant attack permission. No
+  coordinators replays hp-links-1 exactly.
+- Five schemas, eight requests, four controls, 19 focused tests and an additive
+  native gate in the reasoning lane. No installation, resource or canon changes.
+
 ## Pending review - Cipherlight contact links (4.3-M1e)
 
 - Add hp-links-1: a sensor operator carrying an actual Transmitter or Transceiver

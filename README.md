@@ -1,3 +1,11 @@
+## Linked team target coordination - 4.3-M2b review candidate
+
+The [team layer](docs/HP_TEAM.md) lets an attacker announce its current target
+position over actual Cipherlight hardware. Same-team planners can focus on the
+marked target or spread to another one, using authored research weights against
+their unchanged default plan. Marks carry no identity and never permit an attack.
+Five schemas, eight requests and four controls are synchronized. Unmerged and uninstalled.
+
 ## Cipherlight contact links - 4.3-M1e review candidate
 
 The [link layer](docs/HP_LINKS.md) lets a sensor operator share its current

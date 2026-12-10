@@ -1,0 +1,32 @@
+{
+  "reference_repository": "MyStalker/mystaria-codex",
+  "reference_branch": "main",
+  "reference_commit": "6ffdb252a81583acdda4e0289b1270867d9b7fc5",
+  "retrieved_date": "2026-12-10",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "5206f1ba89389b3494601882a8c175eb89f7587d",
+    "10_Canon_Changelog.md": "b565e841b26805c9bf6e55fdf32f125d05d7e189",
+    "40_Kobold_Technology_and_Orbcraft.md": "010006e9649e915430dc7d06f45a8ff2dd95cf85",
+    "AGENTS.md": "cfd08f401f3f143450bed1b635835e36b3ac74e2"
+  },
+  "scope": "Research same-team target coordination over the approved Cipherlight hardware already applied by hp-links-1. Not a canon update or tactics rule.",
+  "applied_canon": [
+    "Transmitter sends, Receiver receives, Transceiver combines both",
+    "Handheld broadcast Range QI-V 100/300/1,000/3,000/10,000 ft and QVI 30,000 ft",
+    "Transmission Range belongs to the sender",
+    "Line of Light does not pass an obstructing solid wall; a completely obstructed path without a relay cannot connect",
+    "Simple commands and text have negligible Throughput"
+  ],
+  "explicit_test_policies": [
+    "Focus/spread weights and default-versus-restricted plan selection, default on ties",
+    "Mark content is the sender's recorded attack or planned-attack target position only",
+    "Same round only, never stored or forwarded",
+    "Zero action and zero in-encounter MP",
+    "Marks never grant attack permission; own current sight and delivery still required"
+  ],
+  "unsupported": [
+    "Lookahead, enemy-response forecasts, role assignment and formations",
+    "Shared team planner, voice or gesture channels, relays and encryption",
+    "Canon changes, deployment, resource limits or saved-record migration"
+  ]
+}
