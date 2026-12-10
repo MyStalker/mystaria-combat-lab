@@ -1,3 +1,14 @@
+# Countersensor concealment isolation - 4.3-M1d
+
+Read docs/HP_COUNTERSENSORS.md before editing hp-countersensors-1. Freeze prior
+engines, including hp-sensors-1. Apply only the approved tier max(0, Quality +
+equipment size - target size), higher-tier defeat of the matching mechanical mode
+and the natural-perception boundary. Equal/lower checks, owner-only coverage,
+non-stacking, declared body sizes and tariff are labeled test policies. Never
+reveal tiers or owners to the observer; empty countersensors replay sensors
+exactly. Sync exports/API/worker and validate_hp_countersensors.py; retain every
+gate. No holograms, Counterwave bonuses, installation, resource or canon changes.
+
 # Handheld sensor contact isolation - 4.3-M1c
 
 Read docs/HP_SENSORS.md before editing hp-sensors-1. Freeze prior engines,

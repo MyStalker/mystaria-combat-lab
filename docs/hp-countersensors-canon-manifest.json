@@ -1,0 +1,31 @@
+{
+  "reference_repository": "MyStalker/mystaria-codex",
+  "reference_branch": "main",
+  "reference_commit": "6ffdb252a81583acdda4e0289b1270867d9b7fc5",
+  "retrieved_date": "2026-12-10",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "5206f1ba89389b3494601882a8c175eb89f7587d",
+    "10_Canon_Changelog.md": "b565e841b26805c9bf6e55fdf32f125d05d7e189",
+    "40_Kobold_Technology_and_Orbcraft.md": "010006e9649e915430dc7d06f45a8ff2dd95cf85",
+    "AGENTS.md": "cfd08f401f3f143450bed1b635835e36b3ac74e2"
+  },
+  "scope": "Research approved countersensor concealment tiers against actual handheld Mana Sensor and Echosounder samples. Not a canon update or completed concealment/Stealth engine.",
+  "applied_canon": [
+    "Effective concealment tier max(0, Countersensor Quality + equipment size category - target size category); miniature/handheld/personal/vehicle/industrial indexed 0-4",
+    "Higher tier automatically defeats the matching mechanical sensing mode; equal is an even contest; lower favors detection",
+    "Applies to actual relevant covered phenomena only; natural perception is not automatically defeated"
+  ],
+  "explicit_test_policies": [
+    "Equal tier declared detected (default) or concealed; no contest formula",
+    "Lower tier always detected without a check",
+    "Owner body only, matching modality, highest tier without stacking",
+    "Explicit declared target size categories; no footprint inference",
+    "Zero action and zero in-encounter MP while equipped"
+  ],
+  "unsupported": [
+    "Holograms, optical invisibility, spoofing and false signals",
+    "Counterwave Stealth bonuses, projected silence or concealment fields",
+    "Natural-perception check bonuses, Magic Mirror and Physical Sensors, color specialization",
+    "Canon changes, deployment, resource limits or saved-record migration"
+  ]
+}
