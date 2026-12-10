@@ -9,6 +9,10 @@
 - The worker's progress, batch, completion and failure writes retry a busy
   queue (up to 300 s, or until the worker stops) instead of failing the job. A
   failed job caused by SQLite now records the SQLite message.
+- The stdio adapter retries a tool call for up to 30 s while the queue is
+  locked, instead of answering "Experiment storage unavailable" after one 5 s
+  busy timeout. Every call is safe to repeat (writes roll back; mutations are
+  idempotent by id). Storage errors now carry a short `detail`.
 - CI: the reasoning lane ran 27 of its 30 minutes on a good runner and timed out
   on a slower one, so countersensors, links, team and mission move to a new
   `coordination` lane. Every command is unchanged.
