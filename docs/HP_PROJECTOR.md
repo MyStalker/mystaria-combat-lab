@@ -25,8 +25,9 @@ Amplifier together with one Economizer (plus an optional Field Shaper): BR
 1.5 × 0.9 = 1.35 and operating cost 1.5 × 0.75 = 1.125 of native, kept as exact
 fractions. Two modules of the same kind, and a dual Emitter combined with either
 module, still reject because no rule covers them. The default policy is unchanged,
-so earlier scenes and results replay exactly. The codex does not yet record the
-ruling; until it does, this document and the policy name are its source. Stabilizer disruption checks, Collimated enhancement
+so earlier scenes and results replay exactly. The ruling is recorded in the codex
+(`40_Kobold_Technology_and_Orbcraft.md`, December 10, 2026 section; codex merge
+`29dbdec`). Stabilizer disruption checks, Collimated enhancement
 combinations, areas, multiple fields and physical-shield ordering remain outside
 this mode. A dual Emitter does not provide a half-price single-type fallback.
 
