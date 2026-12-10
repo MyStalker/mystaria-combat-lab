@@ -7,7 +7,7 @@ import json, time, unittest
 from combat_lab import VERSION, mcp, store
 from combat_lab.engine import canonical
 from combat_lab.hp_mission_fixtures import scene, plan, resume_plan
-from combat_lab.hp_mission_jobs import simulate
+from combat_lab.hp_mission_jobs import simulate, prepared
 from combat_lab.training_batch import source_provenance
 
 def request(action,payload=None,identifier=None):
@@ -60,13 +60,13 @@ class MissionJobTests(unittest.TestCase):
     def test_stale_worker_or_missing_extension_rejects(self):
         with TemporaryDirectory() as t,closing(store.connect(Path(t))) as db:
             with self.assertRaises(ValueError):mcp.call(db,'submit_experiment',request('hp.mission.job.submit',dict(plan=plan())))
-            online(db,extensions=['powered-1','encounter-1','hp-spatial-1','hp-team-1'])
+            prepared(plan());online(db,extensions=['powered-1','encounter-1','hp-spatial-1','hp-team-1'])
             with self.assertRaisesRegex(ValueError,'hp-mission'):mcp.call(db,'submit_experiment',request('hp.mission.job.submit',dict(plan=plan())))
             self.assertEqual(db.execute('SELECT count(*) FROM jobs').fetchone()[0],0)
 
     def test_idempotent_submit_cancel_resume_and_immutable_config(self):
         with TemporaryDirectory() as t,closing(store.connect(Path(t))) as db:
-            online(db);args=request('hp.mission.job.submit',dict(plan=plan()));job=args['experiment_id']
+            prepared(plan());online(db);args=request('hp.mission.job.submit',dict(plan=plan()));job=args['experiment_id']
             first=mcp.call(db,'submit_experiment',args);self.assertEqual(mcp.call(db,'submit_experiment',args),first)
             self.assertEqual(first['progress_unit'],'mission_sequences');self.assertEqual(first['planned_sequences'],4)
             self.assertEqual(db.execute('SELECT count(*) FROM jobs').fetchone()[0],1)
@@ -83,7 +83,7 @@ class MissionJobTests(unittest.TestCase):
         with TemporaryDirectory() as t:
             root=Path(t)
             with closing(store.connect(root)) as db:
-                online(db);a=request('hp.mission.job.submit',dict(plan=p));job=a['experiment_id'];mcp.call(db,'submit_experiment',a)
+                prepared(p);online(db);a=request('hp.mission.job.submit',dict(plan=p));job=a['experiment_id'];mcp.call(db,'submit_experiment',a)
                 db.execute("UPDATE jobs SET state='completed',progress=4,result=? WHERE id=?",(canonical(r),job));db.commit()
             with closing(store.connect(root)) as db:
                 out=mcp.call(db,'submit_experiment',request('job.results',dict(job_id=job)))
@@ -92,6 +92,22 @@ class MissionJobTests(unittest.TestCase):
                 for view in ('receipts','traces'):
                     self.assertTrue(mcp.call(db,'submit_experiment',request('job.results',dict(job_id=job,view=view,limit=1)))['items'])
                 with self.assertRaises(ValueError):mcp.call(db,'submit_experiment',request('job.compare',dict(job_id=job,baseline_id=job)))
+
+class MissionLockTests(unittest.TestCase):
+    def test_submit_prepares_outside_the_queue_write_lock(self):
+        from unittest import mock
+        from combat_lab import hp_mission_jobs
+        with TemporaryDirectory() as t,closing(store.connect(Path(t))) as db:
+            online(db);seen=[];real=hp_mission_jobs.prepare;hp_mission_jobs._PREPARED.clear()
+            def spy(value):
+                seen.append(db.in_transaction);r=real(value);online(db);return r  # simulated heartbeat
+            with mock.patch.object(hp_mission_jobs,'prepare',spy):
+                out=mcp.call(db,'submit_experiment',request('hp.mission.job.submit',dict(plan=plan())))
+            self.assertEqual(out['state'],'queued');self.assertEqual(seen,[False])
+            other=store.connect(Path(t))
+            try:
+                other.execute('BEGIN IMMEDIATE');other.rollback()
+            finally:other.close()
 
 class MissionTemplateApiTests(unittest.TestCase):
     def test_catalogue_and_reusable_templates_are_read_only_and_strict(self):

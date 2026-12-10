@@ -94,11 +94,30 @@ def require_worker(db):
     if ENGINE not in json.loads(row[0]).get('extensions',[]):fail('$.worker','matching installed hp-mission-1 worker')
 
 
+_PREPARED={}
+
+def prepared(plan):
+    """One cached preparation per immutable plan; failures are never cached."""
+    key=digest(plan)
+    if key not in _PREPARED:
+        rows=prepare(plan);_PREPARED.clear();_PREPARED[key]=rows
+    return _PREPARED[key]
+
+
+def preflight(p):
+    """Prepare before the queue write lock is taken.
+
+    Mission preparation rebuilds every encounter step and can take longer than
+    the worker's 5-second SQLite busy timeout; it must never run while the
+    adapter holds BEGIN IMMEDIATE, or the worker's own claim would fail.
+    """
+    from .research_rules import shape
+    shape(p,('plan',),('plan',));prepared(p['plan'])
+
+
 def submit(db,p,command_id):
     from .research_rules import shape
-    # Preparation rebuilds every encounter step; check the worker first so a
-    # slow preparation cannot outlast the heartbeat it was admitted against.
-    shape(p,('plan',),('plan',));require_worker(db);rows,_=prepare(p['plan'])
+    shape(p,('plan',),('plan',));require_worker(db);rows,_=prepared(p['plan'])
     counts=db.execute("SELECT count(*),sum(state IN ('queued','running')) FROM jobs").fetchone()
     if counts[0]>=store.MAX_RECORDS or (counts[1] or 0)>=store.MAX_PENDING:fail('$.queue','existing bounded queue/storage headroom')
     if db.execute('SELECT id FROM jobs WHERE id=?',(command_id,)).fetchone():fail('$.experiment_id','unused UUID')

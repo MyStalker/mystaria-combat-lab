@@ -286,6 +286,10 @@ def handle(db,args):
         if prior:
             if prior[0]!=canonical(req):fail('$.experiment_id','new UUID for a different command')
             return json.loads(prior[1])
+    if action=='hp.mission.job.submit':
+        # Slow multi-encounter preparation runs before the queue write lock.
+        from .hp_mission_jobs import preflight
+        preflight(p)
     with db:
         if not read_only:db.execute('BEGIN IMMEDIATE')
         result=dispatch(db,action,p,command_id)
