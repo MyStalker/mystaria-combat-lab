@@ -1,4 +1,12 @@
-Current continuation - [4.3-M2b linked team target coordination](HP_TEAM.md)
+Current continuation - [4.3-M3 mission sequences](HP_MISSION.md) runs ordered
+encounter, travel, rest and service steps over `hp-team-1` with carried party HP,
+Shimmer, pools, stock, destroyed hardware and knockout count. It applies the
+author's December 10 travel pace, MP recovery and field repair rulings plus the
+approved knockout, sleep, refuelling and fuel density rules; carryover, proration
+and tariffs are labeled tests. Exploration and travel hazards remain open. No
+canon or installation change.
+
+Previous continuation - [4.3-M2b linked team target coordination](HP_TEAM.md)
 lets same-team geometric planners focus on or spread from target positions an
 ally announces over actual Cipherlight modules. Weights, mark content, timing and
 selection are labeled research policies. Lookahead, enemy-response forecasts and
@@ -29,7 +37,7 @@ tactics, awareness, planning and the bundled workflow) merged at `b93fa7e`; PR #
 (multi-core worker) at `38348bd`; PR #40 (cancel-test and worker diagnostics
 follow-up) at `bad06fb`; PR #41 (handheld sensors) at `8324117`; PR #42 (local acceptance
 wrapper, venv-safe launcher, reasoning lane and CPython 3.15 CI) at `9a8fb93`; PR #43
-(countersensors) at `ab70488`; PR #44 (Cipherlight contact links) at `2a65b8e`. All passed full native CI. None are installed;
+(countersensors) at `ab70488`; PR #44 (Cipherlight contact links) at `2a65b8e`; PR #45 (linked team coordination) at `f274a7d`; PR #46 (Amplifier x Economizer for Barrier Projectors) at `fd5a84a`; PR #47 (4.3 interim release review) at `88bbf81`. All passed full native CI. None are installed;
 installation stays deferred to the final guarded bundle.
 
 Previous continuation - [4.3-M2a bounded geometric action plans](HP_PLANNING.md)
@@ -311,6 +319,7 @@ catalogue-qualified build. Unsupported mechanics are not silently approximated.
 | 4.3-M2a (PR #38 merged) | Observation-only bounded own-move/physical-opportunity plans with public goals and authored utility | Worst-case geometry/candidate limits, current-sight attacks, real shared action/preparation rechecks, exact disabled replay and protected recovery; no enemy/roll/defense forecast or racial INT |
 | 4.3-M2b (PR #45 merged) | Same-team focus/spread target coordination from linked identity-free target marks | Frozen default plan versus one restricted plan, approved Cipherlight Range/Line of Light, no attack permission, exact empty replay and protected recovery; lookahead, enemy forecasts and roles remain |
 | 4.3-M3 | Travel/exploration/hazards/servicing/objectives/return mission sequences | Persistent failure/recovery/refuel/repair fixtures and mission practicality reports |
+| 4.3-M3a (review) | Ordered encounter/travel/rest/service steps with carried party state | Approved pace, MP/sleep recovery, knockout, field repair and refuel rules; exact first-encounter replay, identity checks and protected recovery; exploration, hazards and vehicle travel remain |
 | **4.3 release review** | Optional reasoning and mission engine | Cross-policy studies, leakage tests, protected limits, reviewed deployment and connected smoke |
 
 Each row is a separate reviewable change, not one cumulative unreviewable PR.

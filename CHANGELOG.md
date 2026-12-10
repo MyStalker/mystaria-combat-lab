@@ -1,4 +1,20 @@
-## Pending review - 4.3 interim release review
+## Pending review - mission sequences (4.3-M3a)
+
+- Add hp-mission-1: ordered encounter, travel, rest and service steps over
+  hp-team-1 encounters. Party HP, Shimmer, pools, stock, destroyed machines and
+  the knockout count carry; nothing refills without a declared step.
+- Applies the author's December 10 rulings (24 miles per day on a default road,
+  half on difficult and a quarter on very difficult ground; MP recovery 50% per
+  day and 100% per night of sleep; field repair equal to defensive spell Power)
+  and the approved knockout, sleep recovery, daily refuelling and fuel density
+  rules. Carryover, proration, repair tariff and outcome are labeled tests.
+- Four schemas, seven requests, four controls, 23 focused tests and an additive
+  native gate in the reasoning lane. No installation, resource or canon changes.
+- The idle worker now polls again when a submit holds the queue write lock past
+  SQLite's busy timeout, instead of exiting; mission submits also prepare before
+  taking the lock.
+
+## Merged in PR #47 (`88bbf81`) - 4.3 interim release review
 
 - Review of PRs #41-#45 found no engine release blocker; see
   [the review](docs/RELEASE_REVIEW_4_3_2026-12-10.md).

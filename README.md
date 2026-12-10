@@ -1,3 +1,12 @@
+## Mission sequences - 4.3-M3 review candidate
+
+The [mission layer](docs/HP_MISSION.md) chains `hp-team-1` encounters with
+travel, rest and service steps. The party's HP, Shimmer, MP, fuel, stock,
+destroyed hardware and knockout count carry between steps. Travel uses the
+approved 24/12/6 miles per day, MP recovers 50% per travel day and fully per
+night of sleep, and field repair restores the repairer's defensive spell Power.
+Four schemas, seven requests and four controls are synchronized. Unmerged and uninstalled.
+
 ## Linked team target coordination - 4.3-M2b (PR #45 merged)
 
 The [team layer](docs/HP_TEAM.md) lets an attacker announce its current target

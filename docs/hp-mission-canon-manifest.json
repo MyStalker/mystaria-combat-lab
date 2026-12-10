@@ -1,0 +1,48 @@
+{
+  "reference_repository": "MyStalker/mystaria-codex",
+  "reference_branch": "main",
+  "reference_commit": "6ffdb252a81583acdda4e0289b1270867d9b7fc5",
+  "retrieved_date": "2026-12-10",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "5206f1ba89389b3494601882a8c175eb89f7587d",
+    "01_World_and_Shimmer.md": "25417c55a90d9ae71a16f9b1866d877abd4f8684",
+    "03_Sorcery.md": "6a9cccf95c440ac7287ff7ca6d79fd137c689dec",
+    "10_Canon_Changelog.md": "b565e841b26805c9bf6e55fdf32f125d05d7e189",
+    "22_Combat_Endurance_and_Shimmer_Guard.md": "a6deb0440e923426cc46de7a1d988b7e470c1a78",
+    "39_Canopy_Kingdoms_and_Mana_Economy.md": "67cb6e779a9963316d3ff3cff21f200e1fffbb8b",
+    "40_Kobold_Technology_and_Orbcraft.md": "010006e9649e915430dc7d06f45a8ff2dd95cf85",
+    "AGENTS.md": "cfd08f401f3f143450bed1b635835e36b3ac74e2"
+  },
+  "scope": "Research mission sequences over hp-team-1 encounters with carried party state. Not a canon update, travel rule or logistics certification.",
+  "author_approvals_not_yet_in_codex": [
+    "December 10, 2026: people travel 24 miles a day on a default road, half as much under difficult conditions and a quarter under very difficult conditions",
+    "December 10, 2026: MP recovery is 50% per day and 100% per night of sleep",
+    "December 10, 2026: field repair is equal to defensive spell casting Power"
+  ],
+  "applied_canon": [
+    "Hero HP-related knockout: first since a qualifying long rest lasts 1 hour, later ones 8 hours; natural awakening at least ceil(10%) of maximum ordinary HP; long rest resets the count; involuntary unconsciousness is not restorative sleep",
+    "HP prototype sleep recovery: Heroes 50% of maximum ordinary HP (100% with medical attention), ordinary characters 10% (20%); Hero Shimmer reserve restores to full after qualifying sleep",
+    "Approved override: a qualifying sleep ends a Shimmer Break lockout early and fully restores the reserve",
+    "Drakyn recover zero MP through rest",
+    "Balance for approximately one daily refuelling stop with legitimate purchased fuel stores",
+    "Slow out-of-combat Codex recharge permits collection without personal Hex exposure; rapid combat refuelling causes a Hex burst",
+    "Gross fuel cargo densities: Beanstock juice 1,000, frozen Vital Essence 10,000, industrial Codex cargo 100,000 MP per tonne"
+  ],
+  "explicit_test_policies": [
+    "Carryover of party HP, Shimmer, pools, stock, destroyed hardware and knockout count; positions, statuses, conditions, fields and clocks reset per encounter",
+    "Opponent bodies are local to their encounter",
+    "Daytime MP recovery only on travel steps, prorated by travel-day fraction, toward mission-start colour shares",
+    "A rest step is one qualifying night and long rest",
+    "Knocked-out Heroes wake naturally while the party waits; defeated non-Heroes stay incapacitated",
+    "Defensive spell Power is the repairer's resolved magical profile with a utility spell permission; applications and MP tariff declared; no maximum-HP change; destroyed hardware not repaired",
+    "Refuel toward mission-start contents from the declared store; Hex collection empties declared cells",
+    "Party machines carried unpowered while travelling",
+    "Success requires every encounter won and every step completed"
+  ],
+  "unsupported": [
+    "Exploration, travel hazards, weather and vehicle travel or propulsion cost",
+    "The 24-hour Shimmer Break timer, heal burn, Toxicity and wound healing",
+    "Fuel prices, decay, recharge time, Hex waste per MP and consumable resupply",
+    "Canon changes, deployment, resource limits or saved-record migration"
+  ]
+}

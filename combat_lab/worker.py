@@ -3,6 +3,7 @@
 from contextlib import closing
 import json
 import msvcrt
+import sqlite3
 import sys
 import time
 
@@ -17,7 +18,7 @@ from .lifecycle import WorkerControl
 @lru_cache(maxsize=1)
 def runtime_source():
     from .runtime_diagnostics import worker_identity
-    return canonical(dict(source_provenance(),extensions=['powered-1','technology-combat-1','machine-combat-1','body-interface-1','shared-status-1','shared-burning-1','encounter-1','component-search-1','hp-spatial-1','hp-area-1','hp-launcher-1','hp-barrier-1','hp-projection-1','hp-interception-1','hp-collimation-1','hp-hostile-1','hp-projector-1','hp-hardlight-1','hp-defense-1','hp-environment-1','hp-scenario-1','hp-tactics-1','hp-awareness-1','hp-planning-1','hp-sensors-1','hp-countersensors-1','hp-links-1','hp-team-1'],runtime=worker_identity(windows.protection_report)))
+    return canonical(dict(source_provenance(),extensions=['powered-1','technology-combat-1','machine-combat-1','body-interface-1','shared-status-1','shared-burning-1','encounter-1','component-search-1','hp-spatial-1','hp-area-1','hp-launcher-1','hp-barrier-1','hp-projection-1','hp-interception-1','hp-collimation-1','hp-hostile-1','hp-projector-1','hp-hardlight-1','hp-defense-1','hp-environment-1','hp-scenario-1','hp-tactics-1','hp-awareness-1','hp-planning-1','hp-sensors-1','hp-countersensors-1','hp-links-1','hp-team-1','hp-mission-1'],runtime=worker_identity(windows.protection_report)))
 
 
 def heartbeat(db):
@@ -25,6 +26,11 @@ def heartbeat(db):
     db.execute("INSERT OR REPLACE INTO worker_capabilities VALUES (1, 'research-1')")
 
     db.execute('INSERT OR REPLACE INTO worker_runtime VALUES (1,?,?)',(VERSION,runtime_source()))
+
+
+def busy(error):
+    message = str(error).lower()
+    return 'locked' in message or 'busy' in message
 
 
 def run(db, control):
@@ -38,18 +44,25 @@ def run(db, control):
             spec=json.loads(row['spec'])
             if spec.get('experiment_type')=='research_job_v1' and spec.get('engine_version')==VERSION:
                 db.execute("UPDATE jobs SET state='queued',error=NULL WHERE id=?",(row['id'],))
-            elif spec.get('experiment_type') in ('powered_job_v1','technology_job_v1','machine_job_v1','interface_job_v1','shared_status_job_v1','shared_burning_job_v1','encounter_job_v1','component_search_job_v1','hp_spatial_job_v1','hp_area_job_v1','hp_launcher_job_v1','hp_barrier_job_v1','hp_projection_job_v1','hp_interception_job_v1','hp_collimation_job_v1','hp_hostile_job_v1','hp_projector_job_v1','hp_hardlight_job_v1','hp_defense_job_v1','hp_environment_job_v1','hp_scenario_job_v1','hp_tactics_job_v1','hp_awareness_job_v1','hp_planning_job_v1','hp_sensors_job_v1','hp_countersensors_job_v1','hp_links_job_v1','hp_team_job_v1') and spec.get('engine_version')==VERSION and spec.get('engine_source_sha256')==json.loads(runtime_source())['engine_source_sha256']:
+            elif spec.get('experiment_type') in ('powered_job_v1','technology_job_v1','machine_job_v1','interface_job_v1','shared_status_job_v1','shared_burning_job_v1','encounter_job_v1','component_search_job_v1','hp_spatial_job_v1','hp_area_job_v1','hp_launcher_job_v1','hp_barrier_job_v1','hp_projection_job_v1','hp_interception_job_v1','hp_collimation_job_v1','hp_hostile_job_v1','hp_projector_job_v1','hp_hardlight_job_v1','hp_defense_job_v1','hp_environment_job_v1','hp_scenario_job_v1','hp_tactics_job_v1','hp_awareness_job_v1','hp_planning_job_v1','hp_sensors_job_v1','hp_countersensors_job_v1','hp_links_job_v1','hp_team_job_v1','hp_mission_job_v1') and spec.get('engine_version')==VERSION and spec.get('engine_source_sha256')==json.loads(runtime_source())['engine_source_sha256']:
                 db.execute("UPDATE jobs SET state='queued',error=NULL WHERE id=?",(row['id'],))
     while not control.stopped():
         job = None
-        with db:
-            db.execute("BEGIN IMMEDIATE")
-            heartbeat(db)
-            if windows.memory_available() >= windows.MEMORY_TARGET:
-                job = db.execute("SELECT id, spec FROM jobs WHERE state = 'queued' "
-                                 "ORDER BY rowid LIMIT 1").fetchone()
-                if job:
-                    db.execute("UPDATE jobs SET state = 'running' WHERE id = ?", (job["id"],))
+        try:
+            with db:
+                db.execute("BEGIN IMMEDIATE")
+                heartbeat(db)
+                if windows.memory_available() >= windows.MEMORY_TARGET:
+                    job = db.execute("SELECT id, spec FROM jobs WHERE state = 'queued' "
+                                     "ORDER BY rowid LIMIT 1").fetchone()
+                    if job:
+                        db.execute("UPDATE jobs SET state = 'running' WHERE id = ?", (job["id"],))
+        except sqlite3.OperationalError as error:
+            # A submit may hold the queue write lock past the busy timeout while
+            # it validates a slow plan. Nothing was claimed; poll again.
+            if not busy(error):
+                raise
+            job = None
         if not job:
             time.sleep(0.25)
             continue
@@ -87,14 +100,16 @@ def execute(db, job, control):
 
     try:
         spec=json.loads(job["spec"])
-        if spec.get("experiment_type") in ("research_job_v1","powered_job_v1","technology_job_v1","machine_job_v1","interface_job_v1","shared_status_job_v1","shared_burning_job_v1","encounter_job_v1","component_search_job_v1","hp_spatial_job_v1","hp_area_job_v1","hp_launcher_job_v1","hp_barrier_job_v1","hp_projection_job_v1","hp_interception_job_v1","hp_collimation_job_v1","hp_hostile_job_v1","hp_projector_job_v1","hp_hardlight_job_v1","hp_defense_job_v1","hp_environment_job_v1","hp_scenario_job_v1","hp_tactics_job_v1","hp_awareness_job_v1","hp_planning_job_v1","hp_sensors_job_v1","hp_countersensors_job_v1","hp_links_job_v1","hp_team_job_v1"):
+        if spec.get("experiment_type") in ("research_job_v1","powered_job_v1","technology_job_v1","machine_job_v1","interface_job_v1","shared_status_job_v1","shared_burning_job_v1","encounter_job_v1","component_search_job_v1","hp_spatial_job_v1","hp_area_job_v1","hp_launcher_job_v1","hp_barrier_job_v1","hp_projection_job_v1","hp_interception_job_v1","hp_collimation_job_v1","hp_hostile_job_v1","hp_projector_job_v1","hp_hardlight_job_v1","hp_defense_job_v1","hp_environment_job_v1","hp_scenario_job_v1","hp_tactics_job_v1","hp_awareness_job_v1","hp_planning_job_v1","hp_sensors_job_v1","hp_countersensors_job_v1","hp_links_job_v1","hp_team_job_v1","hp_mission_job_v1"):
             from .research_api import initialize
             from .research_jobs import simulate as research_simulate
             if spec.get('experiment_type')=='powered_job_v1':
                 from .powered_jobs import simulate as research_simulate
             if spec.get('experiment_type')=='technology_job_v1':
                 from .technology_combat_jobs import simulate as research_simulate
-            if spec.get('experiment_type')=='hp_team_job_v1':
+            if spec.get('experiment_type')=='hp_mission_job_v1':
+                from .hp_mission_jobs import simulate as research_simulate
+            elif spec.get('experiment_type')=='hp_team_job_v1':
                 from .hp_team_jobs import simulate as research_simulate
             elif spec.get('experiment_type')=='hp_links_job_v1':
                 from .hp_links_jobs import simulate as research_simulate
