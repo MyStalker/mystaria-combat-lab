@@ -6,25 +6,25 @@ marked target or spread to another one, using authored research weights against
 their unchanged default plan. Marks carry no identity and never permit an attack.
 Five schemas, eight requests and four controls are synchronized. Unmerged and uninstalled.
 
-## Cipherlight contact links - 4.3-M1e review candidate
+## Cipherlight contact links - 4.3-M1e (PR #44 merged)
 
 The [link layer](docs/HP_LINKS.md) lets a sensor operator share its current
 identity-free contacts over actual Cipherlight Transmitter, Receiver and
 Transceiver modules. Delivery uses the approved sender broadcast Range and needs
 an uninterrupted Line of Light; walls and range limits stop it and countersensors
 act first. A receive-only ally may take one investigation step, never an attack.
-Five schemas, eight requests and four controls are synchronized. Unmerged and uninstalled.
+Five schemas, eight requests and four controls are synchronized. Merged at `2a65b8e`; uninstalled.
 
-## Countersensor concealment - 4.3-M1d review candidate
+## Countersensor concealment - 4.3-M1d (PR #43 merged)
 
 The [countersensor layer](docs/HP_COUNTERSENSORS.md) applies the approved
 concealment tier, max(0, Quality + equipment size - target size), against the
 Quality of a matching Mana Sensor or Echosounder. A higher tier removes the body
 from that sample; equal-tier contests and coverage remain declared research
 policies. Natural vision is unaffected and observers never learn tiers. Five
-schemas, nine requests and five controls are synchronized. Unmerged and uninstalled.
+schemas, nine requests and five controls are synchronized. Merged at `ab70488`; uninstalled.
 
-## Handheld sensor contacts - 4.3-M1c review candidate
+## Handheld sensor contacts - 4.3-M1c (PR #41 merged)
 
 The [sensor layer](docs/HP_SENSORS.md) lets actors operate actual handheld Mana
 Sensor and Echosounder hardware with the approved working ranges, Echosounder
@@ -32,7 +32,7 @@ detail tiers, Mana Sensor wall limit and Sonic acoustic scrambling. Contacts are
 identity-free positions that can prompt one investigation step; they never permit
 an attack. Matched hardware, tariff and Echosounder wall blocking are research
 policies. Five schemas, eight requests and four controls are synchronized.
-Countersensors, sensor fusion and machine feeds stay open. Unmerged and uninstalled.
+Sensor fusion and machine feeds stay open. Merged at `8324117`; uninstalled.
 
 ## Bounded geometric action plans - 4.3-M2a merged
 

@@ -9,7 +9,7 @@
 - Five schemas, eight requests, four controls, 19 focused tests and an additive
   native gate in the reasoning lane. No installation, resource or canon changes.
 
-## Pending review - Cipherlight contact links (4.3-M1e)
+## Merged in PR #44 (`2a65b8e`) - Cipherlight contact links (4.3-M1e)
 
 - Add hp-links-1: a sensor operator carrying an actual Transmitter or Transceiver
   shares its current identity-free contacts with same-team Receiver or
@@ -22,7 +22,7 @@
 - Five schemas, eight requests, four controls, 18 focused tests and an additive
   native gate in the reasoning lane. No installation, resource or canon changes.
 
-## Pending review - countersensor concealment (4.3-M1d)
+## Merged in PR #43 (`ab70488`) - countersensor concealment (4.3-M1d)
 
 - Add hp-countersensors-1: owner-worn countersensor modules using the approved
   effective concealment tier max(0, Quality + equipment size - target size)
@@ -33,7 +33,7 @@
 - Five schemas, nine requests, five controls, 19 focused tests and an additive
   native gate in the reasoning lane. No installation, resource or canon changes.
 
-## Pending review - local acceptance, venv-safe launcher and CI alignment
+## Merged in PR #42 (`9a8fb93`) - local acceptance, venv-safe launcher and CI alignment
 
 - Launcher: identify the worker it started by a per-launch nonce recorded in
   `worker-runtime.json`, as well as by PID, so a venv `python.exe` redirector
@@ -48,7 +48,7 @@
 - Run every CI job on CPython 3.15 to match the author's Windows 3.15.2.
   A routing test now checks the workflow matrix against the manifest.
 
-## Pending review - handheld sensor contacts (4.3-M1c)
+## Merged in PR #41 (`8324117`) - handheld sensor contacts (4.3-M1c)
 
 - Add hp-sensors-1: actual owned, equipped handheld Mana Sensor and Echosounder
   assemblies (sensor, Orb and Sonic Projector) with the approved working ranges,

@@ -27,7 +27,9 @@ acceptance remain open. No canon or installation change.
 Merged status: PR #38 (Hardlight, combined defenses, environment, scenarios,
 tactics, awareness, planning and the bundled workflow) merged at `b93fa7e`; PR #39
 (multi-core worker) at `38348bd`; PR #40 (cancel-test and worker diagnostics
-follow-up) at `bad06fb`. All passed full native CI. None are installed;
+follow-up) at `bad06fb`; PR #41 (handheld sensors) at `8324117`; PR #42 (local acceptance
+wrapper, venv-safe launcher, reasoning lane and CPython 3.15 CI) at `9a8fb93`; PR #43
+(countersensors) at `ab70488`; PR #44 (Cipherlight contact links) at `2a65b8e`. All passed full native CI. None are installed;
 installation stays deferred to the final guarded bundle.
 
 Previous continuation - [4.3-M2a bounded geometric action plans](HP_PLANNING.md)
@@ -302,9 +304,9 @@ catalogue-qualified build. Unsupported mechanics are not silently approximated.
 | 4.3-M1 | Observation/sensors/communication and scripted/reactive policies | Hidden-data noninterference and legal-candidate tests |
 | 4.3-M1a (PR #38 merged) | Observer-local biological normal vision, waypoint/approach/retreat movement and conventional physical target selection | Pure restricted observations, native action rechecks/no hidden-block retry, smoke/eyes/cockpit/unknown-obstacle regressions and protected recovery; broader sensors/communication remain |
 | 4.3-M1b (PR #38 merged) | Bounded sight memory and action-paid qualified biological ally reports | Snapshot provenance/expiry, one-step investigation, own-current-sight attacks, no relays/refunds/retries, native shared actions and exact disabled replay; machine sensors and broader communication remain |
-| 4.3-M1c (review) | Actual handheld Mana Sensor and Echosounder identity-free contacts for one investigation step | Approved ranges/detail tiers/wall limit/Sonic scramble, matched hardware, no attack permission, exact disabled replay, bounded geometry and protected recovery; countersensors, fusion and machine feeds remain |
-| 4.3-M1d (review) | Owner-worn countersensors using the approved concealment tier against matching handheld sensor Quality | Higher-tier defeat, declared equal-tier policy, owner-only coverage, hidden tiers, exact empty replay and protected recovery; holograms, spoofing and Counterwave bonuses remain |
-| 4.3-M1e (review) | Cipherlight sharing of current identity-free sensor contacts with same-team receivers | Approved sender Range/size factors/Line of Light wall limit, countersensors first, no identity or attack permission, exact empty replay and protected recovery; relays, weather, encryption and Prismind transit remain |
+| 4.3-M1c (PR #41 merged) | Actual handheld Mana Sensor and Echosounder identity-free contacts for one investigation step | Approved ranges/detail tiers/wall limit/Sonic scramble, matched hardware, no attack permission, exact disabled replay, bounded geometry and protected recovery; countersensors, fusion and machine feeds remain |
+| 4.3-M1d (PR #43 merged) | Owner-worn countersensors using the approved concealment tier against matching handheld sensor Quality | Higher-tier defeat, declared equal-tier policy, owner-only coverage, hidden tiers, exact empty replay and protected recovery; holograms, spoofing and Counterwave bonuses remain |
+| 4.3-M1e (PR #44 merged) | Cipherlight sharing of current identity-free sensor contacts with same-team receivers | Approved sender Range/size factors/Line of Light wall limit, countersensors first, no identity or attack permission, exact empty replay and protected recovery; relays, weather, encryption and Prismind transit remain |
 | 4.3-M2 | Utility, bounded lookahead/adversarial/team policies and diagnostics | Equivalent seeds, action/search/memory/time ceilings; quality/cost reporting |
 | 4.3-M2a (PR #38 merged) | Observation-only bounded own-move/physical-opportunity plans with public goals and authored utility | Worst-case geometry/candidate limits, current-sight attacks, real shared action/preparation rechecks, exact disabled replay and protected recovery; no enemy/roll/defense forecast or racial INT |
 | 4.3-M2b (review) | Same-team focus/spread target coordination from linked identity-free target marks | Frozen default plan versus one restricted plan, approved Cipherlight Range/Line of Light, no attack permission, exact empty replay and protected recovery; lookahead, enemy forecasts and roles remain |
