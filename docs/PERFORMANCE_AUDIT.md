@@ -1,5 +1,45 @@
 # Compute resources and the VRAM request
 
+## December 9, 2026 update: multi-core worker, no pacing sleep
+
+The author chose CPU throughput over a GPU port: use more cores and remove the
+deliberate pacing sleep. Implemented changes (pending review, not installed):
+
+| Setting | Before | Now |
+|---|---|---|
+| Pacing | Sleep at least as long as each batch took | No pacing sleep; below-normal priority still yields to foreground work |
+| Simulation processes | 1 | Half the logical processors, 1-16 (`MYSTARIA_SIMULATION_PROCESSES`) |
+| Job Object active processes | 1 | Simulation processes + 1 coordinator |
+| Job Object commit ceiling | 6 GiB | 6 GiB + 1 GiB per extra simulation process |
+| Coordinator memory target | 4 GiB | 4 GiB (unchanged) |
+| Child cleanup | n/a | Kill-on-job-close: children end with the worker |
+| GPU / VRAM | unused | unused |
+
+For the previously reported i5-14600K (20 logical processors) the default is 10
+simulation processes and a 15 GiB whole-tree ceiling on a 32 GB machine.
+
+`combat_lab/parallel.py` covers research-1 tournaments and the fifteen HP
+spatial/tactical job types. Children rebuild the same immutable prepared plan and
+run contiguous trial chunks; the coordinator adds results strictly in index
+order, saves the same 16-trial checkpoints and keeps heartbeats/cancellation.
+Other job types (legacy duels, powered/technology/machine/body/status/encounter
+and component search) remain single-process but benefit from no pacing sleep.
+
+Measured in a 4-vCPU Linux development container (not the author's PC):
+
+| Workload | 1 process | 4 processes | Digest |
+|---|---:|---:|---|
+| Research acceptance study, 24,000 encounters | 5.7 s | 2.1 s | identical, equals recorded `research-4-acceptance.json` |
+| hp-barrier 32-trial control | 3.5 s | 1.2 s | identical |
+| hp-defense 32-trial control | 6.3 s | 2.8 s | identical |
+| hp-planning 32-trial control | 5.8 s | 4.4 s | identical |
+
+Times include starting processes and rebuilding prepared plans in each child,
+which dominates small jobs; large jobs approach the process count. These are
+development measurements, not installed-PC throughput claims.
+
+## Original audit
+
 ## Confirmed from current source
 
 The simulation engine is CPU-only. It has no CUDA/GPU backend or GPU-memory

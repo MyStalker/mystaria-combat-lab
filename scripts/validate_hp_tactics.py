@@ -3,6 +3,7 @@ from pathlib import Path
 import json,os,subprocess,sys,tempfile,time
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
+from combat_lab.resources import ACTIVE_PROCESS_LIMIT,MEMORY_CEILING,MEMORY_TARGET
 from combat_lab.engine import canonical
 from combat_lab.powered_jobs import digest
 from combat_lab.hp_tactics_fixtures import scene,plan,resume_plan
@@ -27,8 +28,8 @@ def protected():
             actual=runtime['worker']['runtime'];p=actual['observed_protection']
             assert actual['pid']==worker.pid and Path(actual['source_directory']).resolve()==ROOT.resolve()
             assert Path(actual['python_executable']).resolve()==Path(sys.executable).resolve()
-            assert p['verified'] and p['below_normal'] and p['active_process_limit_enabled'] and p['active_process_limit']==1
-            assert p['memory_ceiling_enabled'] and p['job_memory_ceiling_bytes']==6*1024**3 and p['application_memory_target_bytes']==4*1024**3
+            assert p['verified'] and p['below_normal'] and p['active_process_limit_enabled'] and p['active_process_limit']==ACTIVE_PROCESS_LIMIT
+            assert p['memory_ceiling_enabled'] and p['job_memory_ceiling_bytes']==MEMORY_CEILING and p['application_memory_target_bytes']==MEMORY_TARGET
             transport=digest(adapter.rpc('tools/list',{}));assert len(adapter.rpc('tools/list',{})['tools'])==4
             assert adapter.action('hp.tactics.prepare',dict(plan=plan()))['executed_trials']==0
             q=adapter.action('hp.tactics.query',dict(scene=scene(),query=dict(kind='observation',actor='foe2')))

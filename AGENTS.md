@@ -1,3 +1,15 @@
+# Multi-core worker policy - author direction, December 9, 2026
+
+The author asked for more CPU cores and no deliberate pacing sleep. The engine is
+CPU-only; never claim GPU/VRAM acceleration. combat_lab/resources.py owns the
+process count, Job Object process limit and commit ceiling; validators and the
+deployment evidence gate compare against it. combat_lab/parallel.py must return
+results in trial-index order so digests, checkpoints, cancellation and resume
+equal single-process execution; tests/test_parallel.py and the recorded research
+acceptance digest guard this. New job types may opt in only through the same
+ordered scheduler. Below-normal priority, the 4 GiB coordinator target, single
+coordinator/queue, seeded reproduction and installation deferral are unchanged.
+
 # Bounded geometric planning isolation - 4.3-M2a
 
 Read docs/HP_PLANNING.md before editing hp-planning-1. Freeze prior engines,
@@ -317,6 +329,6 @@ ChatGPT through the connected Mystaria Combat Lab MCP remains the experiment
 control interface: submit_experiment, experiment_status, experiment_results and
 cancel_experiment. No separate experiment GUI. Never fabricate results or silently
 replace unsupported mechanics. Developer test harnesses use disposable data and
-do not manage the user's live queue. Preserve the below-normal single worker,
-pacing, memory ceilings, cancellation, seeded reproduction, old records and
-legacy seed-42 regression.
+do not manage the user's live queue. Preserve the below-normal single coordinator
+worker and its ordered simulation processes, the shared resource policy, memory
+ceilings, cancellation, seeded reproduction, old records and legacy seed-42 regression.

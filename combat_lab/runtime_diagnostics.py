@@ -26,10 +26,11 @@ def validate_evidence(evidence,expected):
     if not isinstance(evidence,dict) or any(evidence.get(k)!=expected[k] for k in ('python_executable','source_directory','version')):
         raise ValueError('Worker executable/source directory/version evidence mismatch')
     p=evidence.get('observed_protection',{})
+    from .resources import MEMORY_CEILING,ACTIVE_PROCESS_LIMIT,MEMORY_TARGET
     required=dict(verified=True,priority_class=0x4000,below_normal=True,
-        memory_ceiling_enabled=True,job_memory_ceiling_bytes=6*1024**3,
-        active_process_limit_enabled=True,active_process_limit=1,
-        application_memory_target_bytes=4*1024**3)
+        memory_ceiling_enabled=True,job_memory_ceiling_bytes=MEMORY_CEILING,
+        active_process_limit_enabled=True,active_process_limit=ACTIVE_PROCESS_LIMIT,
+        application_memory_target_bytes=MEMORY_TARGET)
     if any(p.get(k)!=v for k,v in required.items()):
         raise ValueError('Observed worker protection differs from preserved policy')
 
