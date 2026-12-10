@@ -1,4 +1,14 @@
-## Pending review - linked team target coordination (4.3-M2b)
+## Pending review - 4.3 interim release review
+
+- Review of PRs #41-#45 found no engine release blocker; see
+  [the review](docs/RELEASE_REVIEW_4_3_2026-12-10.md).
+- The guarded installer stage now also runs `inspect_mcp_discovery.py`, and a test
+  fails if any CI lane script is missing from the installer stage.
+- Add hidden-data leakage tests for countersensors, links and team coordination, and
+  a paired cross-policy fixture study script. README/roadmap record PR #45 merged.
+  No engine, schema, installation, resource or canon change.
+
+## Merged in PR #45 (`f274a7d`) - linked team target coordination (4.3-M2b)
 
 - Add hp-team-1: an attacker with an actual Cipherlight sending module announces
   its current target position; same-team planners with a receiving module weigh
