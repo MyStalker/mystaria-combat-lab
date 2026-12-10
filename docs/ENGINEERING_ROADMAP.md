@@ -1,4 +1,10 @@
-Current continuation - [4.3-M1d countersensor concealment](HP_COUNTERSENSORS.md)
+Current continuation - [4.3-M1e Cipherlight contact links](HP_LINKS.md) shares a
+sensor operator's identity-free contacts with same-team receivers over actual
+Transmitter/Receiver/Transceiver modules, using the approved sender broadcast
+Range and Line of Light wall limit. Path, timing, tariff and listener use are
+labeled tests. Relays, weather, encryption and Prismind transit remain open.
+
+Previous continuation - [4.3-M1d countersensor concealment](HP_COUNTERSENSORS.md)
 applies the approved effective concealment tier to actual owner-worn modules
 against matching handheld sensor Quality. Equal-tier contests, coverage, body
 size declarations and tariff are labeled tests. Holograms, Counterwave bonuses,
@@ -292,6 +298,7 @@ catalogue-qualified build. Unsupported mechanics are not silently approximated.
 | 4.3-M1b (PR #38 merged) | Bounded sight memory and action-paid qualified biological ally reports | Snapshot provenance/expiry, one-step investigation, own-current-sight attacks, no relays/refunds/retries, native shared actions and exact disabled replay; machine sensors and broader communication remain |
 | 4.3-M1c (review) | Actual handheld Mana Sensor and Echosounder identity-free contacts for one investigation step | Approved ranges/detail tiers/wall limit/Sonic scramble, matched hardware, no attack permission, exact disabled replay, bounded geometry and protected recovery; countersensors, fusion and machine feeds remain |
 | 4.3-M1d (review) | Owner-worn countersensors using the approved concealment tier against matching handheld sensor Quality | Higher-tier defeat, declared equal-tier policy, owner-only coverage, hidden tiers, exact empty replay and protected recovery; holograms, spoofing and Counterwave bonuses remain |
+| 4.3-M1e (review) | Cipherlight sharing of current identity-free sensor contacts with same-team receivers | Approved sender Range/size factors/Line of Light wall limit, countersensors first, no identity or attack permission, exact empty replay and protected recovery; relays, weather, encryption and Prismind transit remain |
 | 4.3-M2 | Utility, bounded lookahead/adversarial/team policies and diagnostics | Equivalent seeds, action/search/memory/time ceilings; quality/cost reporting |
 | 4.3-M2a (PR #38 merged) | Observation-only bounded own-move/physical-opportunity plans with public goals and authored utility | Worst-case geometry/candidate limits, current-sight attacks, real shared action/preparation rechecks, exact disabled replay and protected recovery; no enemy/roll/defense forecast or racial INT |
 | 4.3-M3 | Travel/exploration/hazards/servicing/objectives/return mission sequences | Persistent failure/recovery/refuel/repair fixtures and mission practicality reports |

@@ -1,3 +1,16 @@
+## Pending review - Cipherlight contact links (4.3-M1e)
+
+- Add hp-links-1: a sensor operator carrying an actual Transmitter or Transceiver
+  shares its current identity-free contacts with same-team Receiver or
+  Transceiver carriers within the approved sender broadcast Range (QI-V
+  100-10,000 ft, QVI 30,000 ft, times size factor) and an uninterrupted Line of
+  Light. Countersensors apply before the relay.
+- Body blocking, clear air, same-round use, zero tariff and one investigation step
+  for receive-only listeners are tests; no attack permission. Empty shares replay
+  hp-countersensors-1 exactly.
+- Five schemas, eight requests, four controls, 18 focused tests and an additive
+  native gate in the reasoning lane. No installation, resource or canon changes.
+
 ## Pending review - countersensor concealment (4.3-M1d)
 
 - Add hp-countersensors-1: owner-worn countersensor modules using the approved

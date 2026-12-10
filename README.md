@@ -1,3 +1,12 @@
+## Cipherlight contact links - 4.3-M1e review candidate
+
+The [link layer](docs/HP_LINKS.md) lets a sensor operator share its current
+identity-free contacts over actual Cipherlight Transmitter, Receiver and
+Transceiver modules. Delivery uses the approved sender broadcast Range and needs
+an uninterrupted Line of Light; walls and range limits stop it and countersensors
+act first. A receive-only ally may take one investigation step, never an attack.
+Five schemas, eight requests and four controls are synchronized. Unmerged and uninstalled.
+
 ## Countersensor concealment - 4.3-M1d review candidate
 
 The [countersensor layer](docs/HP_COUNTERSENSORS.md) applies the approved

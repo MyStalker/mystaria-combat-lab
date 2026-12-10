@@ -1,3 +1,14 @@
+# Cipherlight contact link isolation - 4.3-M1e
+
+Read docs/HP_LINKS.md before editing hp-links-1. Freeze prior engines, including
+hp-countersensors-1. Apply only the approved Transmitter/Receiver/Transceiver
+roles, sender-owned broadcast Range by Quality times size factor and the Line of
+Light wall limit. Path blocking by bodies, clear air, same-round content, zero
+tariff and listener investigation are labeled test policies. Relayed rows stay
+identity-free and never grant attack permission; empty shares replay
+countersensors exactly. Sync exports/API/worker and validate_hp_links.py; retain
+every gate. No relays, Prismind transit, installation, resource or canon changes.
+
 # Countersensor concealment isolation - 4.3-M1d
 
 Read docs/HP_COUNTERSENSORS.md before editing hp-countersensors-1. Freeze prior
