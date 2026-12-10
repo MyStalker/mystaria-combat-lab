@@ -1,4 +1,18 @@
-Current continuation - [4.3-M2a bounded geometric action plans](HP_PLANNING.md)
+Current continuation - [4.3-M1c handheld sensor contacts](HP_SENSORS.md) adds
+actual Mana Sensor and Echosounder hardware over the planning layer: approved
+working ranges, Echosounder detail tiers, the Mana Sensor wall limit and Sonic
+acoustic scrambling produce identity-free contacts that can prompt one
+investigation step and never permit an attack. Countersensors, sensor fusion,
+machine feeds, broader communication, remaining M2 mechanics and final release
+acceptance remain open. No canon or installation change.
+
+Merged status: PR #38 (Hardlight, combined defenses, environment, scenarios,
+tactics, awareness, planning and the bundled workflow) merged at `b93fa7e`; PR #39
+(multi-core worker) at `38348bd`; PR #40 (cancel-test and worker diagnostics
+follow-up) at `bad06fb`. All passed full native CI. None are installed;
+installation stays deferred to the final guarded bundle.
+
+Previous continuation - [4.3-M2a bounded geometric action plans](HP_PLANNING.md)
 compares authored ground moves and conventional physical opportunities against
 public objectives and observation-only utility. Native actions still recheck once;
 fresh offense follows actual preparation/report costs. This reasoning foundation
@@ -23,21 +37,18 @@ No canon or installation change.
 Previous continuation - [4.2-M3a reusable objective scenarios](HP_SCENARIO.md)
 adds six templates, Reach/Escort/Hold/Protect goals and complete-round outcomes.
 
-Current review candidate — [PR #38](https://github.com/MyStalker/mystaria-combat-lab/pull/38)
-now includes [4.2-M2j combined defenses and physical areas](HP_DEFENSE.md), alongside
+Merged in [PR #38](https://github.com/MyStalker/mystaria-combat-lab/pull/38) (`b93fa7e`): [4.2-M2j combined defenses and physical areas](HP_DEFENSE.md), alongside
 Hardlight and the workflow update. Direct/qualified hybrid packets and physical
 grenade/launcher bursts use actual independent defenses and a labeled combined
-order, full enhanced tariffs, real grips and pre-damage snapshots. Main remains
-`a4330e9cce02e94d0598693368e25ff0c629738e`; native runner startup is blocked, so
-publication does not imply acceptance/installation. General spell areas, hostile/
+order, full enhanced tariffs, real grips and pre-damage snapshots. Full native CI
+passed before merge; it is not installed. General spell areas, hostile/
 Collimated combinations, collision, partial structures and broader tactics remain.
 
-Previous review candidate — December 7, 2026: [4.2-M2i Hardlight loadouts](HP_HARDLIGHT.md)
+Merged in PR #38 — December 7, 2026: [4.2-M2i Hardlight loadouts](HP_HARDLIGHT.md)
 adds qualified Armor/Shield/Weapon output, actual coordinated hardware and atomic
 fuel with native direct physical combat. Shield ordering/refresh/floor and broader
-qualification remain explicit tests. It carries the unmerged workflow improvements;
-main remains a4330e9cce02e94d0598693368e25ff0c629738e while GitHub jobs fail before
-runner startup. Installation remains deferred. See [validation](HP_HARDLIGHT_VALIDATION_2026-12-07.md).
+qualification remain explicit tests. It carried the workflow improvements, which
+merged with it. Installation remains deferred. See [validation](HP_HARDLIGHT_VALIDATION_2026-12-07.md).
 
 # Engineering, spatial combat and tactical reasoning: implementation audit
 
@@ -263,18 +274,19 @@ catalogue-qualified build. Unsupported mechanics are not silently approximated.
 | 4.2-M2f (PR #34 merged) | Collimated fixed one-way direct-packet walls | Actual Collimator burden, every-tile 45-ft link, every-route cutoff, free outward fire/passage, typed packets and protected recovery; area/multiwall/shield order remain open |
 | 4.2-M2g (PR #35 merged) | Contested biological anchors and outgoing direct packets | Native disadvantaged Reflex, real offensive/fuel budgets, stable incoming/outgoing target identity, every-route cutoff, programmable cover and protected recovery |
 | 4.2-M2h (PR #36 merged) | Qualified Amplifier/Economizer/Field Shaper/dual Emitter hardware | Actual working module Weight, full enhanced payment, independent hybrid typing, stable hostile links, native recovery and no inferred output stacking |
-| 4.2-M2i (PR #38 review) | Coordinated actual Hardlight Armor/Shield/Weapon loadouts | Exact fuel, finite renewal and native direct physical references; open coverage/order tests |
-| 4.2-M2j (PR #38 review) | Combined enhanced willing fields, Hardlight and physical areas | Independent hybrid components, snapshot payments, real grips/stock and labeled combined order; native gate pending |
-| 4.2-M2k (PR #38 review) | Source-qualified fall/collapse incidents and persistent Buried | Native fall Break, one Reflex/body with real routes, separate rubble, paid struggles/rescue and protected recovery; no automatic support/failing-flight solver |
+| 4.2-M2i (PR #38 merged) | Coordinated actual Hardlight Armor/Shield/Weapon loadouts | Exact fuel, finite renewal and native direct physical references; open coverage/order tests |
+| 4.2-M2j (PR #38 merged) | Combined enhanced willing fields, Hardlight and physical areas | Independent hybrid components, snapshot payments, real grips/stock and labeled combined order; native gate pending |
+| 4.2-M2k (PR #38 merged) | Source-qualified fall/collapse incidents and persistent Buried | Native fall Break, one Reflex/body with real routes, separate rubble, paid struggles/rescue and protected recovery; no automatic support/failing-flight solver |
 | Remaining 4.2-M2 | Source-specific spell/weapon areas, projected shields/barriers, displacement/collision, partial structures and spatial group turns | Preserve family-specific defenses, real supplies, one application per entity and complete geometry/resource gates |
-| 4.2-M3a (PR #38 review) | Six reusable maps and explicit Reach/Escort/Hold/Protect objectives | Actual footprints/controllers, owed end phases, exact no-goal native replay, paired studies and source-safe recovery; no tactical AI |
+| 4.2-M3a (PR #38 merged) | Six reusable maps and explicit Reach/Escort/Hold/Protect objectives | Actual footprints/controllers, owed end phases, exact no-goal native replay, paired studies and source-safe recovery; no tactical AI |
 | 4.2-M3 | Reusable scenario authoring, objectives and seeded spatial studies | Open/corridor/urban/fort/escort/retreat fixtures; cross-mode equivalent-scenario comparisons |
 | **4.2 release review** | Integrated spatial engine using common resolver | Historical and 4.1 replay, checkpoint migration, limits, reviewed deployment and connected smoke |
 | 4.3-M1 | Observation/sensors/communication and scripted/reactive policies | Hidden-data noninterference and legal-candidate tests |
-| 4.3-M1a (PR #38 review) | Observer-local biological normal vision, waypoint/approach/retreat movement and conventional physical target selection | Pure restricted observations, native action rechecks/no hidden-block retry, smoke/eyes/cockpit/unknown-obstacle regressions and protected recovery; broader sensors/communication remain |
-| 4.3-M1b (PR #38 review) | Bounded sight memory and action-paid qualified biological ally reports | Snapshot provenance/expiry, one-step investigation, own-current-sight attacks, no relays/refunds/retries, native shared actions and exact disabled replay; machine sensors and broader communication remain |
+| 4.3-M1a (PR #38 merged) | Observer-local biological normal vision, waypoint/approach/retreat movement and conventional physical target selection | Pure restricted observations, native action rechecks/no hidden-block retry, smoke/eyes/cockpit/unknown-obstacle regressions and protected recovery; broader sensors/communication remain |
+| 4.3-M1b (PR #38 merged) | Bounded sight memory and action-paid qualified biological ally reports | Snapshot provenance/expiry, one-step investigation, own-current-sight attacks, no relays/refunds/retries, native shared actions and exact disabled replay; machine sensors and broader communication remain |
+| 4.3-M1c (review) | Actual handheld Mana Sensor and Echosounder identity-free contacts for one investigation step | Approved ranges/detail tiers/wall limit/Sonic scramble, matched hardware, no attack permission, exact disabled replay, bounded geometry and protected recovery; countersensors, fusion and machine feeds remain |
 | 4.3-M2 | Utility, bounded lookahead/adversarial/team policies and diagnostics | Equivalent seeds, action/search/memory/time ceilings; quality/cost reporting |
-| 4.3-M2a (PR #38 review) | Observation-only bounded own-move/physical-opportunity plans with public goals and authored utility | Worst-case geometry/candidate limits, current-sight attacks, real shared action/preparation rechecks, exact disabled replay and protected recovery; no enemy/roll/defense forecast or racial INT |
+| 4.3-M2a (PR #38 merged) | Observation-only bounded own-move/physical-opportunity plans with public goals and authored utility | Worst-case geometry/candidate limits, current-sight attacks, real shared action/preparation rechecks, exact disabled replay and protected recovery; no enemy/roll/defense forecast or racial INT |
 | 4.3-M3 | Travel/exploration/hazards/servicing/objectives/return mission sequences | Persistent failure/recovery/refuel/repair fixtures and mission practicality reports |
 | **4.3 release review** | Optional reasoning and mission engine | Cross-policy studies, leakage tests, protected limits, reviewed deployment and connected smoke |
 

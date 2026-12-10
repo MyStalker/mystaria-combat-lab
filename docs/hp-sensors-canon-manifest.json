@@ -1,0 +1,43 @@
+{
+  "reference_repository": "MyStalker/mystaria-codex",
+  "reference_branch": "main",
+  "reference_commit": "6ffdb252a81583acdda4e0289b1270867d9b7fc5",
+  "retrieved_date": "2026-12-10",
+  "reference_blobs": {
+    "00_Mystaria_Canon_Index.md": "5206f1ba89389b3494601882a8c175eb89f7587d",
+    "10_Canon_Changelog.md": "b565e841b26805c9bf6e55fdf32f125d05d7e189",
+    "40_Kobold_Technology_and_Orbcraft.md": "010006e9649e915430dc7d06f45a8ff2dd95cf85",
+    "AGENTS.md": "cfd08f401f3f143450bed1b635835e36b3ac74e2"
+  },
+  "simulator_parent": "bad06fb",
+  "scope": "Research actual handheld Mana Sensor and Echosounder contacts for one-step investigation. Not a canon update, completed sensing/communication engine, countersensor model or final release.",
+  "applied_canon": [
+    "Mana Sensor handheld working range QI-V 10/20/40/80/160 ft and QVI 320 ft; no wall penetration; detects mana stored in a Leywell, Codex or creature",
+    "Echosounder combines Acoustic Sensor, Sonic Projector and suitable Orb; handheld working range QI-V 30/60/120/240/480 ft and QVI 960 ft; QIII adds hidden creatures",
+    "Smoke, darkness or stillness do not inherently prevent active echo detection",
+    "Sonic buildup at or above 0.5x effective status HP scrambles the user's Acoustic Sensors; other modalities keep working",
+    "QI handheld module Weight Orb .25, Acoustic Sensor .25, Sonic Projector .75 with handheld Quality multiplier 1/1.5/2/2.5/3/3"
+  ],
+  "preserved": [
+    "Every previous engine/schema/request/scheduler frozen; empty sensors reproduce the hp-planning-1 trial exactly",
+    "Physical offense still requires own current normal vision and actual native delivery",
+    "Existing four-tool outer envelope, protected single worker, ceilings, immutable source-safe recovery and saved records"
+  ],
+  "explicit_test_policies": [
+    "Matched handheld Quality across sensor, Orb and projector; caller-declared qualification covers Orb interpretation, expertise and any QVI Mastercraft requirement",
+    "Zero-action, zero in-encounter MP samples in own movement/offense phases (Codex reference 1 MP per 30 minutes; activation interval and action cost open)",
+    "Closed voxel rays; every wall and other body blocks both families; smoke transparent; sealed closed cockpits not sensed",
+    "Mana contacts only for bodies owning an actual MP pool",
+    "Identity-free position/footprint contacts; one investigation step only when idle, with no visible hostile and no memory target"
+  ],
+  "unsupported": [
+    "Echosounder through-wall mapping and qualitative material attenuation; ping noise revealing the operator",
+    "Countersensors, concealment contests, Counterwave echo suppression, Magic Mirror, Physical Sensors and analyzer submodules",
+    "Sensor fusion, machine or remote feeds, relays, larger equipment, color specialization and racial/Prismind intelligence equivalence",
+    "Canon changes, deployment, resource limits or saved-record migration"
+  ],
+  "pinned_planning_adapter_blob": "a2abea7db4ccc47bbda46e3ea4d9dc0a62318b8f",
+  "pinned_planning_selector_blob": "9baf2c6c4a7e2ddb5e158b1fc067f1db502e1761",
+  "pinned_pure_selector_blob": "1e590282042556c714c6e547482787286838ea9d",
+  "pinned_geometry_blob": "4e2ccfea15ae7a1212923286bcf027dd9e329f21"
+}

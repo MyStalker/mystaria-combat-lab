@@ -1,4 +1,14 @@
-## Bounded geometric action plans - 4.3-M2a review candidate
+## Handheld sensor contacts - 4.3-M1c review candidate
+
+The [sensor layer](docs/HP_SENSORS.md) lets actors operate actual handheld Mana
+Sensor and Echosounder hardware with the approved working ranges, Echosounder
+detail tiers, Mana Sensor wall limit and Sonic acoustic scrambling. Contacts are
+identity-free positions that can prompt one investigation step; they never permit
+an attack. Matched hardware, tariff and Echosounder wall blocking are research
+policies. Five schemas, eight requests and four controls are synchronized.
+Countersensors, sensor fusion and machine feeds stay open. Unmerged and uninstalled.
+
+## Bounded geometric action plans - 4.3-M2a merged
 
 The [planning layer](docs/HP_PLANNING.md) compares reachable ground moves and
 physical attack opportunities against explicit authored preferences and public
@@ -7,10 +17,9 @@ Full Attack. Only permitted knowledge enters scores; native movement rechecks
 once and offense refreshes after real preparation/report costs. Five schemas,
 ten requests, six controls and protected recovery are synchronized; see
 [evidence](docs/HP_PLANNING_VALIDATION_2026-12-09.md). Utility is a research policy;
-machine sensors, broader reasoning and remaining mechanics stay open. Unmerged
-and uninstalled; final-bundle installation remains deferred.
+machine sensors, broader reasoning and remaining mechanics stay open. Merged in PR #38 (b93fa7e); uninstalled, final-bundle installation remains deferred.
 
-## Sight memory and paid ally reports - 4.3-M1b review candidate
+## Sight memory and paid ally reports - 4.3-M1b merged
 
 The [awareness layer](docs/HP_AWARENESS.md) adds bounded last-seen snapshots and
 qualified same-team sight reports over native tactics. Actors can investigate an
@@ -19,10 +28,9 @@ fresh sightings and spend a real shared action before delivery checks, with no
 blocked-link refund or relay. TTL, range, route and tariff remain research policies.
 Five schemas, nine requests and native recovery controls are synchronized; see
 [evidence](docs/HP_AWARENESS_VALIDATION_2026-12-07.md). Machine sensors, broader
-communication/reasoning and remaining spatial mechanics stay open. Unmerged and
-uninstalled; final-bundle installation remains deferred.
+communication/reasoning and remaining spatial mechanics stay open. Merged in PR #38 (b93fa7e); uninstalled, final-bundle installation remains deferred.
 
-## Observer-local physical tactics - 4.3-M1a review candidate
+## Observer-local physical tactics - 4.3-M1a merged
 
 The [tactics layer](docs/HP_TACTICS.md) lets qualified biological actors choose
 ground movement and conventional physical targets from restricted normal-vision
@@ -31,9 +39,9 @@ future rolls; actual native actions/geometry still recheck legality. Five contro
 five schemas, nine complete requests and protected recovery are synchronized.
 See [evidence](docs/HP_TACTICS_VALIDATION_2026-12-07.md). Broader sensors,
 communication, powered/spell policies, lookahead and remaining M2 work stay open.
-Unmerged and uninstalled; final-bundle installation remains deferred.
+Merged in PR #38 (b93fa7e); uninstalled, final-bundle installation remains deferred.
 
-## Reusable objective scenarios - 4.2-M3a review candidate
+## Reusable objective scenarios - 4.2-M3a merged
 
 The [scenario layer](docs/HP_SCENARIO.md) adds six reusable maps and authored
 Reach/Escort/Hold/Protect goals over the same actual native encounter. Goal
@@ -42,9 +50,9 @@ geometry, movement and resources remain real. Four schemas, ten complete request
 read-only authoring/previews, protected jobs and recovery are synchronized.
 See [evidence](docs/HP_SCENARIO_VALIDATION_2026-12-07.md). This advances scenario
 authoring; remaining area/shield/structural mechanics and tactics stay open.
-Unmerged and uninstalled; final-bundle installation remains deferred.
+Merged in PR #38 (b93fa7e); uninstalled, final-bundle installation remains deferred.
 
-## Environmental incidents — 4.2-M2k review candidate
+## Environmental incidents — 4.2-M2k merged
 
 The [environment layer](docs/HP_ENVIRONMENT.md) adds scheduled falling impacts,
 natural collapse Reflex/routes/cover, persistent physical Buried and paid struggle
@@ -52,18 +60,18 @@ or allied rescue over combined defenses. Incident qualification and unresolved
 timing/cover/rubble policies remain explicit. Automatic structural collapse,
 machine/failing-flight impacts and hourly recovery are unsupported. This rebuild
 corrects an unsupported previous publication claim; see
-[evidence](docs/HP_ENVIRONMENT_VALIDATION_2026-12-07.md). Unmerged and uninstalled.
+[evidence](docs/HP_ENVIRONMENT_VALIDATION_2026-12-07.md). Merged in PR #38 (b93fa7e); uninstalled, final-bundle installation remains deferred.
 
-## Pending spatial-defense and workflow bundle - December 7, 2026
+## Spatial-defense and workflow bundle - merged in PR #38
 
-The review candidate adds [coordinated Hardlight loadouts](docs/HP_HARDLIGHT.md)
+The bundle adds [coordinated Hardlight loadouts](docs/HP_HARDLIGHT.md)
 and [combined defenses with physical area attacks](docs/HP_DEFENSE.md): actual
 projector attachments, armor/shield/weapon equipment, real hand/action/fuel/stock
 budgets, independent hybrid HP/buildup and pre-damage grenade/launcher snapshots.
 Combined ordering and open coverage/recipe details remain explicitly labeled tests.
 It also carries parallel complete acceptance and conservative evidence routing.
-This candidate is not merged or installed while GitHub jobs fail before starting
-a runner. Existing main/PC resource policy remains unchanged; see the validation notes.
+Full native CI passed and it merged in PR #38 (b93fa7e); it is not installed.
+Existing PC resource policy remains unchanged; see the validation notes.
 
 # Mystaria Combat Lab
 

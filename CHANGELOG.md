@@ -1,4 +1,22 @@
-## Pending review - multi-core worker without pacing sleep
+## Pending review - handheld sensor contacts (4.3-M1c)
+
+- Add hp-sensors-1: actual owned, equipped handheld Mana Sensor and Echosounder
+  assemblies (sensor, Orb and Sonic Projector) with the approved working ranges,
+  Echosounder QIII hidden-body detail, Mana Sensor wall limit and Sonic 0.5x
+  acoustic scrambling. Contacts are identity-free positions and footprints.
+- An idle approach actor may take one investigation step toward an unexplained
+  contact; contacts never grant attacks. Empty sensors replay hp-planning-1 exactly.
+- Matched Quality, zero in-encounter tariff, conservative wall/body blocking for
+  Echosounders and MP-pool mana targets are labeled test policies.
+- Add five schemas, eight complete requests, four controls, read-only previews,
+  paired jobs, source-safe recovery and an additive native gate.
+- Mark PR #38, #39 and #40 as merged in the status documents. No installation,
+  resource-limit, saved-record or canon changes.
+
+## Multi-core worker without pacing sleep (merged in PR #39 at 38348bd; PR #40 at bad06fb)
+
+- PR #40 makes the parallel cancel test deterministic and prints a disposable
+  worker's exit code and stderr if it exits during acceptance.
 
 - Author direction (December 9, 2026): use more CPU cores and remove the
   deliberate batch pacing sleep. GPU VRAM is unused by this CPU-only engine.
@@ -15,7 +33,7 @@
 - Protected-worker gates and the deployment evidence check now compare against
   the shared policy. No combat rules, schemas, examples, canon or saved records change.
 
-## Pending review - bounded geometric action planning
+## Bounded geometric action planning (merged in PR #38 at b93fa7e)
 
 - Add hp-planning-1: at most 37 authored ground move/attack-opportunity plans,
   explicit geometric utility, full-footprint public goals and stable explanations.
@@ -28,7 +46,7 @@
   No new scheduler, machine sensors, defense/roll forecasts, team/racial INT,
   resource, installation, saved-record or canon changes.
 
-## Pending review - bounded sight memory and paid ally reports
+## Bounded sight memory and paid ally reports (merged in PR #38 at b93fa7e)
 
 - Add hp-awareness-1: actual last-observed snapshots, bounded TTL/provenance and
   one-step investigation without hidden-state tracking or blind attack permission.
@@ -41,7 +59,7 @@
   choices remain test policies; no machine sensors, broader planning, new canon,
   resource-limit, saved-record or installation changes.
 
-## Pending review - observer-local reactive physical tactics
+## Observer-local reactive physical tactics (merged in PR #38 at b93fa7e)
 
 - Add hp-tactics-1 with qualified biological normal vision and a strict pure
   observation boundary: own state, visible bodies and authored public static map.
@@ -54,7 +72,7 @@
   No machine sensors/team feeds, powered/spell planning, lookahead, racial INT,
   canon, installation, resource-limit or old-record changes.
 
-## Pending review - reusable scenarios and objectives
+## Reusable scenarios and objectives (merged in PR #38 at b93fa7e)
 
 - Add hp-scenario-1 with six conditional map fixtures and authored Reach, Escort,
   consecutive Hold and timed Protect goals, actual identities/geometry/controllers,
@@ -65,7 +83,7 @@
 - Victory policies and fixture inputs remain explicit research data. No new
   canon, tactical AI, missing area/structural rules, installation or PC limits.
 
-## Pending review — environmental incident rebuild
+## Environmental incident rebuild (merged in PR #38 at b93fa7e)
 
 - Add opt-in source-qualified falls/natural collapse, actual area Reflex/routes,
   persistent Buried, dormant status Break choice, shared-budget struggles/rescue.
@@ -74,7 +92,7 @@
 - Prior environmental publication claim did not match GitHub. This rebuild does
   not implement support failure, machine/failed-flight impacts or hourly recovery.
 
-## Pending review - integrated defenses and physical area packets
+## Integrated defenses and physical area packets (merged in PR #38 at b93fa7e)
 
 - Add hp-defense-1 over one independently validated actual body/inventory/ledger,
   combining qualified enhanced willing fields with Hardlight armor/shields/weapons.
@@ -89,7 +107,7 @@
   Older engine modules and contracts are unchanged. No general spell area,
   hostile/Collimated combination, collision, canon, GPU or deployment claim.
 
-## Pending review — coordinated Hardlight loadouts and bundled validation
+## Coordinated Hardlight loadouts and bundled validation (merged in PR #38 at b93fa7e)
 
 - Add hp-hardlight-1 as a separate research mode: real separate Armor/Shield/Weapon
   projectors, complete hardware/grip accounting, native melee/armor references,
@@ -104,7 +122,7 @@
 - Source remains a review candidate until native acceptance; no deployment,
   resource-limit increase, GPU backend or historical engine rewrite.
 
-## Bundled development workflow and resource audit (review, 2026-12-06)
+## Bundled development workflow and resource audit (merged in PR #38 at b93fa7e)
 
 - Preserve every existing Windows regression/acceptance command in a declared
   manifest; run the unit suite and five isolated acceptance lanes in parallel.

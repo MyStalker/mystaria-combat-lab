@@ -29,7 +29,7 @@ DOCUMENTS = {
     'docs/DEVELOPMENT_WORKFLOW.md', 'docs/PERFORMANCE_AUDIT.md',
     'docs/HP_SPATIAL.md', 'docs/HP_AREA.md', 'docs/HP_LAUNCHER.md',
     'docs/HP_BARRIER.md', 'docs/HP_PROJECTION.md', 'docs/HP_INTERCEPTION.md',
-    'docs/HP_COLLIMATION.md', 'docs/HP_HOSTILE.md', 'docs/HP_PROJECTOR.md', 'docs/HP_HARDLIGHT.md', 'docs/HP_DEFENSE.md', 'docs/HP_ENVIRONMENT.md', 'docs/HP_SCENARIO.md', 'docs/HP_TACTICS.md', 'docs/HP_AWARENESS.md', 'docs/HP_PLANNING.md',
+    'docs/HP_COLLIMATION.md', 'docs/HP_HOSTILE.md', 'docs/HP_PROJECTOR.md', 'docs/HP_HARDLIGHT.md', 'docs/HP_DEFENSE.md', 'docs/HP_ENVIRONMENT.md', 'docs/HP_SCENARIO.md', 'docs/HP_TACTICS.md', 'docs/HP_AWARENESS.md', 'docs/HP_PLANNING.md', 'docs/HP_SENSORS.md',
 }
 VALIDATION_NOTE = re.compile(r'^docs/[A-Z0-9_]+_VALIDATION_\d{4}-\d{2}-\d{2}\.md$')
 
