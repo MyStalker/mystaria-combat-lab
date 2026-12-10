@@ -1,8 +1,9 @@
 # 4.3 release review - interim, December 10, 2026
 
 Scope: what is merged on main at `f274a7d` (PRs #41-#45). PR #46 (Barrier Projector
-Amplifier x Economizer stacking) and 4.3-M3 mission sequences are open in parallel
-work and are not covered here. The 4.3 release gate itself (optional reasoning *and
+Amplifier x Economizer stacking) merged at `fd5a84a` while this review ran; it had its
+own full native CI, was not re-reviewed here, and this PR's full CI ran on top of it.
+4.3-M3 mission sequences are open in parallel work and are not covered. The 4.3 release gate itself (optional reasoning *and
 mission* engine, reviewed deployment, connected smoke) cannot close until M3 lands;
 this review clears what can be checked now and records what remains.
 

@@ -64,7 +64,7 @@ def scene(kind='burst',output=None,orders=True,variant='anti_armor',shaper=False
     light.pop('spatial');light['orders']=[dict(body='pilot',round=1,controls=[dict(rig='loadout',selections=[dict(projector='hl_armor',form='medium'),dict(projector='hl_shield',form='medium')])])] if orders else []
     d['hardlight']=light
     devices=[]
-    for name in ([output] if output else [])+(['field_shaper'] if shaper else []):
+    for name in (list(output) if isinstance(output,(list,tuple)) else [output] if output else [])+(['field_shaper'] if shaper else []):
         cid='ward_'+name;aid=cid+'_attachment'
         ratings={'br':BR[1],'mp':COST[1]} if name=='dual_field' else RATINGS[name]
         c=component(cid,CLASSES[name],.75 if name=='dual_field' else float(HANDHELD_WEIGHT[name]),ratings)

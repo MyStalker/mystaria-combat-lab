@@ -46,6 +46,15 @@ class DefenseTests(unittest.TestCase):
                 self.assertEqual(p['hardlight_shield']['overflow'],raw-31-100)
                 self.assertEqual(s.metrics['pilot']['barrier_intercepts'],1)
 
+    def test_author_approved_amplifier_economizer_policy_multiplies_and_defaults_reject(self):
+        d=scene(output=('amplifier','economizer'),orders=False)
+        with self.assertRaisesRegex(ValueError,'unresolved stacking'):Session(d)
+        d['policy']['enhancements']='amplifier_times_economizer_multiplicative_author_approved_2026_12_10'
+        s=Session(d);b=s.barriers['ward'];self.assertEqual(s.field_outputs['ward'],'amplifier+economizer')
+        self.assertEqual((s.field_rating(b),s.field_cost(b)),(F(135,2),F(27,32)))
+        d=scene(output=('amplifier','dual_field'),orders=False);d['policy']['enhancements']='amplifier_times_economizer_multiplicative_author_approved_2026_12_10'
+        with self.assertRaisesRegex(ValueError,'unresolved stacking'):Session(d)
+
     def test_launcher_routes_through_same_snapshot_without_creating_stock(self):
         s=ready(scene(kind='launcher',orders=False));before=s.grenades['blast']['quantity']
         r=burst(s,launcher=True);self.assertTrue(r['committed'])
