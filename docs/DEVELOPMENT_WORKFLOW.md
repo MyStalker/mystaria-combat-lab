@@ -42,7 +42,7 @@ applicable dependency rather than treating skipped jobs as test success.
 
 | Mode | When | Checks |
 |---|---|---|
-| full | Executable/schema/example/data/workflow/test changes; unknown history; explicit dispatch; missing valid evidence | Full Windows unit suite plus all 37 integration acceptance commands (the 28 original commands plus Hardlight, combined defenses, environmental incidents, objective scenarios, observer-local physical tactics, sight memory/reports, geometric action planning, handheld sensor contacts and countersensor concealment) |
+| full | Executable/schema/example/data/workflow/test changes; unknown history; explicit dispatch; missing valid evidence | Full Windows unit suite plus all 38 integration acceptance commands (the 28 original commands plus Hardlight, combined defenses, environmental incidents, objective scenarios, observer-local physical tactics, sight memory/reports, geometric action planning, handheld sensor contacts, countersensor concealment and Cipherlight contact links) |
 | docs | Only explicitly reviewed prose paths changed | CI-routing tests and full publication scan; no combat simulation claim |
 | reused | Main push has successful full PR evidence for the exact complete source tree and validation definitions | Validate server run status, repository, artifact, tested commit/tree and definition hashes; publication scan and routing tests |
 | bounded | Historical `magical-shields-area-v1` branch | Retain the author's two limited shield commands and publication scan |
@@ -58,7 +58,7 @@ and fork evidence all select full validation. No branch protection is bypassed.
 Every job checks out the same pinned event commit. The full unit suite runs in
 one Windows VM. Six bounded acceptance lanes run in separate Windows VMs:
 compatibility, engineering, delivery (spatial, area, launcher, barrier and
-environment), reasoning (scenario, tactics, awareness, planning, sensors and countersensors),
+environment), reasoning (scenario, tactics, awareness, planning, sensors, countersensors and links),
 projected fields and hostile attachments. The reasoning lane was split from
 delivery on December 10, 2026, when delivery reached ten commands; no command
 changed. Commands within each lane remain sequential. Every job uses CPython 3.15,
