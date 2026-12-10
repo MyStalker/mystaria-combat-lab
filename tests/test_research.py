@@ -182,6 +182,28 @@ class StableAPI(unittest.TestCase):
         self.call('job.cancel',dict(job_id=response['job_id']));resumed=self.call('job.resume',dict(job_id=response['job_id']))
         self.assertEqual(resumed['state'],'queued')
 
+    def test_submit_expands_plan_before_the_queue_write_lock(self):
+        # A running job's checkpoints share the queue; building every variant's
+        # fighters inside BEGIN IMMEDIATE starved them past the busy timeout.
+        from unittest import mock
+        from combat_lab import research_api
+        self.db.execute('INSERT OR REPLACE INTO worker VALUES (1,?)',(time.time(),));self.db.execute("INSERT OR REPLACE INTO worker_capabilities VALUES (1,'research-1')");self.db.commit()
+        seen=[];real=research_api.expand_plan
+        def spy(plan):
+            seen.append(self.db.in_transaction);return real(plan)
+        research_api._SUBMIT.clear()
+        with mock.patch.object(research_api,'expand_plan',spy):
+            response=self.call('job.submit',dict(plan=plan(2)))
+        self.assertEqual(seen,[False])
+        self.assertEqual(response['state'],'queued')
+        self.assertIsNotNone(self.db.execute('SELECT id FROM jobs WHERE id=?',(response['job_id'],)).fetchone())
+    def test_submit_preflight_failures_are_not_cached(self):
+        from combat_lab import research_api
+        research_api._SUBMIT.clear()
+        bad=plan(2);bad['trials']=3
+        with self.assertRaises(ValueError):self.call('job.submit',dict(plan=bad))
+        self.assertEqual(research_api._SUBMIT,{})
+
 
 class DeploymentRecoveryTests(unittest.TestCase):
     def test_staged_failure_leaves_running_release_and_install_failure_rolls_back(self):

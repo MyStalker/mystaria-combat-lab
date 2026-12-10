@@ -290,12 +290,36 @@ def handle(db,args):
         # Slow multi-encounter preparation runs before the queue write lock.
         from .hp_mission_jobs import preflight
         preflight(p)
+    if action=='job.submit':
+        # Building every variant's fighters can take seconds on a busy host; do it
+        # before BEGIN IMMEDIATE so a running job's checkpoints are never starved.
+        submit_preflight(db,p)
     with db:
         if not read_only:db.execute('BEGIN IMMEDIATE')
         result=dispatch(db,action,p,command_id)
         result=dict(result,api_version=1,action=action)
         if not read_only:db.execute('INSERT INTO research_commands VALUES (?,?,?)',(command_id,canonical(req),canonical(result)))
     return result
+
+
+_SUBMIT={}
+
+def submit_preflight(db,p):
+    """Validate and expand a research plan once, outside the queue write lock.
+
+    The result is cached by the canonical payload and resolved ruleset, so the
+    transaction reuses it instead of rebuilding every fighter while holding
+    BEGIN IMMEDIATE. Failures are never cached.
+    """
+    shape(p,('plan','ruleset_id'),('plan',));plan=deepcopy(p['plan'])
+    if 'ruleset_id' in p:
+        if 'ruleset' in plan:fail('$.plan','only ruleset_id or plan.ruleset')
+        plan['ruleset']=get(db,p['ruleset_id'])
+    key=digest(plan)
+    if key not in _SUBMIT:
+        variants,_,_,total=expand_plan(plan);_SUBMIT.clear();_SUBMIT[key]=(variants,total)
+    variants,total=_SUBMIT[key]
+    return plan,variants,total
 
 
 def dispatch(db,action,p,command_id):
@@ -1162,11 +1186,7 @@ def dispatch(db,action,p,command_id):
         db.execute('INSERT INTO research_checkpoints VALUES (?,?,?,?)',(p['name'],current+1,h,tags))
         return dict(name=p['name'],revision=current+1,ruleset_id=h)
     if action=='job.submit':
-        shape(p,('plan','ruleset_id'),('plan',));plan=deepcopy(p['plan'])
-        if 'ruleset_id' in p:
-            if 'ruleset' in plan:fail('$.plan','only ruleset_id or plan.ruleset')
-            plan['ruleset']=get(db,p['ruleset_id'])
-        variants,tasks,_,total=expand_plan(plan)
+        plan,variants,total=submit_preflight(db,p)
         for v in variants:put(db,v['ruleset'])
         cap=db.execute('SELECT version FROM worker_capabilities WHERE id=1').fetchone()
         if not store.online(db) or not cap or cap[0]!='research-1':fail('$.worker','online research-1 worker; install/restart validated Upgrade 4.0')

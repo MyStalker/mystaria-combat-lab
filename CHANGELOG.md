@@ -1,4 +1,17 @@
-## Pending review - mission sequences (4.3-M3a)
+## Pending review - running jobs survive a busy queue
+
+- Found during balance round 1 on the installed lab: submitting large research
+  sweeps while a job ran failed that job with "Simulation failed:
+  OperationalError" (a checkpoint write hit SQLite's 5 s busy timeout) and
+  briefly made the worker look offline to later submits.
+- Research `job.submit` now validates and expands its plan before taking the
+  queue write lock and reuses that expansion inside the transaction.
+- The worker's progress, batch, completion and failure writes retry a busy
+  queue (up to 300 s, or until the worker stops) instead of failing the job. A
+  failed job caused by SQLite now records the SQLite message.
+- No engine, digest, resource, installation or canon change.
+
+## Merged in PR #48 (`e80387f`) - mission sequences (4.3-M3a)
 
 - Add hp-mission-1: ordered encounter, travel, rest and service steps over
   hp-team-1 encounters. Party HP, Shimmer, pools, stock, destroyed machines and
