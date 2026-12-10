@@ -1,3 +1,20 @@
+## Pending review - multi-core worker without pacing sleep
+
+- Author direction (December 9, 2026): use more CPU cores and remove the
+  deliberate batch pacing sleep. GPU VRAM is unused by this CPU-only engine.
+- Add `combat_lab/parallel.py`: research tournaments and the fifteen HP
+  spatial/tactical job types run contiguous trial chunks in simulation child
+  processes and combine results strictly in index order. Digests, checkpoints,
+  cancellation and resume equal single-process execution; the recorded
+  24,000-encounter research acceptance digest is reproduced exactly.
+- Add `combat_lab/resources.py`: default simulation processes are half the
+  logical processors (1-16, `MYSTARIA_SIMULATION_PROCESSES`), Job Object active
+  process limit is that plus the coordinator, and the commit ceiling is 6 GiB
+  plus 1 GiB per extra process. Kill-on-close ends children with the worker.
+  Below-normal priority and the 4 GiB coordinator target are unchanged.
+- Protected-worker gates and the deployment evidence check now compare against
+  the shared policy. No combat rules, schemas, examples, canon or saved records change.
+
 ## Pending review - bounded geometric action planning
 
 - Add hp-planning-1: at most 37 authored ground move/attack-opportunity plans,

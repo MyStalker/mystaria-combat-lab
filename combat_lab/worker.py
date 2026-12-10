@@ -62,8 +62,8 @@ def execute(db, job, control):
 
     def checkpoint(progress):
         nonlocal started
-        # Sleep at least as long as the batch took, even on an idle machine.
-        time.sleep(max(0.002, time.monotonic() - started))
+        # Author direction (December 9, 2026): no deliberate pacing sleep between
+        # batches. Below-normal priority still yields to foreground programs.
         while True:
             if control.stopped():
                 return False
@@ -156,6 +156,8 @@ def execute(db, job, control):
         if result is not None:
             if "performance" in result:
                 result["performance"]["worker_memory"] = windows.memory_usage()
+                from . import parallel
+                result["performance"]["simulation_processes"] = parallel.processes()
             with db:
                 db.execute("UPDATE jobs SET state = 'completed', result = ? "
                            "WHERE id = ? AND state = 'running'", (canonical(result), job_id))
@@ -176,6 +178,10 @@ def main():
         except OSError:
             raise SystemExit("A Combat Lab worker already holds this data directory.")
         windows.configure_worker()
+        # Simulation children inherit the Job Object and below-normal priority.
+        from . import parallel
+        from .resources import SIMULATION_PROCESSES
+        parallel.configure(SIMULATION_PROCESSES)
         control = WorkerControl(root)
         with closing(store.connect(root)) as db:
             print("Mystaria Combat Lab worker ready.", file=sys.stderr, flush=True)
@@ -191,6 +197,7 @@ def main():
                     db.execute("DELETE FROM worker_capabilities")
                     db.execute("DELETE FROM worker_runtime")
                 control.close()
+                parallel.shutdown()
 
 
 if __name__ == "__main__":

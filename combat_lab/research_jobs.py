@@ -239,6 +239,9 @@ def score_objectives(groups,objectives,receipts):
 def simulate(spec,checkpoint,load=None,save=None):
     plan=spec['plan'];variants,tasks,receipts,total=expand_plan(plan)
     rules={v['label']:v['ruleset'] for v in variants};rows=[];completed=0
+    from . import parallel
+    # Matchups are independent; 64-trial chunks (a multiple of the 16-trial checkpoint) keep IPC small.
+    scheduler=parallel.Scheduler(parallel._research,(plan,),range(len(tasks)),plan['trials'],64)
     last=[time.monotonic()]
     def pulse():
         if time.monotonic()-last[0]>=.1:
@@ -248,8 +251,9 @@ def simulate(spec,checkpoint,load=None,save=None):
         a=load(index) if load else None
         a=a or empty_aggregate();completed+=a['completed']
         fighters=[receipts[(t['variant'],t['level'],n)] for n in t['names']]
-        for trial in range(a['completed'],plan['trials']):
-            r=encounter(fighters,rules[t['variant']],t['seed'],trial,plan['max_rounds'],trial<plan.get('trace_trials',0),pulse)
+        local=lambda trial:encounter(fighters,rules[t['variant']],t['seed'],trial,plan['max_rounds'],trial<plan.get('trace_trials',0),pulse)
+        # Ordered results; identical to sequential execution (combat_lab/parallel.py).
+        for trial,r in scheduler.run(index,a['completed'],local,pulse):
             if r is None:return None
             add(a,r,trial);completed+=1
             if (trial+1)%16==0 or trial+1==plan['trials']:

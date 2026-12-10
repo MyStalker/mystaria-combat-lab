@@ -10,6 +10,7 @@ from uuid import uuid4
 
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
+from combat_lab.resources import ACTIVE_PROCESS_LIMIT,MEMORY_CEILING,MEMORY_TARGET
 from scripts.build_powered_examples import exports
 from combat_lab.engine import canonical
 from combat_lab.powered_fixtures import script,plan,comparison_plan
@@ -58,9 +59,9 @@ def protected():
             assert Path(actual['source_directory']).resolve()==ROOT.resolve()
             protection=actual['observed_protection']
             assert protection['verified'] and protection['below_normal'],protection
-            assert protection['active_process_limit_enabled'] and protection['active_process_limit']==1,protection
-            assert protection['memory_ceiling_enabled'] and protection['job_memory_ceiling_bytes']==6*1024**3,protection
-            assert protection['application_memory_target_bytes']==4*1024**3,protection
+            assert protection['active_process_limit_enabled'] and protection['active_process_limit']==ACTIVE_PROCESS_LIMIT,protection
+            assert protection['memory_ceiling_enabled'] and protection['job_memory_ceiling_bytes']==MEMORY_CEILING,protection
+            assert protection['application_memory_target_bytes']==MEMORY_TARGET,protection
             trace=action('powered.resolve',script())
             assert [e['effective_ap'] for e in trace['trace']]==[28,56,56,56]
             p=plan(4)

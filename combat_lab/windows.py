@@ -5,9 +5,7 @@ from ctypes import wintypes as w
 
 kernel = ctypes.WinDLL("kernel32", use_last_error=True)
 SIZE_T = ctypes.c_size_t
-GIB = 1024 ** 3
-MEMORY_TARGET = 4 * GIB
-MEMORY_CEILING = 6 * GIB
+from .resources import GIB, MEMORY_TARGET, MEMORY_CEILING, ACTIVE_PROCESS_LIMIT, SIMULATION_PROCESSES
 
 
 class BasicLimits(ctypes.Structure):
@@ -64,20 +62,29 @@ def checked(result):
     return result
 
 
+_JOB = None
+
+
 def configure_worker():
+    global _JOB
     process = kernel.GetCurrentProcess()
     checked(kernel.SetPriorityClass(process, 0x4000))  # BELOW_NORMAL_PRIORITY_CLASS
     job = checked(kernel.CreateJobObjectW(None, None))
     limits = ExtendedLimits()
-    limits.basic.flags = 0x200 | 0x8  # JOB_MEMORY | ACTIVE_PROCESS
-    limits.basic.active_processes = 1
+    # JOB_MEMORY | ACTIVE_PROCESS | KILL_ON_JOB_CLOSE: simulation children end with the worker.
+    limits.basic.flags = 0x200 | 0x8 | 0x2000
+    # The coordinator plus its ordered simulation children (resources.py).
+    limits.basic.active_processes = ACTIVE_PROCESS_LIMIT
     limits.job_memory = MEMORY_CEILING
     try:
         checked(kernel.SetInformationJobObject(job, 9, ctypes.byref(limits),
                                                 ctypes.sizeof(limits)))
         checked(kernel.AssignProcessToJobObject(job, process))
-    finally:
+    except BaseException:
         kernel.CloseHandle(job)
+        raise
+    # Keep the only handle for the worker's lifetime; the OS closes it on any exit.
+    _JOB = job
 
 
 def protection_report():
@@ -88,9 +95,10 @@ def protection_report():
     return dict(verified=True,priority_class=priority,below_normal=priority==0x4000,
         job_limit_flags=limits.basic.flags,job_memory_ceiling_bytes=limits.job_memory,
         memory_ceiling_enabled=bool(limits.basic.flags & 0x200),
+        kill_on_close=bool(limits.basic.flags & 0x2000),
         active_process_limit=limits.basic.active_processes,
         active_process_limit_enabled=bool(limits.basic.flags & 0x8),
-        application_memory_target_bytes=MEMORY_TARGET,
+        application_memory_target_bytes=MEMORY_TARGET,simulation_processes=SIMULATION_PROCESSES,
         application_memory_target_scope='configured admission/pacing threshold; distinct from observed OS Job Object ceiling')
 
 

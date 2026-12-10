@@ -3,6 +3,7 @@ from pathlib import Path
 import json,os,subprocess,sys,tempfile,time
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT))
+from combat_lab.resources import ACTIVE_PROCESS_LIMIT,MEMORY_CEILING,MEMORY_TARGET
 from combat_lab.engine import canonical
 from combat_lab.powered_jobs import digest
 from combat_lab.encounter_fixtures import plan
@@ -25,8 +26,8 @@ def protected():
             actual=runtime['worker']['runtime'];protection=actual['observed_protection']
             assert actual['pid']==worker.pid and Path(actual['source_directory']).resolve()==ROOT.resolve()
             assert Path(actual['python_executable']).resolve()==Path(sys.executable).resolve()
-            assert protection['verified'] and protection['below_normal'] and protection['active_process_limit_enabled'] and protection['active_process_limit']==1
-            assert protection['memory_ceiling_enabled'] and protection['job_memory_ceiling_bytes']==6*1024**3 and protection['application_memory_target_bytes']==4*1024**3
+            assert protection['verified'] and protection['below_normal'] and protection['active_process_limit_enabled'] and protection['active_process_limit']==ACTIVE_PROCESS_LIMIT
+            assert protection['memory_ceiling_enabled'] and protection['job_memory_ceiling_bytes']==MEMORY_CEILING and protection['application_memory_target_bytes']==MEMORY_TARGET
             transport=digest(adapter.rpc('tools/list',{}));assert len(adapter.rpc('tools/list',{})['tools'])==4
             prepared=adapter.action('encounter.prepare',dict(plan=plan(waves=True)))
             assert prepared['executed_trials']==0 and prepared['cases'][0]['receipts']['actual_controllers']['mech']=='pilot'

@@ -51,9 +51,10 @@ class RuntimeDiagnosticTests(unittest.TestCase):
 
     def test_release_gate_requires_real_paths_and_all_retained_limits(self):
         expected=process_identity()
+        from combat_lab.resources import MEMORY_CEILING,ACTIVE_PROCESS_LIMIT,MEMORY_TARGET
         p=dict(verified=True,priority_class=0x4000,below_normal=True,
-               memory_ceiling_enabled=True,job_memory_ceiling_bytes=6*1024**3,
-               active_process_limit_enabled=True,active_process_limit=1,application_memory_target_bytes=4*1024**3)
+               memory_ceiling_enabled=True,job_memory_ceiling_bytes=MEMORY_CEILING,
+               active_process_limit_enabled=True,active_process_limit=ACTIVE_PROCESS_LIMIT,application_memory_target_bytes=MEMORY_TARGET)
         evidence=dict(expected,observed_protection=p)
         validate_evidence(evidence,expected)
         for key in p:

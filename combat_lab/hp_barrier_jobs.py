@@ -6,6 +6,7 @@ from . import VERSION,store
 from .engine import canonical
 from .expressions import fail
 from .powered_jobs import digest
+from . import parallel
 from .research_jobs import uncertainty
 from .encounter_jobs import empty,add
 from .hp_barrier_schema import ENGINE,TYPE,MILESTONE,LIMITS
@@ -18,7 +19,7 @@ def validate_snapshot(spec):
 
 def simulate(spec,checkpoint,load=None,save=None):
     if spec.get('experiment_type')==TYPE:validate_snapshot(spec)
-    started=time.monotonic();cpu=time.process_time();plan=spec['plan'];rows,work=prepare(plan)
+    started=time.monotonic();cpu=time.process_time();plan=spec['plan'];rows,work=prepare(plan);scheduler=parallel.prepared('combat_lab.hp_barrier',plan,rows)
     configuration=digest(plan);completed=0;cases=[];last=[time.monotonic()]
     def pulse():
         if time.monotonic()-last[0]>=.1:last[0]=time.monotonic();return checkpoint(completed)
@@ -30,8 +31,8 @@ def simulate(spec,checkpoint,load=None,save=None):
         n=a['completed']
         if type(n) is not int or not 0<=n<=plan['trials'] or n%16 and n!=plan['trials'] or n%2 or a['pending'] is not None:fail('$.checkpoint','complete paired spatial batches')
         completed+=n
-        for index in range(n,plan['trials']):
-            r=trial(row['template'],row['data'],plan['seed'],index,plan['max_rounds'],index<plan['trace_trials'],pulse)
+        # Ordered results; identical to sequential execution (combat_lab/parallel.py).
+        for index,r in parallel.trials(scheduler,'combat_lab.hp_barrier',plan,i,row,n,pulse):
             if r is None:return None
             add(a,r,index);completed+=1
             if (index+1)%16==0 or index+1==plan['trials']:
