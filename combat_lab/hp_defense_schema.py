@@ -14,7 +14,7 @@ LIMITS=dict(OLD_LIMITS,rigs=4,projectors=12,forms=36,controls=64,field_attachmen
 LOADOUT=deepcopy(HARDLIGHT)
 del LOADOUT['properties']['spatial']
 LOADOUT['required'].remove('spatial')
-ENHANCEMENT=obj(dict(barrier=NAME,devices=arr(DEVICE,2)))
+ENHANCEMENT=obj(dict(barrier=NAME,devices=arr(DEVICE,3)))
 GRIP=obj(dict(launcher=NAME,hands=I(1,2),provenance=PROVENANCE))
 POLICY=obj(dict(order=enum('matching_raw_br_then_native_armor_critical_then_finite_hardlight_then_native_hp_guard_test'),
     hybrid=enum('independent_br_hp_buildup_one_charge_shield_hp_only_no_status_erasure_test'),
@@ -24,7 +24,7 @@ POLICY=obj(dict(order=enum('matching_raw_br_then_native_armor_critical_then_fini
     startup=enum('native_body_move_barrier_controls_hardlight_controls_then_ordnance_test'),
     grips=enum('remaining_grips_account_active_fields_forms_held_grenades_and_explicit_launcher_test'),
     supplies=enum('one_actual_ledger_distinct_native_field_and_hardlight_hardware_supplies_test'),
-    enhancements=enum('one_actual_output_plus_optional_shaper_per_field_no_inferred_stacking_test'),
+    enhancements=enum('one_actual_output_plus_optional_shaper_per_field_no_inferred_stacking_test','amplifier_times_economizer_multiplicative_author_approved_2026_12_10'),
     ongoing=enum('no_tick_counter_structural_or_internal_interception_test')))
 SCENE=obj(dict(config_version=enum(1),interception=INTERCEPTION,hardlight=LOADOUT,
     enhancements=arr(ENHANCEMENT,8),launcher_grips=arr(GRIP,16),policy=POLICY))

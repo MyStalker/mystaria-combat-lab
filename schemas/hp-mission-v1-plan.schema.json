@@ -911,7 +911,7 @@
                                                           ],
                                                           "type": "object"
                                                         },
-                                                        "maxItems": 2,
+                                                        "maxItems": 3,
                                                         "minItems": 0,
                                                         "type": "array"
                                                       }
@@ -8193,7 +8193,8 @@
                                                     },
                                                     "enhancements": {
                                                       "enum": [
-                                                        "one_actual_output_plus_optional_shaper_per_field_no_inferred_stacking_test"
+                                                        "one_actual_output_plus_optional_shaper_per_field_no_inferred_stacking_test",
+                                                        "amplifier_times_economizer_multiplicative_author_approved_2026_12_10"
                                                       ]
                                                     },
                                                     "grips": {

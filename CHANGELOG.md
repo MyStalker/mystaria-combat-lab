@@ -11,6 +11,19 @@
 - Four schemas, seven requests, four controls, 23 focused tests and an additive
   native gate in the reasoning lane. No installation, resource or canon changes.
 
+## Merged in PR #46 (`fd5a84a`) - Amplifier x Economizer for Barrier Projectors
+
+- Author decision (December 10, 2026): the approved Fabricator Amplifier x
+  Economizer multiplicative rule extends to Barrier Projectors and Hardlight.
+- hp-projector-1 and hp-defense-1 gain an opt-in policy,
+  `amplifier_times_economizer_multiplicative_author_approved_2026_12_10`, that
+  admits one Amplifier with one Economizer per field: BR 1.35x, cost 1.125x of
+  native, exact fractions. Default policies, scenes and results are unchanged.
+  Duplicate modules and a dual Emitter with either module still reject.
+- Hardlight has no Amplifier or Economizer hardware in the lab yet, so nothing
+  changes there; the ruling applies when that hardware is modeled.
+- Downstream schema exports regenerated; no example payload changed.
+
 ## Merged in PR #45 (`f274a7d`) - linked team target coordination (4.3-M2b)
 
 - Add hp-team-1: an attacker with an actual Cipherlight sending module announces

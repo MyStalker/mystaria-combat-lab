@@ -19,11 +19,15 @@ from .powered_jobs import digest
 from .research_jobs import patch
 from .hp_projector_schema import ENGINE, MILESTONE, LIMITS, SCENE, PLAN
 FACTORS = {'amplifier': (F('1.5'), F('1.5')), 'economizer': (F('.9'), F('.75')), 'dual_field': (F(1), F(2))}
+# Author decision December 10, 2026: the approved Fabricator Amplifier x Economizer
+# multiplicative interaction extends to Barrier Projectors (BR 1.5 x .9, cost 1.5 x .75).
+FACTORS['amplifier+economizer'] = tuple(a * b for a, b in zip(FACTORS['amplifier'], FACTORS['economizer']))
+COMBINED = 'amplifier_times_economizer_multiplicative_author_approved_2026_12_10'
 RATINGS = {'amplifier': {'br_multiplier': 1.5, 'cost_multiplier': 1.5}, 'economizer': {'br_multiplier': 0.9, 'cost_multiplier': 0.75}, 'field_shaper': {'free_mode': 1}}
 CLASSES = {'amplifier': 'amplifier', 'economizer': 'economizer', 'dual_field': 'barrier_projector', 'field_shaper': 'field_shaper'}
 HANDHELD_WEIGHT = {'amplifier': F('.5'), 'economizer': F('.25'), 'field_shaper': F('.5')}
 QUALITY_WEIGHT = tuple(map(F, ('.5', '1', '1.5', '2', '2.5', '3', '3')))
-UNSUPPORTED = list(OLD_GAPS) + ['This mode admits one output/cost attachment (Amplifier OR Economizer OR second dual Emitter), plus optional Field Shaper. Multiple output/cost modules and their unresolved stacking reject.', 'All attachments require actual separately counted same-Quality handheld hardware in the same equipped item. Complete manufacturing recipes, final attachment Weight/prices and anatomy remain conditional.', 'Field Shaper is required for the inherited once-before-paid-actions free switch test. Dual hardware always protects both types and pays double; no free half-cost single-mode fallback.', 'No Collimated/area packets, multiple fields, Stabilizer disruption checks, Hardlight or physical-shield ordering are added.']
+UNSUPPORTED = list(OLD_GAPS) + ['This mode admits one output/cost attachment (Amplifier OR Economizer OR second dual Emitter), plus optional Field Shaper. The author-approved stacking policy also admits one Amplifier with one Economizer, multiplied (BR 1.35x, cost 1.125x); any other output combination, including a dual Emitter with either module, rejects.', 'All attachments require actual separately counted same-Quality handheld hardware in the same equipped item. Complete manufacturing recipes, final attachment Weight/prices and anatomy remain conditional.', 'Field Shaper is required for the inherited once-before-paid-actions free switch test. Dual hardware always protects both types and pays double; no free half-cost single-mode fallback.', 'No Collimated/area packets, multiple fields, Stabilizer disruption checks, Hardlight or physical-shield ordering are added.']
 
 def bounded(value, shape):
     if len(canonical(value).encode()) > LIMITS['payload_bytes']:
@@ -66,7 +70,9 @@ class Session(HostileSession):
             if kind == 'field_shaper':
                 self.has_shaper = True
             elif self.output_device is not None:
-                fail('$.devices', 'one output/cost attachment; unresolved multi-output stacking')
+                if data['policy']['stacking'] != COMBINED or {self.output_device, kind} != {'amplifier', 'economizer'}:
+                    fail('$.devices', 'one output/cost attachment; unresolved multi-output stacking')
+                self.output_device = 'amplifier+economizer'
             else:
                 self.output_device = kind
             kinds.add(kind)

@@ -31,7 +31,11 @@ native BR with cost 2 and both physical/energy types. Full enhanced upkeep and
 one interception cost per eligible attack are real transactions. Attachments
 must be distinct, correctly rated, same-size/Quality and separately accounted
 on the actual equipped item. Working handheld module Weight ladders are checked.
-Combined output-module stacking, other sizes and unresolved recipes still reject.
+With the `amplifier_times_economizer_multiplicative_author_approved_2026_12_10`
+enhancement policy a field may carry one Amplifier and one Economizer together,
+multiplied to BR 1.35 and cost 1.125 of native (author decision, December 10,
+2026; see [HP_PROJECTOR.md](HP_PROJECTOR.md)). Duplicate modules, a dual Emitter
+with either module, other sizes and unresolved recipes still reject.
 
 ## Explicit combined order — research, not new canon
 

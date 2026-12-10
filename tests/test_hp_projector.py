@@ -313,6 +313,13 @@ class ProjectorTests(unittest.TestCase):
         next((e for c in k['characters'] if c['build']['id'] == 'pilot' for e in c['build']['equipment'] if e['id'] == 'barrier_equipment'))['burden'] += 0.25
         with self.assertRaisesRegex(ValueError, 'unresolved multi-output'):
             Session(d)
+        d['policy']['stacking'] = 'amplifier_times_economizer_multiplicative_author_approved_2026_12_10'
+        s = Session(d)
+        b = next(iter(s.barriers.values()))
+        self.assertEqual((s.field_rating(b), s.field_cost(b)), (F(135, 2), F(27, 32)))
+        d['devices'][1]['kind'] = 'amplifier'
+        with self.assertRaises(ValueError):
+            Session(d)
 
     def test_enhanced_field_keeps_actual_range_and_free_escape(self):
         d = scene(orders=False)
