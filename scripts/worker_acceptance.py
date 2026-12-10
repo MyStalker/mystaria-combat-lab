@@ -17,7 +17,7 @@ def await_job(adapter, job, *, worker=None, timeout=180, stall_timeout=60,
     while True:
         now = time.monotonic()
         if worker is not None and worker.poll() is not None:
-            raise RuntimeError(f'Disposable worker exited while awaiting {job}; last status: {state}')
+            raise RuntimeError(f'Disposable worker exited (code {worker.poll()}) while awaiting {job}; last status: {state}')
         if now - started >= timeout or now - last_advance >= stall_timeout:
             reason = 'total deadline' if now - started >= timeout else 'no progress'
             raise RuntimeError(f'Disposable job {reason} after {now-started:.1f}s; last status: {state}')
