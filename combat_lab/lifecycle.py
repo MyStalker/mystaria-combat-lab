@@ -1,7 +1,14 @@
 """Token-scoped cooperative worker shutdown; independent of simulation rules."""
 import json
 import os
+import re
 import secrets
+
+# A launcher may set this per-launch nonce so it can recognize the worker it
+# started even when the executable it ran (for example a venv python.exe
+# redirector) spawns the real interpreter under a different PID.
+LAUNCH_VARIABLE = 'MYSTARIA_WORKER_LAUNCH'
+LAUNCH_NONCE = re.compile(r'^[0-9a-f]{32}$')
 
 
 def write_json(path, value):
@@ -23,7 +30,11 @@ class WorkerControl:
         self.path = root / 'worker-runtime.json'
         self.stop_path = root / 'worker-stop.json'
         self.token = secrets.token_hex(24)
-        write_json(self.path, dict(pid=os.getpid(), created=identity(os.getpid()), token=self.token))
+        record = dict(pid=os.getpid(), created=identity(os.getpid()), token=self.token)
+        launch = os.environ.get(LAUNCH_VARIABLE, '')
+        if LAUNCH_NONCE.fullmatch(launch):
+            record['launch'] = launch
+        write_json(self.path, record)
 
     def stopped(self):
         return read_json(self.stop_path).get('token') == self.token

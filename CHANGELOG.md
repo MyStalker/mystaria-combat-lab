@@ -1,3 +1,18 @@
+## Pending review - local acceptance, venv-safe launcher and CI alignment
+
+- Launcher: identify the worker it started by a per-launch nonce recorded in
+  `worker-runtime.json`, as well as by PID, so a venv `python.exe` redirector
+  (which runs the real interpreter under another PID) is still rolled back by
+  token when a tunnel launch fails. Adds a redirector-shaped regression test.
+- Add `scripts/local_acceptance.py`: runs the CI manifest locally in order with a
+  disposable LOCALAPPDATA per command, base-interpreter check, jsonschema probe
+  and one JSON summary. Nothing is installed, restarted or published.
+- Split the ten-command `delivery` lane: spatial/area/launcher/barrier/environment
+  stay in `delivery`; scenario/tactics/awareness/planning/sensors move to a new
+  `reasoning` lane. No command changed. Six lanes run in parallel.
+- Run every CI job on CPython 3.15 to match the author's Windows 3.15.2.
+  A routing test now checks the workflow matrix against the manifest.
+
 ## Pending review - handheld sensor contacts (4.3-M1c)
 
 - Add hp-sensors-1: actual owned, equipped handheld Mana Sensor and Echosounder

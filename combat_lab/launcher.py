@@ -12,7 +12,7 @@ import time
 import uuid
 
 from . import store
-from .lifecycle import read_json, write_json
+from .lifecycle import read_json, write_json, LAUNCH_VARIABLE
 from . import launcher_windows as win
 
 PROJECT = Path(__file__).resolve().parent.parent
@@ -29,6 +29,12 @@ def root():
 
 def valid(record):
     return bool(record.get('created') and win.identity(record.get('pid', 0)) == record['created'])
+
+
+def launched_by(record, child, launch):
+    """True only for the live worker this launch created: same PID, or the
+    interpreter a venv redirector started for it, identified by the nonce."""
+    return valid(record) and (record.get('pid') == child.pid or record.get('launch') == launch)
 
 
 def validation():
@@ -202,19 +208,22 @@ def start():
         try:
             if not database_status()['online']:
                 # The worker lock is the final duplicate guard, including older manual workers.
+                launch = uuid.uuid4().hex
+                environment = {k: v for k, v in os.environ.items()
+                               if k not in ('CONTROL_PLANE_API_KEY', 'OPENAI_API_KEY')}
+                environment[LAUNCH_VARIABLE] = launch
                 with (root() / 'worker-launch.log').open('w', encoding='utf-8') as log:
                     child = subprocess.Popen([str(PYTHON), '-m', 'combat_lab.worker'], cwd=PROJECT,
                                              stdin=subprocess.DEVNULL, stdout=log, stderr=log,
                                              creationflags=subprocess.CREATE_NO_WINDOW,
-                                             env={k: v for k, v in os.environ.items()
-                                                  if k not in ('CONTROL_PLANE_API_KEY', 'OPENAI_API_KEY')})
+                                             env=environment)
                 BACKGROUND.append(child)
                 deadline = time.monotonic() + 12
                 while not database_status()['online']:
                     if child.poll() is not None or time.monotonic() > deadline:
                         if child.poll() is None:
                             record = read_json(root() / 'worker-runtime.json')
-                            if record.get('pid') == child.pid and valid(record):
+                            if launched_by(record, child, launch):
                                 request_stop('worker')
                                 wait_stopped(record)
                             else:
@@ -225,7 +234,7 @@ def start():
                                            'Windows must allow its existing 6 GiB memory ceiling.')
                     time.sleep(.15)
                 record = read_json(root() / 'worker-runtime.json')
-                worker_started = record.get('pid') == child.pid and valid(record)
+                worker_started = launched_by(record, child, launch)
             if not found:
                 previous = read_json(root() / 'tunnel-runtime.json')
                 if valid(previous):
