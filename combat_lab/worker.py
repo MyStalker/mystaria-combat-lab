@@ -33,6 +33,28 @@ def busy(error):
     return 'locked' in message or 'busy' in message
 
 
+BUSY_RETRY_SECONDS = 300
+
+
+def write(db, control, statements):
+    """Run one short write transaction, waiting out a submit's queue lock.
+
+    A submit may hold BEGIN IMMEDIATE longer than SQLite's busy timeout while it
+    validates a large plan. A running job's progress, batch and outcome writes
+    must outlast that instead of failing the job with "database is locked".
+    Gives up (re-raises) only after BUSY_RETRY_SECONDS or when the worker stops.
+    """
+    deadline = time.monotonic() + BUSY_RETRY_SECONDS
+    while True:
+        try:
+            with db:
+                return statements(db)
+        except sqlite3.OperationalError as error:
+            if not busy(error) or time.monotonic() >= deadline or control.stopped():
+                raise
+            time.sleep(0.25)
+
+
 def run(db, control):
     with db:
         db.execute("UPDATE jobs SET state = 'failed', error = 'Worker interrupted' "
@@ -80,18 +102,20 @@ def execute(db, job, control):
         while True:
             if control.stopped():
                 return False
-            with db:
+            def report(db):
                 running = db.execute(
                     "UPDATE jobs SET progress = ? WHERE id = ? AND state = 'running'",
                     (progress, job_id),
                 ).rowcount == 1
                 heartbeat(db)
+                return running
+            running = write(db, control, report)
             if not running:
                 return False
             if windows.private_commit() >= windows.MEMORY_TARGET:
-                with db:
-                    db.execute("UPDATE jobs SET state = 'failed', error = 'Worker memory target reached' "
-                               "WHERE id = ? AND state = 'running'", (job_id,))
+                write(db, control, lambda db: db.execute(
+                    "UPDATE jobs SET state = 'failed', error = 'Worker memory target reached' "
+                    "WHERE id = ? AND state = 'running'", (job_id,)))
                 return False
             if windows.memory_available() >= windows.MEMORY_TARGET:
                 started = time.monotonic()
@@ -171,8 +195,7 @@ def execute(db, job, control):
                 row=db.execute('SELECT aggregate FROM research_batches WHERE job_id=? AND task=?',(job_id,index)).fetchone()
                 return json.loads(row[0]) if row else None
             def save_batch(index,aggregate):
-                with db:
-                    db.execute('INSERT OR REPLACE INTO research_batches VALUES (?,?,?)',(job_id,index,canonical(aggregate)))
+                write(db, control, lambda db: db.execute('INSERT OR REPLACE INTO research_batches VALUES (?,?,?)',(job_id,index,canonical(aggregate))))
             result=research_simulate(spec,checkpoint,load_batch,save_batch)
         else:
             result = simulate(spec, checkpoint)
@@ -181,15 +204,16 @@ def execute(db, job, control):
                 result["performance"]["worker_memory"] = windows.memory_usage()
                 from . import parallel
                 result["performance"]["simulation_processes"] = parallel.processes()
-            with db:
-                db.execute("UPDATE jobs SET state = 'completed', result = ? "
-                           "WHERE id = ? AND state = 'running'", (canonical(result), job_id))
+            payload = canonical(result)
+            write(db, control, lambda db: db.execute("UPDATE jobs SET state = 'completed', result = ? "
+                  "WHERE id = ? AND state = 'running'", (payload, job_id)))
     except Exception as error:
         print(f"Experiment failed: {type(error).__name__}", file=sys.stderr)
-        with db:
-            message = str(error)[:300] if isinstance(error, ValueError) else 'Simulation failed: ' + type(error).__name__
-            db.execute("UPDATE jobs SET state = 'failed', error = ? "
-                       "WHERE id = ? AND state = 'running'", (message, job_id))
+        message = str(error)[:300] if isinstance(error, ValueError) else 'Simulation failed: ' + type(error).__name__
+        if isinstance(error, sqlite3.OperationalError):
+            message += ': ' + str(error)[:200]
+        write(db, control, lambda db: db.execute("UPDATE jobs SET state = 'failed', error = ? "
+              "WHERE id = ? AND state = 'running'", (message, job_id)))
 
 
 def main():

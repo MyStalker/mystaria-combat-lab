@@ -59,9 +59,9 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 7
       matrix:
-        lane: [compatibility, engineering, delivery, reasoning, projected-fields, hostile-attachments]
+        lane: [compatibility, engineering, delivery, reasoning, coordination, projected-fields, hostile-attachments]
     steps:
       - uses: actions/checkout@v4
         with:

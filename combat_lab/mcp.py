@@ -4,6 +4,7 @@ from contextlib import closing
 import json
 import sqlite3
 import sys
+import time
 from uuid import UUID
 
 from . import VERSION, store
@@ -207,6 +208,29 @@ def call(db, name, args):
     return output
 
 
+BUSY_RETRY_SECONDS = 30
+
+
+def busy_retry(operation, seconds=None):
+    """Retry a tool call while the shared queue is briefly locked.
+
+    The worker and other adapter sessions share one SQLite queue. A writer may
+    hold it past the 5-second busy timeout (for example while it commits behind
+    a slow reader). Every tool call is safe to repeat: failed writes roll back,
+    research mutations are idempotent by command UUID and submits by
+    experiment_id. Other storage errors are reported at once.
+    """
+    deadline = time.monotonic() + (BUSY_RETRY_SECONDS if seconds is None else seconds)
+    while True:
+        try:
+            return operation()
+        except sqlite3.OperationalError as error:
+            message = str(error).lower()
+            if not ('locked' in message or 'busy' in message) or time.monotonic() >= deadline:
+                raise
+            time.sleep(0.25)
+
+
 def response(request, db):
     if not isinstance(request, dict) or request.get("jsonrpc") != "2.0":
         return rpc_error(None, -32600, "Invalid request")
@@ -233,12 +257,12 @@ def response(request, db):
     elif method == "tools/call":
         is_error = False
         try:
-            payload = call(db, params.get("name"), params.get("arguments", {}))
+            payload = busy_retry(lambda: call(db, params.get("name"), params.get("arguments", {})))
         except ValueError as error:
             payload = {"error": str(error)}
             is_error = True
-        except sqlite3.Error:
-            payload = {"error": "Experiment storage unavailable"}
+        except sqlite3.Error as error:
+            payload = {"error": "Experiment storage unavailable", "detail": type(error).__name__ + ": " + str(error)[:120]}
             is_error = True
         result = {
             "content": [{"type": "text", "text": canonical(payload)}],
