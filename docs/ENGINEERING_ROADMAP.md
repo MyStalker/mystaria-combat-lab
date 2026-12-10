@@ -1,4 +1,12 @@
-Current continuation - [4.3-M1b sight memory and paid reports](HP_AWARENESS.md) in
+Current continuation - [4.3-M2a bounded geometric action plans](HP_PLANNING.md)
+compares authored ground moves and conventional physical opportunities against
+public objectives and observation-only utility. Native actions still recheck once;
+fresh offense follows actual preparation/report costs. This reasoning foundation
+uses the current biological interface while M1 machine sensors/communication,
+broader M2/remaining mechanics and final release acceptance remain open.
+No canon or installation change.
+
+Previous continuation - [4.3-M1b sight memory and paid reports](HP_AWARENESS.md) in
 PR #38 adds bounded sourced last-seen snapshots, investigation and qualified
 same-team reports using actual shared actions and delivery checks. Memory never
 tracks hidden current state or grants blind attacks. TTL/route/tariff are explicit
@@ -266,6 +274,7 @@ catalogue-qualified build. Unsupported mechanics are not silently approximated.
 | 4.3-M1a (PR #38 review) | Observer-local biological normal vision, waypoint/approach/retreat movement and conventional physical target selection | Pure restricted observations, native action rechecks/no hidden-block retry, smoke/eyes/cockpit/unknown-obstacle regressions and protected recovery; broader sensors/communication remain |
 | 4.3-M1b (PR #38 review) | Bounded sight memory and action-paid qualified biological ally reports | Snapshot provenance/expiry, one-step investigation, own-current-sight attacks, no relays/refunds/retries, native shared actions and exact disabled replay; machine sensors and broader communication remain |
 | 4.3-M2 | Utility, bounded lookahead/adversarial/team policies and diagnostics | Equivalent seeds, action/search/memory/time ceilings; quality/cost reporting |
+| 4.3-M2a (PR #38 review) | Observation-only bounded own-move/physical-opportunity plans with public goals and authored utility | Worst-case geometry/candidate limits, current-sight attacks, real shared action/preparation rechecks, exact disabled replay and protected recovery; no enemy/roll/defense forecast or racial INT |
 | 4.3-M3 | Travel/exploration/hazards/servicing/objectives/return mission sequences | Persistent failure/recovery/refuel/repair fixtures and mission practicality reports |
 | **4.3 release review** | Optional reasoning and mission engine | Cross-policy studies, leakage tests, protected limits, reviewed deployment and connected smoke |
 

@@ -1,3 +1,15 @@
+## Bounded geometric action plans - 4.3-M2a review candidate
+
+The [planning layer](docs/HP_PLANNING.md) compares reachable ground moves and
+physical attack opportunities against explicit authored preferences and public
+objectives. It can move into range, retain a Quick Attack after Dash, or hold for
+Full Attack. Only permitted knowledge enters scores; native movement rechecks
+once and offense refreshes after real preparation/report costs. Five schemas,
+ten requests, six controls and protected recovery are synchronized; see
+[evidence](docs/HP_PLANNING_VALIDATION_2026-12-09.md). Utility is a research policy;
+machine sensors, broader reasoning and remaining mechanics stay open. Unmerged
+and uninstalled; final-bundle installation remains deferred.
+
 ## Sight memory and paid ally reports - 4.3-M1b review candidate
 
 The [awareness layer](docs/HP_AWARENESS.md) adds bounded last-seen snapshots and

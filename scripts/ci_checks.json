@@ -33,7 +33,8 @@
       "python scripts/validate_hp_environment.py --external-schemas",
       "python scripts/validate_hp_scenario.py --external-schemas",
       "python scripts/validate_hp_tactics.py --external-schemas",
-      "python scripts/validate_hp_awareness.py --external-schemas"
+      "python scripts/validate_hp_awareness.py --external-schemas",
+      "python scripts/validate_hp_planning.py --external-schemas"
     ],
     "projected-fields": [
       "python scripts/validate_hp_projection.py --external-schemas",

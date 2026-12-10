@@ -1,3 +1,16 @@
+## Pending review - bounded geometric action planning
+
+- Add hp-planning-1: at most 37 authored ground move/attack-opportunity plans,
+  explicit geometric utility, full-footprint public goals and stable explanations.
+- Keep hidden sheets/current positions, intentions and RNG outside the scorer;
+  check hypothetical normal vision and weapon delivery, then recheck one actual
+  native move and refresh offense after real shared action/preparation/report costs.
+- Add Quick/Full commitment preferences without altering combat bonuses/costs,
+  strict schemas, ten requests, six controls, source-safe jobs/recovery and an
+  additive native gate. Empty planners reproduce frozen awareness exactly.
+  No new scheduler, machine sensors, defense/roll forecasts, team/racial INT,
+  resource, installation, saved-record or canon changes.
+
 ## Pending review - bounded sight memory and paid ally reports
 
 - Add hp-awareness-1: actual last-observed snapshots, bounded TTL/provenance and

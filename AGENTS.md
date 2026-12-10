@@ -1,3 +1,18 @@
+# Bounded geometric planning isolation - 4.3-M2a
+
+Read docs/HP_PLANNING.md before editing hp-planning-1. Freeze prior engines,
+selectors and schedulers. Pass only restricted awareness, own authored preferences
+and whole-footprint public goal anchors to the pure scorer. No Session, hidden
+sheets/current positions, intentions, future RNG or native counterfactual probes.
+Bound offsets/modes/paths and both normal-sight/weapon rays before queueing. Utility
+units are preferences, never damage/accuracy bonuses or racial INT. Select one
+move, recheck natively once and refresh actual offense after all paid controls/
+reports; no hidden-block or post-roll retry. Preserve current-sight attacks,
+shared actions, prior memory fallback, exact disabled replay and source-safe
+recovery. Sync exports/API/worker and validate_hp_planning.py; retain every gate.
+Machine sensors, broader reasoning/remaining mechanics and final release stay open.
+No installation, resource, credentials, old-record or canon changes.
+
 # Sight memory and paid-report isolation - 4.3-M1b
 
 Read docs/HP_AWARENESS.md before editing hp-awareness-1. Freeze prior engines,
