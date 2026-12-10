@@ -9,7 +9,7 @@ from .hp_spatial import F
 from .hp_area import Session as AreaSession
 from .hp_interception import Session as InterceptionSession, prepare as interception_prepare
 from .hp_hardlight import Session as HardlightSession, prepare as hardlight_prepare
-from .hp_projector import Session as ProjectorSession, FACTORS, RATINGS, CLASSES, HANDHELD_WEIGHT, QUALITY_WEIGHT
+from .hp_projector import Session as ProjectorSession, COMBINED, FACTORS, RATINGS, CLASSES, HANDHELD_WEIGHT, QUALITY_WEIGHT
 from .hp_barrier import BR,COST
 from .character_rules import commit_action
 from .encounters import encounter
@@ -22,7 +22,7 @@ UNSUPPORTED=[
     'Explicit combined-defense ordering, shield crossing/coverage, half-miss shielding and startup/grip sequencing are research policies, not newly approved canon.',
     'Qualified direct weapons, Freeze/pure Binding/Sonic/ordinary Burning packets and physical grenade/launcher bursts only. No general spell/status areas, Sweep/Rupture distributions, internal effects, collision or terrain collapse.',
     'Native willing one-voxel projected fields and independent biological Hardlight users only; no hostile/Collimated combinations, conventional shields, new sizes/anatomy, mounted Hardlight or Magic Handling.',
-    'Each field admits one actual Amplifier OR Economizer OR dual Emitter plus optional Shaper. Full recipes, prices and broader module stacking remain open. Field/Hardlight support hardware and reservoirs are distinct.',
+    'Each field admits one actual Amplifier OR Economizer OR dual Emitter plus optional Shaper; the author-approved policy also admits one Amplifier with one Economizer, multiplied. Full recipes, prices and other module stacking remain open. Field/Hardlight support hardware and reservoirs are distinct.',
     'Hardlight shields absorb eligible physical HP only. Buildup, energy HP, existing conditions, ongoing ticks, counters and structural damage gain no shield or retroactive BR.',
     'The frozen anti-armor half-damage miss pays no BR interception. Its actual arriving physical HP may consume Hardlight shield HP under an explicit test.',
     'All old source permissions, geometry, hand/stock/action budgets, armor/AP/ER, body clocks, HP/Guard and atomic failures remain. No extra attack, item, fuel or midturn shield renewal.',
@@ -168,7 +168,9 @@ class Session(HardlightSession,PacketSession):
                 if c['id'] not in equipped or any(c['id'] in other['component_ids'] for aid,other in self.assemblies.items() if aid!=d['assembly']):
                     fail('$.enhancements','same equipped item accounts the actual distinct attachment')
                 if kind=='field_shaper':self.field_shapers.add(bid)
-                elif self.field_outputs[bid] is not None:fail('$.enhancements','one output/cost attachment; unresolved stacking rejects')
+                elif self.field_outputs[bid] is not None:
+                    if data['policy']['enhancements']!=COMBINED or {self.field_outputs[bid],kind}!={'amplifier','economizer'}:fail('$.enhancements','one output/cost attachment; unresolved stacking rejects')
+                    self.field_outputs[bid]='amplifier+economizer'
                 else:self.field_outputs[bid]=kind
                 kinds.add(kind);used.add(c['id'])
             actual={cid for cid in equipped if self.components[cid]['classification'] in set(CLASSES.values()) and cid!=b['component']}

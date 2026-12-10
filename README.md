@@ -118,7 +118,7 @@ The workflow change leaves production worker limits unchanged.
 The [attachment stage](docs/HP_PROJECTOR.md) adds real Amplifier, Economizer,
 Field Shaper and second dual Emitter hardware, actual equipped Weight, enhanced
 fuel/discharge/Hex, independent hybrid typing and one full charge per attack.
-Unresolved output stacking rejects; older engines remain frozen. See
+Amplifier with Economizer combines multiplicatively under an opt-in author-approved policy (December 10, 2026); other output stacking rejects. See
 [validation](docs/HP_PROJECTOR_VALIDATION_2026-12-05.md). Installation remains
 deferred to the final guarded bundle. PR #36 is merged at
 `86e5ae9f28924992b0fe3fed032d3ff8e4a5fcd8`; all 1,224 native Windows regression tests
