@@ -1,3 +1,17 @@
+# Handheld sensor contact isolation - 4.3-M1c
+
+Read docs/HP_SENSORS.md before editing hp-sensors-1. Freeze prior engines,
+selectors and schedulers. Sensors are actual owned, equipped handheld assemblies;
+apply only the approved ranges, Echosounder detail tiers, Mana Sensor wall limit
+and Sonic 0.5x acoustic scramble. Contacts carry position and footprint only,
+never identity, team, sheets, intent or RNG. A contact may choose one investigation
+step for an idle approach actor and never grants attack permission. Matched
+Quality, tariff, obstruction and mana-target choices are labeled test policies.
+Preserve exact disabled replay, bounded geometry and source-safe recovery. Sync
+exports/API/worker and validate_hp_sensors.py; retain every gate. Countersensors,
+fusion, machine feeds and broader communication stay open. No installation,
+resource, credentials, old-record or canon changes.
+
 # Multi-core worker policy - author direction, December 9, 2026
 
 The author asked for more CPU cores and no deliberate pacing sleep. The engine is
@@ -90,8 +104,8 @@ complete per-attack enhanced tariffs, pre-damage blast snapshots, actual hand/st
 and controller budgets, continuous links and atomic failures. Never make ongoing
 status ticks or internal/structural packets into new crossing attacks. Keep all
 nested schemas/examples synchronized; add validate_hp_defense.py to full native
-acceptance. The current bundle remains unmerged/uninstalled while GitHub fails
-before runner startup. No resource changes or per-stage deployment.
+acceptance. Merged in PR #38 after full native CI; it stays uninstalled until the
+final bundle. No resource changes or per-stage deployment.
 
 # Hardlight loadout research isolation
 
@@ -104,9 +118,9 @@ reactivation can refresh same-turn shield HP. Shield ordering/floor/refresh, fit
 coverage and construction qualifications are tests, not newly approved canon.
 Synchronize nested schemas/examples and run validate_hp_hardlight.py with independent
 schemas plus full native acceptance. Source publication is not deployment; preserve
-existing PC limits and final-bundle installation deferral. Native CI is currently
-blocked before runner startup; do not merge or claim native acceptance without
-successful evidence. Bundle this with the pending workflow changes for review.
+existing PC limits and final-bundle installation deferral. Merged in PR #38 with
+the workflow changes after full native CI; never claim native acceptance for later
+changes without fresh successful evidence.
 
 # Bundled development workflow — author direction, December 6, 2026
 
