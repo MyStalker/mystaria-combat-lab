@@ -162,6 +162,29 @@ class CommandCoverageTests(unittest.TestCase):
         for command in ['python -m unittest discover -s tests -q']+['python scripts/'+s for s in expected_scripts]:
             self.assertEqual(commands.count(command),1,command)
 
+    def test_guarded_installer_stage_runs_every_ci_gate_script(self):
+        # 4.3 release review: the installer's own list had drifted from the CI manifest.
+        import tempfile
+        from combat_lab.deployment import LocalInstallation
+        d=json.loads((ROOT/'scripts/ci_checks.json').read_text())
+        scripts={c.split()[1] for lane in d['lanes'].values() for c in lane}
+        with tempfile.TemporaryDirectory() as temporary:
+            temp=Path(temporary);(temp/'data').mkdir();stage_root=temp/'stage'
+            installer=LocalInstallation.__new__(LocalInstallation)
+            installer.expected='a'*40;installer.previous='b'*40;installer.data=temp/'data';installer.stage_root=stage_root;installer.log_path=None
+            calls=[]
+            def git_run(*args,**kwargs):
+                if args[:1]==('worktree',):(Path(args[3])/'scripts').mkdir(parents=True)
+                for script in scripts:
+                    if args[:1]==('worktree',):(Path(args[3])/script).touch()
+                return installer.expected if args[:1]==('rev-parse',) else ''
+            installer.git_run=git_run
+            installer.python_run=lambda *args,cwd=None:calls.append(args)
+            installer.validate_stage()
+        ran={a[0] for a in calls}
+        self.assertEqual(sorted(s for s in scripts if s not in ran),[])
+        self.assertIn(('-m','unittest','discover','-s','tests','-q'),calls)
+
     def test_lane_runner_uses_fixed_python_and_no_shell(self):
         with patch('sys.argv',['run_ci_lane.py','hostile-attachments']),patch('scripts.run_ci_lane.subprocess.run') as run:
             run_ci_lane.main()

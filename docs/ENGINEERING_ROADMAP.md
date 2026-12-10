@@ -37,7 +37,7 @@ tactics, awareness, planning and the bundled workflow) merged at `b93fa7e`; PR #
 (multi-core worker) at `38348bd`; PR #40 (cancel-test and worker diagnostics
 follow-up) at `bad06fb`; PR #41 (handheld sensors) at `8324117`; PR #42 (local acceptance
 wrapper, venv-safe launcher, reasoning lane and CPython 3.15 CI) at `9a8fb93`; PR #43
-(countersensors) at `ab70488`; PR #44 (Cipherlight contact links) at `2a65b8e`; PR #45 (linked team coordination) at `f274a7d`; PR #46 (Amplifier x Economizer for Barrier Projectors) at `fd5a84a`. All passed full native CI. None are installed;
+(countersensors) at `ab70488`; PR #44 (Cipherlight contact links) at `2a65b8e`; PR #45 (linked team coordination) at `f274a7d`; PR #46 (Amplifier x Economizer for Barrier Projectors) at `fd5a84a`; PR #47 (4.3 interim release review) at `88bbf81`. All passed full native CI. None are installed;
 installation stays deferred to the final guarded bundle.
 
 Previous continuation - [4.3-M2a bounded geometric action plans](HP_PLANNING.md)

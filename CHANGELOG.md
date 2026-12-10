@@ -11,6 +11,16 @@
 - Four schemas, seven requests, four controls, 23 focused tests and an additive
   native gate in the reasoning lane. No installation, resource or canon changes.
 
+## Merged in PR #47 (`88bbf81`) - 4.3 interim release review
+
+- Review of PRs #41-#45 found no engine release blocker; see
+  [the review](docs/RELEASE_REVIEW_4_3_2026-12-10.md).
+- The guarded installer stage now also runs `inspect_mcp_discovery.py`, and a test
+  fails if any CI lane script is missing from the installer stage.
+- Add hidden-data leakage tests for countersensors, links and team coordination, and
+  a paired cross-policy fixture study script. README/roadmap record PR #45 merged.
+  No engine, schema, installation, resource or canon change.
+
 ## Merged in PR #46 (`fd5a84a`) - Amplifier x Economizer for Barrier Projectors
 
 - Author decision (December 10, 2026): the approved Fabricator Amplifier x
