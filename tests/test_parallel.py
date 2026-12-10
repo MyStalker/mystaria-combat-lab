@@ -30,9 +30,8 @@ class ParallelTrialTests(unittest.TestCase):
     def test_cancel_and_resume_match_fresh_parallel_run(self):
         plan=study_plan(48);saved={}
         def save(i,a):saved[i]=a
-        calls=[0]
-        def stop_early(_):
-            calls[0]+=1;return calls[0]<4
+        # Cancel deterministically right after the first saved 16-trial checkpoint.
+        def stop_early(_):return not saved
         self.assertIsNone(run(research_simulate,plan,2,stop_early,saved.get,save))
         self.assertTrue(saved)
         resumed=run(research_simulate,plan,2,lambda _:True,saved.get,save)

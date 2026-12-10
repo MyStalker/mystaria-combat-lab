@@ -14,7 +14,8 @@ from scripts.worker_acceptance import await_job
 def protected():
     with tempfile.TemporaryDirectory(prefix='mystaria-defense-') as temporary:
         env=dict(os.environ,LOCALAPPDATA=temporary)
-        worker=subprocess.Popen([sys.executable,'-m','combat_lab.worker'],cwd=ROOT,env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        log=open(Path(temporary)/'worker-stderr.log','w+',encoding='utf-8',errors='replace')
+        worker=subprocess.Popen([sys.executable,'-m','combat_lab.worker'],cwd=ROOT,env=env,stdout=subprocess.DEVNULL,stderr=log)
         adapter=None
         try:
             adapter=Adapter(env);deadline=time.monotonic()+15
@@ -54,10 +55,13 @@ def protected():
             assert adapter.action('job.results',dict(job_id=first_job))['simulation_sha256']==next(iter(digests.values()))
             assert digest(adapter.rpc('tools/list',{}))==transport
             print(canonical(dict(verification='Actual disposable protected Windows combined-defense worker; no connected deployment or balance claim',repeated_digests=digests,seed=20261207,encounters_per_control=8,cancel_resume_equal=True,history_after_restart_equal=True,native_protections_observed=True,transport_unchanged=True)))
+        except BaseException:
+            # Disposable worker diagnostics only: exit code and its own stderr.
+            log.flush();log.seek(0);print('Disposable worker exit code:',worker.poll(),'\n'+log.read()[-8000:],file=sys.stderr);raise
         finally:
             if adapter:adapter.close()
             if worker.poll() is None:worker.terminate()
-            worker.wait(timeout=10)
+            worker.wait(timeout=10);log.close()
 
 def main():
     data=exports()
