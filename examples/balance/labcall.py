@@ -54,11 +54,23 @@ def do_call(mcp, store, src, dst):
     print(json.dumps([dict(label=o.get("label"), ok=o["ok"], error=o.get("error")) for o in out]))
 
 
+def patient(fn, tries=40, pause=15):
+    """Retry a lab call while the queue database is briefly locked by the worker."""
+    for n in range(tries):
+        try:
+            return fn()
+        except sqlite3.OperationalError as e:
+            if "locked" not in str(e) and "busy" not in str(e) or n == tries - 1:
+                raise
+            print(time.strftime("%H:%M:%S"), f"retrying after: {e}", flush=True)
+            time.sleep(pause)
+
+
 def do_wait(mcp, store, dst, jobs):
     db = store.connect(store.data_dir())
     try:
         while True:
-            st = {j: research(mcp, db, "job.status", dict(job_id=j)) for j in jobs}
+            st = {j: patient(lambda j=j: research(mcp, db, "job.status", dict(job_id=j))) for j in jobs}
             states = {j: s.get("state") for j, s in st.items()}
             print(time.strftime("%H:%M:%S"), json.dumps({j[:8]: (s.get("state"), s.get("completed_encounters"))
                                                          for j, s in st.items()}), flush=True)
@@ -69,7 +81,7 @@ def do_wait(mcp, store, dst, jobs):
         for j in jobs:
             out[j] = dict(status=st[j])
             if states[j] == "completed":
-                out[j]["summary"] = research(mcp, db, "job.results", dict(job_id=j, view="summary"))
+                out[j]["summary"] = patient(lambda j=j: research(mcp, db, "job.results", dict(job_id=j, view="summary")))
         Path(dst).write_text(json.dumps(out, indent=1), encoding="utf-8")
     finally:
         db.close()
