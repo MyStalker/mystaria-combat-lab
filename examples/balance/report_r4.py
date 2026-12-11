@@ -5,7 +5,8 @@ def rms(names, v, ex=("AR-specialist", "tank")):
     x = [r for n, r in zip(names, v) if n not in ex]; return math.sqrt(sum((a - 50) ** 2 for a in x) / len(x))
 for j, e in d["jobs"].items():
     L = e["ladders"]; levels = sorted({int(l) for v in L.values() for l in v})
-    names = N if len(next(iter(next(iter(L.values())).values()))) == len(N) else sorted(N + ["tank"])
+    base = [n for n in N if n != "tank"]; k = len(next(iter(next(iter(L.values())).values())))
+    names = sorted(base + ["tank"]) if k == len(base) + 1 else base
     print("==", j, e["state"], e["done"], "builds", names)
     if len(levels) > 1:
         for v, lv in L.items():
