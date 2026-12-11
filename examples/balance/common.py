@@ -51,7 +51,7 @@ def plan(rs,builds,trials,seed,variants=(),levels=LEVELS,kind=None):
     return p
 
 def make(str_bands=None,end_bands=None,hp_base=115,weapon_mult=2,acc=0.05,eva=0.05,armor_unit=None,armor_equip=1.0,
-         hp_cap=1.5,hp_rank=1.0,hulk_wr=0.7,hulk_cap=1.0,hulk_cap_points=None,int_bands=None,hulk_base10=True,armor_curve=None,defl_ev=2,honed_acc=2,int_scale=1.0,acc_price=1.0,eva_price=1.0,hp_price=1.0,name='canon-r0'):
+         hp_cap=1.5,hp_rank=1.0,hulk_wr=0.7,hulk_cap=1.0,hulk_cap_points=None,int_bands=None,hulk_base10=True,armor_curve=None,defl_ev=2,honed_acc=2,int_scale=1.0,acc_price=1.0,eva_price=1.0,hp_price=1.0,armor_price=1.0,eva_ladder=None,acc_ladder=None,name='canon-r0'):
     r=baseline(); r['name']=name
     sb=str_bands or STR_BANDS; eb=end_bands or END_BANDS
     r['formulas']['natural_hp']={"op":"add","args":[hp_base,M(eb,'attr.end')]}
@@ -80,7 +80,10 @@ def make(str_bands=None,end_bands=None,hp_base=115,weapon_mult=2,acc=0.05,eva=0.
     if int_bands: r['formulas']['magical_raw']['args'][0]['args'][0]['args'][0]['bands']=int_bands
     if int_scale!=1.0:
         r['formulas']['magical_raw']['args'][0]['args'][0]['args'][0]['bands']=[[50,1*int_scale],[100,1.5*int_scale],[None,2*int_scale]]
-    for stat,f in (('accuracy',acc_price),('evasion',eva_price),('hp',hp_price)):
+    ts=r['base_parameters']['training_schedule']
+    if eva_ladder=='acc': ts['evasion']['price_ladder']=copy.deepcopy(ts['accuracy']['price_ladder'])
+    if acc_ladder=='eva': ts['accuracy']['price_ladder']=copy.deepcopy(ts['evasion']['price_ladder'])
+    for stat,f in (('accuracy',acc_price),('evasion',eva_price),('hp',hp_price),('armor',armor_price)):
         if f!=1.0: r['price_formulas'][stat]={"op":"max","args":[1,{"op":"ceil","args":[{"op":"mul","args":[f,{"ref":"default_price"}]}]}]}
     return r
 
